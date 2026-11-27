@@ -8,7 +8,7 @@ import { BATCHES_PAGE as P, BATCH_GROUPS, upcomingBatches } from '@/lib/data/bat
 export const metadata = { title: P.title, description: P.description };
 
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-const GROUPS = BATCH_GROUPS.map(({ id, t, c }) => ({ id, t, c }));
+const GROUPS = BATCH_GROUPS.map(({ id, t, c, sub }) => ({ id, t, c, sub }));
 
 export default function Page() {
   return (

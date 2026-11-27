@@ -8,6 +8,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import CarouselDots from '@/components/ui/carousel-dots';
 import Button from '@/components/ui/button';
 import FilterBar from '@/components/ui/filter-bar';
+import SideIndex from '@/components/ui/side-index';
 import DATA from '@/lib/data/course-finder.json';
 import { GROUPS, MODES, MEDIUMS, FEATURED, FEATURED_START } from '@/lib/data/course-finder';
 import Cover from './CourseFinder/Cover';
@@ -172,7 +173,6 @@ export default function CourseFinder() {
   const [query, setQuery] = useState('');
   const row = useRef(null);
   const [arw, setArw] = useState({ prev: false, next: true, n: 1, i: 0 });
-  const [active, setActive] = useState(GROUPS[0].id);
   const [now, setNow] = useState(null);   // set after mount: the batch start shown is the next date still ahead
   const reduce = useRef(false);
 
@@ -212,23 +212,6 @@ export default function CourseFinder() {
     return () => window.removeEventListener('resize', arrows);
   }, [filtering]);
 
-  const topics = useRef(null);
-  // as the page scrolls, the category list scrolls inside itself to keep the current category in view
-  useEffect(() => {
-    const list = topics.current;
-    const cur = list?.querySelector('[aria-current="true"]');
-    if (!list || !cur) return;
-    const behavior = reduce.current ? 'auto' : 'smooth';
-    if (matchMedia('(max-width: 1023px)').matches) {   // the pills are a row there: scroll sideways to the current one
-      const edge = 24, l = cur.offsetLeft, r = l + cur.offsetWidth;
-      if (list.scrollWidth > list.clientWidth + 1 && (l - edge < list.scrollLeft || r + edge > list.scrollLeft + list.clientWidth)) list.scrollTo({ left: Math.max(0, l - (list.clientWidth - cur.offsetWidth) / 2), behavior });
-      return;
-    }
-    if (list.scrollHeight <= list.clientHeight + 1) return;
-    const want = cur.offsetTop - (list.clientHeight - cur.offsetHeight) / 2;
-    list.scrollTo({ top: Math.max(0, want), behavior });
-  }, [active]);
-
   const groups = useMemo(() => GROUPS.map(g => ({
     ...g,
     items: DATA.items.filter(it => g.fams.includes(it.f) && (mode === 'all' || it.k === mode || it.k === 'both') && (medium === 'all' || it.l === medium) && terms.every(w => it.t.toLowerCase().includes(w))),
@@ -241,29 +224,14 @@ export default function CourseFinder() {
     const el = document.getElementById(`cat-${id}`);
     if (el) el.scrollIntoView({ behavior: smooth && !reduce.current ? 'smooth' : 'auto', block: 'start' });
   };
-  const pick = id => { setActive(id); try { history.replaceState(null, '', `#cat=${id}`); } catch {} scrollTo(id); };
 
   useEffect(() => {
     reduce.current = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setNow(new Date().setHours(0, 0, 0, 0));
     const m = location.hash.match(/^#cat=([\w-]+)/);
     const g = m && groupOf(m[1]);
-    if (g) { setActive(g.id); setTimeout(() => scrollTo(g.id, false), 0); }
+    if (g) setTimeout(() => scrollTo(g.id, false), 0);
   }, []);
-
-  // the category list follows the group being read
-  useEffect(() => {
-    const secs = [...document.querySelectorAll('.cf-group')];
-    if (!secs.length || !('IntersectionObserver' in window)) return undefined;
-    const seen = new Set();
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
-      const first = secs.find(s => seen.has(s.id));
-      if (first) setActive(first.id.slice(4));
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    secs.forEach(s => io.observe(s));
-    return () => io.disconnect();
-  }, [groups]);
 
   const featBlock = !filtering && featured.length > 0 && (
       <section className="cf-feat" aria-labelledby="cfFeatH">
@@ -301,25 +269,14 @@ export default function CourseFinder() {
           </div>
         </div>
 
-        <aside className="cf-side rv" aria-label="Categories" style={{ '--d': '.2s' }}>
-          <p className="cf-side__k">Categories</p>
-          <ul className="cf-side__list" data-lenis-prevent ref={topics}>
-            {groups.map(g => (
-              <li key={g.id}>
-                <a href={`#cat=${g.id}`} className="cf-topic" aria-current={active === g.id ? 'true' : undefined}
-                  onClick={e => { e.preventDefault(); pick(g.id); }}>
-                  <span>{g.label}</span><b>{g.items.length}</b>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <SideIndex title="Categories" items={groups.map(g => ({ id: g.id, label: g.label, count: g.items.length }))} style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">Talk to us</p>
             <p className="cf-help__t">Not sure which course fits?</p>
             <p className="cf-help__p">Get a free session with our expert counsellor to guide you.</p>
             <Button href="/#contact" iconEnd="arrow" fullWidth>Talk to a counsellor</Button>
           </div>
-        </aside>
+        </SideIndex>
       </section>
     </>
   );
