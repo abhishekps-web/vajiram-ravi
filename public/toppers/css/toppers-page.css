@@ -830,3 +830,29 @@ html.foot-curtain main.tp, main.tp { padding-top: var(--tp-band);
 /* the page heading at the courses page's size (review 2026-11-27, "page heading size seems different, use same size from course page":
    his .cf-h on localhost:3011/courses, clamp(40px, 4.6vw, 64px), line-height 1.02, -.025em), on every width as there */
 .tp-h { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.025em; }
+
+/* ---------- phones (user 2026-11-30, "optimize toppers page for mobile") ---------- */
+/* the phone menu's Let's talk in the site's button type, as the bar's (it fell back to an unloaded "IBM Plex Sans") */
+.rn-drawer .rn__talk { font: 700 16px/1.25 Mukta, "Nirmala UI", "Helvetica Neue", Arial, sans-serif; }
+@media (max-width: 600px) {
+  /* the year's toppers as compact rows (agreed: "compact rows"): one topper a row, a small shield on the left, AIR, the name and the
+     programmes beside it, a hairline between rows; names in their own case at 16px, programmes at 13.5px (two lines at most). The
+     grid's row breaks (.tp-br, inserted for rows of eight) have no job here */
+  .tp-year .tp-reel.is-wall .tp-reel__track { display: block; justify-items: stretch; margin: 0; padding: 0; }   /* (the grid's justify-items: center still centred short rows) */
+  .tp-year .tp-reel.is-wall .tp-br { display: none; }
+  .tp-year .tp-reel.is-wall .tp-ri { width: auto; justify-self: stretch; padding: 0; }
+  .tp-year .tp-reel.is-wall .tp-ri ~ .tp-ri { border-top: 1px solid rgb(122 42 10 / .12); }
+  /* (the shield sits on the left, centred on the row with the head that rises above it; AIR, name and programmes stack beside it,
+     together, centred against it) */
+  .tp-year .tp-reel.is-wall .tp-ri__b { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    min-height: 92px; padding: 12px 2px 12px 76px; text-align: left; }
+  .tp-year .tp-reel.is-wall .tp-ri .tp-shield { --dw: 52px; position: absolute; left: 2px; top: calc(50% + var(--dh) * .2); margin: 0; translate: 0 -50%; }
+  .tp-year .tp-reel.is-wall .tp-ri .tp-card__air { margin: 0; font-size: 20px; text-align: left; }
+  .tp-year .tp-reel.is-wall .tp-ri__name { margin: 3px 0 0; font: 700 16px/1.25 Mukta, "Nirmala UI", sans-serif; letter-spacing: 0;
+    text-transform: none; text-align: left; text-wrap: pretty; }
+  .tp-year .tp-reel.is-wall .tp-ri__prog { max-width: none; margin: 3px 0 0; font: 500 13.5px/1.4 Mukta, "Nirmala UI", sans-serif;
+    letter-spacing: 0; text-transform: none; text-align: left; -webkit-line-clamp: 2; }
+  /* the AIR 1 row's small print up from 11px */
+  .tp-a1__yr { font-size: 12px; }
+  .tp-a1 .tp-ri__prog { font-size: 12px; }
+}
