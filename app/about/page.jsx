@@ -1,0 +1,81 @@
+import NavigationBar from '@/components/layout/NavigationBar';
+import Footer from '@/components/layout/Footer';
+import Stylesheet from '@/components/ui/Stylesheet';
+import SectionWrapper from '@/components/ui/section_wrapper';
+import SectionLabel from '@/components/ui/SectionLabel';
+import Faculties from '@/components/sections/Faculties';
+import ContactUs from '@/components/sections/ContactUs';
+import AboutStats from '@/components/about/AboutStats';
+import AboutIntro from '@/components/about/AboutIntro';
+import AboutStory from '@/components/about/AboutStory';
+import ValuesPanels from '@/components/about/ValuesPanels';
+import Leaders from '@/components/about/Leaders';
+import AboutBehaviour from '@/components/about/AboutBehaviour';
+import { ABOUT_HEAD, ABOUT_VALUES, ABOUT_NOTICE } from '@/lib/data/about';
+
+export const metadata = {
+  title: 'About us | Vajiram & Ravi IAS Institute',
+  description: 'Vajiram & Ravi has prepared aspirants for the UPSC Civil Services Examination since 1976: how it started, our values, the people who lead the institute, our educators and where we teach.',
+};
+
+// The About page (Figma "Vajiram & Ravi Website", About Us – 1445; from the soloboy branch, 30 Nov 2026): the head (the crumb, the
+// tag, the title) over the institute's photograph with four figures on its foot, then who we are, how it started (its photographs
+// taking turns), our values (photograph panels that open under the pointer), the people who lead Vajiram & Ravi (portraits), the
+// educators and Contact us (the homepage's own sections), and the note that there are no other branches. Header and footer are the
+// site's. Words and photographs: lib/data/about.js. Styles: public/css/about.css (and the sections' own).
+export default function AboutPage() {
+  const head = ABOUT_HEAD;
+  return (
+    <>
+      <NavigationBar />
+      <Stylesheet href="/css/about.css" />
+      <main id="top" className="ab ab-page">
+        <div className="ab-head">
+          <span className="ab-head__bg ab-head__bg--l" aria-hidden="true" />
+          <span className="ab-head__bg" aria-hidden="true" />
+          <nav className="ab-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">About us</span>
+          </nav>
+          <div className="ab-head__tag">
+            <SectionLabel align="center" tone="dark">{head.tag}</SectionLabel>
+          </div>
+          <h1 className="h2 h2--sec rv ab-head__h" style={{ '--d': '.1s' }}>{head.title}</h1>
+        </div>
+
+        <figure className="ab-hero-photo">
+          <div className="ab-hero-photo__in">
+            <img src={head.photo.src} alt={head.photo.alt} width={head.photo.width} height={head.photo.height} fetchPriority="high" />
+            <div className="ab-hero-photo__stats">
+              <AboutStats />
+            </div>
+          </div>
+        </figure>
+
+        <AboutIntro />
+        <AboutStory />
+        <SectionWrapper id="values" labelledBy="valuesH" className="ab-values">
+          <header className="ab-centred">
+            <SectionLabel align="center">{ABOUT_VALUES.label}</SectionLabel>
+            <h2 id="valuesH" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
+            <p className="intro rv" style={{ '--d': '.2s' }}>{ABOUT_VALUES.intro}</p>
+          </header>
+          <ValuesPanels />
+        </SectionWrapper>
+        <Leaders />
+
+        <Faculties />
+        <ContactUs />
+        <section className="ab-sec ab-sec--note" aria-label="Branches">
+          <p className="ab-notice rv">
+            <img src="/assets/img/about/butta.svg" alt="" aria-hidden="true" width={16} height={16} />
+            {ABOUT_NOTICE}
+          </p>
+        </section>
+      </main>
+      <Footer />
+      <AboutBehaviour />
+    </>
+  );
+}
