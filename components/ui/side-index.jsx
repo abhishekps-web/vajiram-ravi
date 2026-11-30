@@ -50,8 +50,9 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     <aside className={`cf-side rv ${className}`} aria-label={title} style={style}>
       <p className="cf-side__k">{title}</p>
       <ul className="cf-side__list" data-lenis-prevent ref={list}>
-        {items.map(i => (
-          <li key={i.id}>
+        {items.map((i, n) => (
+          <li key={i.id} className={i.group && i.group !== items[n - 1]?.group ? 'cf-side__gi' : undefined}>
+            {i.group && i.group !== items[n - 1]?.group && <span className="cf-side__g">{i.group}</span>}
             <a href={`#${hashKey}=${i.id}`} className="cf-topic" aria-current={active === i.id ? 'true' : undefined}
               onClick={e => { e.preventDefault(); pick(i.id); }}>
               <span>{i.label}</span>{i.count != null && <b>{i.count}</b>}

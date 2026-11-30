@@ -19,7 +19,8 @@ components/
                           stories.jsx, video-stories.jsx, faculties.tsx, faculty-card.tsx, life-gallery.jsx, batches.jsx,
                           talk-to-us.jsx, resources.jsx, why-choose.jsx, contact-us.jsx, faq.jsx, closing.jsx. The notes below still use the
                           components' names (Hero, HeroBanner, Toppers ...): each is that name's file here.
-  sections/               the other pages' sections: BatchesPage.jsx (/upcoming-batches), CourseFinder.jsx (+ CourseFinder/Cover.jsx)
+  sections/               the other pages' sections: BatchesPage.jsx (/upcoming-batches), CourseFinder.jsx (+ CourseFinder/Cover.jsx),
+                          storybook.jsx + storybook-behaviour.jsx (/storybook, see "Storybook page" below)
   (was: sections/<Section>/, one folder per section: <Section>.jsx (markup), *.js (behaviour)); content is in lib/data/
                           Hero (user 2026-11-21: Hero.jsx composes HeroBanner.jsx (slides, copy, controls, `initHeroCarousel`) and HeroIntro.jsx (the intro and the stats row, `STATS`, `initHeroStats`; HeroStats.jsx was folded into it, user 2026-11-25);
                           the banner in Tailwind `cu:` utilities since user 2026-11-25 (public/css/hero-banner.css deleted; the section's sizing variables `--card-h`, `--hx-in`, `--hx-side` … are utilities on its `<section>` in Hero.jsx; the copy at most 70% of the card from 901px)), Programmes, Toppers (the archive, rankers and 2025 ranks in lib/data/toppers.js), WhyChoose, Batches (the GS section was removed from the homepage, user 2026-11-20),
@@ -43,6 +44,10 @@ Ported from the soloboy branch (user 2026-11-13). One client component, `compone
   pointer a little, and "View course" shows near its foot (`FOLLOW_BOTTOM` 18px). Clicking a card goes to its course page (user 2026-11-25: the book no longer opens; the open/page-turn code is kept, unused).
 - Responsive: `max-[640px]:` / `max-[900px]:` utilities in the component and the shelf's geometry in `CourseShelf` (4 / 3 / 2 books to a plank, the stage scaled to fit); phones get the book rail instead of the shelf.
 - Its motion is soloboy's (`TextMotion`, Web Animations: the site-motion check cannot see it and lists those elements as static).
+
+## Storybook page (/storybook, user 2026-11-30)
+
+After savvia.studio/en/storybook ("clone this for us"): its structure (a sticky index in three groups, Narrative / Design / Development, beside one long column of chapters, each a title with its lead beside it), in this site's own brand. `app/storybook/page.jsx` renders `Storybook` (`components/sections/storybook.jsx`, server: one `compact` SectionWrapper `#storybook`, each chapter a nested `half bleed` SectionWrapper `#sb-<id>`) and `StorybookBehaviour` (`storybook-behaviour.jsx`, client: `initStorybook` copies a swatch's hex on click, plays the easing curves (`[data-sb-play]`, and once when first in view) and replays the reveal demo (`[data-sb-replay]`)). All copy in `lib/data/storybook.js`; the narrative reuses `lib/data/about.js` and the icon names `REASONS` of `lib/data/why-choose.js`. Styles `public/css/storybook.css` (`.sb-*`), plus `course-finder.css` for the index. The index is the shared `SideIndex` (prefix `sb-`, `#sb=<id>`): items may carry a `group` label, which renders a heading (`.cf-side__g`) before the first item of each group (hidden on the phone chip bar); /courses and /upcoming-batches pass no groups and are unchanged. The Iconography chapter draws Why Vajiram & Ravi's own icons (`ICONS`, exported from why-choose.jsx), the Components chapter renders the real `Button` and `SectionLabel`, and the Section catalogue shows `public/assets/img/storybook/<section id>.webp` (720×450 crops of each homepage section at 1440px, by `scripts/storybook-shots.mjs`, which reads the list from `SB_CATALOGUE`). Hover effects animate `transform` (not the separate `translate`/`rotate`/`scale` properties) so the site-motion check can see them.
 
 ## Section notes
 
