@@ -1,5 +1,5 @@
-import SectionWrapper from '@/components/ui/section_wrapper';
-import SectionLabel from '@/components/ui/SectionLabel';
+import SectionWrapper from '@/components/ui/section-wrapper';
+import SectionLabel from '@/components/ui/section-label';
 import '@/app/tailwind-sections.css';
 import { ABOUT_WHO } from '@/lib/data/about';
 

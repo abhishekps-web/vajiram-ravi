@@ -1,4 +1,4 @@
-import SectionLabel from '@/components/ui/SectionLabel';
+import SectionLabel from '@/components/ui/section-label';
 import { ABOUT_LEADERS } from '@/lib/data/about';
 
 // The people who lead Vajiram & Ravi, as three tall portraits, each with its name and role over the foot of the photograph, as

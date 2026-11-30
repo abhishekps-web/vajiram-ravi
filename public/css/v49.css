@@ -441,7 +441,7 @@
 /* footer text, larger (user 2026-11-10): logo 20 -> 24, intro 17 -> 19, column heads 17 -> 20, links 14.5 -> 16.5, bottom bar 14 -> 15.5 */
 footer.foot .foot__logo { font-size: 24px; }
 
-/* accordions (js/accordion.js animates the height): the + turns back as soon as a panel starts closing, not when it has closed */
+/* accordions (components/ui/accordion.jsx animates the height): the + turns back as soon as a panel starts closing, not when it has closed */
 .qa.is-closing summary img { transform: none; }
 .qa.is-closing summary { padding-bottom: 22px; transition: padding .38s cubic-bezier(.2, .7, .2, 1); }
 .rs-yv-more.is-closing summary::after { content: "+"; }
@@ -491,7 +491,7 @@ html.foot-curtain footer.foot { position: sticky; bottom: var(--foot-off, 0px); 
 html[lang="hi"] .talk .btn__t { font-family: "Mukta", var(--f); }
 
 /* ---- section titles: one size everywhere (64px on desktop, 40px on phones). The hero, the Toppers masthead and card headings are not section titles. ---- */
-:root { --h2: clamp(40px, 6vw, 64px); }
+:root { --h2: clamp(40px, 6vw, 60px); }
 .h2, .stats__h, .hw__h, .wc__h, .rs__head2 .h2 { font-size: var(--h2); line-height: 1.02; letter-spacing: -.03em; }
 .h2 { max-width: 15em; text-wrap: balance; }
 .gs__h { max-width: 14em; }
@@ -776,7 +776,7 @@ html.vrv-lock .wa { opacity: 0; pointer-events: none; }
 
 /* ---- eyebrow badges (Figma "eyebrow pill"): a dark-brown cartouche with pointed ends, white 12px bold caps, 0.96px tracking.
    Replaces the plain eyebrow text and its rule/ornament. On dark backgrounds (hero, flagship, "why") the cartouche is brand orange so it still reads. ---- */
-/* the eyebrow badge itself (the Toppers dark cartouche, white 12px caps) is SectionLabel.tsx, Tailwind (user 2026-11-25) */
+/* the eyebrow badge itself (the Toppers dark cartouche, white 12px caps) is section-label.tsx, Tailwind (user 2026-11-25) */
 .dl__k { display: inline-flex; width: fit-content; margin: 0 0 24px; }
 .sc .vp__k { display: block; margin: 0 0 24px; }
 .sc .vp__k > .ln { padding: 0 11px; margin: 0; }
@@ -1657,7 +1657,7 @@ footer.foot .foot__logo--mark:focus-visible { outline: 2px solid #fff; outline-o
 
 /* Study materials rows: every row is title + one line; Current affairs prefixes its frequency in brand orange */
 
-/* ---- custom select (js/custom-select.js; user 2026-11-11: the site's own dropdown for "pick a programme" instead of the browser's).
+/* ---- custom select (components/ui/custom-select.jsx; user 2026-11-11: the site's own dropdown for "pick a programme" instead of the browser's).
    The field looks exactly like the other blanks in the sentence form (handwriting on a dashed brand line, the chevron turns when open);
    the list is a white card in the site's language: 8px corners, warm shadow, group headings as small tracked brand caps, options in the
    body font with a warm tint for the highlighted one and a brand tick on the chosen one. It drops in (fade + 6px) and flips above the field
@@ -1823,17 +1823,24 @@ html .gz__frame, html .sm__card, html #faqList .qa, html #visit .cm, html #visit
 @media (max-width: 900px) { .dl__arrows { right: 20px; bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { .dl__arrows { display: none; } }
 
-/* Course detail page, placeholder (app/courses/[slug]/page.tsx, user 2026-11-13): the site's ground, header offset, rhythm and type */
-.course-page { background: var(--ground-jaali); background-size: 100% 100%, 36px 36px, auto; }
-.course-ph { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sec-y) var(--px); }
-.course-ph .h2 { margin: var(--hd-lbl, 16px) auto 0; max-width: 18ch; text-wrap: balance; }
-.course-ph .intro { margin: var(--hd-in, 16px) auto 0; text-wrap: balance; }
-.course-ph__card { width: min(100%, 720px); margin-top: var(--hd-gap, 48px); padding: clamp(24px, 4vw, 44px); border-radius: var(--r-box, 16px);
+/* Course detail page, placeholder (app/courses/[slug]/page.tsx, user 2026-11-13): the site's ground; its hero is <PageHero>, the card below it (user 2026-11-26) */
+.course-ph__card { width: min(100%, 720px); margin: 0; padding: clamp(24px, 4vw, 44px); border-radius: var(--r-box, 16px);
   background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .06), 0 24px 48px -28px rgba(122, 42, 10, .2); text-align: left; }
 .course-ph__k { margin: 0; font: 700 13px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
 .course-ph__p { margin: 12px 0 0; font: 400 var(--body-fs, 16.5px)/var(--body-lh, 1.55) var(--f); color: var(--body); }
 .course-ph__list { margin: 18px 0 0; padding-left: 20px; color: var(--ink); font: 500 16px/1.6 var(--f); }
 .course-ph__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+/* Header on the inner pages (/courses, each course page, /upcoming-batches; user 2026-11-23, every inner page since 2026-11-26): the bar stays white at the top of the page instead of blending into the ground, and the
+   beige band behind it is dropped so the page's own ground runs up under the bar. The id outranks the nav-top variant. */
+@media (min-width: 901px) { body:has(.course-page) #nav[data-top]::after { background-color: #fff; box-shadow: 0 6px 24px -14px rgba(60, 25, 5, .28); } }
+body:has(.course-page) #nav:not([data-top])::after { box-shadow: none; }   /* no shadow under the header pill once the page has scrolled (user 2026-11-24) */
+body:has(.course-page) .nav-band { background: #FFFAF3; border-bottom: 1px solid rgba(122, 42, 10, .12); box-sizing: border-box; }   /* the header sits on its own cream band, ruled off from the peach hero below */
+body:has(.course-page) .nav-band::before { content: none; }
+body:has(.course-page) .nav-band { isolation: isolate; }
+/* inner pages without the courses filter bar (/upcoming-batches, each course page): the band stays pinned behind the header so the page
+   never shows round or under the header pill while it scrolls (user 2026-11-26); /courses has its own cover, the sticky .cf-bar::before */
+body:has(.course-page):not(:has(.cf-bar)) .nav-band { position: fixed; z-index: 40; }
+html.foot-curtain main.course-page, main.course-page { background: #FFFAF3; }   /* plain cream, no jaali pattern (user 2026-11-25; every inner page) */
 
 /* the left and right "smoke" of Success stories (#tcar, Stories.jsx): the full-bleed row fades out over its outer 7% each side,
    the same gradient at every width; off with reduced motion, as there */
@@ -2108,7 +2115,7 @@ html body .dl--pin.dl .dl__in { opacity: 1; transform: none; filter: none; point
 }
 @media (prefers-reduced-motion: reduce) { .hx__glide { animation: none; } }
 
-/* Carousel progress indicator: moved into components/ui/CarouselDots.jsx (Tailwind, user 2026-11-17). */
+/* Carousel progress indicator: moved into components/ui/carousel-dots.jsx (Tailwind, user 2026-11-17). */
 
 /* the "CSE 2025 results" tag in the eyebrow's shape (user 2026-11-16): the brand cartouche with pointed ends (cartouche-brand.svg as a
    border image) and the eyebrow's type, 12px spaced capitals, exactly as .dl__k / .lbl__t above; the dark ticker pill around it stays */

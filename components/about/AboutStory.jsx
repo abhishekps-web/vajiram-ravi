@@ -1,6 +1,6 @@
-import CarouselDots from '@/components/ui/CarouselDots';
-import SectionWrapper from '@/components/ui/section_wrapper';
-import SectionLabel from '@/components/ui/SectionLabel';
+import CarouselDots from '@/components/ui/carousel-dots';
+import SectionWrapper from '@/components/ui/section-wrapper';
+import SectionLabel from '@/components/ui/section-label';
 import { photoSrcSet } from '@/lib/photo';
 import '@/app/tailwind-sections.css';
 import { ABOUT_STORY, ABOUT_PHOTOS } from '@/lib/data/about';

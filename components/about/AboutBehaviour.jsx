@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 export default function AboutBehaviour() {
   useEffect(() => {
     let off = false;
-    Promise.all([import('@/components/sections/Hero/HeroIntro'), import('./AboutStory')]).then(([intro, story]) => {
+    Promise.all([import('@/components/sections/home/hero-intro'), import('./AboutStory')]).then(([intro, story]) => {
       if (off) return;
       for (const init of [intro.initHeroStats, story.initStoryPhotos]) {
         try { init(); } catch (e) { console.error(`[about] ${init.name} failed`, e); }
