@@ -345,7 +345,7 @@
 #faq.faq { display: block;margin-left: auto; margin-right: auto; text-align: center; }
 #faq .faq__l { display: flex; flex-direction: column; align-items: center; max-width: none; }
 #faq .faq__l .h2, #faq .faq__l .intro { text-align: center; margin-left: auto; margin-right: auto; }
-#faq .qas { margin: 44px auto 0;text-align: left; }
+:is(#faq, .fq) .qas { margin: 44px auto 0;text-align: left; }
 #faq .faq__l .h2 { text-wrap: balance; max-width: 18em; }
 
 /* resources: make sure old section rules don't recolour the new tiles */
@@ -849,7 +849,7 @@ html.vrv-lock .wa { opacity: 0; pointer-events: none; }
 
 /* ---- FAQ on the same horizontal margins as the other sections (--px), not a narrow 880px column; heading stays centred ---- */
 #faq.faq { max-width: none; padding-left: var(--px); padding-right: var(--px); box-sizing: border-box; }
-#faq .qas {width: 100%; }
+:is(#faq, .fq) .qas {width: 100%; }
 
 /* ---- Free resources cards: scroll reveal. Each card rises 40px, scales up from .96 and fades in, staggered 90ms in reading order
    (content.js tags the grid .rise with --i and adds .in on entry). Uses translate / scale so the hover lift (transform) is untouched;
@@ -890,10 +890,10 @@ section#why.wc, #stories.sheet, #faq.sheet { background: var(--ground); }   /* o
 @media (prefers-reduced-motion: reduce) { .sg > * { opacity: 1; translate: none; transition: none; } }
 
 /* FAQ, open item: the answer runs to the same right inset as its question (the 48em cap left it ending mid-box on large screens) */
-#faq .qa p { max-width: none; padding-right: 20px; box-sizing: border-box; }
+:is(#faq, .fq) .qa p { max-width: none; padding-right: 20px; box-sizing: border-box; }
 /* FAQ cards: one outer edge whether open or closed. The marigold marker was a 3px left border, transparent when closed, so the closed card's
    outline (an inset shadow, drawn inside the border) sat 3px in from the open one. The marker is now an inset shadow too. */
-#faq .qa { border-left: 0; }
+:is(#faq, .fq) .qa { border-left: 0; }
 
 /* ---- One content container for every section (user 2026-11-10, screenshot: FAQ wider than the closing card on large screens). The global
    container is the section padding --px (content stops at 1800px and centres). Blocks that still carried their own cap now follow it:
@@ -946,7 +946,7 @@ section#toppers.vrnp { padding-left: var(--px); padding-right: var(--px); }   /*
 
 /* ===== merged 2026-11-10: rules below came after the block above and win where they overlap (incl. --px: 1440px cap, wider small-screen margins) ===== */
 /* FAQ cards: 4px corner radius, the same as the Free resources and batch cards; the open item's marigold marker is an inset shadow, so it follows the corner */
-#faq .qa { border-radius: 4px; overflow: hidden; }
+:is(#faq, .fq) .qa { border-radius: 4px; overflow: hidden; }
 
 /* footer wordmark: sized with the screen (12.4vw) up to the 1440px container, then held (186px font, about 1130px wide), so on wide screens it
    stays centred inside the content instead of running past it */
@@ -1031,7 +1031,7 @@ section#toppers.vrnp { padding-left: var(--px); padding-right: var(--px); }   /*
 #faculty .rail { margin-top: 36px; }                 /* + 28px padding inside the carousel = 64px to the cards */
 #faculty #team.rail__track { padding-top: 28px; }
 .sm__grid { margin-top: 64px; }
-#faq .qas { margin-top: 64px; }
+:is(#faq, .fq) .qas { margin-top: 64px; }
 #why .wc__cards { margin-top: 64px; }
 #why .wc__cta { margin-top: 40px; }
 
@@ -1219,7 +1219,7 @@ section#toppers.vrnp { padding-left: var(--px); padding-right: var(--px); }   /*
   #visit .cm__item--chan > .cm__cta { flex: none; white-space: nowrap; }
 }
 /* FAQ: a narrower, centred question list (was the full content width) */
-#faq .qas { max-width: 1000px; margin-left: auto; margin-right: auto; }
+:is(#faq, .fq) .qas { max-width: 1000px; margin-left: auto; margin-right: auto; }
 /* Closing CTA card: 8px corner radius on every screen size (was 40px, 28px on phones) */
 .cl__card { border-radius: 8px; }
 /* Contact us card: 8px corner radius on every screen size, the same as the closing CTA card (was 28px, 22px on phones) */
@@ -1410,10 +1410,10 @@ main .cover > #dlPin ~ section:where(#courses) {border-radius: 28px 28px 0 0; }
 /* FAQ: open and closed read apart at a glance (user 2026-11-11). Closed stays a white card with the orange "+". Open turns warm:
    a peach ground, a 4px brand bar on the left, a brand-tinted outline and lift, the question in brand orange, a dashed rule between
    question and answer, and the button flips to ink with the "x". */
-#faq .qa { transition: background-color .3s, box-shadow .3s; }
-#faq .qa[open] { background: #FFF4E8; box-shadow: inset 0 0 0 1px rgba(194, 65, 12, .32), 0 18px 34px -22px rgba(120, 50, 10, .45); }
-#faq .qa[open] summary { color: var(--brand); }
-#faq .qa[open] p { margin-top: 2px; padding-top: 14px; border-top: 1px dashed rgba(194, 65, 12, .3); color: var(--ink); }
+:is(#faq, .fq) .qa { transition: background-color .3s, box-shadow .3s; }
+:is(#faq, .fq) .qa[open] { background: #FFF4E8; box-shadow: inset 0 0 0 1px rgba(194, 65, 12, .32), 0 18px 34px -22px rgba(120, 50, 10, .45); }
+:is(#faq, .fq) .qa[open] summary { color: var(--brand); }
+:is(#faq, .fq) .qa[open] p { margin-top: 2px; padding-top: 14px; border-top: 1px dashed rgba(194, 65, 12, .3); color: var(--ink); }
 
 /* Free resources, Contact us and FAQ read as one closing run: the padding where they meet is half the section rhythm
    (resources bottom, Contact top and bottom, FAQ top). Their outer edges keep the full --sec-y. */
@@ -1768,7 +1768,7 @@ html main .cover > #dlPin ~ section:where(#courses), html #toppers, html #topper
 html .gz__sheet { border-radius: var(--r-box); }
 /* cards: 8px (user 2026-11-13). The containers above (header, hero frame, sheets, mega menus) keep --r-box. */
 :root { --r-card: 8px; }
-html .gz__frame, html .sm__card, html #faqList .qa, html #visit .cm, html #visit .cm__track, html #visit .cm__list, html #visit .cm__map, html .cl__card, html footer.foot .foot__news, html #tcar > div, html #courses .prog__help, html #courses .prog__flag, html #stories [class*="postcard-paper"] { border-radius: var(--r-card); }
+html .gz__frame, html .sm__card, html :is(#faqList, .fq) .qa, html #visit .cm, html #visit .cm__track, html #visit .cm__list, html #visit .cm__map, html .cl__card, html footer.foot .foot__news, html #tcar > div, html #courses .prog__help, html #courses .prog__flag, html #stories [class*="postcard-paper"] { border-radius: var(--r-card); }
 @media (max-width: 900px) { html .cl__card, html #visit .cm { border-radius: var(--r-card); } }
 /* the Talk to us form card: 4px (user 2026-11-13; TalkToUs.jsx) */
 :root { --r-form: 4px; }
@@ -1927,12 +1927,12 @@ html main #closing .cl__faces { flex: none; }
 
 /* FAQ toggle (user 2026-11-16): a chevron (inline SVG, currentColor), down when closed and up when open.
    Closed: an outlined ring in the brand colour; open: filled with the brand colour with a white chevron. */
-#faq .qa summary .qa__ic { flex: none; box-sizing: content-box; width: 16px; height: 16px; padding: 5px; border-radius: 50%;
+:is(#faq, .fq) .qa summary .qa__ic { flex: none; box-sizing: content-box; width: 16px; height: 16px; padding: 5px; border-radius: 50%;
   border: 1px solid var(--brand); color: var(--brand); background: transparent;
   transition: transform .3s var(--ease), background-color .3s, border-color .3s, color .3s; }
-#faq .qa:not([open]) summary:hover .qa__ic { transform: translateY(2px); background: rgba(194, 65, 12, .08); }
-#faq .qa[open] summary .qa__ic { transform: rotate(180deg); background: var(--brand); border-color: var(--brand); color: #fff; }
-#faq .qa.is-closing summary .qa__ic { transform: none; }
+:is(#faq, .fq) .qa:not([open]) summary:hover .qa__ic { transform: translateY(2px); background: rgba(194, 65, 12, .08); }
+:is(#faq, .fq) .qa[open] summary .qa__ic { transform: rotate(180deg); background: var(--brand); border-color: var(--brand); color: #fff; }
+:is(#faq, .fq) .qa.is-closing summary .qa__ic { transform: none; }
 
 /* ---- Footer, compact (user 2026-11-16): the same content and layout, packed tighter. Less padding above and below, a smaller brand
    line, tighter link lists and column headings, a slimmer news panel, a smaller wordmark and a shorter bottom row. The bottom row still
@@ -2417,5 +2417,5 @@ html.is-scrolling { scrollbar-color: rgba(194, 65, 12, .6) transparent; }
 @media (max-width: 760px) { html .nav-band { background: var(--ground-jaali); background-size: 100% 100%, 36px 36px, auto; background-position: 0 0, 0 0, 0 0; } }
 
 /* FAQ cards: the Contact us card's hairline border (user 2026-11-25). */
-#faq .qa, #faq .qa:hover { box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08); }
-#faq .qa[open] { box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08), 0 18px 34px -22px rgba(120, 50, 10, .45); }
+:is(#faq, .fq) .qa, :is(#faq, .fq) .qa:hover { box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08); }
+:is(#faq, .fq) .qa[open] { box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08), 0 18px 34px -22px rgba(120, 50, 10, .45); }

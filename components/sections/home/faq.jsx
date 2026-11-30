@@ -1,6 +1,6 @@
 import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
-import { FAQS } from '@/lib/data/faq';
+import { FAQS, FAQ_PAGE } from '@/lib/data/faq';
 // ============ FAQ ============
 // The questions are server-rendered from data.js (user 2026-11-16: "make FAQ server-rendered"; faq.js built them in the browser before).
 // One answer open at a time and the open/close motion: components/ui/accordion.jsx.
@@ -10,8 +10,9 @@ export default function Faq() {
       <div className="faq__l">
         <h2 id="faqH" className="h2 h2--sec rv cu:mt-0!" style={{ "--d": ".12s" }}>Frequently asked questions</h2>
         <p className="intro rv" style={{ "--d": ".2s" }}>Still unsure? A counsellor can help, with no pressure to enrol.</p>
-        <div className="rv-btn rv" style={{ "--d": ".28s" }}>
+        <div className="rv-btn rv cu:flex-wrap cu:gap-3" style={{ "--d": ".28s" }}>
           <Button href="#contact" iconEnd="arrow">Talk to a counsellor</Button>
+          <Button variant="outline" href="/faqs" iconEnd="arrow">{FAQ_PAGE.homeLink}</Button>
         </div>
       </div>
       <div className="qas" id="faqList">

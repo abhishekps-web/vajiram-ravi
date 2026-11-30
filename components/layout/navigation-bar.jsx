@@ -88,7 +88,7 @@ export default function NavigationBar() {
             <a className={LINK} href="#toppers" data-more="toppers">Toppers</a>
             <MegaMenu id="megaSm" wrapId="studyNav" btnId="studyBtn" label="Study materials" />
             <a className={LINK} href="/upcoming-batches" data-more="batches">Upcoming batches</a>
-            <a className={LINK} href="#faq" data-more="faq">FAQs</a>
+            <a className={LINK} href="/faqs" data-more="faq">FAQs</a>
             <MoreMenu />
           </nav>
           <button className="cu:group/burger cu:hidden cu:max-[1023.98px]:block cu:relative cu:flex-none cu:order-2 cu:size-11 cu:max-[760px]:size-10 cu:p-0 cu:rounded-xl cu:border-0 cu:bg-transparent cu:cursor-pointer cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(38,38,38,.06)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-current cu:max-[760px]:ml-auto" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
