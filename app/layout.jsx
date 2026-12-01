@@ -9,6 +9,8 @@ export const metadata = {
   title: 'Best IAS Coaching in Delhi, India | Vajiram & Ravi IAS Institute',
   description: 'Vajiram & Ravi, the best IAS coaching in Delhi since 1976. UPSC CSE classroom and LIVE-Online programmes for Prelims, Mains and Interview.',
   icons: { icon: '/assets/img/brand/emblem.png' },
+  openGraph: { type: 'website', siteName: 'Vajiram & Ravi IAS Institute', locale: 'en_IN' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport = {

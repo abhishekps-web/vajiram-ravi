@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prebuild": "node scripts/build-css.mjs"
+    "prebuild": "node scripts/build-css.mjs",
+    "og-image": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",
