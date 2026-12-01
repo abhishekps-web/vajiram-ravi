@@ -15,8 +15,13 @@ const FRAME = [
 const GO = [
   'cu:pointer-events-none cu:absolute cu:inset-x-0 cu:bottom-[18px] cu:z-[1] cu:flex cu:justify-center cu:scale-75 cu:opacity-0',
   'cu:[transition:opacity_250ms_var(--ease-out),scale_350ms_cubic-bezier(.22,1,.36,1),transform_.4s_var(--ease)] cu:motion-reduce:transition-none',
-  'cu:group-hover:scale-100 cu:group-hover:opacity-100 cu:group-hover:[&>*]:pointer-events-auto cu:fine:group-hover:[transform:translateY(-6px)]',
+  'cu:fine:group-hover:scale-100 cu:fine:group-hover:opacity-100 cu:fine:group-hover:[&>*]:pointer-events-auto cu:fine:group-hover:[transform:translateY(-6px)]',
   'cu:has-[:focus-visible]:scale-100 cu:has-[:focus-visible]:opacity-100 cu:has-[:focus-visible]:[&>*]:pointer-events-auto',
+].join(' ');
+const SHADE = [
+  'cu:pointer-events-none cu:absolute cu:inset-0 cu:z-[1] cu:bg-[linear-gradient(to_top,rgba(43,18,6,.82)_0%,rgba(43,18,6,.5)_30%,rgba(43,18,6,0)_62%)]',
+  'cu:opacity-0 cu:[transform:translateY(100%)] cu:[transition:transform_.5s_var(--ease),opacity_.3s_var(--ease-out)] cu:motion-reduce:transition-none',
+  'cu:fine:group-hover:opacity-100 cu:fine:group-hover:[transform:none] cu:group-has-[:focus-visible]:opacity-100 cu:group-has-[:focus-visible]:[transform:none]',
 ].join(' ');
 const IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';
 
@@ -29,6 +34,7 @@ export default function InfographicsPage() {
             <a className={CARD} href={m.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
               <span className={FRAME}>
                 <img className={IMG} src={m.cover} alt="" width="720" height="1280" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+                <span className={SHADE} />
               </span>
             </a>
             <span className={GO}>
@@ -40,3 +46,4 @@ export default function InfographicsPage() {
     </SectionWrapper>
   );
 }
+

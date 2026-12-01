@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import Preloader, { preloaderBoot } from '@/components/layout/preloader';
 import SiteBehaviour from '@/components/layout/site-behaviour';
+import WhatsAppButton from '@/components/layout/whatsapp-button';
 import DevCssReload from '@/components/layout/dev-css-reload';
 import { ENABLE_PRELOADER, INTRO_ONCE_PER_SESSION } from '@/lib/config';
 import { BASE_CSS } from '@/lib/css-layers.mjs';
@@ -53,6 +54,7 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         {ENABLE_PRELOADER && <Preloader />}
         {children}
+        <WhatsAppButton />
         <SiteBehaviour />
         <Script src="https://fixh.vercel.app/widget.js" data-key="pk_anEqwTTPagzevIbB" strategy="afterInteractive" />
         {process.env.NODE_ENV === 'development' && <DevCssReload />}   {/* live-reloads public/css edits (dev only) */}

@@ -22,10 +22,10 @@ export default function Page() {
   return (
     <>
       <NavigationBar />
-      <main id="top" className="cu:bg-[#FFFAF3]">
+      <main id="top" className="course-page">
         <PageHero id="contactHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>
         <ContactPage />
-        <ContactUs title={P.visit.title} intro={P.visit.intro} />
+        <ContactUs title={P.visit.title} intro={P.visit.intro} last />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />

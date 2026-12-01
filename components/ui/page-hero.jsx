@@ -12,11 +12,21 @@ const CRUMB_A = 'cu:text-[#2A1A0C] cu:underline cu:decoration-[rgba(42,26,12,.25
 const TITLE = 'cu:m-0 cu:[font:400_clamp(40px,4.6vw,64px)/1.02_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.025em] cu:text-[#2A1A0C] cu:text-balance';
 const LEDE = 'cu:mt-4 cu:mx-auto cu:mb-0 cu:max-w-[620px] cu:[font:500_18px/1.55_var(--f)] cu:text-[#3A2410] cu:text-pretty';
 
+export const HERO_GRAIN = "cu:before:content-[''] cu:before:fixed cu:before:inset-0 cu:before:-z-1 cu:before:pointer-events-none cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:[background-size:220px] cu:before:mix-blend-soft-light cu:before:opacity-40";
+
+export function HeroArt({ className = '' }) {
+  return (
+    <>
+      <span className={`${BG} ${BG_L} ${className}`} aria-hidden="true"></span>
+      <span className={`${BG} ${BG_R} ${className}`} aria-hidden="true"></span>
+    </>
+  );
+}
+
 export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, children }) {
   return (
     <SectionWrapper id={id} labelledBy={`${id}H`} compact className={ROOT}>
-      <span className={`${BG} ${BG_L}`} aria-hidden="true"></span>
-      <span className={`${BG} ${BG_R}`} aria-hidden="true"></span>
+      <HeroArt />
       <div className="cu:w-full cu:text-center">
         {crumbs?.length > 0 && (
           <nav className={`rv ${CRUMB}`} aria-label="Breadcrumb" style={{ '--d': '.02s' }}>

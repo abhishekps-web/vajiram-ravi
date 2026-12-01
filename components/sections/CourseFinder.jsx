@@ -12,26 +12,9 @@ import SideIndex from '@/components/ui/side-index';
 import DATA from '@/lib/data/course-finder.json';
 import { GROUPS, MODES, MEDIUMS, FEATURED, FEATURED_START } from '@/lib/data/course-finder';
 import Cover from './CourseFinder/Cover';
+import { modeText, startInfo, startDates, durText, timeText, courseHref } from '@/lib/course-format';
 
 const groupOf = key => GROUPS.find(g => g.id === key || g.fams.includes(key));
-
-const modeText = k => (k === 'classroom' ? 'Classroom' : k === 'online' ? 'LIVE-Online' : 'Classroom & LIVE-Online');
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-// the batch's start, as the original finder showed it: the next date the course gives ("Batch starts"), or its last once all have
-// passed ("Batch started"); nothing to read, "To be announced". Before mount (now unknown) the first date is shown.
-const startInfo = (raw, now) => {
-  const ds = [...String(raw || '').matchAll(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+),?\s+(\d{4})/g)]
-    .map(m => { const mo = MONTHS.indexOf(m[2].toLowerCase()); return mo < 0 ? null : new Date(+m[3], mo, +m[1]); }).filter(Boolean);
-  if (!ds.length) return { label: 'Batch starts', val: 'To be announced' };
-  const next = now == null ? ds[0] : ds.filter(d => d >= now).sort((a, b) => a - b)[0];
-  const d = next || ds[ds.length - 1];
-  return { label: next ? 'Batch starts' : 'Batch started', val: `${d.getDate()} ${MON3[d.getMonth()]} ${d.getFullYear()}` };
-};
-// a duration as written on the course page, tidied ("16th November to 11th December" -> "16 Nov – 11 Dec")
-const durText = d => String(d || '').trim().replace(/\b0(\d)\b/g, '$1').replace(/(\d)(?:st|nd|rd|th)\b/g, '$1')
-  .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/gi, m => MON3[MONTHS.indexOf(m.toLowerCase())]).replace(/\s+to\s+/gi, ' – ');
-const timeText = t => { const x = String(t || '').replace(/\(.*$/, '').trim(); return /announc/i.test(x) ? 'Timing to be announced' : x.replace(/\b0(\d):/g, '$1:').replace(/\s+/g, ' '); };
 
 // the card's small icons (Iconoir, as in the original finder)
 const Ico = ({ d }) => (
@@ -47,7 +30,7 @@ const I_FEE = ['M2 7.6C2 6.7 2.7 6 3.6 6H20.4C21.3 6 22 6.7 22 7.6V16.4C22 17.3 
 function Card({ it, now, start }) {
   return (
     <article className="cf-card">
-      <a className="cf-card__a" href={it.u} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" />
+      <a className="cf-card__a" href={courseHref(it)} tabIndex={-1} aria-hidden="true" />
       <span className="cf-card__pic"><Cover it={it} /></span>
       <div className="cf-card__body">
         <h3 className="cf-card__t">{it.t}</h3>
@@ -62,7 +45,7 @@ function Card({ it, now, start }) {
         <div className="cf-card__start">
           <span><small>{startInfo(start ?? it.start, now).label}</small><b>{startInfo(start ?? it.start, now).val}</b></span>
         </div>
-        <Button className="cf-card__go" href={it.u} target="_blank" variant="outline" size="sm" iconEnd="arrow" aria-label={`View course: ${it.t}`}>View course</Button>
+        <Button className="cf-card__go" href={courseHref(it)} variant="outline" size="sm" iconEnd="arrow" aria-label={`View course: ${it.t}`}>View course</Button>
       </div>
     </article>
   );
@@ -74,8 +57,7 @@ const TABS = [['all', 'All'], ['new', 'New'], ['upcoming', 'Upcoming']];
 // Every course is in exactly one: Upcoming when a batch date is still ahead, otherwise New (already running, or no date yet).
 const status = (raw, now) => {
   if (now == null) return '';
-  const ds = [...String(raw || '').matchAll(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+),?\s+(\d{4})/g)]
-    .map(m => { const mo = MONTHS.indexOf(m[2].toLowerCase()); return mo < 0 ? null : new Date(+m[3], mo, +m[1]); }).filter(Boolean);
+  const ds = startDates(raw);
   return ds.some(d => d >= now) ? 'upcoming' : 'new';
 };
 const CardRail = memo(function CardRail({ items: every, now }) {

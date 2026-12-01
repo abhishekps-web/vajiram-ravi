@@ -1,6 +1,7 @@
 import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
 import '@/app/tailwind-sections.css';
+import Stylesheet from '@/components/ui/stylesheet';
 import PageHero from '@/components/ui/page-hero';
 import FaqPage from '@/components/sections/faq-page';
 import { FAQ_PAGE as P, FAQ_GROUPS } from '@/lib/data/faq';
@@ -20,6 +21,7 @@ const LD = {
 export default function Page() {
   return (
     <>
+      <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
       <main id="top" className="cu:bg-[#FFFAF3]">
         <PageHero id="faqHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>

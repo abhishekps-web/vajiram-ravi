@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <>
       <NavigationBar />
-      <main id="top" className="cu:bg-[#FFFAF3]">
+      <main id="top" className="course-page">
         <PageHero id="infographicsHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>
         <InfographicsPage />
       </main>

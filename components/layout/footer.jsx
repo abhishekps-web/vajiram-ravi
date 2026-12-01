@@ -1,5 +1,5 @@
 import '@/app/tailwind-sections.css';
-import { SITE, site, COLUMNS, SOCIALS, STORES, LEGAL } from '@/lib/data/footer';
+import { SITE, site, COLUMNS, SOCIALS, STORES, LEGAL, BACK_TO_TOP } from '@/lib/data/footer';
 
 
 const NEW_TAB = { target: '_blank', rel: 'noopener' };
@@ -65,6 +65,7 @@ function AppLinks() {
         ))}
       </ul>
       <Socials />
+      <ToTop />
     </div>
   );
 }
@@ -101,6 +102,17 @@ function Legal() {
         </ul>
       </nav>
     </div>
+  );
+}
+
+function ToTop() {
+  return (
+    <button type="button" data-to-top="" aria-label={BACK_TO_TOP} title={BACK_TO_TOP}
+      className={`cu:mt-6 cu:flex cu:size-11 cu:flex-none cu:cursor-pointer cu:items-center cu:justify-center cu:rounded-full cu:border-0 cu:bg-burnt cu:p-0 cu:text-white cu:shadow-[0_8px_18px_-8px_rgba(204,85,0,.65)] cu:[transition:background-color_.2s_ease,transform_.3s_cubic-bezier(.22,1,.36,1),box-shadow_.3s_ease] cu:hover:[transform:translateY(-3px)] cu:hover:bg-espresso cu:hover:shadow-[0_12px_22px_-10px_rgba(26,23,20,.6)] cu:focus-visible:bg-espresso cu:motion-reduce:transition-none ${FOCUS}`}>
+      <svg className="cu:size-5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M8 13.5v-11" /><path d="M3.6 7.4C5.9 6.6 7.4 4.8 8 2.5 8.6 4.8 10.1 6.6 12.4 7.4" />
+      </svg>
+    </button>
   );
 }
 
@@ -148,6 +160,13 @@ function zoomFooter(foot) {
   addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(step); }, { passive: true });
   addEventListener('resize', step);
   step();
+}
+
+export function initBackToTop() {
+  document.querySelectorAll('[data-to-top]').forEach(b => b.addEventListener('click', () => {
+    if (window.__lenis) window.__lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
 }
 
 export function initFooterCurtain() {

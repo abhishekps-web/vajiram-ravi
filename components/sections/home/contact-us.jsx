@@ -50,9 +50,9 @@ const POP_GO = [
 const POP_NAME = 'cu:block cu:[font:600_13.5px/1.3_var(--f)] cu:text-(--ink)';
 const POP_ADDRESS = 'cu:block cu:mt-[2px] cu:[font:400_12px/1.4_var(--f)] cu:text-(--body)';
 
-export default function ContactUs({ title = 'Contact us', intro = '' }) {
+export default function ContactUs({ title = 'Contact us', intro = '', last = false }) {
   return (
-    <SectionWrapper id="visit" labelledBy="locH" half className="band dots band--gap">
+    <SectionWrapper id="visit" labelledBy="locH" half className={`band dots band--gap${last ? ' cu:[#visit&]:pb-(--sec-y)!' : ''}`}>
       <h2 id="locH" className="h2 h2--sec rv cu:mt-0!" style={{ "--d": ".12s" }}>{title}</h2>
       {intro && <p className="intro rv cu:text-balance" style={{ "--d": ".2s" }}>{intro}</p>}
       <div className={`${CARD} rv`} style={{ "--d": ".28s" }}>

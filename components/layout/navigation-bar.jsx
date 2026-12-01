@@ -3,7 +3,7 @@ import Button from '@/components/ui/button';
 import { buttonHTML } from '@/components/ui/button';
 import { $, $$, esc, reduce, SITE } from '@/lib/site';
 import { CATS, CAT_D, STAGES } from '@/lib/data/courses';
-import { BAR_LINKS, DRAWER_LINKS, MORE_ORDER, STUDY_MENU, HEADLINES } from '@/lib/data/navigation';
+import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, HEADLINES } from '@/lib/data/navigation';
 import TalkModal from '@/components/layout/talk-modal';
 
 const MORE_GAP = 40;
@@ -82,6 +82,41 @@ function MoreMenu() {
   );
 }
 
+const DRAWER_LINK = 'cu:py-3 cu:px-3.5 cu:rounded-xl cu:text-[var(--ink)] cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-lg cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[current]:bg-[var(--sand)] cu:data-[current]:text-[var(--brand)]';
+const SUB_K = 'cu:mt-3 cu:mb-1 cu:px-3.5 cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]';
+const SUB_A = 'cu:block cu:py-2 cu:px-3.5 cu:rounded-[10px] cu:text-[var(--ink)] cu:no-underline cu:[font:500_15.5px/1.35_var(--f)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
+
+function DrawerMenu({ id, label, href }) {
+  const groups = id === 'courses'
+    ? STAGES.map(s => [s.k, s.cats.map(c => [CATS[c].t, cfHref(c)])])
+    : STUDY_MENU.map(([k, items]) => [k, items.map(([t, , , own]) => [t, own || null])]);
+  const all = id === 'courses' ? [DRAWER_MENU.allCourses, '/courses'] : [DRAWER_MENU.allStudy, null];
+  const ext = { target: '_blank', rel: 'noopener' };
+  return (
+    <div className="cu:group/dm" data-dm>
+      <button type="button" className={`${DRAWER_LINK} cu:flex cu:w-full cu:items-center cu:justify-between cu:border-0 cu:bg-transparent cu:cursor-pointer cu:text-left cu:aria-expanded:text-[var(--brand)]`} aria-expanded="false" aria-controls={`dm-${id}`} data-dm-btn data-href={href}>
+        {label}
+        <svg className={`${CHEVRON} cu:group-has-[[aria-expanded=true]]/dm:rotate-180`} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </button>
+      <div id={`dm-${id}`} className="cu:grid cu:grid-rows-[0fr] cu:invisible cu:[transition:grid-template-rows_.35s_var(--ease),visibility_0s_.35s] cu:group-has-[[aria-expanded=true]]/dm:grid-rows-[1fr] cu:group-has-[[aria-expanded=true]]/dm:visible cu:group-has-[[aria-expanded=true]]/dm:[transition:grid-template-rows_.35s_var(--ease),visibility_0s] cu:motion-reduce:transition-none!">
+        <div className="cu:min-h-0 cu:overflow-hidden">
+          <div className="cu:ml-3.5 cu:mb-2 cu:border-l cu:border-[rgba(194,65,12,.18)] cu:pl-1">
+            {groups.map(([k, items]) => (
+              <section key={k}>
+                <p className={SUB_K}>{k}</p>
+                <ul className="cu:m-0 cu:p-0 cu:list-none">
+                  {items.map(([t, h]) => <li key={t}><a className={SUB_A} href={h || SITE} {...(h ? {} : ext)}>{t}</a></li>)}
+                </ul>
+              </section>
+            ))}
+            <a className={`${SUB_A} cu:mt-2 cu:font-semibold! cu:text-[var(--brand)]!`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]} →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function NavigationBar() {
   return (
     <>
@@ -108,10 +143,10 @@ export default function NavigationBar() {
           <LangSwitch bar />
           <Button className="talk" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="">Let's talk</Button>
         </div>
-        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-[900px]:top-[92px] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
-        {DRAWER_LINKS.map(([href, t]) => (
-          <a key={href} className="cu:py-3 cu:px-3.5 cu:rounded-xl cu:text-[var(--ink)] cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-lg cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[current]:bg-[var(--sand)] cu:data-[current]:text-[var(--brand)]" href={href}>{t}</a>
-        ))}
+        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
+        {DRAWER_LINKS.map(([href, t, menu]) => menu
+          ? <DrawerMenu key={href} id={menu} label={t} href={href} />
+          : <a key={href} className={DRAWER_LINK} href={href}>{t}</a>)}
         <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)]">
           <LangSwitch />
           <Button className="cu:flex-[1_1_auto] cu:min-w-0" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="">Let's talk</Button>
@@ -192,6 +227,7 @@ export const setDrawer = open => {
   const was = !drawer.hidden;
   drawer.hidden = !open;
   burger.setAttribute('aria-expanded', open);
+  if (!open) $$('[data-dm-btn]', drawer).forEach(b => b.setAttribute('aria-expanded', 'false'));
   if (open && !was) {
     if (!reduce) drawer.animate([{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: EASE });
     rise([...drawer.children], 6, 25);
@@ -235,6 +271,12 @@ export function initNavMenus() {
   drawer = $('#drawer'); burger = $('#burger'); scrim = $('#megaScrim');
   if (!drawer || !burger) return;
   burger.addEventListener('click', () => setDrawer(drawer.hidden));
+  const subs = $$('[data-dm-btn]', drawer);
+  subs.forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    subs.forEach(o => o.setAttribute('aria-expanded', o === b && open));
+    if (open) rise($$('section, a', $('#' + b.getAttribute('aria-controls'))), 6, 18);
+  }));
   $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
   $('#mega').innerHTML = coursesMenu();
   $('#megaSm').innerHTML = studyMenu();

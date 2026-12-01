@@ -1,6 +1,5 @@
 import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
-import WhatsAppButton from '@/components/layout/whatsapp-button';
 import Hero from '@/components/sections/home/hero';
 import Programmes from '@/components/sections/home/programmes';
 import Toppers from '@/components/sections/home/toppers';
@@ -40,7 +39,6 @@ export default function Home() {
         <Faq />
         <Closing />
       </main>
-      <WhatsAppButton />
       <Footer />
     </>
   );
