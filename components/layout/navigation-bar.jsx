@@ -11,7 +11,9 @@ const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
 const LINK = 'cu:flex cu:items-center cu:h-[34px] cu:px-[13px] cu:rounded-full cu:border-0 cu:bg-transparent cu:cursor-pointer cu:whitespace-nowrap cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-base cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.1)] cu:hover:text-[var(--brand)] cu:aria-expanded:bg-[rgba(194,65,12,.1)] cu:aria-expanded:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[over]:hidden';
 
-const MEGA = 'cu:absolute cu:-left-2.5 cu:top-[calc(100%+12px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-[var(--r-box,16px)] cu:bg-white cu:shadow-[0_0_0_1px_rgba(38,20,8,.06),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:opacity-0 cu:-translate-y-2 cu:[transition:opacity_.2s_var(--ease),translate_.25s_var(--ease),visibility_0s_.25s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:opacity-100 cu:group-data-[open]/mega:translate-y-0 cu:group-data-[open]/mega:[transition:opacity_.22s_var(--ease),translate_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none cu:motion-reduce:translate-y-0';
+const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px)] cu:top-[calc(100%+8px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-b-[24px] cu:bg-white cu:shadow-[inset_0_1px_0_rgba(45,18,4,.08),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:[clip-path:inset(0_-60px_100%_-60px)] cu:[transition:clip-path_.32s_var(--ease),visibility_0s_.32s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:[clip-path:inset(0_-60px_-80px_-60px)] cu:group-data-[open]/mega:[transition:clip-path_.4s_var(--ease),visibility_0s] cu:motion-reduce:transition-none';
+
+const CHEVRON = 'cu:flex-none cu:fill-none cu:stroke-current cu:[stroke-width:1.8] cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-[rotate] cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:motion-reduce:transition-none';
 
 const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[#F9F0E4] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
 const LANG_WRAP_BAR = 'cu:max-[600px]:p-0';
@@ -48,11 +50,14 @@ function Logo() {
 
 function MegaMenu({ id, wrapId, btnId, label, wide }) {
   const size = wide
-    ? 'cu:w-[min(var(--chrome-w),calc(100vw-2*var(--chrome-px)))] cu:grid-cols-[minmax(0,1fr)_272px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_248px]'
-    : 'cu:w-[min(1240px,calc(100vw-2*var(--chrome-px)))] cu:grid-cols-[minmax(0,1fr)_300px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_270px]';
+    ? 'cu:grid-cols-[minmax(0,1fr)_272px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_248px]'
+    : 'cu:grid-cols-[minmax(0,1fr)_300px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_270px]';
   return (
     <div className="cu:group/mega cu:static" id={wrapId}>
-      <button className={LINK} id={btnId} type="button" aria-expanded="false" aria-controls={id}>{label}</button>
+      <button className={`${LINK} cu:gap-1.5`} id={btnId} type="button" aria-expanded="false" aria-controls={id}>
+        <span>{label}</span>
+        <svg className={`${CHEVRON} cu:group-data-[open]/mega:rotate-180`} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </button>
       <div className={`${MEGA} ${size}`} id={id} />
     </div>
   );
@@ -63,12 +68,12 @@ function MoreMenu() {
     <div className="cu:group/more cu:relative cu:flex cu:items-center cu:[&[hidden]]:hidden" id="navMore" hidden>
       <button className={`${LINK} cu:gap-1.5`} id="moreBtn" type="button" aria-expanded="false" aria-controls="moreMenu" aria-haspopup="true">
         <span>More</span>
-        <svg className="cu:fill-none cu:stroke-current cu:[stroke-width:1.8] cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-[rotate] cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:group-data-[open]/more:rotate-180 cu:motion-reduce:transition-none" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        <svg className={`${CHEVRON} cu:group-data-[open]/more:rotate-180`} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
       </button>
-      <ul className="cu:absolute cu:top-[calc(100%+14px)] cu:right-0 cu:z-[70] cu:min-w-[220px] cu:m-0 cu:p-2 cu:list-none cu:bg-white cu:rounded-[var(--r-box,16px)] cu:shadow-[0_0_0_1px_rgba(122,42,10,.06),0_24px_48px_-20px_rgba(60,25,5,.35)] cu:invisible cu:opacity-0 cu:-translate-y-1.5 cu:pointer-events-none cu:[transition:opacity_.2s_ease,translate_.3s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_.3s] cu:group-data-[open]/more:visible cu:group-data-[open]/more:opacity-100 cu:group-data-[open]/more:translate-y-0 cu:group-data-[open]/more:pointer-events-auto cu:group-data-[open]/more:delay-0 cu:motion-reduce:transition-none cu:[&>li+li]:mt-0.5" id="moreMenu">
+      <ul className="cu:absolute cu:top-[calc(100%+14px)] cu:right-0 cu:z-[70] cu:min-w-[220px] cu:m-0 cu:p-2 cu:list-none cu:bg-white cu:rounded-[24px] cu:shadow-[0_0_0_1px_rgba(122,42,10,.06),0_24px_48px_-20px_rgba(60,25,5,.35)] cu:invisible cu:opacity-0 cu:-translate-y-1.5 cu:pointer-events-none cu:[transition:opacity_.2s_ease,translate_.3s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_.3s] cu:group-data-[open]/more:visible cu:group-data-[open]/more:opacity-100 cu:group-data-[open]/more:translate-y-0 cu:group-data-[open]/more:pointer-events-auto cu:group-data-[open]/more:delay-0 cu:motion-reduce:transition-none cu:[&>li+li]:mt-0.5" id="moreMenu">
         {BAR_LINKS.map(({ k, href, t }) => (
           <li key={k} className="cu:[&[hidden]]:hidden" data-more={k} hidden>
-            <a className="cu:block cu:w-full cu:box-border cu:py-[11px] cu:px-3.5 cu:rounded-[10px] cu:text-[var(--ink)] cu:no-underline cu:whitespace-nowrap cu:[font-family:var(--btn-font)] cu:font-medium cu:text-[17px] cu:leading-[1.2] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.08)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[rgba(194,65,12,.08)] cu:focus-visible:text-[var(--brand)] cu:focus-visible:outline-none cu:focus-visible:shadow-[inset_0_0_0_2px_var(--brand)]" href={href}>{t}</a>
+            <a className="cu:block cu:w-full cu:box-border cu:py-[11px] cu:px-3.5 cu:rounded-2xl cu:text-[var(--ink)] cu:no-underline cu:whitespace-nowrap cu:[font-family:var(--btn-font)] cu:font-medium cu:text-[17px] cu:leading-[1.2] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.08)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[rgba(194,65,12,.08)] cu:focus-visible:text-[var(--brand)] cu:focus-visible:outline-none cu:focus-visible:shadow-[inset_0_0_0_2px_var(--brand)]" href={href}>{t}</a>
           </li>
         ))}
       </ul>
@@ -80,7 +85,7 @@ export default function NavigationBar() {
   return (
     <>
       <div className="nav-band cu:absolute cu:top-0 cu:inset-x-0 cu:z-[2] cu:h-[calc(var(--hdr-h)+var(--hdr-gap))] cu:pointer-events-none" aria-hidden="true" />
-      <header className="cu:fixed cu:z-50 cu:top-[var(--hdr-pt)] cu:left-[calc(var(--chrome-px)+10px)] cu:min-[901px]:left-[calc(var(--chrome-cap)+34px)] cu:right-[calc(var(--chrome-px)+10px)] cu:min-[901px]:right-[calc(var(--chrome-cap)+34px)] cu:flex cu:items-center cu:justify-between cu:pointer-events-none cu:*:pointer-events-auto cu:after:absolute cu:after:-inset-y-2 cu:after:-inset-x-2.5 cu:after:-z-10 cu:after:rounded-[24px] cu:max-[900px]:after:rounded-[20px] cu:after:pointer-events-none cu:after:bg-[#FFFAF3] cu:min-[761px]:data-[top]:after:opacity-0 cu:not-data-[top]:after:shadow-[0_6px_18px_-8px_rgba(40,25,10,.22),0_1px_3px_rgba(40,25,10,.08)] cu:after:transition-[opacity,box-shadow] cu:after:duration-[.25s] cu:after:ease-out cu:max-[760px]:after:bg-[#FFFAF3] cu:motion-reduce:after:transition-none cu:max-[1023.98px]:justify-start cu:max-[1023.98px]:gap-2 cu:max-[760px]:flex-wrap cu:max-[760px]:gap-0" id="nav" data-top="">
+      <header className="cu:fixed cu:z-50 cu:top-[var(--hdr-pt)] cu:left-[calc(var(--chrome-px)+10px)] cu:min-[901px]:left-[calc(var(--chrome-cap)+34px)] cu:right-[calc(var(--chrome-px)+10px)] cu:min-[901px]:right-[calc(var(--chrome-cap)+34px)] cu:flex cu:items-center cu:justify-between cu:pointer-events-none cu:*:pointer-events-auto cu:after:absolute cu:after:-inset-y-2 cu:after:-inset-x-2.5 cu:after:-z-10 cu:after:rounded-[24px] cu:max-[900px]:after:rounded-[20px] cu:after:pointer-events-none cu:after:bg-[#FFFAF3] cu:min-[761px]:data-[top]:after:opacity-0 cu:has-data-[open]:after:opacity-100! cu:has-data-[open]:after:bg-white! cu:data-[mega]:after:rounded-b-none! cu:data-[mega]:after:shadow-none! cu:not-data-[top]:after:shadow-[0_6px_18px_-8px_rgba(40,25,10,.22),0_1px_3px_rgba(40,25,10,.08)] cu:after:transition-[opacity,box-shadow,background-color,border-radius] cu:after:duration-[.25s] cu:after:ease-out cu:max-[760px]:after:bg-[#FFFAF3] cu:motion-reduce:after:transition-none cu:max-[1023.98px]:justify-start cu:max-[1023.98px]:gap-2 cu:max-[760px]:flex-wrap cu:max-[760px]:gap-0" id="nav" data-top="">
         <div className="cu:relative cu:flex cu:items-center cu:gap-1.5 cu:h-[54px] cu:py-px cu:pl-3 cu:pr-2.5 cu:max-[1023.98px]:contents">
           <Logo />
           <nav className="cu:flex cu:items-center cu:gap-0.5 cu:max-[1600px]:gap-0 cu:max-[1023.98px]:hidden" id="navLinks" aria-label="Main">
@@ -110,7 +115,7 @@ export default function NavigationBar() {
         </div>
         </div>
       </header>
-      <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(26,10,2,.16)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
+      <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(0,0,0,.4)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
     </>
   );
 }
@@ -136,7 +141,7 @@ function coursesMenu() {
   const total = CATS.reduce((n, c) => n + c.courses.length, 0);
   const cols = STAGES.map((s, i) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
       <p class="${KICKER} cu:mb-3"><b class="${DISC} ${DISC_PLAIN}">${num(i)}</b>${s.k}</p>
-      <ul class="cu:grid cu:gap-1 cu:m-0 cu:p-0 cu:list-none">${s.cats.map(c => `<li><a class="${ROW} cu:gap-[3px] cu:pt-2.5 cu:pb-[11px]" href="${cfHref(c)}" data-mega-close><span class="${ROW_T}">${esc(CATS[c].t)}</span><span class="${ROW_D} cu:line-clamp-3">${esc(CAT_D[c])}</span><span class="cu:justify-self-start cu:mt-1 cu:py-0.5 cu:px-2 cu:rounded-full cu:bg-[rgba(194,65,12,.08)] cu:[font:700_11px/1.5_var(--f)] cu:tracking-[.02em] cu:text-[var(--brand)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:bg-[var(--brand)] cu:fine:group-hover/row:text-white">${plural(CATS[c].courses.length)}</span></a></li>`).join('')}</ul>
+      <ul class="cu:grid cu:gap-1 cu:m-0 cu:p-0 cu:list-none">${s.cats.map(c => `<li><a class="${ROW} cu:gap-[3px] cu:pt-2.5 cu:pb-[11px]" href="${cfHref(c)}" data-mega-close><span class="${ROW_T}">${esc(CATS[c].t)}</span><span class="${ROW_D} cu:line-clamp-3">${esc(CAT_D[c])}</span><span class="cu:justify-self-start cu:mt-1 cu:py-0.5 cu:px-2 cu:rounded-full cu:bg-[rgba(194,65,12,.08)] cu:[font:700_12px/1.5_var(--f)] cu:tracking-[.02em] cu:text-[var(--brand)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:bg-[var(--brand)] cu:fine:group-hover/row:text-white">${plural(CATS[c].courses.length)}</span></a></li>`).join('')}</ul>
     </section>`).join('');
   return `<div class="cu:grid cu:grid-cols-5 cu:pt-[26px] cu:pr-3 cu:pb-[22px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
     <aside class="${ASIDE} cu:gap-3 cu:py-[26px] cu:px-6" data-mega-col>
@@ -152,15 +157,15 @@ function studyMenu() {
     const feat = i === 0;
     const live = feat ? '<span class="cu:inline-flex cu:items-center cu:gap-[5px] cu:ml-0.5 cu:py-0.5 cu:pr-[7px] cu:pl-1.5 cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em]"><i class="cu:relative cu:size-1.5 cu:rounded-full cu:bg-[#C2410C]" aria-hidden="true"><i class="cu:absolute cu:inset-0 cu:rounded-full cu:bg-[#C2410C] cu:animate-ping cu:motion-reduce:hidden"></i></i>Live</span>' : '';
     const colCls = feat
-      ? 'cu:relative cu:-my-2 cu:-ml-2 cu:mr-2 cu:pt-2 cu:pr-2.5 cu:pb-2.5 cu:pl-2 cu:rounded-[var(--r-box,16px)] cu:bg-[linear-gradient(180deg,#FFF3E6,#FFF8F1)] cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.14)]'
+      ? 'cu:relative cu:-my-2.5 cu:-ml-2.5 cu:mr-2 cu:pt-2.5 cu:pr-2.5 cu:pb-2.5 cu:pl-2.5 cu:rounded-[var(--r-box,16px)] cu:bg-[linear-gradient(180deg,#FFF3E6,#FFF8F1)] cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.14)]'
       : 'cu:relative cu:pr-2';
     return `<section class="${colCls}" data-mega-col>
     <p class="${KICKER} cu:mb-2${feat ? ' cu:whitespace-nowrap' : ''}"><b class="${DISC} ${feat ? DISC_FEAT : DISC_PLAIN}">${num(i)}</b>${esc(k)}${live}</p>
-    <ul class="cu:grid cu:gap-0.5 cu:m-0 cu:p-0 cu:list-none">${items.map(([t, d, n]) => `<li><a class="${ROW} cu:gap-0.5 cu:pt-2 cu:pb-[9px]" href="${SITE}" target="_blank" rel="noopener" data-mega-close><span class="${ROW_T} cu:text-[15.5px]">${esc(t)}</span><span class="${ROW_D} cu:line-clamp-2">${n ? `<b class="cu:mr-1.5 cu:[font:700_10.5px/1_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-[var(--brand)]">${esc(n)}</b>` : ''}${esc(d)}</span></a></li>`).join('')}</ul>
+    <ul class="cu:grid cu:gap-0.5 cu:m-0 cu:p-0 cu:list-none">${items.map(([t, d, n, href]) => `<li><a class="${ROW} cu:gap-0.5 cu:pt-2 cu:pb-[9px]" ${href ? `href="${href}"` : `href="${SITE}" target="_blank" rel="noopener"`} data-mega-close><span class="${ROW_T} cu:text-[15.5px]">${esc(t)}</span><span class="${ROW_D} cu:line-clamp-2">${n ? `<b class="cu:mr-1.5 cu:[font:700_10.5px/1_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-[var(--brand)]">${esc(n)}</b>` : ''}${esc(d)}</span></a></li>`).join('')}</ul>
   </section>`;
   }).join('');
   const heads = HEADLINES.map(([k, t, path]) => `<li><a class="cu:group/h cu:grid cu:gap-[3px] cu:-mx-2.5 cu:p-2.5 cu:rounded-[var(--r-card,12px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${SITE}${path}" target="_blank" rel="noopener" data-mega-close><span class="cu:justify-self-start cu:[font:700_10px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]">${esc(k)}</span><span class="cu:[font:500_14px/1.35_var(--f-d)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/h:text-[var(--brand)]">${esc(t)}</span></a></li>`).join('');
-  return `<div class="cu:grid cu:grid-cols-[minmax(0,1.18fr)_repeat(3,minmax(0,1fr))] cu:items-start cu:gap-x-1.5 cu:pt-[22px] cu:pr-[18px] cu:pb-5 cu:pl-[22px]">${cols}</div>
+  return `<div class="cu:grid cu:grid-cols-[minmax(0,1.18fr)_repeat(3,minmax(0,1fr))] cu:items-start cu:gap-x-1.5 cu:pt-[26px] cu:pr-[18px] cu:pb-[26px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
   <aside class="${ASIDE} cu:gap-3.5 cu:pt-6 cu:px-[22px] cu:pb-[22px]" data-mega-col>
     <p class="${KICKER} cu:tracking-[.1em]">Today’s headlines</p>
     <ul class="cu:grid cu:w-full cu:-mt-0.5 cu:mb-1 cu:p-0 cu:list-none cu:[&>li+li]:border-t cu:[&>li+li]:border-[rgba(194,65,12,.14)]">${heads}</ul>
@@ -199,6 +204,7 @@ const navMega = (wrap, btn, href) => {
     wrap.toggleAttribute('data-open', open);
     btn.setAttribute('aria-expanded', open);
     scrim?.toggleAttribute('data-open', megas.some(m => m.isOpen()));
+    $('#nav')?.toggleAttribute('data-mega', megas.some(m => m.isOpen()));
     if (open && !was) rise($$('[data-mega-col]', wrap), 8, 35);
   };
   let t;
