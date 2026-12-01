@@ -8,7 +8,7 @@ import { $$, SITE, reduce } from '@/lib/site';
 import { RESOURCES } from '@/lib/data/resources';
 
 
-function ResourceCard({ title, desc, action, tab, image }) {
+function ResourceCard({ title, desc, action, tab, image, href }) {
   return (
     <li className="sm__card sm__card--res rf">
       <span className="rf__back" aria-hidden="true" />
@@ -20,7 +20,9 @@ function ResourceCard({ title, desc, action, tab, image }) {
         <h3 className="sm__t">{title}</h3>
         <p className="sm__d">{desc}</p>
         <div className="rf__stub">
-          <Button onDark className="sm__act" href="#" data-rs="" iconEnd="arrow">{action}</Button>
+          {href
+            ? <Button onDark className="sm__act" href={href} iconEnd="arrow">{action}</Button>
+            : <Button onDark className="sm__act" href="#" data-rs="" iconEnd="arrow">{action}</Button>}
         </div>
       </div>
     </li>

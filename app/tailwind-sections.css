@@ -33,6 +33,8 @@
 @source "../components/sections/home/hero-intro.jsx";
 @source "../components/sections/home/hero.jsx";
 @source "../components/sections/home/hero-banner.jsx";
+@source "../components/sections/infographics-page.jsx";
+@source "../app/infographics";
 
 /* the hero banner (components/sections/home/hero-banner.jsx): touch screens get no arrows; a programme book's float and shine */
 @custom-variant coarse { @media (hover: none), (pointer: coarse) { @slot; } }
