@@ -1784,7 +1784,7 @@ html .gz__frame, html .sm__card, html #faqList .qa, html #visit .cm, html #visit
    --sec-y   section padding, top and bottom: 64px on phones to 90px from 1440px (was 72-104px)
    --hd-lbl  eyebrow -> heading: 16px (user 2026-11-25; was 24px)
    --hd-in   heading -> intro: 16px (was 16-28px)
-   --hd-gap  heading block -> its content: 12px everywhere (user 2026-11-25; was 36-48px)
+   --hd-gap  heading block -> its content: 24px everywhere (user 2026-11-27; was 12px)
    Every section (components/ui/section_wrapper.jsx) pads --sec-y above and below and --px at the sides. A light section that directly follows another light one takes half on top
    (Faculty after Success stories, FAQ after Visit, the closing card after FAQ), so two cream sections never stack a double gap:
    content to content is then 1.5 x --sec-y there and 2 x --sec-y across a coloured band (Toppers, Why, General Studies, Contact).
@@ -2391,3 +2391,12 @@ html.is-scrolling { scrollbar-color: rgba(194, 65, 12, .6) transparent; }
 /* FAQ cards: the Contact us card's hairline border (user 2026-11-25). */
 #faq .qa, #faq .qa:hover { box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08); }
 #faq .qa[open] { box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08), 0 18px 34px -22px rgba(120, 50, 10, .45); }
+
+/* Notch / status bar (iPhone with a notch or Dynamic Island, user 2026-11-26): the page runs edge to edge (viewport-fit=cover) and the fixed
+   header sits below the safe area (--sat in --hdr-pt). A cream strip, fixed to the top edge, covers everything above the header (the safe
+   area and the gap over the bar), so scrolled content never shows there; at the top of the page the header band is already behind it. */
+.notch-shield { display: none; }
+@media (max-width: 900px) {
+  .notch-shield { display: block; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: var(--hdr-pt, 10px); background: #FFFAF3; pointer-events: none; transition: opacity .25s ease; }
+  html:has(#nav[data-top]) .notch-shield { opacity: 0; }
+}

@@ -102,11 +102,11 @@
 :root { --r-card: 8px; }
 :root { --r-form: 4px; }
 :root { --hero-peek: 176px; }
-:root { --sec-y: clamp(64px, 6.25vw, 90px); --py: var(--sec-y); --pb: var(--sec-y); --hd-lbl: 16px; --hd-in: 16px; --hd-gap: 12px; }
+:root { --sec-y: clamp(64px, 6.25vw, 90px); --py: var(--sec-y); --pb: var(--sec-y); --hd-lbl: 16px; --hd-in: 16px; --hd-gap: 24px; }
 :root { --hx-band: calc(var(--hdr-h) - var(--strip-h) + var(--hdr-gap));
   --hx-grad: radial-gradient(48% 60% at 85% 20%, rgba(255, 170, 90, .45), rgba(0, 0, 0, 0) 70%), radial-gradient(45% 55% at 8% 100%, rgba(150, 40, 8, .5), rgba(0, 0, 0, 0) 70%), linear-gradient(135deg, #E85020 0%, #C2410C 55%, #A8380A 100%); }
 :root { --card-gap: clamp(14px, 2vw, 28px); }
-:root { --hdr-pt: 22px; --hdr-gap: 20px; --strip-h: 0px; --hdr-h: calc(var(--hdr-pt) + 54px); }
-@media (max-width: 900px) { :root { --hdr-pt: 16px; } }
-@media (max-width: 760px) { :root { --hdr-pt: 10px; --hdr-gap: 14px; --hdr-h: calc(var(--hdr-pt) + 44px); } }
+:root { --sat: env(safe-area-inset-top, 0px); --hdr-pt: calc(22px + var(--sat)); --hdr-gap: 20px; --strip-h: 0px; --hdr-h: calc(var(--hdr-pt) + 54px); }
+@media (max-width: 900px) { :root { --hdr-pt: calc(16px + var(--sat)); } }
+@media (max-width: 760px) { :root { --hdr-pt: calc(10px + var(--sat)); --hdr-gap: 14px; --hdr-h: calc(var(--hdr-pt) + 44px); } }
 :root { --hero-beige: #F3E8D6; --ground-beige: linear-gradient(90deg, rgba(243, 232, 214, 0) 0%, rgba(243, 232, 214, .94) 30%, rgba(243, 232, 214, .94) 70%, rgba(243, 232, 214, 0) 100%), url(/assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, var(--hero-beige); }
