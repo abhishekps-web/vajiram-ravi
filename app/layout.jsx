@@ -51,7 +51,7 @@ export default function RootLayout({ children }) {
         {ENABLE_PRELOADER && <Preloader />}
         {children}
         <SiteBehaviour />
-        <Script src="https://fixes-six.vercel.app/widget.js" data-key="pk_anEqwTTPagzevIbB" strategy="afterInteractive" />
+        <Script src="https://fixh.vercel.app/widget.js" data-key="pk_anEqwTTPagzevIbB" strategy="afterInteractive" />
         {process.env.NODE_ENV === 'development' && <DevCssReload />}   {/* live-reloads public/css edits (dev only) */}
       </body>
     </html>

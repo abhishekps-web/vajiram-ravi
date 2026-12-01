@@ -47,7 +47,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               </ul>
             )}
             <div className="course-ph__btns">
-              <Button href="/#contact" iconEnd="arrow">Talk to a counsellor</Button>
+              <Button href="/#contact" iconEnd="arrow" data-talk="">Talk to a counsellor</Button>
               <Button variant="secondary" href="/#courses" iconStart="arrow-left">All programmes</Button>
             </div>
           </div>

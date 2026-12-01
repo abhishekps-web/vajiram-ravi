@@ -274,7 +274,7 @@ export default function CourseFinder() {
             <p className="cf-help__k">Talk to us</p>
             <p className="cf-help__t">Not sure which course fits?</p>
             <p className="cf-help__p">Get a free session with our expert counsellor to guide you.</p>
-            <Button href="/#contact" iconEnd="arrow" fullWidth>Talk to a counsellor</Button>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">Talk to a counsellor</Button>
           </div>
         </SideIndex>
       </section>

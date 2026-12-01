@@ -4,12 +4,13 @@ import { buttonHTML } from '@/components/ui/button';
 import { $, $$, esc, reduce, SITE } from '@/lib/site';
 import { CATS, CAT_D, STAGES } from '@/lib/data/courses';
 import { BAR_LINKS, DRAWER_LINKS, MORE_ORDER, STUDY_MENU, HEADLINES } from '@/lib/data/navigation';
+import TalkModal from '@/components/layout/talk-modal';
 
 const MORE_GAP = 40;
 
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
-const LINK = 'cu:flex cu:items-center cu:h-[34px] cu:px-[13px] cu:rounded-full cu:border-0 cu:bg-transparent cu:cursor-pointer cu:whitespace-nowrap cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-base cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.1)] cu:hover:text-[var(--brand)] cu:aria-expanded:bg-[rgba(194,65,12,.1)] cu:aria-expanded:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[over]:hidden';
+const LINK = 'cu:flex cu:items-center cu:h-[34px] cu:px-[13px] cu:rounded-full cu:border-0 cu:bg-transparent cu:cursor-pointer cu:whitespace-nowrap cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-base cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.1)] cu:hover:text-[var(--brand)] cu:aria-expanded:bg-[rgba(194,65,12,.1)] cu:aria-expanded:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[over]:hidden cu:data-[current]:bg-[rgba(194,65,12,.1)] cu:data-[current]:text-[var(--brand)]';
 
 const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px)] cu:top-[calc(100%+8px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-b-[24px] cu:bg-white cu:shadow-[inset_0_1px_0_rgba(45,18,4,.08),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:[clip-path:inset(0_-60px_100%_-60px)] cu:[transition:clip-path_.32s_var(--ease),visibility_0s_.32s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:[clip-path:inset(0_-60px_-80px_-60px)] cu:group-data-[open]/mega:[transition:clip-path_.4s_var(--ease),visibility_0s] cu:motion-reduce:transition-none';
 
@@ -73,7 +74,7 @@ function MoreMenu() {
       <ul className="cu:absolute cu:top-[calc(100%+14px)] cu:right-0 cu:z-[70] cu:min-w-[220px] cu:m-0 cu:p-2 cu:list-none cu:bg-white cu:rounded-[24px] cu:shadow-[0_0_0_1px_rgba(122,42,10,.06),0_24px_48px_-20px_rgba(60,25,5,.35)] cu:invisible cu:opacity-0 cu:-translate-y-1.5 cu:pointer-events-none cu:[transition:opacity_.2s_ease,translate_.3s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_.3s] cu:group-data-[open]/more:visible cu:group-data-[open]/more:opacity-100 cu:group-data-[open]/more:translate-y-0 cu:group-data-[open]/more:pointer-events-auto cu:group-data-[open]/more:delay-0 cu:motion-reduce:transition-none cu:[&>li+li]:mt-0.5" id="moreMenu">
         {BAR_LINKS.map(({ k, href, t }) => (
           <li key={k} className="cu:[&[hidden]]:hidden" data-more={k} hidden>
-            <a className="cu:block cu:w-full cu:box-border cu:py-[11px] cu:px-3.5 cu:rounded-2xl cu:text-[var(--ink)] cu:no-underline cu:whitespace-nowrap cu:[font-family:var(--btn-font)] cu:font-medium cu:text-[17px] cu:leading-[1.2] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.08)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[rgba(194,65,12,.08)] cu:focus-visible:text-[var(--brand)] cu:focus-visible:outline-none cu:focus-visible:shadow-[inset_0_0_0_2px_var(--brand)]" href={href}>{t}</a>
+            <a className="cu:block cu:w-full cu:box-border cu:py-[11px] cu:px-3.5 cu:rounded-2xl cu:text-[var(--ink)] cu:no-underline cu:whitespace-nowrap cu:[font-family:var(--btn-font)] cu:font-medium cu:text-[17px] cu:leading-[1.2] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.08)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[rgba(194,65,12,.08)] cu:focus-visible:text-[var(--brand)] cu:focus-visible:outline-none cu:focus-visible:shadow-[inset_0_0_0_2px_var(--brand)] cu:data-[current]:bg-[rgba(194,65,12,.08)] cu:data-[current]:text-[var(--brand)]" href={href}>{t}</a>
           </li>
         ))}
       </ul>
@@ -94,6 +95,7 @@ export default function NavigationBar() {
             <MegaMenu id="megaSm" wrapId="studyNav" btnId="studyBtn" label="Study materials" />
             <a className={LINK} href="/upcoming-batches" data-more="batches">Upcoming batches</a>
             <a className={LINK} href="/faqs" data-more="faq">FAQs</a>
+            <a className={LINK} href="/contact" data-more="contact">Contact us</a>
             <MoreMenu />
           </nav>
           <button className="cu:group/burger cu:hidden cu:max-[1023.98px]:block cu:relative cu:flex-none cu:order-2 cu:size-11 cu:max-[760px]:size-10 cu:p-0 cu:rounded-xl cu:border-0 cu:bg-transparent cu:cursor-pointer cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(38,38,38,.06)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-current cu:max-[760px]:ml-auto" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
@@ -107,7 +109,7 @@ export default function NavigationBar() {
         </div>
         <div className="cu:fixed cu:z-[49] cu:top-[100px] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-[900px]:top-[92px] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
         {DRAWER_LINKS.map(([href, t]) => (
-          <a key={href} className="cu:py-3 cu:px-3.5 cu:rounded-xl cu:text-[var(--ink)] cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-lg cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href={href}>{t}</a>
+          <a key={href} className="cu:py-3 cu:px-3.5 cu:rounded-xl cu:text-[var(--ink)] cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-lg cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[current]:bg-[var(--sand)] cu:data-[current]:text-[var(--brand)]" href={href}>{t}</a>
         ))}
         <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)]">
           <LangSwitch />
@@ -116,6 +118,7 @@ export default function NavigationBar() {
         </div>
       </header>
       <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(0,0,0,.4)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
+      <TalkModal />
     </>
   );
 }
@@ -147,7 +150,7 @@ function coursesMenu() {
     <aside class="${ASIDE} cu:gap-3 cu:py-[26px] cu:px-6" data-mega-col>
       <p class="${KICKER} cu:tracking-[.1em]">Not sure where to start?</p>
       <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enrol.</p>
-      ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '' } })}
+      ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', 'data-talk': '' } })}
       <a class="${ALL_LINK} cu:mt-auto" href="/courses" data-mega-close>View all ${total} courses${ARROW_SVG}</a>
     </aside>`;
 }
@@ -237,6 +240,19 @@ export function initNavMenus() {
   navMega($('#explore'), $('#exploreBtn'), '/courses');
   navMega($('#studyNav'), $('#studyBtn'));
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setDrawer(false); } });
+}
+
+export function initNavCurrent() {
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/') return;
+  const norm = h => (h || '').replace(/\/+$/, '');
+  $$('#nav a[href^="/"]').forEach(a => {
+    if (norm(a.getAttribute('href')) !== path) return;
+    a.setAttribute('aria-current', 'page');
+    a.setAttribute('data-current', '');
+  });
+  if (path === '/courses' || path.startsWith('/courses/')) $('#exploreBtn')?.setAttribute('data-current', '');
+  if ($$('#megaSm a[href^="/"]').some(a => norm(a.getAttribute('href')) === path)) $('#studyBtn')?.setAttribute('data-current', '');
 }
 
 export function initNavScrolled() {

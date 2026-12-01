@@ -20,6 +20,7 @@
 @custom-variant xs (@media (max-width: 640px));   /* phones and small tablets: the map above the details (beside them only from 641px) */
 @custom-variant fine (@media (hover: hover) and (pointer: fine));
 @source "../components/layout/navigation-bar.jsx";
+@source "../components/layout/talk-modal.jsx";
 @source "../components/sections/home/why-choose.jsx";
 @source "../components/sections/BestCoaching.jsx";
 @source "../components/sections/Legacy/Legacy.jsx";
@@ -27,14 +28,18 @@
 @source "../components/ui/batch-card.jsx";
 @source "../components/sections/BatchesPage.jsx";
 @source "../components/sections/faq-page.jsx";
+@source "../app/faqs";
+@source "../app/not-found.jsx";
+@source "../components/sections/contact-page.jsx";
+@source "../app/contact";
+@source "../components/sections/infographics-page.jsx";
+@source "../app/infographics";
 @source "../components/ui/page-hero.jsx";
 @source "../app/courses";
 @source "../components/sections/home/toppers.jsx";
 @source "../components/sections/home/hero-intro.jsx";
 @source "../components/sections/home/hero.jsx";
 @source "../components/sections/home/hero-banner.jsx";
-@source "../components/sections/infographics-page.jsx";
-@source "../app/infographics";
 
 /* the hero banner (components/sections/home/hero-banner.jsx): touch screens get no arrows; a programme book's float and shine */
 @custom-variant coarse { @media (hover: none), (pointer: coarse) { @slot; } }
@@ -42,6 +47,7 @@
 @keyframes hxBookShine { to { left: 130%; } }
 @source "../components/sections/home/toppers-record.jsx";
 @source "../components/sections/home/talk-to-us.jsx";
+@source "../components/ui/talk-form.jsx";
 @source "../components/sections/home/stories.jsx";
 @source "../components/sections/home/video-stories.jsx";
 @source "../components/layout/footer.jsx";

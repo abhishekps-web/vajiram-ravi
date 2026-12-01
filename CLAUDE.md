@@ -28,7 +28,8 @@ one file in `components/sections/home/` holding its markup and behaviour (its da
 ## Styles
 
 - The stylesheets are plain files in `public/css`, **not imported through the bundler**: Next's CSS minifier rewrites `transform: none; translate: …; scale: …` into one `transform`, which breaks reveals that animate `translate`/`scale` separately (it froze the Resources cards mid-rise). Keep it that way.
-- `app/layout.jsx` links `buttons.css` (the button system, first so placement rules after it win) and then the layers v25 → v26 → … → v49 (`CSS_LAYERS`, precedence "base"), each its own `<link>` in cascade order (order matters; they keep their names). No `@import` between them: the old chain held first paint about 3s on phones. A new layer goes into `CSS_LAYERS`. A section with its own sheet declares it with `<Stylesheet href="/css/…" />` (precedence "sections", hoisted after the base).
+- Design tokens (user 2026-11-30, "make a globals.css with the tokens"): every `:root` custom property (colours, fonts, spacing, radii, header sizes, section rhythm, grounds, easings) lives in `public/css/globals.css`, loaded first, in the cascade order the tokens had in their old files (a later `:root` still wins over an earlier one). Add or change a token there, never in a section sheet or a v* layer.
+- `app/layout.jsx` links `globals.css`, then `buttons.css` (the button system, first so placement rules after it win) and then the layers v25 → v26 → … → v49 (`CSS_LAYERS`, precedence "base"), each its own `<link>` in cascade order (order matters; they keep their names). No `@import` between them: the old chain held first paint about 3s on phones. A new layer goes into `CSS_LAYERS`. A section with its own sheet declares it with `<Stylesheet href="/css/…" />` (precedence "sections", hoisted after the base).
 - Production CSS (performance audit 2026-11-16): `scripts/build-css.mjs` (npm `prebuild`) joins the base layers (`BASE_CSS`) and the homepage's section sheets (`SECTION_CSS`, in their hoisted order) into one `public/css/base.bundle.css` (gitignored), and `<Stylesheet>` renders nothing for a bundled sheet. A new section sheet the homepage loads goes into `SECTION_CSS` (`lib/css-layers.mjs`) at its place in page order. Development still links each file (live reload). Next inlines its own bundler CSS (the Tailwind sheets) into the HTML (`experimental.inlineCss`, `next.config.mjs`).
 - Asset URLs in CSS are root-relative (`url(/assets/img/…)`); in JSX `/assets/img/…`; in behaviour modules `assets/img/…` (the page is at `/`).
 - Live CSS in development: `components/layout/dev-css-reload.jsx` (rendered by `app/layout.jsx` only when `NODE_ENV` is development) checks the `/css/` sheets about once a second and swaps in an edited one without a page reload. Behaviour modules (`*.js` that build or bind the DOM) still need a refresh: they run once after hydration.
@@ -43,8 +44,8 @@ The client wants **every section and every element animated**. For any change to
 
 ## Design tokens that must stay consistent
 
-- Section titles: `--h2` (60px on desktop, user 2026-11-26, was 64px; 40px on phones) for every section heading.
-- Section rhythm (audited 2026-11-13, "Vertical rhythm, standardised" at the end of `public/css/v49.css`): `--sec-y` (64-90px)
+- Section titles: `--h2` (60px on desktop, user 2026-11-26, was 64px; 40px on phones) for every section heading. All tokens are in `public/css/globals.css`.
+- Section rhythm (audited 2026-11-13, "Vertical rhythm, standardised" at the end of `public/css/v49.css`; the values are in `globals.css`): `--sec-y` (64-90px)
   above and below every section, half on top for a light section that follows another light one (Faculty, FAQ, closing);
   eyebrow -> heading `--hd-lbl` (16px everywhere, user 2026-11-25; was 24px), heading -> intro `--hd-in` (16px), heading block -> content `--hd-gap` (12px everywhere, user 2026-11-25; was 36-48px). The
   Tailwind sections use the same variables (`pt-[var(--sec-y)]`, `mt-[var(--hd-gap)]`). Do not give a section its own padding.

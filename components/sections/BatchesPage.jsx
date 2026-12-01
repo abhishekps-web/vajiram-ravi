@@ -10,7 +10,16 @@ import '@/app/tailwind-sections.css';
 
 const fmt = (iso, opts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', ...opts }).format(new Date(`${iso}T00:00:00Z`));
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-const GRID = 'cu:grid cu:grid-cols-3 cu:gap-(--card-gap) cu:mt-[28px] cu:max-[1180px]:grid-cols-2 cu:max-[1023px]:grid-cols-3 cu:max-[900px]:grid-cols-2 cu:max-[640px]:grid-cols-1 cu:max-[640px]:max-w-[420px] cu:max-[640px]:mx-auto';
+const UP = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M8 13.5v-11" /><path d="M3.6 7.4C5.9 6.6 7.4 4.8 8 2.5 8.6 4.8 10.1 6.6 12.4 7.4" />
+  </svg>
+);
+const toTop = () => {
+  if (window.__lenis) window.__lenis.scrollTo(0);
+  else window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+const GRID ='cu:grid cu:grid-cols-3 cu:gap-(--card-gap) cu:mt-[28px] cu:max-[1180px]:grid-cols-2 cu:max-[1023px]:grid-cols-3 cu:max-[900px]:grid-cols-2 cu:max-[640px]:grid-cols-1 cu:max-[640px]:max-w-[420px] cu:max-[640px]:mx-auto';
 
 export default function BatchesPage({ items, groups, copy: P }) {
   const [query, setQuery] = useState('');
@@ -90,12 +99,12 @@ export default function BatchesPage({ items, groups, copy: P }) {
               <p className="cf-help__k">{P.help.k}</p>
               <p className="cf-help__t">{P.help.t}</p>
               <p className="cf-help__p">{P.help.p}</p>
-              <Button href="/#contact" iconEnd="arrow" fullWidth>{P.help.cta}</Button>
+              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.help.cta}</Button>
             </div>
           </SideIndex>
         </div>
         <div className="rv cu:mt-[40px] cu:flex cu:justify-center" style={{ '--d': '.1s' }}>
-          <Button variant="secondary" href="/" iconStart="arrow-left">{P.back}</Button>
+          <Button variant="secondary" iconStart={UP} onClick={toTop}>{P.back}</Button>
         </div>
       </SectionWrapper>
     </>
