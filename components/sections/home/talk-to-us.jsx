@@ -24,18 +24,21 @@ const INNER = [
   'cu:max-[1100px]:grid-cols-[minmax(0,1fr)]',
 ].join(' ');
 
-const HEAD = 'cu:relative cu:flex cu:flex-col';
+const INNER_V = 'cu:relative cu:grid cu:grid-cols-[minmax(0,1fr)] cu:justify-items-center cu:gap-y-(--hd-gap) cu:*:min-w-0';
 
-export default function TalkToUs() {
+const HEAD = 'cu:relative cu:flex cu:flex-col';
+const HEAD_V = 'cu:relative cu:flex cu:flex-col cu:items-center cu:text-center cu:[&_.h2]:mx-auto cu:[&_.intro]:mx-auto';
+
+export default function TalkToUs({ p = '', source = 'homepage', vertical = false, heading: H = 'h2', title = 'Need assistance? Talk to our expert counsellor.', intro = 'Schedule a free call with a Vajiram & Ravi counsellor to answer your questions, with no pressure to enrol.' }) {
   return (
-    <SectionWrapper id="contact" labelledBy="counH" compact className={SECTION}>
-      <div className={INNER}>
-        <div className={HEAD}>
-          <SectionLabel tone="dark">Talk to us</SectionLabel>
-          <h2 id="counH" className="h2 h2--sec rv cu:text-white!" style={delay(.12)}>Need assistance? Talk to our expert counsellor.</h2>
-          <p className="intro rv cu:max-w-[520px]! cu:text-[rgba(255,255,255,.92)]!" style={delay(.2)}>Schedule a free call with a Vajiram & Ravi counsellor to answer your questions, with no pressure to enrol.</p>
+    <SectionWrapper id="contact" labelledBy={`${p}counH`} compact className={SECTION}>
+      <div className={vertical ? INNER_V : INNER}>
+        <div className={vertical ? HEAD_V : HEAD}>
+          <SectionLabel tone="dark" align={vertical ? 'center' : 'start'}>Talk to us</SectionLabel>
+          <H id={`${p}counH`} className="h2 h2--sec rv cu:text-white!" style={delay(.12)}>{title}</H>
+          <p className="intro rv cu:max-w-[520px]! cu:text-[rgba(255,255,255,.92)]!" style={delay(.2)}>{intro}</p>
         </div>
-        <TalkForm className="rv" style={delay(.28)} />
+        <TalkForm p={p} source={source} className={`rv${vertical ? ' cu:w-full cu:max-w-[600px]' : ''}`} style={delay(.28)} />
       </div>
     </SectionWrapper>
   );

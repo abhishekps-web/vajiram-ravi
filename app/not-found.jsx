@@ -3,15 +3,13 @@ import Footer from '@/components/layout/footer';
 import '@/app/tailwind-sections.css';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import Button from '@/components/ui/button';
-import { HeroArt, HERO_GRAIN } from '@/components/ui/page-hero';
 import { NOT_FOUND as N } from '@/lib/data/not-found';
 
 export const metadata = { title: N.title, robots: { index: false } };
 
 const ROOT = [
-  'cu:relative cu:isolate cu:overflow-hidden cu:text-center cu:bg-[var(--hero-beige,#F3E8D6)]',
+  'cu:relative cu:isolate cu:overflow-hidden cu:text-center cu:[background:var(--ground-jaali)]',
   'cu:flex cu:flex-col cu:justify-center cu:min-h-[calc(100svh-var(--hdr-h)-var(--hdr-gap))]',
-  HERO_GRAIN,
 ].join(' ');
 
 const CODE = [
@@ -29,7 +27,6 @@ export default function NotFound() {
       <NavigationBar />
       <main id="top">
         <SectionWrapper id="notFound" labelledBy="notFoundH" className={ROOT}>
-          <HeroArt className="cu:[mask-image:linear-gradient(270deg,#000_62%,transparent),linear-gradient(180deg,transparent,#000_40px,#000_280px,transparent_400px)]!" />
           <div className="cu:w-full">
           <div className="rv" style={{ '--d': '.02s' }} aria-hidden="true"><span className={CODE}>{N.code}</span></div>
           <h1 id="notFoundH" className={`rv ${TITLE}`} style={{ '--d': '.12s' }}>{N.heading}</h1>

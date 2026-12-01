@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
 import Button from '@/components/ui/button';
-import { FaqItem, FaqCta } from '@/components/sections/home/faq';
+import { FaqItem } from '@/components/sections/home/faq';
 import { FAQ_PAGE as P, FAQ_SECTION as S, FAQ_GROUPS } from '@/lib/data/faq';
 
-const INDEX = FAQ_GROUPS.map(g => ({ id: g.id, label: g.tab, count: g.items.length }));
+const INDEX = FAQ_GROUPS.map(g => ({ id: g.id, label: g.t, count: g.items.length }));
 
 let accordionBound = false;
 
@@ -43,7 +43,6 @@ export default function FaqPage() {
               <section key={g.id} id={`faq-${g.id}`} className="cf-group" aria-labelledby={`fqg-${g.id}`}>
                 <header className="cf-group__head rv" style={{ '--d': n ? '0s' : '.1s' }}>
                   <h2 id={`fqg-${g.id}`} className="cf-group__t">{g.t}</h2>
-                  <p className="cf-group__sub">{g.sub}</p>
                 </header>
                 <div className="qas cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!">
                   {g.items.map((it, i) => (
@@ -52,10 +51,6 @@ export default function FaqPage() {
                 </div>
               </section>
             ))}
-          </div>
-          <div className="faq__l cu:mt-12! cu:max-[760px]:mt-9! cu:[&_.intro]:mt-0!">
-            <p className="intro rv" style={{ '--d': '.05s' }}>{S.intro}</p>
-            <FaqCta contact="/#contact" d=".12s" />
           </div>
         </div>
         <SideIndex title={P.sideTitle} items={INDEX} prefix="faq-" hashKey="topic" style={{ '--d': '.2s' }}>

@@ -1,7 +1,6 @@
 import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
 import '@/app/tailwind-sections.css';
-import PageHero from '@/components/ui/page-hero';
 import ContactPage from '@/components/sections/contact-page';
 import ContactUs from '@/components/sections/home/contact-us';
 import { CONTACT_PAGE as P, CENTRE } from '@/lib/data/contact';
@@ -23,7 +22,6 @@ export default function Page() {
     <>
       <NavigationBar />
       <main id="top" className="course-page">
-        <PageHero id="contactHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>
         <ContactPage />
         <ContactUs title={P.visit.title} intro={P.visit.intro} last />
       </main>

@@ -23,7 +23,7 @@ export default function Page() {
     <>
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
-      <main id="top" className="cu:bg-[#FFFAF3]">
+      <main id="top" className="course-page">
         <PageHero id="faqHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>
         <FaqPage />
       </main>

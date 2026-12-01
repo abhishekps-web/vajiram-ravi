@@ -150,7 +150,7 @@ export default function BatchesPage({ items, groups, copy: P }) {
                     </header>
                     <BatchRail id={g.id} n={n} open={!more} onToggle={() => toggle(g.id)} P={P}>
                       {inGroup.map(b => (
-                        <div key={b.key} data-group={b.group.id} hidden={!shown(b)} className="cu:flex cu:[&>article]:w-full">
+                        <div key={b.key} data-group={b.group.id} hidden={!shown(b)} className="cu:flex cu:[&>article]:w-full cu:[&_article_h3]:text-[22px]!">
                           <BatchCard b={{ n: b.name, full: b.name, d: `${fmt(b.start, { day: 'numeric' })} ${fmt(b.start, { month: 'short' })}`, tgt: b.tgt, chip: b.limited ? 'Limited seats' : undefined }} fam={b.group} year={b.start.slice(0, 4)} />
                         </div>
                       ))}
