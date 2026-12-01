@@ -19,8 +19,8 @@ const GO = [
   'cu:has-[:focus-visible]:scale-100 cu:has-[:focus-visible]:opacity-100 cu:has-[:focus-visible]:[&>*]:pointer-events-auto',
 ].join(' ');
 const SHADE = [
-  'cu:pointer-events-none cu:absolute cu:inset-0 cu:z-[1] cu:bg-[linear-gradient(to_top,rgba(43,18,6,.82)_0%,rgba(43,18,6,.5)_30%,rgba(43,18,6,0)_62%)]',
-  'cu:opacity-0 cu:[transform:translateY(100%)] cu:[transition:transform_.5s_var(--ease),opacity_.3s_var(--ease-out)] cu:motion-reduce:transition-none',
+  'cu:pointer-events-none cu:absolute cu:inset-x-0 cu:bottom-0 cu:h-1/4 cu:z-[1] cu:bg-[linear-gradient(to_top,rgba(43,18,6,.82)_0%,rgba(43,18,6,.45)_48%,rgba(43,18,6,0)_100%)]',
+  'cu:opacity-0 cu:[transform:translateY(100%)] cu:[transition:transform_350ms_cubic-bezier(.22,1,.36,1),opacity_250ms_var(--ease-out)] cu:motion-reduce:transition-none',
   'cu:fine:group-hover:opacity-100 cu:fine:group-hover:[transform:none] cu:group-has-[:focus-visible]:opacity-100 cu:group-has-[:focus-visible]:[transform:none]',
 ].join(' ');
 const IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';

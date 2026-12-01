@@ -16,16 +16,18 @@ const SHELL = 'cu:grid cu:min-[861px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu
 const PHOTO = 'cu:relative cu:hidden cu:m-0 cu:self-start cu:aspect-[3/4] cu:overflow-hidden cu:bg-[#EADBC4] cu:min-[861px]:block cu:after:absolute cu:after:inset-0 cu:after:bg-[linear-gradient(90deg,transparent_70%,rgba(43,18,6,.12))] cu:after:pointer-events-none';
 const IMG = 'cu:absolute cu:inset-0 cu:size-full cu:object-cover cu:object-[30%_50%]';
 
-const CLOSE = 'cu:absolute! cu:z-2 cu:top-[calc(51px-var(--btn-h)/2)] cu:right-[40px] cu:max-[600px]:right-[28px]';
 
 export default function TalkModal() {
   return (
-    <dialog className={DIALOG} id="talkDlg" aria-labelledby={`${P}formH`} data-lenis-prevent="">
+    <dialog className={`${DIALOG} cu:outline-none`} tabIndex={-1} id="talkDlg" aria-labelledby={`${P}formH`} data-lenis-prevent="">
       <div className={SHELL}>
         <figure className={PHOTO}>
           <img className={IMG} id="talkImg" src={M.photo.src} alt={M.photo.alt} width={M.photo.w} height={M.photo.h} loading="lazy" decoding="async" />
         </figure>
-        <TalkForm p={P} source="talk-modal" className="cu:pt-[44px]! cu:shadow-none! cu:rounded-none! cu:min-[861px]:self-stretch! cu:min-[861px]:grid cu:min-[861px]:content-center cu:[&>h3:first-of-type]:pr-12" close={<Button variant="outline" size="xs" className={CLOSE} id="talkX" iconOnly iconStart="close" label={M.close} />} />
+        <TalkForm p={P} source="talk-modal" className="cu:shadow-none! cu:rounded-none! cu:before:[border-image-source:none]! cu:before:border-[1.2px]! cu:before:border-[#D9A441]! cu:min-[861px]:self-stretch! cu:min-[861px]:grid cu:min-[861px]:content-center" />
+      </div>
+      <div className="cu:flex cu:justify-center cu:mt-4">
+        <Button variant="white" size="sm" id="talkX" iconOnly iconStart="close" label={M.close} />
       </div>
     </dialog>
   );
@@ -44,6 +46,7 @@ export function initTalkModal() {
     window.__lenis?.stop();
     document.documentElement.style.overflow = 'hidden';
     dlg.showModal();
+    dlg.focus({ preventScroll: true });
     if (reduce()) return;
     dlg.animate({ opacity: [0, 1], transform: ['translateY(24px) scale(.97)', 'none'] }, { duration: 420, easing: EASE });
     dlg.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out', pseudoElement: '::backdrop' });
@@ -77,5 +80,4 @@ export function initTalkModal() {
   });
   document.getElementById('talkX')?.addEventListener('click', close);
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
 }
