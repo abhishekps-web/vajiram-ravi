@@ -156,6 +156,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
         )}
         <div className={BTNS}>
           <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.card.primary}</Button>
+          <Button href="/#contact" variant="outline" fullWidth data-talk="">{P.card.secondary}</Button>
         </div>
       </div>
     </aside>
