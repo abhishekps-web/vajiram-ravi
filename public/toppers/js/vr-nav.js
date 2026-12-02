@@ -8,7 +8,7 @@
   const EASE = 'cubic-bezier(.2, .7, .2, 1)';
   const MORE_GAP = 40;
   const MORE_ORDER = ['contact', 'faq', 'batches', 'toppers'];
-  const COURSES = 'course-finder.html';
+  const COURSES = document.getElementById('nav')?.dataset.courses || 'course-finder.html';   // (data-courses: where All courses goes, set by port-nav.js)
 
   const drawer = $('#drawer'), burger = $('#burger'), scrim = $('#megaScrim'), nav = $('#nav');
   if (!nav) return;
