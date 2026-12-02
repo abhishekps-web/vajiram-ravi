@@ -62,10 +62,10 @@ export function initTabs(bar, { onSelect, controlled = false } = {}) {
   };
 }
 
-export default function Tabs({ items, value, label, controls, id, className = '', listClassName = '', children, ...rest }) {
+export default function Tabs({ items, value, label, controls, id, variant, className = '', listClassName = '', children, ...rest }) {
   const chosen = value ?? items[0]?.id;
   return (
-    <div className={`tabs${className ? ` ${className}` : ''}`} {...rest}>
+    <div className={`tabs${variant ? ` tabs--${variant}` : ''}${className ? ` ${className}` : ''}`} {...rest}>
       <div className={`tabs__list${listClassName ? ` ${listClassName}` : ''}`} role="tablist" aria-label={label} id={id}>
         {items.map((it) => {
           const on = it.id === chosen;

@@ -1,5 +1,7 @@
 import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
+import CourseFeeCard, { initCourseShare, initCourseAddon, initCourseCard } from '@/components/ui/course-fee-card';
+import Tabs, { initTabs } from '@/components/ui/tabs';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
 
@@ -10,24 +12,31 @@ const GRID = [
 ].join(' ');
 
 const HERO = [
-  'cu:[grid-area:hero] cu:relative cu:pb-[72px] cu:text-[#FFF8EE] cu:max-[1100px]:pb-8',
+  'cu:[grid-area:hero] cu:relative cu:pb-9 cu:text-[#FFF8EE] cu:max-[1100px]:pb-7',
   "cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-[-56px]",
-  'cu:before:top-[calc(var(--sec-y)*-.65_-_var(--hdr-h)_-_var(--hdr-gap))] cu:before:bg-[#2B1206]',
+  'cu:before:top-[calc(var(--sec-y)*-.65_-_var(--hdr-h)_-_var(--hdr-gap))] cu:before:bg-[linear-gradient(115deg,#8A300B_0%,#6A2408_55%,#511B06_100%)]',
   'cu:max-[1100px]:before:bottom-0',
 ].join(' ');
+const RATE = 'cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:no-underline cu:[font:500_15px/1.3_var(--f)] cu:text-[rgba(255,248,238,.78)] cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A]';
+const RATE_L = 'cu:underline cu:decoration-[rgba(255,248,238,.35)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:group-hover:text-[#FFD48A] cu:group-hover:decoration-[#FFD48A] cu:group-focus-visible:text-[#FFD48A]';
+const RATE_N = 'cu:[font:700_17px/1_var(--f)] cu:text-[#FFC25C]';
+const STARS = 'cu:relative cu:inline-flex cu:text-[rgba(255,248,238,.22)] cu:[&_svg]:size-[17px]';
+const STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#FFC25C] cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none';
+const STAR = <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>;
+const FIVE = [0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents">{STAR}</span>);
 const GLOW = 'cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.34),transparent)] cu:max-[1100px]:hidden';
 
 const CRUMBS = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/1.4_var(--f)] cu:text-[rgba(255,248,238,.55)]';
 const CRUMB_A = 'cu:text-[#FFD48A] cu:no-underline cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:hover:[background-size:100%_1px] cu:focus-visible:[background-size:100%_1px] cu:focus-visible:outline-none';
-const TITLE = 'cu:mt-5 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance';
-const LEDE = 'cu:mt-4 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.82)] cu:text-pretty cu:max-[640px]:text-[17px]';
+const TITLE = 'cu:mt-4 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance';
+const LEDE = 'cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.82)] cu:text-pretty cu:max-[640px]:text-[17px]';
 const BADGE = 'cu:inline-flex cu:items-center cu:h-7 cu:px-3 cu:rounded-md cu:bg-[#FFD48A] cu:text-[#2B1206] cu:[font:700_12px/1_var(--f)] cu:tracking-[.08em] cu:uppercase';
 const META = 'cu:flex cu:flex-wrap cu:gap-x-6 cu:gap-y-2 cu:mt-4 cu:mb-0 cu:p-0 cu:list-none cu:[font:500_14px/1.4_var(--f)] cu:text-[rgba(255,248,238,.78)]';
 const META_I = 'cu:inline-flex cu:items-center cu:gap-2 cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-[#FFD48A]';
 
 const STRIP = [
   'cu:[grid-area:strip] cu:relative cu:z-1 cu:flex cu:items-stretch cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white',
-  'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_24px_48px_-28px_rgba(122,42,10,.35)]',
+  'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_12px_28px_-20px_rgba(122,42,10,.2)]',
   'cu:max-[1100px]:mt-6 cu:max-[760px]:flex-col',
 ].join(' ');
 const STRIP_SEAL = [
@@ -45,7 +54,37 @@ const STATS = 'cu:flex cu:shrink-0 cu:max-[760px]:border-0 cu:max-[760px]:border
 const STAT_FIG = 'cu:block cu:[font:700_30px/1_var(--f-n,var(--f-title,serif))] cu:text-(--brand) cu:[transition:transform_.35s_var(--ease)] cu:fine:group-hover:[transform:translateY(-3px)]';
 const STAT_LBL = 'cu:block cu:mt-1.5 cu:[font:500_13px/1.35_var(--f)] cu:text-(--body)';
 
+const FIGS = 'cu:m-0 cu:p-0 cu:list-none cu:grid! cu:grid-cols-5 cu:max-[900px]:grid-cols-3 cu:max-[560px]:grid-cols-2';
+const FIG = [
+  'cu:group cu:flex cu:flex-col cu:gap-1.5 cu:px-5 cu:py-5 cu:min-w-0 cu:border-0 cu:border-l cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:border-l-0',
+  'cu:max-[900px]:[&:nth-child(3n+1)]:border-l-0 cu:max-[900px]:[&:nth-child(n+4)]:border-t cu:max-[560px]:[&:nth-child(3n+1)]:border-l cu:max-[560px]:odd:border-l-0 cu:max-[560px]:[&:nth-child(n+3)]:border-t',
+].join(' ');
+const FIG_N = 'cu:block cu:[font:700_30px/1_var(--f-n,var(--f-title,serif))] cu:text-(--brand) cu:[transition:transform_.35s_var(--ease)] cu:fine:group-hover:[transform:translateY(-3px)]';
+const FIG_SUF = 'cu:ml-0.5 cu:[font:700_17px/1_var(--f)]';
+const FIG_L = 'cu:block cu:[font:500_13.5px/1.35_var(--f)] cu:text-(--body) cu:text-balance cu:line-clamp-2';
 const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-8 cu:mt-10';
+const ANCHOR = 'cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]';
+const OV_K = 'cu:m-0 cu:[font:700_12.5px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-(--brand)';
+const OV_LEAD = 'cu:mt-4 cu:mb-0 cu:max-w-[68ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty';
+const OV_PILLARS = 'cu:grid cu:grid-cols-3 cu:gap-6 cu:mt-6 cu:mb-0 cu:p-0 cu:list-none cu:max-[900px]:grid-cols-1 cu:max-[900px]:gap-4';
+const OV_PILLAR = 'cu:flex cu:gap-3.5';
+const OV_IC = 'cu:grid cu:place-items-center cu:shrink-0 cu:size-8 cu:rounded-lg cu:bg-[#FDEBDD] cu:text-(--brand) cu:[&_svg]:size-[18px]';
+const OV_B = 'cu:block cu:[font:700_15px/1.35_var(--f)] cu:text-(--ink)';
+const OV_P = 'cu:block cu:mt-1 cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body)';
+const INC_LEAD = 'cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty';
+const INC_TABS = 'cu:mt-6 cu:max-w-full';
+const INC_LIST = 'cu:mt-5 cu:mb-0 cu:-mx-3 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
+const INC_ROW = [
+  'cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-2 cu:py-5 cu:px-3 cu:rounded-lg cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:last:border-b-0',
+  'cu:[transition:background-color_.3s_var(--ease)] cu:fine:hover:bg-[#FFF8EE] cu:max-[560px]:grid-cols-1',
+].join(' ');
+const INC_FIG = 'cu:m-0 cu:flex cu:flex-col cu:gap-1';
+const INC_N = 'cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:group-hover:text-(--brand)';
+const INC_U = 'cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)';
+const INC_T = 'cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)';
+const INC_P = 'cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)';
+const INC_PTS = 'cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none';
+const INC_PT = 'cu:relative cu:pl-5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:before:absolute cu:before:left-0 cu:before:top-[.55em] cu:before:size-1.5 cu:before:rounded-full cu:before:bg-(--brand) cu:before:content-[""]';
 const BOX = 'cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:px-7 cu:py-7 cu:max-[640px]:px-5 cu:max-[640px]:py-6';
 const BOX_H = 'cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
 const LEARN = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-4 cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:max-[760px]:grid-cols-1';
@@ -67,23 +106,29 @@ const CC_N = 'cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
 const CC_ITEMS = 'cu:m-0 cu:px-5 cu:py-3 cu:list-none cu:bg-white cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.12)]';
 const CC_ITEM = 'cu:flex cu:items-center cu:gap-3.5 cu:py-2 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-(--ink) cu:[&_svg]:[stroke-width:1.6]';
 const CC_MORE = 'cu:mt-4';
-const REQS = 'cu:mt-4 cu:mb-0 cu:pl-5 cu:list-disc cu:marker:text-(--ink) cu:[&>li]:pl-2 cu:[&>li+li]:mt-2.5 cu:[font:400_15.5px/1.55_var(--f)] cu:text-(--body)';
-const DESC = [
-  'cu:relative cu:mt-4 cu:overflow-hidden cu:max-h-[10em] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:[&>p]:m-0 cu:[&>p+p]:mt-4',
-  'cu:[transition:max-height_.5s_var(--ease)] cu:motion-reduce:transition-none',
-  "cu:after:content-[''] cu:after:absolute cu:after:inset-x-0 cu:after:bottom-0 cu:after:h-24 cu:after:pointer-events-none cu:after:bg-[linear-gradient(to_bottom,rgba(255,255,255,0),#fff)] cu:after:[transition:opacity_.3s_var(--ease)]",
-  'cu:data-[open]:after:opacity-0 cu:data-[fits]:after:hidden cu:data-[fits]:max-h-none',
+const INST_HEAD = 'cu:flex cu:items-start cu:justify-between cu:gap-4 cu:flex-wrap';
+const INST_COUNT = 'cu:inline-flex cu:items-center cu:gap-2 cu:mt-2 cu:mb-0 cu:[font:500_15px/1.3_var(--f)] cu:text-(--body) cu:[&_svg]:size-5 cu:[&_svg]:text-[#A98B73] cu:[&_svg]:[stroke-width:1.6]';
+const INST_INTRO = 'cu:mt-3 cu:mb-0 cu:max-w-[68ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty';
+const INST_TRACK = [
+  'cu:flex cu:[justify-content:safe_center] cu:gap-5 cu:mt-4 cu:mb-0 cu:-mx-2 cu:px-2 cu:pt-4 cu:pb-3 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden',
+  'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
-const DESC_BTN = 'cu:inline-flex cu:items-center cu:gap-1.5 cu:mt-3 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:700_15px/1.5_var(--f)] cu:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:aria-expanded:[&_svg]:[transform:rotate(180deg)] cu:[&[hidden]]:hidden';
-const INST = 'cu:mt-5 cu:[&+&]:mt-9 cu:[&+&]:pt-9 cu:[&+&]:[border-top:1px_solid_rgba(45,18,4,.12)]';
-const INST_NAME = 'cu:m-0 cu:[font:700_19px/1.3_var(--f)]';
-const INST_A = 'cu:text-(--brand) cu:underline cu:underline-offset-[5px] cu:decoration-[1.5px] cu:decoration-[color-mix(in_srgb,var(--brand)_45%,transparent)] cu:[transition:text-decoration-color_.25s_var(--ease)] cu:hover:decoration-current cu:focus-visible:decoration-current cu:focus-visible:outline-none';
-const INST_SUB = 'cu:mt-1.5 cu:mb-0 cu:[font:400_16px/1.45_var(--f)] cu:text-[#6A6F73]';
-const INST_ROW = 'cu:flex cu:items-center cu:gap-8 cu:mt-5 cu:max-[480px]:gap-4';
-const INST_PIC = 'cu:block cu:size-36 cu:shrink-0 cu:rounded-full cu:object-cover cu:object-top cu:bg-[#EADBC4] cu:max-[480px]:size-24';
-const INST_FACTS = 'cu:m-0 cu:p-0 cu:list-none cu:grid cu:gap-3';
-const INST_FACT = 'cu:flex cu:items-start cu:gap-3 cu:[font:400_15px/1.45_var(--f)] cu:text-(--ink) cu:items-center cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:[stroke-width:1.7]';
-const INST_BIO = DESC.replace('cu:max-h-[10em]', 'cu:max-h-[5em]');
+const INST_CARD = [
+  'cu:group cu:relative cu:shrink-0 cu:snap-start cu:basis-[calc((100%-40px)/3)] cu:mt-14 cu:px-5 cu:pt-[72px] cu:pb-7 cu:text-center cu:no-underline cu:text-(--ink)',
+  'cu:rounded-(--r-box,16px) cu:bg-[#FBF6EE] cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)]',
+  'cu:[transition:transform_.4s_var(--ease),border-color_.3s_var(--ease),box-shadow_.4s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:[transform:translateY(-4px)] cu:fine:hover:border-[rgba(194,65,12,.35)] cu:fine:hover:shadow-[0_16px_30px_-22px_rgba(122,42,10,.45)]',
+  'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
+  'cu:max-[760px]:basis-[calc((100%-20px)/2)] cu:max-[480px]:basis-[78%]',
+].join(' ');
+const INST_PIC = [
+  'cu:absolute cu:left-1/2 cu:top-0 cu:-ml-14 cu:-mt-14 cu:block cu:size-28 cu:rounded-full cu:object-cover cu:object-top cu:bg-[#EADBC4]',
+  'cu:border-[6px] cu:border-solid cu:border-white cu:shadow-[0_10px_24px_-14px_rgba(60,25,5,.5)]',
+  'cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]',
+].join(' ');
+const INST_NAME = 'cu:m-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:fine:group-hover:text-(--brand)';
+const INST_SUB = 'cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:text-balance';
+const INST_NAV = 'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden';
 const LIST = 'cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
 const ROW = [
   'cu:group cu:flex cu:items-center cu:gap-4 cu:py-4 cu:no-underline cu:text-(--ink) cu:[font:500_16px/1.4_var(--f)]',
@@ -92,30 +137,33 @@ const ROW = [
 const ROW_N = 'cu:shrink-0 cu:grid cu:place-items-center cu:size-8 cu:rounded-full cu:bg-[#F3E8D6] cu:text-[#7A2A0A] cu:[font:700_13px/1_var(--f)] cu:[transition:background-color_.25s_var(--ease),color_.25s_var(--ease)] cu:group-hover:bg-(--brand) cu:group-hover:text-white cu:group-focus-visible:bg-(--brand) cu:group-focus-visible:text-white';
 const ROW_GO = 'cu:ml-auto cu:shrink-0 cu:size-4 cu:text-(--brand) cu:opacity-0 cu:[transform:translateX(-6px)] cu:[transition:opacity_.25s_var(--ease),transform_.3s_var(--ease)] cu:group-hover:opacity-100 cu:group-hover:[transform:none] cu:group-focus-visible:opacity-100 cu:group-focus-visible:[transform:none]';
 
-const CARD = [
-  'cu:[grid-area:card] cu:relative cu:z-1 cu:self-start cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white',
-  'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_30px_60px_-30px_rgba(60,25,5,.45)]',
-  'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px)] cu:min-[1101px]:row-span-3',
+const BAR = [
+  'cu:fixed cu:inset-x-0 cu:z-30 cu:top-(--cbar-top,76px) cu:bg-[#FFFAF3] cu:text-(--ink) cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(122,42,10,.1)] cu:shadow-[0_10px_24px_-18px_rgba(60,25,5,.35)]',
+  'cu:[transform:translateY(-12px)] cu:opacity-0 cu:invisible cu:pointer-events-none',
+  'cu:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s_.35s] cu:motion-reduce:transition-none',
+  'cu:data-[on]:[transform:none] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:pointer-events-auto cu:data-[on]:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s]',
+].join(' ');
+const BAR_IN = 'cu:flex cu:min-[1101px]:hidden cu:items-center cu:gap-6 cu:max-w-[calc(1240px+2*var(--px,24px))] cu:mx-auto cu:px-(--px,24px) cu:py-3';
+const BAR_TXT = 'cu:flex-1 cu:min-w-0';
+const BAR_T = 'cu:m-0 cu:truncate cu:[font:700_17px/1.3_var(--f)] cu:max-[640px]:text-[15px]';
+const BAR_SUB = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-0.5 cu:mt-1 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)';
+const BAR_N = 'cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]';
+const BAR_STARS = 'cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]';
+const BAR_STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0';
+const CHAPS = 'cu:flex cu:overflow-x-auto cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-w-[calc(1240px+2*var(--px,24px))] cu:mx-auto cu:px-(--px,24px) cu:max-[640px]:[mask-image:linear-gradient(90deg,#000_85%,transparent)]';
+const CHAP = [
+  'cu:shrink-0 cu:px-3.5 cu:py-2.5 cu:no-underline cu:whitespace-nowrap cu:[font:600_14px/1.2_var(--f)] cu:text-(--body) cu:border-0 cu:border-b-2 cu:border-solid cu:border-transparent cu:first:-ml-3.5',
+  'cu:[transition:color_.25s_var(--ease),background-color_.25s_var(--ease),border-color_.25s_var(--ease)] cu:fine:hover:text-(--ink) cu:fine:hover:bg-[rgba(122,42,10,.06)]',
+  'cu:aria-[current=true]:text-(--brand) cu:aria-[current=true]:border-(--brand) cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)',
+].join(' ');
+const BAR_END = 'cu:flex cu:items-center cu:gap-4 cu:shrink-0 cu:min-[1101px]:hidden cu:max-[640px]:hidden';
+const BAR_FEE = 'cu:[font:700_18px/1_var(--f)] cu:max-[480px]:hidden';
+
+const CARD_PLACE = [
+  'cu:[grid-area:card] cu:self-start',
+  'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))] cu:min-[1101px]:row-span-3 cu:min-[1101px]:[transition:top_.35s_var(--ease,ease)]',
   'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full',
 ].join(' ');
-const PHOTO_WRAP = 'cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]';
-const PHOTO = 'cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0';
-const PHOTO_BOX = 'cu:block cu:aspect-[16/10] cu:bg-[#2B1206] cu:origin-top cu:min-[1101px]:[transition:opacity_.45s_var(--ease),transform_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:opacity-0 cu:min-[1101px]:in-data-[scrolled]:[transform:scale(.96)]';
-const PHOTO_IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';
-const PHOTO_CAP = "cu:absolute cu:inset-x-0 cu:bottom-0 cu:flex cu:items-end cu:justify-between cu:gap-3 cu:px-5 cu:pt-14 cu:pb-4 cu:bg-[linear-gradient(transparent,rgba(43,18,6,.85))] cu:text-white cu:[font:600_14px/1.3_var(--f)]";
-const CARD_IN = 'cu:px-6 cu:pt-6 cu:pb-5 cu:max-[640px]:px-5';
-const FEE_H = 'cu:m-0 cu:[font:700_13px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-(--brand)';
-const FEE_P = 'cu:mt-2 cu:mb-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body)';
-const PRICE = 'cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:mt-2 cu:mb-0';
-const PRICE_FIG = 'cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)';
-const PRICE_NOTE = 'cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)';
-const START = 'cu:inline-flex cu:items-center cu:gap-2 cu:mt-3 cu:mb-0 cu:px-3 cu:py-1.5 cu:rounded-full cu:bg-[#FDEBDD] cu:text-[#7A2A0A] cu:[font:600_13.5px/1.2_var(--f)] cu:[&_svg]:size-4';
-const FACTS = 'cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:gap-y-2.5 cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.45_var(--f)]';
-const FACT_K = 'cu:text-(--body)';
-const FACT_V = 'cu:m-0 cu:font-semibold cu:text-(--ink) cu:text-right';
-const BTNS = 'cu:flex cu:flex-col cu:gap-3 cu:mt-6';
-const CARD_FOOT = 'cu:flex cu:items-center cu:justify-between cu:gap-3 cu:px-6 cu:py-3 cu:bg-[#FBF5EC] cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:max-[640px]:px-5';
-const SHARE_NOTE = 'cu:[font:600_13px/1_var(--f)] cu:text-(--brand) cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100';
 
 const svg = (d, extra = {}) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...extra}>{d}</svg>
@@ -126,17 +174,12 @@ const GLOBE = svg(<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2
 const CLOCK = svg(<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></>);
 const CAL = svg(<><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>);
 const SEAL = svg(<><path d="M12 2.8l2.3 1.7 2.8-.2 1 2.7 2.4 1.5-.6 2.8 1.2 2.6-2.1 1.9-.3 2.8-2.8.6-1.8 2.2-2.6-1.1-2.6 1.1-1.8-2.2-2.8-.6-.3-2.8-2.1-1.9 1.2-2.6-.6-2.8 2.4-1.5 1-2.7 2.8.2z" /><path d="M8.6 12.2l2.3 2.3 4.6-4.8" /></>);
-const SHARE = svg(<><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></>);
 const ICON = { modes: MODES, globe: GLOBE, clock: CLOCK };
+const PILLAR = svg(<><path d="M9 11l3 3 8-8" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></>);
 const CHEV = svg(<path d="M6 9l6 6 6-6" />);
 const TOPIC = svg(<><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 1.5" /></>);
 const SHOWN_SECTIONS = 10;
-const INST_ICON = {
-  star: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" /></svg>,
-  award: svg(<><circle cx="12" cy="9" r="5.5" /><circle cx="12" cy="9" r="2" /><path d="M8.6 13.4L7.5 21l4.5-2.4 4.5 2.4-1.1-7.6" /></>),
-  people: svg(<><circle cx="9" cy="8.5" r="3.2" /><path d="M3 19.5c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7" /><path d="M15.5 5.5a3 3 0 0 1 0 6M17.5 14.9c1.9.6 3.1 2.2 3.5 4.6" /></>),
-  play: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="currentColor" /><path fill="#fff" d="M10 8.2v7.6l6-3.8z" /></svg>,
-};
+const PEOPLE = svg(<><circle cx="9" cy="8.5" r="3.2" /><path d="M3 19.5c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7" /><path d="M15.5 5.5a3 3 0 0 1 0 6M17.5 14.9c1.9.6 3.1 2.2 3.5 4.6" /></>);
 const INC_ICON = {
   lecture: svg(<><rect x="3" y="4.5" width="18" height="13" rx="2" /><path d="M10 8.5v5l4-2.5z" /><path d="M8 21h8" /></>),
   book: svg(<><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /></>),
@@ -157,8 +200,44 @@ const d = (s) => ({ '--d': `${s}s` });
 
 export default function CourseDetail({ view: v }) {
   const StatTag = v.stat.href ? 'a' : 'div';
+  const C = P.chapters;
+  const chapters = [
+    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.includes.length, 'includes', C.includes], [v.content.length, 'content', C.content],
+    [v.instructors.length, 'instructors', C.instructors], [v.list.length, 'more', C.more],
+  ].filter(([n]) => n > 0);
   return (
     <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip]">
+      <div className={BAR} data-course-bar>
+        <div className={BAR_IN}>
+          <div className={BAR_TXT}>
+            <p className={BAR_T} lang={v.lang}>{v.title}</p>
+            {v.rating && (
+              <p className={BAR_SUB}>
+                <a className="cu:inline-flex cu:items-center cu:gap-1.5 cu:text-inherit cu:no-underline cu:hover:text-(--brand)" href="#reviews" data-local="">
+                  <span className="cu:sr-only">{v.rating.sr}</span>
+                  <b className={BAR_N} aria-hidden="true">{v.rating.value}</b>
+                  <span className={BAR_STARS} aria-hidden="true">
+                    {FIVE}
+                    <span className={BAR_STARS_ON} style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{FIVE}</span>
+                  </span>
+                  <span aria-hidden="true">{v.rating.label}</span>
+                </a>
+              </p>
+            )}
+          </div>
+          <div className={BAR_END} data-bar-end>
+            {v.price && <b className={BAR_FEE}>{v.price.fig}</b>}
+            <Button href="/#contact" size="sm" iconEnd="arrow" data-talk="">{P.card.primary}</Button>
+          </div>
+        </div>
+        {chapters.length > 1 && (
+          <nav className="cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
+            <div className={CHAPS} data-chaps>
+              {chapters.map(([, id, label]) => <a key={id} className={CHAP} href={`#${id}`} data-local="" data-chap={id}>{label}</a>)}
+            </div>
+          </nav>
+        )}
+      </div>
       <div className={GRID}>
         <header className={HERO}>
           <span className={GLOW} aria-hidden="true"></span>
@@ -178,31 +257,97 @@ export default function CourseDetail({ view: v }) {
               <span className={BADGE}>{v.badge}</span>
             </div>
           )}
-          <ul className={`rv ${META}`} style={d(0.3)}>
+          {v.meta.length > 0 && <ul className={`rv ${META}`} style={d(0.3)}>
             {v.meta.map((m) => (
               <li key={m.icon} className={META_I}>{ICON[m.icon]}<span>{m.sr && <span className="cu:sr-only">{m.sr}: </span>}{m.text}</span></li>
             ))}
-          </ul>
+          </ul>}
+          {v.rating && (
+            <p className="rv cu:mt-4 cu:mb-0" style={d(0.26)}>
+              <a className={RATE} href="#reviews" data-local="">
+                <span className="cu:sr-only">{v.rating.sr}</span>
+                <b className={RATE_N} aria-hidden="true">{v.rating.value}</b>
+                <span className={STARS} aria-hidden="true">
+                  {FIVE}
+                  <span className={STARS_ON} style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{FIVE}</span>
+                </span>
+                <span className={RATE_L} aria-hidden="true">{v.rating.label}</span>
+              </a>
+            </p>
+          )}
         </header>
 
-        <div className={`rv ${STRIP}`} style={d(0.36)}>
-          <div className={STRIP_SEAL}>{SEAL}<span>{P.strip.badge}</span></div>
-          <p className={STRIP_TXT}>{P.strip.text} <a className={STRIP_A} href={P.strip.link.href}>{P.strip.link.label}</a></p>
-          <div className={STATS}>
-            <StatTag className={STAT} href={v.stat.href}>
-              <b className={STAT_FIG}>{v.stat.fig}</b>
-              <span className={STAT_LBL}>{v.stat.label}</span>
-            </StatTag>
-            <a className={STAT} href={P.strip.rank.href}>
-              <b className={STAT_FIG}>{P.strip.rank.fig}</b>
-              <span className={STAT_LBL}>{P.strip.rank.label}</span>
-            </a>
+        {v.stats ? (
+          <ul className={`rv ${STRIP} ${FIGS}`} style={d(0.36)}>
+            {v.stats.map(([fig, suf, label], i) => (
+              <li key={label} className={`rv ${FIG}`} style={d(0.42 + i * 0.07)}>
+                <b className={FIG_N}>{fig}{suf && <span className={FIG_SUF}>{suf}</span>}</b>
+                <span className={FIG_L}>{label}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className={`rv ${STRIP}`} style={d(0.36)}>
+            <div className={STRIP_SEAL}>{SEAL}<span>{P.strip.badge}</span></div>
+            <p className={STRIP_TXT}>{P.strip.text} <a className={STRIP_A} href={P.strip.link.href}>{P.strip.link.label}</a></p>
+            <div className={STATS}>
+              <StatTag className={STAT} href={v.stat.href}>
+                <b className={STAT_FIG}>{v.stat.fig}</b>
+                <span className={STAT_LBL}>{v.stat.label}</span>
+              </StatTag>
+              <a className={STAT} href={P.strip.rank.href}>
+                <b className={STAT_FIG}>{P.strip.rank.fig}</b>
+                <span className={STAT_LBL}>{P.strip.rank.label}</span>
+              </a>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className={BODY}>
-          {v.learn.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)}>
+          {v.overview && (
+            <div id="overview" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+              <p className={OV_K}>{v.overview.eyebrow}</p>
+              <h2 className={`${BOX_H} cu:mt-2 cu:max-w-[30ch] cu:text-balance`}>{v.overview.title}</h2>
+              <div className="rv" style={d(0.12)}>
+                <p className={OV_LEAD}>{v.overview.lead}</p>
+                <ul className={OV_PILLARS}>
+                  {v.overview.pillars.map(([b, t], i) => (
+                    <li key={b} className={`rv ${OV_PILLAR}`} style={d(0.26 + i * 0.07)}>
+                      <span className={OV_IC}>{PILLAR}</span>
+                      <span><b className={OV_B}>{b}</b><span className={OV_P}>{t}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+          {v.included && (
+            <div id="included" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-course-inc>
+              <h2 className={BOX_H} id="includedH">{v.included.title}</h2>
+              <p className={INC_LEAD}>{v.included.lead}</p>
+              <Tabs
+                className={INC_TABS}
+                label={v.included.label}
+                items={v.included.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))}
+              />
+              {v.included.tabs.map((t, ti) => (
+                <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} className={INC_LIST} data-inc-panel={t.id} hidden={ti > 0 || undefined}>
+                  {t.items.map(([n, u, h, x, pts]) => (
+                    <li key={h} className={`cu:group ${INC_ROW}`} data-inc-row>
+                      <p className={INC_FIG}><b className={INC_N}>{n}</b><span className={INC_U}>{u}</span></p>
+                      <div>
+                        <h3 className={INC_T}>{h}</h3>
+                        <p className={INC_P}>{x}</p>
+                        {pts && <ul className={INC_PTS}>{pts.map((q) => <li key={q} className={INC_PT}>{q}</li>)}</ul>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          )}
+          {!v.overview && v.learn.length > 0 && (
+            <div id="learn" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
               <h2 className={BOX_H}>{P.learnTitle}</h2>
               <ul className={LEARN}>
                 {v.learn.map((t, i) => (
@@ -212,7 +357,7 @@ export default function CourseDetail({ view: v }) {
             </div>
           )}
           {v.includes.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)}>
+            <div id="includes" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
               <h2 className={BOX_H}>{P.includesTitle}</h2>
               <ul className={INCS}>
                 {v.includes.map(([icon, t], i) => (
@@ -222,7 +367,7 @@ export default function CourseDetail({ view: v }) {
             </div>
           )}
           {v.content.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)} data-cc>
+            <div id="content" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-cc>
               <h2 className={BOX_H}>{P.contentTitle}</h2>
               <div className={CC_HEAD}>
                 <p className={CC_SUM}>{P.contentSummary(v.content.length, v.content.reduce((n, [, t]) => n + t.length, 0))}</p>
@@ -249,50 +394,30 @@ export default function CourseDetail({ view: v }) {
               )}
             </div>
           )}
-          {v.requirements.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)}>
-              <h2 className={BOX_H}>{P.requirementsTitle}</h2>
-              <ul className={REQS}>
-                {v.requirements.map((t) => <li key={t}>{t}</li>)}
-              </ul>
-            </div>
-          )}
-          {v.description.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)}>
-              <h2 className={BOX_H}>{P.descriptionTitle}</h2>
-              <div className={DESC} id={`desc-${v.slug}`} data-desc>
-                {v.description.map((t) => <p key={t}>{t}</p>)}
-              </div>
-              <button type="button" className={DESC_BTN} aria-expanded="false" aria-controls={`desc-${v.slug}`} data-desc-btn data-more={P.showMore} data-less={P.showLess}><span>{P.showMore}</span>{CHEV}</button>
-            </div>
-          )}
           {v.instructors.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)}>
-              <h2 className={BOX_H}>{P.instructorsTitle(v.instructors.length)}</h2>
-              {v.instructors.map((t, i) => (
-                <div key={t.name} className={INST}>
-                  <h3 className={INST_NAME}><a className={INST_A} href={P.faculty.href}>{t.name}</a></h3>
-                  <p className={INST_SUB}>{t.focus}</p>
-                  <div className={INST_ROW}>
-                    <img className={INST_PIC} src={t.photo} alt="" width="144" height="144" loading="lazy" decoding="async" />
-                    <ul className={INST_FACTS}>
-                      {t.facts.map(([icon, text]) => <li key={icon} className={INST_FACT}>{INST_ICON[icon]}<span>{text}</span></li>)}
-                    </ul>
-                  </div>
-                  {t.bio.length > 0 && (
-                    <>
-                      <div className={INST_BIO} id={`bio-${v.slug}-${i}`} data-desc>
-                        {t.bio.map((b) => <p key={b}>{b}</p>)}
-                      </div>
-                      <button type="button" className={DESC_BTN} aria-expanded="false" aria-controls={`bio-${v.slug}-${i}`} data-desc-btn data-more={P.showMore} data-less={P.showLess}><span>{P.showMore}</span>{CHEV}</button>
-                    </>
-                  )}
-                </div>
-              ))}
+            <div id="instructors" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-inst>
+              <div className={INST_HEAD}>
+                <h2 className={BOX_H}>{P.instructorsTitle(v.instructors.length)}</h2>
+                <p className={INST_COUNT}>{PEOPLE}<span>{P.instructorsCount(v.instructors.length)}</span></p>
+              </div>
+              <p className={INST_INTRO}>{P.instructorsIntro}</p>
+              <ul className={INST_TRACK} tabIndex={0} aria-label={P.instructorsTitle(v.instructors.length)} data-inst-track>
+                {v.instructors.map((t, i) => (
+                  <li key={t.name} className={`rv ${INST_CARD}`} style={d(0.1 + i * 0.07)}>
+                    <img className={INST_PIC} src={t.photo} alt="" width="112" height="112" loading="lazy" decoding="async" />
+                    <h3 className={INST_NAME}><a className="cu:text-inherit cu:no-underline cu:after:absolute cu:after:inset-0 cu:after:content-[''] cu:after:rounded-(--r-box,16px)" href={P.faculty.href}>{t.name}</a></h3>
+                    <p className={INST_SUB}>{t.focus}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className={INST_NAV} data-inst-nav hidden>
+                <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" shadow={false} label={P.instructorsPrev} data-inst-prev="" />
+                <Button variant="outline" size="sm" iconOnly iconStart="arrow" shadow={false} label={P.instructorsNext} data-inst-next="" />
+              </div>
             </div>
           )}
           {v.list.length > 0 && (
-            <div className={`rv ${BOX}`} style={d(0.05)}>
+            <div id="more" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
               <h2 className={BOX_H}>{v.listTitle}</h2>
               <ol className={LIST}>
                 {v.list.map((x, i) => (
@@ -314,75 +439,59 @@ export default function CourseDetail({ view: v }) {
           )}
         </div>
 
-        <aside className={`rv ${CARD}`} style={d(0.2)} aria-label={P.card.fee} data-course-card>
-          <div className={PHOTO_WRAP}>
-            <figure className={PHOTO}>
-              <span className={PHOTO_BOX}>
-                <img className={PHOTO_IMG} src={v.photo.src} alt={v.photo.alt} width={v.photo.width} height={v.photo.height} decoding="async" fetchPriority="high" />
-              </span>
-              {v.caption && <figcaption className={PHOTO_CAP}><span>{v.caption[0]}</span><span className="cu:opacity-80">{v.caption[1]}</span></figcaption>}
-            </figure>
-          </div>
-          <div className={CARD_IN}>
-            <h2 className={FEE_H}>{P.card.fee}</h2>
-            {v.price ? (
-              <p className={PRICE}><b className={PRICE_FIG}>{v.price.fig}</b><span className={PRICE_NOTE}>{v.price.note}</span></p>
-            ) : (
-              <p className={FEE_P}>{P.card.feeNote}</p>
-            )}
-            {v.start && <p className={START}>{CAL}<span>{v.start.label}: {v.start.val}</span></p>}
-            {v.facts.length > 0 && (
-              <dl className={FACTS}>
-                {v.facts.map((f) => (
-                  <div key={f.label} className="cu:contents">
-                    <dt className={FACT_K}>{f.label}</dt>
-                    <dd className={FACT_V}>{f.val}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <div className={BTNS}>
-              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.card.primary}</Button>
-              <Button variant="outline" href={P.card.secondary.href} fullWidth shadow={false}>{P.card.secondary.label}</Button>
-            </div>
-          </div>
-          <div className={CARD_FOOT}>
-            <span className={SHARE_NOTE} role="status" data-course-share-note>{''}</span>
-            <Button variant="ghost" size="sm" iconOnly iconStart={SHARE} ariaLabel={P.card.share} data-course-share={`/courses/${v.slug}`} data-copied={P.card.copied} />
-          </div>
-        </aside>
+        <div className={CARD_PLACE}>
+          <CourseFeeCard course={v} style={d(0.2)} />
+        </div>
       </div>
     </SectionWrapper>
   );
 }
 
-export function initCourseShare() {
-  const btn = document.querySelector('[data-course-share]');
-  if (!btn) return;
-  const note = document.querySelector('[data-course-share-note]');
-  let t;
-  btn.addEventListener('click', async () => {
-    const url = new URL(btn.dataset.courseShare, location.origin).href;
-    try {
-      if (navigator.share) return await navigator.share({ title: document.title, url });
-      await navigator.clipboard.writeText(url);
-      note.textContent = btn.dataset.copied;
-      note.dataset.on = '';
-      clearTimeout(t);
-      t = setTimeout(() => delete note.dataset.on, 2200);
-    } catch {}
+export function initCourseIncluded() {
+  const box = document.querySelector('[data-course-inc]');
+  if (!box || box.dataset.bound) return;
+  box.dataset.bound = '';
+  const panels = [...box.querySelectorAll('[data-inc-panel]')];
+  initTabs(box.querySelector('.tabs'), {
+    onSelect: (id) => {
+      panels.forEach((p) => { p.hidden = p.dataset.incPanel !== id; });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      box.querySelectorAll(`[data-inc-panel="${id}"] > [data-inc-row]`).forEach((r, i) => {
+        r.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      });
+    },
   });
 }
 
-export function initCourseCard() {
-  const card = document.querySelector('[data-course-card]');
-  if (!card) return;
-  const sync = () => card.toggleAttribute('data-scrolled', scrollY > 8);
+export function initCourseInstructors() {
+  const box = document.querySelector('[data-inst]');
+  if (!box || box.dataset.bound) return;
+  box.dataset.bound = '';
+  const track = box.querySelector('[data-inst-track]');
+  const nav = box.querySelector('[data-inst-nav]');
+  const prev = box.querySelector('[data-inst-prev]');
+  const next = box.querySelector('[data-inst-next]');
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const step = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    nav.hidden = max <= 2;
+    track.tabIndex = max <= 2 ? -1 : 0;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth() }));
+  track.addEventListener('keydown', (e) => { if (e.target !== track) return; if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  track.addEventListener('transitionend', sync);
+  addEventListener('resize', sync, { passive: true });
   sync();
-  addEventListener('scroll', sync, { passive: true });
 }
 
 export function initCourseContent() {
+  initCourseIncluded();
+  initCourseInstructors();
   const cc = document.querySelector('[data-cc]');
   if (cc) {
     const secs = [...cc.querySelectorAll('[data-cc-sec]')];
@@ -401,17 +510,114 @@ export function initCourseContent() {
       sync();
     });
   }
-  document.querySelectorAll('[data-desc-btn]').forEach((btn) => {
-    const desc = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!desc) return;
-    if (desc.scrollHeight <= desc.clientHeight + 4) { desc.dataset.fits = ''; btn.hidden = true; return; }
-    const shut = desc.clientHeight;
-    btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', open);
-      btn.querySelector('span').textContent = open ? btn.dataset.less : btn.dataset.more;
-      desc.toggleAttribute('data-open', open);
-      desc.style.maxHeight = (open ? desc.scrollHeight : shut) + 'px';
-    });
-  });
 }
+
+export function initCourseModes() {
+  if (!document.getElementById('course')) return;
+  const cache = new Map();
+  const load = (url) => {
+    if (!cache.has(url)) {
+      cache.set(url, fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => new DOMParser().parseFromString(t, 'text/html')));
+      cache.get(url).catch(() => cache.delete(url));
+    }
+    return cache.get(url);
+  };
+  const swap = async (url, push) => {
+    let doc;
+    try { doc = await load(url); } catch { location.href = url; return; }
+    const next = doc.getElementById('course');
+    const cur = document.getElementById('course');
+    if (!next || !cur) { location.href = url; return; }
+    next.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+    await Promise.race([
+      Promise.all([...next.querySelectorAll('img')].map((img) => { const i = new Image(); i.src = img.src; return i.decode().catch(() => {}); })),
+      new Promise((r) => setTimeout(r, 600)),
+    ]);
+    const keep = (sel, fn) => { const a = cur.querySelector(sel); const b = next.querySelector(sel); if (a && b) fn(a, b); };
+    keep('[data-course-card]', (a, b) => b.toggleAttribute('data-scrolled', a.hasAttribute('data-scrolled')));
+    keep('[data-course-bar]', (a, b) => { b.toggleAttribute('data-on', a.hasAttribute('data-on')); b.inert = a.inert; b.style.cssText = a.style.cssText; });
+    keep('[data-inst-nav]', (a, b) => { b.hidden = a.hidden; });
+    const y = scrollY;
+    const put = () => {
+      cur.replaceWith(next);
+      if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
+      document.title = doc.title;
+      if (push) history.pushState({ course: true }, '', url);
+      initCourseShare();
+      initCourseAddon();
+      initCourseCard();
+      initCourseContent();
+      dispatchEvent(new Event('course:swap'));
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(put);
+    else put();
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[data-course-mode]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (a.getAttribute('aria-current')) return;
+    swap(a.href, true);
+  });
+  const warm = (e) => {
+    const a = e.target.closest?.('a[data-course-mode]');
+    if (a && !a.getAttribute('aria-current')) load(a.href);
+  };
+  document.addEventListener('pointerover', warm);
+  document.addEventListener('focusin', warm);
+  addEventListener('popstate', () => swap(location.href, false));
+}
+
+let barBound = false;
+export function initCourseBar() {
+  if (barBound || !document.getElementById('course')) return;
+  barBound = true;
+  let tick = false;
+  const update = () => {
+    tick = false;
+    const bar = document.querySelector('[data-course-bar]');
+    const h1 = document.getElementById('courseH');
+    if (!bar || !h1) return;
+    const nav = document.getElementById('nav');
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-gap')) || 0;
+    const top = nav ? Math.max(0, nav.getBoundingClientRect().bottom + gap) : 0;
+    bar.style.setProperty('--cbar-top', `${top}px`);
+    const on = h1.getBoundingClientRect().bottom < top;
+    const line = top + bar.offsetHeight + 56;
+    let cur = null;
+    bar.querySelectorAll('[data-chap]').forEach((a) => {
+      const el = document.getElementById(a.dataset.chap);
+      if (el && el.getBoundingClientRect().top <= line) cur = a;
+    });
+    bar.querySelectorAll('[data-chap]').forEach((a) => {
+      const was = a.getAttribute('aria-current') === 'true';
+      if ((a === cur) !== was) {
+        a.setAttribute('aria-current', String(a === cur));
+        if (a === cur) { const row = a.parentElement; row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
+      }
+    });
+    if (on !== bar.hasAttribute('data-on')) {
+      bar.toggleAttribute('data-on', on);
+      bar.inert = !on;
+      document.documentElement.style.setProperty('--cbar-h', on ? `${bar.offsetHeight}px` : '0px');
+    }
+  };
+  const queue = () => { if (!tick) { tick = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('course:swap', update);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[data-chap]');
+    const el = a && document.getElementById(a.dataset.chap);
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const bar = document.querySelector('[data-course-bar]');
+    const off = parseFloat(bar?.style.getPropertyValue('--cbar-top')) + (bar?.offsetHeight || 0) + 32;
+    const y = el.getBoundingClientRect().top + scrollY - off;
+    if (window.__lenis) window.__lenis.scrollTo(y);
+    else scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, true);
+  update();
+}
+

@@ -41,6 +41,7 @@
 @source "../components/sections/answer-sheets-info.jsx";
 @source "../components/ui/reason-cards.jsx";
 @source "../app/answer-sheets";
+@source "../components/ui/course-fee-card.jsx";
 @source "../components/sections/home/toppers.jsx";
 @source "../components/sections/home/hero-intro.jsx";
 @source "../components/sections/home/hero.jsx";
@@ -357,3 +358,5 @@ html.js #stories:not([data-in]) > .lbl { opacity: 0; }
 
 @keyframes emblem-turn { to { rotate: 360deg; } }
 @keyframes emblem-draw { from { stroke-dashoffset: 90; } }
+
+@keyframes courseStars { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

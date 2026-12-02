@@ -4,7 +4,7 @@ import { SITE, site, COLUMNS, SOCIALS, STORES, LEGAL, BACK_TO_TOP } from '@/lib/
 
 
 const NEW_TAB = { target: '_blank', rel: 'noopener' };
-const linkProps = href => (href.startsWith('#') ? {} : NEW_TAB);
+const linkProps = href => (href.startsWith('http') ? NEW_TAB : {});
 
 
 

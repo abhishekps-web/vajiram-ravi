@@ -27,6 +27,11 @@
 @supports (transition-timing-function: linear(0, 1)) { .tabs__ind { transition: transform .57s var(--spring-pill), width .57s var(--spring-pill); } }
 .tabs__ind.is-instant { transition: none; }
 
+/* fill: the bar takes its container's width and the tabs share it equally (the course fee card's GS only / GS + CSAT plan, user 2026-12-02) */
+.tabs--fill { width: 100%; }
+.tabs--fill .tabs__list { flex: 1 1 auto; }
+.tabs--fill .tab { flex: 1 1 0; justify-content: center; min-width: 0; }
+
 @media (max-width: 640px) { .tab { padding: 0 12px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .tabs__ind, .tab, .tab__n { transition: none; } .tab:active { scale: none; } }
 

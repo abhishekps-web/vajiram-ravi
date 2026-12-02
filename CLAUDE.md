@@ -3,7 +3,7 @@
 Next.js (App Router) site, deployed to Vercel from `main`. The page at `/`, statically prerendered, plus one course detail page
 per programme and one per course at `/courses/<slug>` (`app/courses/[slug]/page.tsx`, built from `lib/data/programmes.ts`, `lib/data/course-finder.json` and `lib/data/course-details.js`; the `CourseDetail`
 layout after a Udemy course page, user 2026-12-01, see `components/CLAUDE.md`). "View course" on a Programmes book links there (shown at a fixed place on a hovered book, no cursor follow, user 2026-11-20). Off the homepage only the
-site-wide behaviours run (`SITE_WIDE` in `lib/behaviour.js`) and in-page links are rewritten to `/#…`. Every homepage section is
+site-wide behaviours run (`SITE_WIDE` in `lib/behaviour.js`) and in-page links are rewritten to `/#…` (except a link marked `data-local`, which stays on its own page). Every homepage section is
 one file in `components/sections/home/` holding its markup and behaviour (its data in `lib/data/`); `app/page.jsx` only composes them.
 
 `npm run build` must pass before pushing.
