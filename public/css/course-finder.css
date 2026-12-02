@@ -163,7 +163,7 @@
 /* cards rise as they scroll in; where scroll-driven animation is missing they are simply there */
 @keyframes cf-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
 @supports (animation-timeline: view()) {
-  .cf-card { animation: cf-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  .cf-card, .cf-rise { animation: cf-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
 }
 
 @media (max-width: 1180px) { .cf-cols { gap: 40px; grid-template-columns: 280px minmax(0, 1fr); } }
@@ -196,7 +196,7 @@
 @media (max-width: 700px) { .cf-paths { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .cf-grid { grid-template-columns: minmax(0, 1fr); } .cf-group { margin-top: 44px; } }
 @media (prefers-reduced-motion: reduce) {
-  .cf-card { animation: none; }
+  .cf-card, .cf-rise { animation: none; }
   .cf-dd__list, .cf-clear, .cf-sheet__ov, .cf-sheet__p { animation: none; }
   .cf-sheet__opt { transition: none; }
   .cf-bar, .cf-bar::before { transition: none; }

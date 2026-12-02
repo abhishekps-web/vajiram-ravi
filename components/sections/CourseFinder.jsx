@@ -6,6 +6,7 @@
    public/assets/img/courses. Styles: public/css/course-finder.css. */
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import CarouselDots from '@/components/ui/carousel-dots';
+import CardRail from '@/components/ui/card-rail';
 import Button from '@/components/ui/button';
 import FilterBar from '@/components/ui/filter-bar';
 import SideIndex from '@/components/ui/side-index';
@@ -51,8 +52,6 @@ function Card({ it, now, start }) {
   );
 }
 
-/* A category's cards: a grid, and on phones a sideways swipe row with its own dot indicator (at most 7 dots; a long category maps onto them). */
-const SHOWN = 3;
 const TABS = [['all', 'All'], ['new', 'New'], ['upcoming', 'Upcoming']];
 // Every course is in exactly one: Upcoming when a batch date is still ahead, otherwise New (already running, or no date yet).
 const status = (raw, now) => {
@@ -60,93 +59,9 @@ const status = (raw, now) => {
   const ds = startDates(raw);
   return ds.some(d => d >= now) ? 'upcoming' : 'new';
 };
-const CardRail = memo(function CardRail({ items: every, now }) {
-  const [tab, setTab] = useState('all');
-  const all = tab === 'all' ? every : every.filter(it => status(it.start, now) === tab);
-  const cnt = k => k === 'all' ? every.length : every.filter(it => status(it.start, now) === k).length;
-  const tabs = now == null ? [] : TABS.filter(([k]) => k === 'all' || cnt(k) > 0);   // a pill with no courses under it is not shown
-  const tr = useRef(null);
-  const [pos, setPos] = useState({ i: 0, stops: 0 });
-  const [more, setMore] = useState(false);   // the grid is mounted
-  const [open, setOpen] = useState(false);   // its extra cards are unfolded (a frame after mounting, so they animate)
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const toggle = () => {
-    clearTimeout(timer.current);
-    if (!more) { setMore(true); requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true))); }
-    else { setOpen(false); timer.current = setTimeout(() => setMore(false), 650); }
-  };
-  const [phone, setPhone] = useState(false);
-  useEffect(() => {
-    const mq = matchMedia('(max-width: 560px)');
-    const on = () => setPhone(mq.matches);
-    on(); mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  const items = all;
-  const car = !more && all.length > SHOWN;   // collapsed: one swipe/arrow row of every course; "See all" opens them as a grid (phones always keep the row)
-  const [edge, setEdge] = useState({ prev: false, next: true });
-  const n = items.length;
-  const dots = Math.min(pos.stops || n, 7);
-  const perOf = (el, step, gap) => Math.max(1, Math.floor((el.clientWidth - 20 + gap + 1) / step));
-  const upd = () => {
-    const el = tr.current;
-    if (!el) return;
-    const kids = el.children, step = kids.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : el.clientWidth;
-    const max = el.scrollWidth - el.clientWidth;
-    const stops = Math.max(1, n - perOf(el, step, step - (kids[0]?.getBoundingClientRect().width || 0)) + 1);   // the places the row can rest: one dot each (at most 7)
-    const card = el.scrollLeft >= max - 2 ? stops - 1 : Math.min(stops - 1, Math.max(0, Math.round(el.scrollLeft / (step || 1))));
-    const d = Math.min(stops, 7);
-    setPos(q => { const i = stops > 1 ? Math.round(card / (stops - 1) * (d - 1)) : 0; return q.i === i && q.stops === stops ? q : { i, stops }; });
-    setEdge(e => { const prev = el.scrollLeft > 2, next = el.scrollLeft < max - 2; return e.prev === prev && e.next === next ? e : { prev, next }; });
-  };
-  const slide = dir => {
-    const el = tr.current;
-    if (!el || el.children.length < 2) return;
-    const kids = el.children, step = kids[1].offsetLeft - kids[0].offsetLeft, gap = step - kids[0].getBoundingClientRect().width;
-    const per = Math.max(1, Math.floor((el.clientWidth - 20 + gap + 1) / step));
-    el.scrollBy({ left: dir * per * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  const go = d => {
-    const el = tr.current;
-    if (!el || n < 2 || !pos.stops) return;
-    const kids = el.children, step = kids[1].offsetLeft - kids[0].offsetLeft;
-    const card = Math.round(d / (dots - 1) * (pos.stops - 1));
-    el.scrollTo({ left: card * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  useEffect(() => { if (tr.current) tr.current.scrollLeft = 0; upd(); }, [n, tab, car]);
-  return (
-    <div className="cf-rail">
-      {tabs.length > 1 && (
-        <div className="cf-tabs" role="group" aria-label="Filter courses">
-          {tabs.map(([k, label]) => (
-            <button key={k} type="button" className="cf-tab" aria-pressed={tab === k}
-              onClick={() => { clearTimeout(timer.current); setTab(k); setMore(false); setOpen(false); }}>{label}<small>{cnt(k)}</small></button>
-          ))}
-        </div>
-      )}
-      <div className="cf-rail__car">
-        <div className={`cf-grid${car ? ' cf-grid--car' : ''}`} ref={tr} onScroll={upd}>
-          {(more && !phone ? items.slice(0, SHOWN) : items).map(it => <Card key={it.id} it={it} now={now} />)}
-        </div>
-        {more && !phone && (
-          <div className="cf-extra" data-open={open ? '' : undefined}>
-            <div className="cf-extra__in"><div className="cf-grid">{items.slice(SHOWN).map(it => <Card key={it.id} it={it} now={now} />)}</div></div>
-          </div>
-        )}
-        {car && !phone && <>
-          <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label="Previous courses" className="cf-arw cf-arw--prev" hidden={!edge.prev} onClick={() => slide(-1)} />
-          <Button variant="outline" size="sm" iconOnly iconStart="arrow" label="Next courses" className="cf-arw cf-arw--next" hidden={!edge.next} onClick={() => slide(1)} />
-        </>}
-      </div>
-      {dots > 1 && phone && <div className="cf-rail__dots"><CarouselDots tone="light" label="Scroll courses" labels={Array.from({ length: dots }, (_, k) => `Show courses, position ${k + 1} of ${dots}`)} active={pos.i} onSelect={go} /></div>}
-      {all.length > SHOWN && !phone && (
-        <div className="cf-more">
-          <Button variant="ghost" size="sm" iconEnd="chevron" aria-expanded={open} onClick={toggle}>{open ? 'Show fewer' : `See all ${all.length} courses`}</Button>
-        </div>
-      )}
-    </div>
-  );
+/* A category's cards: the shared CardRail (components/ui/card-rail.jsx), with the New / Upcoming pills once the date is known. */
+const CourseRail = memo(function CourseRail({ items, now }) {
+  return <CardRail items={items} noun={['course', 'courses']} tabsLabel="Filter courses" tabs={now == null ? [] : TABS} tabOf={it => status(it.start, now)} renderItem={it => <Card it={it} now={now} />} />;
 });
 
 export default function CourseFinder() {
@@ -244,7 +159,7 @@ export default function CourseFinder() {
                   <h2 id={`cfg-${g.id}`} className="cf-group__t">{g.label}</h2>
                   <p className="cf-group__sub">{g.sub}</p>
                 </header>
-                <CardRail items={g.items} now={now} />
+                <CourseRail items={g.items} now={now} />
               </section>
             ))}
             {groups.length === 0 && <p className="cf-none">No courses match your search or filters. <button type="button" className="cf-clear" onClick={clearAll}>Clear filters</button></p>}
