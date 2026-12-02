@@ -758,7 +758,7 @@ html.tp-dd-open .rn { clip-path: none; }
      so on phones it keeps 12%, which takes the empty band out from between the rows) */
   .tp-reel.is-wall .tp-shield { margin-top: calc(var(--dh) * .12); }
   .tp-ri__name { font-size: 12px; letter-spacing: .04em; }
-  .tp-ri__prog { -webkit-line-clamp: 3; margin-top: 5px; font-size: 11px; line-height: 1.3; letter-spacing: .01em; text-transform: none; }
+  .tp-ri__prog { -webkit-line-clamp: 3; margin-top: 5px; font-size: 12px; line-height: 1.3; letter-spacing: .01em; text-transform: none; }   /* (12px, was 11px: user 2026-12-02 "optimize toppers v2 for mobile") */
   /* the AIR 1 row: slightly wider cards for the programmes, the year in 11px, the next card peeking in at the edge */
   .tp-a1 { width: 116px; }
   .tp-a1__yr { font-size: 11px; }
@@ -855,4 +855,288 @@ html.foot-curtain main.tp, main.tp { padding-top: var(--tp-band);
   /* the AIR 1 row's small print up from 11px */
   .tp-a1__yr { font-size: 12px; }
   .tp-a1 .tp-ri__prog { font-size: 12px; }
+}
+
+/* the decade of AIR 1s at the foot of the page, after the year list (user 2026-12-01, "can we move this section to the bottom"): the
+   list's own 72px below it is the gap above the rule, and the row keeps about as much room above the footer as the list had */
+.tp-browse + .tp-air1 { padding-top: 8px; padding-bottom: 56px; }
+@media (max-width: 600px) { .tp-browse + .tp-air1 { padding-top: 0; padding-bottom: 32px; } }
+
+/* the year tabs under the year's heading (user 2026-12-01, "can we bring the tab down"): the heading takes the tabs' old place, 28px
+   under the hero; the tabs follow 22px under it and still stick under the nav as the list scrolls */
+.tp-yrhead { display: block; padding-top: 28px; }   /* (its own name: the older .tp-yhead is a flex row, which shrank the ruled heading to its words) */
+.tp-yrhead .tp-rule { margin: 0; }
+.tp-yrhead + .tp-bar { padding-top: 22px; }
+.tp-yrhead + .tp-bar.is-stuck { padding-top: 10px; }
+@media (max-width: 600px) { .tp-yrhead { padding-top: 20px; } .tp-yrhead + .tp-bar { padding-top: 14px; } }
+
+/* the podium (user 2026-12-01, the reference drawing): the year's three best ranks in a row over the grid, 2nd on the left, 1st in the
+   middle standing higher, 3rd on the right; the same shields as the grid. The grid of the rest follows, in rows of eight */
+.tp-pod { display: flex; justify-content: center; align-items: flex-start; gap: 0 clamp(28px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.tp-pod__it--1 { order: 2; }
+.tp-pod__it--2 { order: 1; margin-top: 32px; }   /* (lined up on the shields' tops, so a longer programme line under 2nd or 3rd doesn't change the step) */
+.tp-pod__it--3 { order: 3; margin-top: 32px; }
+.tp-pod + .tp-reel.is-wall { margin-top: 36px; }
+/* (less space, user 2026-12-01 "lets reduce the spacing": tabs to the podium 100px to 70px, the podium to the grid 72px to 36px,
+   the podium's shields 226px apart to 180px, nearer the grid's 154px) */
+@media (max-width: 600px) {
+  .tp-pod { gap: 0 14px; }
+  .tp-pod__it--2, .tp-pod__it--3 { margin-top: 20px; }
+  .tp-pod + .tp-reel.is-wall { margin-top: 28px; }
+}
+
+/* the podium's 2nd and 3rd on silver and bronze wreaths (user 2026-12-01): the gold laurel's box, the Figma export's silver and
+   bronze versions; the gem stays over the wreath, as on AIR 1 */
+.tp-laurel--silver { background-image: url(../assets/img/toppers/figma/laurel2-silver.svg); }
+.tp-laurel--bronze { background-image: url(../assets/img/toppers/figma/laurel2-bronze.svg); }
+.tp-pod__it .tp-shield__gem { z-index: 1; }
+
+/* cut-outs that stop at the chest, framed on white (user 2026-12-01): the photo panel of .is-boxed, white behind the cut-out so its
+   fade runs into white; shown from the top, so the head sits where the older photos' heads do */
+.tp-shield__pic img.is-faded { object-position: 50% 0; }   /* (no white behind it, user 2026-12-01 "remove the white BG": the fade runs into the shield's colour) */
+
+/* the year heading in Newsreader (user 2026-12-01, "instead of muktha use newsreader"), still in capitals with its rules either side; the
+   year itself in the brand orange ("highlight 2025"), no shine on it (the shine is the wreaths' only) */
+.tp-yrhead .tp-rule, .tp-air1 .tp-rule { font: 500 27px/1.2 Newsreader, Georgia, serif; letter-spacing: .08em; }   /* (the AIR 1s heading too, user 2026-12-01 "update this font to newsreader") */
+.tp-rule__yr { font-style: normal; color: var(--tp-brand, #C2410C); }
+@media (max-width: 600px) { .tp-yrhead .tp-rule, .tp-air1 .tp-rule { font-size: 18px; letter-spacing: .06em; } }
+
+/* (the wreath shine of 2026-12-01 is gone, user the same day "we can remove the shine on the wreath": it redrew every wreath
+   many times a second and made the page lag) */
+
+/* the nav's panel in the homepage's cream once the page scrolls (user 2026-12-01, "take a look at the nav colour in localhost:3011 and
+   update the nav colour in toppers page": his nav is #FFFAF3, this one was white) */
+.rn.is-scrolled::after { background: #FFFAF3; }
+
+/* Abhishek's nav (user 2026-12-01, "use the same nav component as in the course page"; css/abhi-nav.css, js/abhi-nav.js): the Toppers
+   dropdown, kept as one of his panels, opens under its own button, two columns (CSE, IFoS) in his panel's padding; in the phone drawer
+   CSE and IFoS sit indented under Toppers */
+#toppersNav { position: relative; }
+#megaTp { width: min(620px, calc(100vw - 2 * var(--chrome-px, 24px))); grid-template-columns: minmax(0, 1fr); }
+.tp-megatp__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 26px 12px 22px 26px; }
+#drawer .tp-drawer-sub { padding-left: 30px; font-size: 16px; color: var(--tp-body, #4A4038); }
+#drawer .tp-drawer-sub[aria-current="true"] { color: var(--tp-brand, #C2410C); }
+/* the band behind the nav in the course page's cream, as his course page (body:has(.course-page) .nav-band), without its bottom line
+   (review 2026-11-26, "remove the stroke on the hero") */
+body.tpp .nav-band { background: #FFFAF3; isolation: isolate; }
+body.tpp .nav-band::before { content: none; }
+/* no shadow under the nav while the year tabs are stuck under it (user 2026-12-01, "we could remove the shadow in the nav when it sits
+   like this"): the nav and the stuck tabs read as one band; his shadow comes back once the tabs have gone by */
+body:has(.tp-bar.is-stuck:not(.is-gone)) #nav::after { box-shadow: none; }
+
+/* the topper videos under the AIR 1s (user 2026-12-01; Abhishek's VideoStories from his homepage, css/abhi-videos.css): his section's
+   rhythm, the page's ruled heading over the rail, and his player's caption and frame */
+main.tp #videos { padding-top: 8px; padding-bottom: 72px; }
+main.tp #videos > .tp-wrap .tp-rule { margin-bottom: 28px; }
+.tp-vbox { margin: 0 auto; }
+.tp-vcap { margin: 0 0 12px; padding-right: 56px; font: 600 16px/1.35 Mukta, "Nirmala UI", sans-serif; color: #fff; }
+.tp-vcap__air { color: #F7B267; }
+.tp-vcap__what { font-weight: 400; opacity: .8; }
+.tp-vframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
+@media (max-width: 600px) { main.tp #videos { padding-bottom: 48px; } }
+
+/* the podium's shields a little bigger than the grid's (user 2026-12-01, "make these shield a little bigger"): 116px to 140px wide on
+   desktops, the item widened to match; the AIR, name and programme lines unchanged */
+.tp-pod .tp-pod__it { width: 168px; }
+.tp-pod .tp-pod__it .tp-shield { --dw: 140px; }
+@media (max-width: 600px) { .tp-pod .tp-pod__it { width: 116px; } .tp-pod .tp-pod__it .tp-shield { --dw: 104px; } }
+
+/* the video rail's arrows at the middle of the cards' height (user 2026-12-01, "fix the navigation button alignment, it should be to the
+   centre of the card by height"): his rail already centres them on the cards; the older css/v25.css .cbtn (top: 50%, translateY(-50%))
+   pushed them down a second time */
+#videos .cbtn, #videos .rail:hover .cbtn, #videos .cbtn:focus-visible { top: auto; transform: none; }
+
+/* the podium's wreaths back, as light SVGs (user 2026-12-01, "add the wreath back, add the wreath as svgs"): the same laurels
+   without their filter effects (laurel2-*-lite.svg), gold, silver and bronze by place */
+.tp-laurel--gold { background-image: url(../assets/img/toppers/figma/laurel2-gold-lite.svg); }
+.tp-laurel--silver { background-image: url(../assets/img/toppers/figma/laurel2-silver-lite.svg); }
+.tp-laurel--bronze { background-image: url(../assets/img/toppers/figma/laurel2-bronze-lite.svg); }
+/* more room between the video cards and the dots (user 2026-12-01, "the carousel indicator sits too close, add a bit of space"):
+   22px to 40px */
+#videos .rail__dots { margin-top: 18px; }
+/* no clip on the video cards' shadow (user 2026-12-01, "is there a clip on this section, if yes remove it"): the row scrolls sideways, so
+   it cuts off what reaches past it; it had 6px over the cards and 18px under them, and their shadow reaches 26px (42px on hover). More
+   room above and below, taken back with negative margins, so the cards, the arrows and the dots stay where they were */
+#videos #vidRail { padding-top: 16px !important; margin-top: -10px; padding-bottom: 54px !important; margin-bottom: -36px; }   /* (!important: his row sets its padding with !important) */
+
+/* ---------- V2: every year, one after another (user 2026-12-01; js/toppers-page.js drawAll): each year a block with its ruled heading in
+   Newsreader (the year in orange), its podium and its grid; a quiet rule between years; Topper talks after the CSE 2025 block */
+.tp-browse--all { padding-bottom: 24px; }
+.tp-yblock { padding: 64px 0 24px; }
+.tp-yblock:first-child { padding-top: 40px; }
+.tp-yblock .tp-rule { margin: 0 0 36px; font: 500 27px/1.2 Newsreader, Georgia, serif; letter-spacing: .08em; }
+.tp-yblock .tp-reel.is-wall { margin-top: 40px; }
+.tp-yblock .tp-pod + .tp-reel.is-wall { margin-top: 40px; }
+.tp-years-all > #videos { padding-top: 64px; padding-bottom: 8px; }
+.tp-yblock { scroll-margin-top: 96px; }
+@media (max-width: 600px) {
+  .tp-yblock { padding-top: 44px; }
+  .tp-yblock .tp-rule { margin-bottom: 24px; font-size: 18px; letter-spacing: .06em; }
+  .tp-years-all > #videos { padding-top: 44px; }
+}
+
+/* V2: the podium's three places are fixed (user 2026-12-01, only actual AIR 1, 2 and 3 on it): AIR 2 left, AIR 1 middle, AIR 3 right; a rank
+   a year doesn't have leaves its place empty, so AIR 1 always stands in the middle */
+.tp-pod { display: grid; grid-template-columns: repeat(3, 168px); justify-content: center; column-gap: clamp(28px, 3vw, 40px); }
+.tp-pod > .tp-pod__it { grid-row: 1; order: 0; }
+.tp-pod > .tp-pod__it--2 { grid-column: 1; }
+.tp-pod > .tp-pod__it--1 { grid-column: 2; }
+.tp-pod > .tp-pod__it--3 { grid-column: 3; }
+@media (max-width: 600px) { .tp-pod { grid-template-columns: repeat(3, 116px); column-gap: 14px; } }
+
+/* V2: a year with two of AIR 1-3 (user 2026-12-01, the reference drawing "2nd rank | 1st rank"): the two side by side, level and close,
+   centred, the better rank on the right; a year with one stands it alone in the middle */
+.tp-pod.tp-pod--n2 { grid-template-columns: repeat(2, 168px); column-gap: 0; }
+.tp-pod.tp-pod--n2 > .tp-pod__it { grid-column: auto; margin-top: 0; }
+.tp-pod--n2 > .tp-pod__it--3 { order: 1; }
+.tp-pod--n2 > .tp-pod__it--2 { order: 2; }
+.tp-pod--n2 > .tp-pod__it--1 { order: 3; }
+.tp-pod.tp-pod--n1 { grid-template-columns: 168px; }
+.tp-pod.tp-pod--n1 > .tp-pod__it { grid-column: 1; margin-top: 0; }
+@media (max-width: 600px) { .tp-pod.tp-pod--n2 { grid-template-columns: repeat(2, 116px); } .tp-pod.tp-pod--n1 { grid-template-columns: 116px; } }
+/* the two-rank podium spaced so the wreaths don't overlap (user 2026-12-01, "fix the spacing"): each wreath reaches about 10px past its
+   place, so the two meet with no gap; the three-rank podium's gap between them */
+.tp-pod.tp-pod--n2 { column-gap: clamp(28px, 3vw, 40px); }
+@media (max-width: 600px) { .tp-pod.tp-pod--n2 { column-gap: 28px; } }
+
+/* V2: Topper talks on a band of its own colour (user 2026-12-01, "lets give a different bg colour for this section in v2"): the hero's
+   beige (--hero-beige), edge to edge, between the 2025 toppers and 2024, with room inside it above the heading and under the dots */
+.tp-years-all > #videos { margin-top: 48px; padding-top: 56px; padding-bottom: 48px; background: var(--hero-beige, #F3E8D6); }
+@media (max-width: 600px) { .tp-years-all > #videos { margin-top: 36px; padding-top: 40px; padding-bottom: 36px; } }
+/* the band with the site's jaali pattern (user 2026-12-01, "add the pattern in it"): the homepage's beige band (--ground-beige), the lattice
+   showing at both sides and fading under the beige through the middle; and no dots under the videos ("remove the carousel indicator") */
+.tp-years-all > #videos { background: linear-gradient(90deg, rgb(243 232 214 / 0) 0%, rgb(243 232 214 / .94) 30%, rgb(243 232 214 / .94) 70%, rgb(243 232 214 / 0) 100%),
+  url(../assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, var(--hero-beige, #F3E8D6); }
+.tp-years-all > #videos div:has(> .rail__dots) { display: none; }
+
+/* ---------- V2, review 2026-12-01 ---------- */
+/* the sticky year selector ("need sticky year selector"): V1's year tray (peach tray, orange highlight sliding to the year) as links, centred
+   over the list, sticking under the nav; the IFoS years after a thin divider, "IFoS" small before each */
+.tp-bar--all > .tp-wrap { display: flex; justify-content: center; }
+.tp-years a.tp-yr { text-decoration: none; white-space: nowrap; }
+.tp-yr[aria-current="true"], .tp-yr[aria-current="true"]:hover { color: #fff; }
+.tp-years__sep { flex: none; align-self: center; width: 1px; height: 20px; margin: 0 8px; background: rgb(43 22 14 / .2); }
+.tp-yr__k { margin-right: 5px; font-size: 12px; font-weight: 600; letter-spacing: .04em; opacity: .7; }
+.tp-yr[aria-current="true"] .tp-yr__k { opacity: .85; }
+.tp-years#tpYearsAll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.tp-yblock { scroll-margin-top: 160px; }
+
+/* AIR 1 bigger on the podium ("main topper can be bit more bigger"): its shield 176px (was 140px, as 2nd and 3rd), its place 204px */
+.tp-pod .tp-pod__it.tp-pod__it--1 { width: 204px; }
+.tp-pod .tp-pod__it.tp-pod__it--1 .tp-shield { --dw: 176px; }
+.tp-pod, .tp-pod.tp-pod--n3 { grid-template-columns: repeat(3, auto); }
+.tp-pod.tp-pod--n2 { grid-template-columns: repeat(2, auto); }
+.tp-pod.tp-pod--n1 { grid-template-columns: auto; }
+@media (max-width: 600px) {
+  .tp-pod .tp-pod__it.tp-pod__it--1 { width: 136px; }
+  .tp-pod .tp-pod__it.tp-pod__it--1 .tp-shield { --dw: 124px; }
+  .tp-pod, .tp-pod.tp-pod--n3 { grid-template-columns: repeat(3, auto); }
+  .tp-pod.tp-pod--n2 { grid-template-columns: repeat(2, auto); }
+  .tp-pod.tp-pod--n1 { grid-template-columns: auto; }
+}
+
+/* less space ("conserve space"): 40px above each year's heading (was 64), 24px under it (was 36), 28px from the podium to the grid (was
+   40), 20px between the grid's rows (was 34) */
+.tp-browse--all { padding-bottom: 64px; }   /* (room under the last year before the footer, user 2026-12-01 "fix the padding at the bottom": the
+   last row's names ended 6px above the page's edge; now about 60px, as between years) */
+@media (max-width: 600px) { .tp-browse--all { padding-bottom: 44px; } }
+.tp-yblock { padding: 40px 0 8px; }
+.tp-yblock:first-child { padding-top: 28px; }
+.tp-yblock .tp-rule { margin-bottom: 24px; }
+.tp-yblock .tp-reel.is-wall, .tp-yblock .tp-pod + .tp-reel.is-wall { margin-top: 28px; }
+.tp-yblock .tp-reel.is-wall .tp-ri { padding-bottom: 20px; }
+@media (max-width: 600px) {
+  .tp-yblock { padding-top: 32px; }
+  .tp-yblock .tp-rule { margin-bottom: 18px; }
+}
+
+/* the testimonials and the video strip as on the homepage (user 2026-12-01, "we could use this exact same section in topper"): after the
+   CSE 2025 toppers, his Success stories (label, heading, postcards) and then his videos with no heading of their own, on the homepage's
+   ground (.ground-merge there: the light #FFFAF3, the jaali showing at the sides), with his own paddings */
+.tp-talks { margin-top: 32px; background: linear-gradient(90deg, rgb(255 250 243 / 0) 0%, rgb(255 250 243 / .94) 30%, rgb(255 250 243 / .94) 70%, rgb(255 250 243 / 0) 100%),
+  url(../assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, #FFFAF3; }
+.tp-years-all > .tp-talks > #stories, .tp-years-all > .tp-talks > #videos { margin: 0; background: none; }   /* (css/v49.css gives #stories a ground of its own) */
+.tp-talks > #videos div:has(> .rail__dots) { display: none; }   /* (no dots, as on the homepage) */
+@media (max-width: 600px) { .tp-talks { margin-top: 24px; } }
+
+/* the video arrows as on the homepage (user 2026-12-01, "this exact same section"): always showing, at the row's two edges, level with the
+   middle of the cards (the old site's .cbtn in css/v49.css hid them until hover and set them 16px in); the first hides at the row's start
+   and the last at its end (js/abhi-videos.js) */
+#videos .cbtn, #videos .rail:hover .cbtn { opacity: 1; left: auto; right: auto; }
+
+/* a year with only two of AIR 1-3 (user 2026-12-01, "in such cases make them the same size"): AIR 1 at the others' size, so the two stand
+   level and alike; only a full three-rank podium makes AIR 1 bigger */
+.tp-pod.tp-pod--n2 .tp-pod__it.tp-pod__it--1 { width: 168px; }
+.tp-pod.tp-pod--n2 .tp-pod__it.tp-pod__it--1 .tp-shield { --dw: 140px; }
+@media (max-width: 600px) {
+  .tp-pod.tp-pod--n2 .tp-pod__it.tp-pod__it--1 { width: 116px; }
+  .tp-pod.tp-pod--n2 .tp-pod__it.tp-pod__it--1 .tp-shield { --dw: 104px; }
+}
+
+/* the success stories headline smaller (user 2026-12-01, "use a smaller size headline"): 42px (his heading is 64px), so the longer line
+   "How Our Toppers Cracked UPSC, in Their Own Words!" sits on one line on desktop */
+#stories #stH { font-size: 42px; line-height: 1.1; letter-spacing: -.01em; max-width: none; }   /* (his heading's width cap is in em, so it shrank with the size and still wrapped) */
+@media (max-width: 760px) { #stories #stH { font-size: 28px; } }
+/* more room between the headline and the postcards (user 2026-12-01, "add a bit more space between the testimonial card and the heading"):
+   the tilted, raised cards came within 0-13px of it; 32px more */
+#stories #stH { margin-bottom: 32px; }
+@media (max-width: 760px) { #stories #stH { margin-bottom: 20px; } }
+/* less room above the headline (user 2026-12-01, "we can reduce the top padding by a bit"): 52px from the band's top to the headline
+   (his section's 58px + the heading's 16px made 74px) */
+.tp-years-all > .tp-talks > #stories { padding-top: 36px !important; }   /* (!important: his section sets its padding with !important) */
+@media (max-width: 760px) { .tp-years-all > .tp-talks > #stories { padding-top: 24px !important; } }
+
+/* ---------- V2 on phones (user 2026-12-01, "optimize this for the mobile") ---------- */
+/* the podium inside the screen: at 375px its three places (116 + 136 + 116px and two 14px gaps) were 396px wide and ran off both
+   edges; now AIR 2 and 3 take 27% of the width (104px at most), AIR 1 31% (120px at most), 4px apart, the shields to match, so the
+   three fit down to 320px; two ranks stand at AIR 2 and 3's size */
+/* then smaller shields with room between them (user 2026-12-01, "reduce the size of the shield by a bit and then add a bit more breathing
+   space since the wreaths are touching each other"): AIR 2 and 3 shields 80px (were 90), AIR 1 96px (were 105), 14px between the places
+   (was 4), so about 14px of air between neighbouring wreaths at 375px */
+@media (max-width: 600px) {
+  .tp-pod, .tp-pod.tp-pod--n3 { column-gap: min(14px, 3.7vw); }
+  .tp-pod .tp-pod__it { width: min(100px, 26.5vw); }
+  .tp-pod .tp-pod__it .tp-shield { --dw: min(80px, 21.3vw); }
+  .tp-pod .tp-pod__it.tp-pod__it--1 { width: min(112px, 30vw); }
+  .tp-pod .tp-pod__it.tp-pod__it--1 .tp-shield { --dw: min(96px, 25.6vw); }
+  .tp-pod.tp-pod--n2 .tp-pod__it.tp-pod__it--1 { width: min(100px, 26.5vw); }
+  .tp-pod.tp-pod--n2 .tp-pod__it.tp-pod__it--1 .tp-shield { --dw: min(80px, 21.3vw); }
+  .tp-pod.tp-pod--n2 { column-gap: 24px; }
+  /* the wreaths closer round their shields (1.2x the shield's width, was 1.35x; the same foot), so neighbours' wreaths no longer cross */
+  .tp-pod .tp-a1__laurel { left: calc(var(--dw) * -.1); top: calc(var(--dw) * .3669); width: calc(var(--dw) * 1.2); }
+}
+/* the postcards' handwriting fitted to the card on tablets and large phones: from 461px to 900px his card narrows to 380px but keeps the
+   22px writing, so the longer quotes ran 14px past their space and were cut under the signature line (the same on his homepage); 19px
+   on 22px lines there (below 460px his own 19px applies); every quote fits at 470, 600, 768px */
+@media (min-width: 461px) and (max-width: 900px) { #stories .pst blockquote { font-size: 19px; line-height: 22px; } }
+
+/* phones: the podium as it is, and AIR 4 and lower as the homepage's toppers list (user 2026-12-01, "lets keep the top 3 as same and the
+   rest like this"): a row each, the 40px round photo with its thin orange ring, the pale orange AIR pill, the name, a hairline under
+   each row (his values, measured on his homepage at 375px); the grid stays on tablets and desktop */
+.tp-plist { display: none; margin: 20px 20px 0; padding: 0; list-style: none; }   /* (20px in from the screen's sides, as his) */
+.tp-plist__it { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-bottom: 1px solid rgb(120 80 40 / .16); }
+.tp-plist__it:last-child { border-bottom: 0; }
+.tp-plist__pic { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 0; background: #F4EDE3; box-shadow: 0 0 0 2px rgb(194 65 12 / .35); }
+.tp-plist__air { flex: none; box-sizing: border-box; min-width: 68px; padding: 5px 10px; border-radius: 999px; background: rgb(194 65 12 / .1); color: #C2410C;
+  font: 700 12px/16px Mukta, "Nirmala UI", sans-serif; letter-spacing: .04em; text-align: center; white-space: nowrap; }   /* (68px at least, as his, so the names line up) */
+.tp-plist__n { min-width: 0; font: 600 16px/1.3 Mukta, "Nirmala UI", sans-serif; color: #1E1A17; }
+/* the course under the name (user 2026-12-01, "Yes, add the course"): one line in the page's muted brown, cut with … when long; the
+   placeholder grey and in italics, as on the shields */
+.tp-plist__t { display: flex; flex-direction: column; min-width: 0; }
+.tp-plist__c { overflow: hidden; margin-top: 1px; font: 500 12.5px/1.35 Mukta, "Nirmala UI", sans-serif; color: #6B5D50; white-space: nowrap; text-overflow: ellipsis; }
+.tp-plist__c--tbc { font-style: italic; color: #A8998A; }
+@media (max-width: 760px) {
+  .tp-yblock .tp-reel.is-wall { display: none; }
+  .tp-plist { display: block; }
+}
+
+
+/* phones (user 2026-12-02, "optimize toppers v2 for mobile"): a long year's list (more than 7 rows after the podium) shows its first 7 and his
+   outline "Show all N toppers" pill under it, centred; pressed, it opens the rest and reads "Show fewer". Not shown wider than 760px, where
+   the grid is. */
+.tp-plist.is-clamped > .tp-plist__it:nth-child(n + 8) { display: none; }
+.tp-plist.is-clamped > .tp-plist__it:nth-child(7) { border-bottom: 0; }
+.tp-plist__more { display: none; }
+@media (max-width: 760px) {
+  .tp-yblock .btn.tp-plist__more { display: flex; width: fit-content !important; min-width: 0; margin: 16px auto 0; padding-inline: 22px; }   /* (!important: his phone rule makes every plain button 100% wide) */
 }
