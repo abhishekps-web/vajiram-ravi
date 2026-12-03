@@ -1,4 +1,4 @@
-import CourseFeeCard, { initCourseShare, initCourseAddon, initCourseCard } from '@/components/ui/course-fee-card';
+import CourseFeeCard, { initCourseShare, initCourseCard } from '@/app/courses/course-fee-card';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { FAQS } from '@/lib/data/faq';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
@@ -10,15 +10,19 @@ import CourseTabs from '@/components/sections/course/course-tabs';
 import CourseOverview from '@/components/sections/course/course-overview';
 import CourseIncluded, { initCourseIncluded } from '@/components/sections/course/course-included';
 import CourseCurriculum, { initCourseCurriculum } from '@/components/sections/course/course-curriculum';
+import CourseBooks from '@/components/sections/course/course-books';
 import CourseSchedule, { initCourseTimeline } from '@/components/sections/course/course-schedule';
 import CourseLearn from '@/components/sections/course/course-learn';
 import CourseIncludes from '@/components/sections/course/course-includes';
 import CourseInstructors, { initCourseInstructors } from '@/components/sections/course/course-instructors';
-import CourseCompare from '@/components/sections/course/course-compare';
+import CourseFit from '@/components/sections/course/course-fit';
+import CourseCompare, { initCourseCompare } from '@/components/sections/course/course-compare';
 import CourseVs from '@/components/sections/course/course-vs';
 import CourseReviews, { initReviewForm, initReviewsDialog } from '@/components/sections/course/course-reviews';
+import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
 import CourseMore from '@/components/sections/course/course-more';
-import CourseFaq from '@/components/sections/course/course-faq';
+import { initCourseRelated } from '@/components/sections/course/course-related';
+import CourseFaq, { initCourseFaq } from '@/components/sections/course/course-faq';
 import '@/app/tailwind-sections.css';
 
 export { initCourseBar, initCourseFigs, initCourseIncluded, initCourseCurriculum, initCourseTimeline, initCourseInstructors };
@@ -40,8 +44,8 @@ const CARD_PLACE = [
 export default function CourseDetail({ view: v }) {
   const C = P.chapters;
   const chapters = [
-    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.content.length, 'content', C.content], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
-    [v.instructors.length, 'instructors', C.instructors], [v.compare ? 1 : 0, 'compare', C.compare], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
+    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.content.length, 'content', C.content], [v.books ? 1 : 0, 'books', C.books], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
+    [v.instructors.length, 'instructors', C.instructors], [v.fit ? 1 : 0, 'fit', C.fit], [v.compare ? 1 : 0, 'compare', C.compare], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [1, 'proof', C.proof], [v.cards ? 0 : v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
   ].filter(([n]) => n > 0);
   return (
     <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip]">
@@ -54,15 +58,18 @@ export default function CourseDetail({ view: v }) {
           <CourseOverview v={v} />
           <CourseIncluded v={v} />
           <CourseCurriculum v={v} />
+          <CourseBooks v={v} />
           <CourseSchedule v={v} />
           <CourseLearn v={v} />
           <CourseIncludes v={v} />
           <CourseInstructors v={v} />
+          <CourseFit v={v} />
           <CourseCompare v={v} />
           <CourseVs v={v} />
           <CourseReviews v={v} />
+          <CourseProof />
           <CourseMore v={v} />
-          <CourseFaq />
+          <CourseFaq v={v} />
         </div>
 
         <div className={CARD_PLACE}>
@@ -81,6 +88,10 @@ export function initCourseContent() {
   initCourseIncluded();
   initCourseInstructors();
   initCourseCurriculum();
+  initCourseProof();
+  initCourseCompare();
+  initCourseFaq();
+  initCourseRelated();
 }
 
 export function initCourseModes() {
@@ -115,7 +126,6 @@ export function initCourseModes() {
       document.title = doc.title;
       if (push) history.pushState({ course: true }, '', url);
       initCourseShare();
-      initCourseAddon();
       initCourseCard();
       initCourseContent();
       dispatchEvent(new Event('course:swap'));

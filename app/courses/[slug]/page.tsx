@@ -3,7 +3,9 @@ import NavigationBar from "@/components/layout/navigation-bar";
 import Footer from "@/components/layout/footer";
 import CourseDetail from "@/components/sections/course-detail";
 import Stylesheet from "@/components/ui/stylesheet";
-import { coursePages } from "@/lib/data/course-details";
+import TalkToUs from "@/components/sections/home/talk-to-us";
+import CourseRelated from "@/components/sections/course/course-related";
+import { coursePages, COURSE_PAGE } from "@/lib/data/course-details";
 
 /**
  * The course pages (user 2026-12-01, after a Udemy course page): one per programme in programmes.ts and one per course in
@@ -34,6 +36,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <main id="top" className="course-page">
         <Stylesheet href="/css/course-finder.css" />
         <CourseDetail view={v} />
+        <TalkToUs p="c-" source="course-page" title={COURSE_PAGE.counsel.title} intro={COURSE_PAGE.counsel.intro} />
+        <CourseRelated v={v} />
       </main>
       <Footer />
     </>

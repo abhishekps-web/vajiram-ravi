@@ -1,4 +1,3 @@
-import Button from '@/components/ui/button';
 import { setOpen, isOpen } from '@/components/ui/accordion';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import { BOX, BOX_H, ANCHOR, svg, d } from './shared';
@@ -11,16 +10,14 @@ const CC_LIST = 'cu:mt-3 cu:border-0 cu:border-y cu:border-solid cu:border-[rgba
 const CC_SEC = 'cu:group/sec';
 const CC_SUMMARY = [
   'cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden',
-  'cu:[&_span]:[transition:color_.25s_var(--ease)] cu:hover:[&_span]:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
+  'cu:fine:hover:[&>.cc-t]:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
 const CC_CHEV = 'cu:size-4 cu:shrink-0 cu:text-(--ink) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none';
-const CC_T = 'cu:flex-1 cu:min-w-0 cu:[font:700_15.5px/1.4_var(--f)] cu:text-(--ink)';
+const CC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)]';
 const CC_N = 'cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
 const CC_ITEMS = 'cu:grid cu:grid-cols-3 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-7 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[900px]:grid-cols-2 cu:max-[640px]:grid-cols-1';
 const CC_ITEM = 'cu:relative cu:pl-5 cu:[font:400_15px/1.5_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-[""]';
-const CC_MORE = 'cu:mt-4';
 const CHEV = svg(<path d="M6 9l6 6 6-6" />);
-const SHOWN_SECTIONS = 10;
 
 export default function CourseCurriculum({ v }) {
   if (!v.content.length) return null;
@@ -33,11 +30,11 @@ export default function CourseCurriculum({ v }) {
         <button type="button" className={CC_ALL} data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>{P.expandAll}</button>
       </div>
       <div className={CC_LIST}>
-        {v.content.map(([title, items], i) => (
-          <details key={title} className={CC_SEC} hidden={i >= SHOWN_SECTIONS} data-cc-sec data-acc>
+        {v.content.map(([title, items]) => (
+          <details key={title} className={CC_SEC} data-cc-sec data-acc>
             <summary className={CC_SUMMARY}>
               <span className={CC_CHEV}>{CHEV}</span>
-              <span className={CC_T}>{title}</span>
+              <span className={`cc-t ${CC_T}`}>{title}</span>
               <span className={CC_N}>{P.topics(items.length)}</span>
             </summary>
             <ul className={CC_ITEMS}>
@@ -46,11 +43,6 @@ export default function CourseCurriculum({ v }) {
           </details>
         ))}
       </div>
-      {v.content.length > SHOWN_SECTIONS && (
-        <div className={CC_MORE} data-cc-more>
-          <Button variant="outline" size="sm" fullWidth shadow={false}>{P.moreSections(v.content.length - SHOWN_SECTIONS)}</Button>
-        </div>
-      )}
     </div>
   );
 }
@@ -61,24 +53,17 @@ export function initCourseCurriculum() {
   cc.dataset.bound = '';
   const secs = [...cc.querySelectorAll('[data-cc-sec]')];
   const toggle = cc.querySelector('[data-cc-all]');
-  const more = cc.querySelector('[data-cc-more]');
-  const expanded = () => secs.filter((x) => !x.hidden).every(isOpen);
+  const expanded = () => secs.every(isOpen);
   const sync = () => {
     const on = expanded();
     toggle.textContent = on ? toggle.dataset.collapse : toggle.dataset.expand;
     toggle.setAttribute('aria-expanded', String(on));
   };
-  const showAll = () => {
-    secs.forEach((x) => { x.hidden = false; });
-    if (more) more.hidden = true;
-  };
   toggle.addEventListener('click', () => {
     const open = !expanded();
-    if (open) showAll();
     secs.forEach((x) => setOpen(x, open));
     sync();
   });
-  more?.querySelector('button')?.addEventListener('click', () => { showAll(); sync(); });
   cc.addEventListener('acc:change', sync);
   sync();
 }

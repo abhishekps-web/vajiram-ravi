@@ -14,7 +14,7 @@ const ROW_GO = 'cu:ml-auto cu:shrink-0 cu:size-4 cu:text-(--brand) cu:opacity-0 
 const GO = svg(<path d="M5 12h14M13 6l6 6-6 6" />, { className: ROW_GO });
 
 export default function CourseMore({ v }) {
-  if (!v.list.length) return null;
+  if (!v.list.length || v.cards) return null;
   return (
     <div id="more" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
       <h2 className={BOX_H}>{v.listTitle}</h2>

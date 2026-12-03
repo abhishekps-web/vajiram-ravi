@@ -1,5 +1,5 @@
 import Tabs, { initTabs } from '@/components/ui/tabs';
-import { BOX, BOX_H, ANCHOR, INC_LEAD, INC_TABS, d } from './shared';
+import { BOX, BOX_H, ANCHOR, INC_LEAD, INC_TABS, CHECK, d } from './shared';
 
 const INC_LIST = 'cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
 const INC_ROW = [
@@ -12,7 +12,7 @@ const INC_U = 'cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase
 const INC_T = 'cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)';
 const INC_P = 'cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)';
 const INC_PTS = 'cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none';
-const INC_PT = 'cu:relative cu:pl-5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:before:absolute cu:before:left-0 cu:before:top-[.55em] cu:before:size-1.5 cu:before:rounded-full cu:before:bg-(--brand) cu:before:content-[""]';
+const INC_PT = 'cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:mt-[.2em] cu:[&_svg]:text-(--brand) cu:[&_svg]:[stroke-width:2.2]';
 
 export default function CourseIncluded({ v }) {
   if (!v.included) return null;
@@ -33,7 +33,7 @@ export default function CourseIncluded({ v }) {
               <div>
                 <h3 className={INC_T}>{h}</h3>
                 <p className={INC_P}>{x}</p>
-                {pts && <ul className={INC_PTS}>{pts.map((q) => <li key={q} className={INC_PT}>{q}</li>)}</ul>}
+                {pts && <ul className={INC_PTS}>{pts.map((q) => <li key={q} className={INC_PT}>{CHECK}<span>{q}</span></li>)}</ul>}
               </div>
             </li>
           ))}

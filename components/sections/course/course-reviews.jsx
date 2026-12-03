@@ -5,8 +5,8 @@ import { REVIEWS_DIALOG } from '@/lib/data/course-reviews';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import { BOX, BOX_H, ANCHOR, FIVE, d } from './shared';
 
-const RV = 'cu:grid cu:gap-7 cu:mt-7 cu:min-[901px]:grid-cols-[200px_minmax(0,1fr)]';
-const RV_SUM = 'cu:grid cu:content-start cu:gap-4';
+const RV = 'cu:grid cu:gap-7 cu:mt-7 cu:min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:min-[901px]:gap-10';
+const RV_SUM = 'cu:grid cu:content-start cu:gap-4 cu:min-[901px]:self-start cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))]';
 const RV_SCORE = 'cu:grid cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-3 cu:gap-y-0.5 cu:m-0 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.1)]';
 const RV_N = 'cu:row-span-2 cu:[font:500_52px/.9_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-(--ink)';
 const RV_STARS = 'cu:relative cu:inline-flex cu:w-max cu:text-[#EADBC4] cu:[&_svg]:size-[15px]';
@@ -19,17 +19,16 @@ const RV_FILL = 'cu:absolute cu:inset-y-0 cu:left-0 cu:rounded-full cu:bg-[#E8A3
 const RV_LINK = 'cu:p-0 cu:border-0 cu:bg-transparent cu:text-left cu:cursor-pointer cu:underline cu:decoration-[rgba(107,97,88,.4)] cu:underline-offset-2 cu:[transition:color_.2s_var(--ease)] cu:hover:text-(--brand) cu:hover:decoration-current';
 const RV_BAR_BTN = 'cu:w-full cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:text-left cu:rounded-sm cu:[transition:color_.2s_var(--ease)] cu:fine:hover:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const RV_MORE = 'cu:flex cu:justify-center cu:mt-6';
-const RV_LIST = 'cu:grid cu:gap-5 cu:m-0 cu:p-0 cu:list-none cu:min-[640px]:grid-cols-2';
+const RV_LIST = 'cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none';
 const RV_CARD = [
-  'cu:group cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]',
-  'cu:[transition:translate_.35s_cubic-bezier(.22,1,.36,1),border-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none',
-  'cu:fine:hover:[translate:0_-4px] cu:fine:hover:border-[rgba(194,65,12,.4)] cu:fine:hover:shadow-[0_16px_30px_-22px_rgba(122,42,10,.45)]',
+  'cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]',
 ].join(' ');
-const RV_T = 'cu:m-0 cu:flex-1 cu:[font:400_15px/1.55_var(--f-title,Newsreader,Georgia,serif)] cu:text-[#4A4038] cu:text-pretty';
+const RV_T = 'cu:m-0 cu:flex-1 cu:[font:400_15.5px/1.6_var(--f)] cu:text-[#4A4038] cu:text-pretty';
 const RV_Q = 'cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]';
 const RV_BY = 'cu:flex cu:items-center cu:gap-3 cu:m-0 cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]';
 const RV_ADD = 'cu:grid cu:justify-items-start cu:gap-3 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]';
 const RV_ADD_T = 'cu:m-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)';
+const RV_RATE = 'cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-(--ink)';
 const RV_NAME = 'cu:[font:600_15px/1.35_var(--f)] cu:text-(--ink)';
 const RV_META = 'cu:[font:400_14px/1.45_var(--f)] cu:text-[#6B6158]';
 const rvStars = (n, label) => (
@@ -72,7 +71,7 @@ export default function CourseReviews({ v }) {
         <ul className={RV_LIST}>
           {v.reviews.items.map(([n, t, name, mode, y], i) => (
             <li key={name} className={`rv ${RV_CARD}`} style={d(0.14 + i * 0.06)}>
-              {rvStars(n, P.reviewsStars(n))}
+              <span className={RV_RATE}><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
               <p className={RV_T}><span className={RV_Q} aria-hidden="true">“</span>{t}</p>
               <div className={RV_BY}>
                 <p className="cu:grid cu:gap-0.5 cu:m-0"><b className={RV_NAME}>{name}</b><span className={RV_META}>{P.reviewsBatch(mode, y)}</span></p>

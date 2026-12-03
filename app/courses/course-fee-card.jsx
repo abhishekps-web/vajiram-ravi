@@ -1,6 +1,6 @@
 import { PHONE } from '@/lib/site';
+import { CENTRE } from '@/lib/data/contact';
 import Button from '@/components/ui/button';
-import Tabs, { initTabs } from '@/components/ui/tabs';
 import Cover from '@/components/sections/CourseFinder/Cover';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
@@ -19,7 +19,7 @@ const SUM_IN = 'cu:flex cu:items-center cu:gap-3 cu:px-5 cu:pt-4 cu:pb-3.5 cu:bo
 const SUM_SHARE = 'cu:relative cu:shrink-0 cu:self-center';
 const SUM_NOTE = 'cu:absolute cu:right-full cu:top-1/2 cu:mr-2 cu:-translate-y-1/2 cu:whitespace-nowrap cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-8px_rgba(60,25,5,.35)] cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100';
 const SUM_TXT = 'cu:min-w-0 cu:flex-1';
-const SUM_T = 'cu:m-0 cu:[font:700_15px/1.3_var(--f)] cu:text-(--ink) cu:line-clamp-2';
+const SUM_T = 'cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2';
 const SUM_A = 'cu:group/rate cu:inline-flex cu:items-center cu:gap-1.5 cu:text-inherit cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const SUM_COUNT = 'cu:underline cu:decoration-[rgba(45,18,4,.25)] cu:underline-offset-[3px] cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:group-hover/rate:text-(--brand) cu:fine:group-hover/rate:decoration-(--brand)';
 const SUM_R = 'cu:flex cu:items-center cu:gap-1.5 cu:whitespace-nowrap cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)';
@@ -27,32 +27,39 @@ const SUM_N = 'cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]';
 const SUM_STARS = 'cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]';
 const SUM_STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0';
 const CARD_IN = 'cu:px-5 cu:pt-5 cu:pb-5';
-const FEE_P = 'cu:mt-2 cu:mb-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body)';
-const PRICE = 'cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:mt-3 cu:mb-0';
+const FEE_P = 'cu:m-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body)';
+const PRICE = 'cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:m-0';
 const PRICE_FIG = 'cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)';
 const PRICE_NOTE = 'cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)';
+const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2';
+const PLAN = [
+  'cu:group/plan cu:relative cu:flex cu:flex-col cu:px-3.5 cu:pt-3 cu:pb-2.5 cu:rounded-xl cu:cursor-pointer cu:bg-white cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)]',
+  'cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:border-[rgba(194,65,12,.5)] cu:fine:hover:bg-[#FFFAF6] cu:fine:hover:shadow-[0_8px_18px_-14px_rgba(194,65,12,.4)]',
+  'cu:has-checked:border-(--brand) cu:has-checked:bg-[#FFF4EC] cu:fine:has-checked:hover:shadow-none cu:fine:has-checked:hover:bg-[#FFF4EC] cu:fine:has-checked:hover:border-(--brand)',
+  'cu:has-focus-visible:outline-2 cu:has-focus-visible:outline-offset-2 cu:has-focus-visible:outline-(--brand)',
+].join(' ');
+const PLAN_T = 'cu:[font:600_14.5px/1.3_var(--f)] cu:text-(--body) cu:[transition:color_.3s_var(--ease)] cu:group-has-checked/plan:text-(--ink)';
+const PLAN_FIG = 'cu:mt-1 cu:[font:700_22px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)';
+const PLAN_NOTE = 'cu:mt-0.5 cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)';
+const SUMMARY = 'cu:mt-4 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:mt-0 cu:first:pt-0 cu:first:border-t-0';
 const START = 'cu:inline-flex cu:items-center cu:gap-2 cu:mt-3 cu:mb-0 cu:px-3 cu:py-1.5 cu:rounded-full cu:bg-[#FDEBDD] cu:text-[#7A2A0A] cu:[font:600_13.5px/1.2_var(--f)] cu:[&_svg]:size-4';
 const FACTS = 'cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:gap-y-2.5 cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.45_var(--f)]';
 const FACT_K = 'cu:text-(--body)';
 const FACT_V = 'cu:m-0 cu:font-semibold cu:text-(--ink) cu:text-right';
 const CHOOSE_K = 'cu:mt-4 cu:first:mt-0 cu:mb-0 cu:[font:600_13px/1.3_var(--f)] cu:text-(--body)';
-const CHOOSE = 'cu:flex cu:flex-col cu:gap-1.5 cu:mt-2';
+const CHOOSE = 'cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]';
 const OPT = [
-  'cu:group/opt cu:relative cu:grid cu:grid-cols-[auto_1fr_auto] cu:items-center cu:gap-x-3 cu:py-2.5 cu:px-3.5 cu:rounded-xl cu:no-underline cu:bg-white cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)]',
-  'cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),translate_.35s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none',
-  'cu:fine:hover:border-[rgba(194,65,12,.5)] cu:fine:hover:bg-[#FFFAF6] cu:fine:hover:shadow-[0_8px_18px_-14px_rgba(194,65,12,.4)]',
-  'cu:aria-[current=page]:border-(--brand) cu:aria-[current=page]:bg-[#FFF4EC] cu:aria-[current=page]:cursor-default cu:fine:aria-[current=page]:hover:shadow-none cu:fine:aria-[current=page]:hover:bg-[#FFF4EC] cu:fine:aria-[current=page]:hover:border-(--brand)',
-  'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
+  'cu:flex-1 cu:min-w-0 cu:inline-flex cu:items-center cu:justify-center cu:h-10 cu:px-3 cu:rounded-[10px] cu:no-underline cu:whitespace-nowrap',
+  'cu:[font:600_15px/1_var(--f)] cu:text-(--ink) cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:bg-[rgba(194,65,12,.08)] cu:fine:hover:text-(--brand)',
+  'cu:aria-[current=page]:bg-(--brand) cu:aria-[current=page]:text-white cu:aria-[current=page]:cursor-default cu:fine:aria-[current=page]:hover:bg-(--brand) cu:fine:aria-[current=page]:hover:text-white',
+  'cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
-const OPT_DOT = "cu:size-[18px] cu:shrink-0 cu:rounded-full cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.3)] cu:bg-white cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover/opt:border-(--brand) cu:fine:group-hover/opt:shadow-[inset_0_0_0_4px_#fff,inset_0_0_0_9px_rgba(194,65,12,.18)] cu:group-aria-[current=page]/opt:border-(--brand) cu:group-aria-[current=page]/opt:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_8px_var(--brand)]";
-const OPT_T = 'cu:block cu:[font:700_16px/1.3_var(--f)] cu:text-(--ink)';
-const OPT_P = 'cu:block cu:mt-0.5 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
-const OPT_R = 'cu:text-right cu:min-w-0';
-const OPT_D = 'cu:block cu:[font:700_14px/1.3_var(--f)] cu:text-(--ink) cu:whitespace-nowrap';
-const OPT_TM = 'cu:block cu:mt-0.5 cu:[font:400_13.5px/1.4_var(--f)] cu:text-(--body) cu:whitespace-nowrap';
-const BTNS = 'cu:flex cu:flex-col cu:gap-2.5 cu:mt-4';
-const CALL_BTN = 'cu:self-center cu:-mt-0.5 cu:[--btn-font-link:var(--f-title,Newsreader,Georgia),serif]! cu:[--btn-fs:18px]! cu:[--btn-weight-link:600]! cu:[--btn-ic:16px]!';
-const CALL = 'cu:-mt-2 cu:mb-0 cu:text-center cu:[font:400_15.5px/1.4_var(--f)] cu:text-(--body)';
+const OPT_INFO = 'cu:mt-2 cu:mb-0 cu:[font:400_14px/1.45_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)';
+const BTNS = 'cu:flex cu:flex-col cu:gap-2 cu:mt-4 cu:first:mt-0';
+const CTA_ROW = 'cu:flex cu:flex-col cu:gap-2';
+const CALL = 'cu:mt-1 cu:mb-0 cu:text-center cu:[font:400_15px/1.6_var(--f)] cu:text-(--body)';
 const CALL_TEL = 'cu:font-semibold cu:text-(--ink) cu:no-underline cu:[transition:color_.2s_var(--ease)] cu:hover:text-(--brand) cu:hover:underline cu:underline-offset-2';
 const CARD_HEAD = 'cu:flex cu:items-center cu:justify-end cu:gap-3 cu:-mt-2 cu:-mr-2';
 const ON_PHOTO = 'cu:absolute cu:top-2.5 cu:right-2.5 cu:z-2 cu:flex cu:items-center cu:gap-2';
@@ -71,6 +78,7 @@ const FIVE = [0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents">{S
 const SHARE = svg(<><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></>);
 
 export default function CourseFeeCard({ course, className = '', style }) {
+  const now = course.modes?.find((m) => m.current);
   return (
     <aside className={`rv ${CARD} ${className}`} style={style} aria-label={P.card.fee} data-course-card>
       {course.photo?.src && (
@@ -125,46 +133,50 @@ export default function CourseFeeCard({ course, className = '', style }) {
             <p className={CHOOSE_K} id="courseChooseK">{P.card.choose}</p>
             <nav className={CHOOSE} aria-labelledby="courseChooseK">
               {course.modes.map((m) => (
-                <a key={m.href} className={OPT} href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">
-                  <span className={OPT_DOT} aria-hidden="true"></span>
-                  <span className="cu:min-w-0"><span className={OPT_T}>{m.label}</span>{m.place && <span className={OPT_P}>{m.place}</span>}</span>
-                  <span className={OPT_R}>{m.start && <span className={OPT_D}>{m.start}</span>}{m.time && <span className={OPT_TM}>{m.time}</span>}</span>
-                </a>
+                <a key={m.href} className={OPT} href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">{m.label}</a>
               ))}
             </nav>
+            {now && <p className={OPT_INFO}>{[now.place, now.start && <b key="s">{now.start}</b>, now.time].filter(Boolean).map((x, i) => <span key={i}>{i > 0 && ' · '}{x}</span>)}</p>}
           </>
         )}
         {course.addon && course.price && (
-          <Tabs
-            variant="fill"
-            className="cu:mt-2.5"
-            label={P.card.addon.label}
-            controls="courseFig"
-            items={course.addon.map((o) => ({ id: o.id, label: o.label }))}
-            data-course-addon=""
-            data-figs={JSON.stringify(Object.fromEntries(course.addon.map((o) => [o.id, o.fig])))}
-          />
+          <>
+            <p className={CHOOSE_K} id="coursePlanK">{P.card.addon.label}</p>
+            <div className={PLANS} role="radiogroup" aria-labelledby="coursePlanK">
+              {course.addon.map((o, i) => (
+                <label key={o.id} className={PLAN}>
+                  <input className="cu:sr-only" type="radio" name="coursePlan" value={o.id} defaultChecked={i === 0} />
+                  <span className={PLAN_T}>{o.label}</span>
+                  <b className={PLAN_FIG}>{o.fig}</b>
+                  <span className={PLAN_NOTE}>{course.price.note}</span>
+                </label>
+              ))}
+            </div>
+          </>
         )}
-        {course.price ? (
-          <p className={PRICE}><b className={PRICE_FIG} id="courseFig" data-course-fig aria-live="polite">{course.price.fig}</b><span className={PRICE_NOTE}>{course.price.note}</span></p>
-        ) : (
-          <p className={FEE_P}>{P.card.feeNote}</p>
-        )}
-        {course.start && !course.modes && <p className={START}>{CAL}<span>{course.start.label}: {course.start.val}</span></p>}
-        {course.facts.length > 0 && (
-          <dl className={FACTS}>
-            {course.facts.map((f) => (
-              <div key={f.label} className="cu:contents">
-                <dt className={FACT_K}>{f.label}</dt>
-                <dd className={FACT_V}>{f.val}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className={BTNS}>
-          <Button href="/#contact" iconEnd="arrow" fullWidth shadow={false} data-talk="">{P.card.primary}</Button>
-          <Button href="/#contact" variant="link" iconEnd="arrow" className={CALL_BTN} data-talk="">{P.card.secondary}</Button>
-          <p className={CALL}>{P.card.call} <a className={CALL_TEL} href={`tel:${PHONE.replace(/\D/g, '')}`}>{PHONE}</a></p>
+        <div className={SUMMARY}>
+          {course.price && !course.addon && (
+            <p className={PRICE}><b className={PRICE_FIG}>{course.price.fig}</b><span className={PRICE_NOTE}>{course.price.note}</span></p>
+          )}
+          {!course.price && <p className={FEE_P}>{P.card.feeNote}</p>}
+          {course.start && !course.modes && <p className={START}>{CAL}<span>{course.start.label}: {course.start.val}</span></p>}
+          {course.facts.length > 0 && (
+            <dl className={FACTS}>
+              {course.facts.map((f) => (
+                <div key={f.label} className="cu:contents">
+                  <dt className={FACT_K}>{f.label}</dt>
+                  <dd className={FACT_V}>{f.val}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className={BTNS}>
+            <div className={CTA_ROW}>
+              <Button href="/#contact" iconEnd="arrow" fullWidth shadow={false} data-talk="">{P.card.primary}</Button>
+              <Button href="/#contact" variant="outline" fullWidth shadow={false} data-talk="">{P.card.secondary}</Button>
+            </div>
+            <p className={CALL}>{P.card.call} <a className={CALL_TEL} href={`tel:${PHONE.replace(/\D/g, '')}`}>{PHONE}</a><br />{P.card.mail} <a className={CALL_TEL} href={`mailto:${CENTRE.email}`}>{CENTRE.email}</a></p>
+          </div>
         </div>
       </div>
     </aside>
@@ -187,14 +199,6 @@ export function initCourseShare() {
       } catch {}
     });
   });
-}
-
-export function initCourseAddon() {
-  const bar = document.querySelector('[data-course-addon]');
-  const fig = document.querySelector('[data-course-fig]');
-  if (!bar || !fig) return;
-  const figs = JSON.parse(bar.dataset.figs || '{}');
-  initTabs(bar, { onSelect: (id) => { if (figs[id]) fig.textContent = figs[id]; } });
 }
 
 let cardBound = false;

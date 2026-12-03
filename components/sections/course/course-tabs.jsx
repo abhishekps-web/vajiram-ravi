@@ -8,7 +8,7 @@ const CHAP = [
 ].join(' ');
 const CHAPS = 'cu:flex cu:overflow-x-auto cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:px-(--px,24px) cu:max-[640px]:[mask-image:linear-gradient(90deg,#000_85%,transparent)]';
 const PAGE_CHAPS = [
-  'cu:relative cu:min-w-0 cu:-mb-2 cu:bg-[#FFFAF3]',
+  'cu:relative cu:min-w-0 cu:-mb-2 cu:pt-1 cu:bg-[#FFFAF3]',
   "cu:after:content-[''] cu:after:absolute cu:after:bottom-0 cu:after:left-[-100vw] cu:after:right-0 cu:after:h-px cu:after:bg-[rgba(45,18,4,.1)] cu:data-[stuck]:after:opacity-0",
   'cu:min-[1101px]:sticky cu:min-[1101px]:z-20 cu:min-[1101px]:top-(--cbar-top,76px)',
   "cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:top-0 cu:before:-bottom-px cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bg-[#FFFAF3] cu:before:opacity-0",

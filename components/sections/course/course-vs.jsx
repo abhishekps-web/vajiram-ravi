@@ -1,33 +1,36 @@
-import { BOX, BOX_H, ANCHOR, INC_LEAD, TB_WRAP, TB, TB_HEAD, TB_KIND, TB_TITLE, TB_TR, TB_TH_ROW, TB_TD, TB_CUR, TB_CUR_HEAD, d } from './shared';
+import { BOX, BOX_H, ANCHOR, INC_LEAD, d, SX_WRAP, SX_TABLE, SX_BLOCK, SX_TR, SX_CELL, SX_FIRST, SX_HEAD, SX_HERE, SX_HERE_HEAD, SX_K, SX_K_HERE, SX_T, SX_ROW_H, SX_MARK, SX_ICON, SX_TICK, SX_TICK_I, SX_DASH, SX_DASH_I, sxIc } from './shared';
+
+const NOTE = 'cu:mt-4 cu:mb-0 cu:[font:400_14px/1.5_var(--f)] cu:text-(--body)';
 
 export default function CourseVs({ v }) {
   if (!v.vs) return null;
+  const x = v.vs;
   return (
     <div id="vs" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
-      <h2 className={`${BOX_H} cu:text-balance`}>{v.vs.title}</h2>
-      <p className={INC_LEAD}>{v.vs.lead}</p>
-      <div className={`rv ${TB_WRAP} cu:mt-7`} style={d(0.12)} tabIndex={0} role="region" aria-label={v.vs.region}>
-        <table className={`${TB} cu:min-w-[620px]`}>
-          <thead>
-            <tr>
-              <th scope="col" className={TB_HEAD}><span className={TB_KIND}>{v.vs.head[0]}</span></th>
-              <th scope="col" className={`${TB_HEAD} ${TB_CUR_HEAD}`}>
-                <span className={`${TB_TITLE} cu:flex! cu:items-center cu:gap-2.5`}><img src="/assets/img/brand/logo-emblem.webp" alt="" width="30" height="30" className="cu:size-[30px] cu:object-contain" loading="lazy" decoding="async" />{v.vs.head[1]}</span>
-              </th>
-              <th scope="col" className={TB_HEAD}><span className={TB_TITLE}>{v.vs.head[2]}</span></th>
+      <h2 className={`${BOX_H} cu:text-balance`}>{x.title}</h2>
+      <p className={INC_LEAD}>{x.lead}</p>
+      <div className={`rv ${SX_WRAP}`} style={d(0.12)}>
+        <table className={SX_TABLE}>
+          <caption className="cu:sr-only">{x.caption}</caption>
+          <thead className={SX_BLOCK}>
+            <tr className={SX_TR}>
+              <td className={`${SX_CELL} ${SX_FIRST} ${SX_HEAD} cu:max-[860px]:hidden`} />
+              <th scope="col" className={`${SX_CELL} ${SX_HEAD} ${SX_HERE} ${SX_HERE_HEAD}`}><span className={`${SX_K} ${SX_K_HERE}`}>{x.us[0]}</span><span className={SX_T}>{x.us[1]}</span></th>
+              <th scope="col" className={`${SX_CELL} ${SX_HEAD}`}><span className={SX_K}>{x.them[0]}</span><span className={SX_T}>{x.them[1]}</span></th>
             </tr>
           </thead>
-          <tbody>
-            {v.vs.rows.map(([k, us, them]) => (
-              <tr key={k} className={TB_TR}>
-                <th scope="row" className={TB_TH_ROW}>{k}</th>
-                <td className={`${TB_TD} ${TB_CUR}`}>{us}</td>
-                <td className={TB_TD}>{them}</td>
+          <tbody className={SX_BLOCK}>
+            {x.rows.map(([k, us, them]) => (
+              <tr key={k} className={SX_TR}>
+                <th scope="row" className={`${SX_CELL} ${SX_FIRST} ${SX_ROW_H}`}>{k}</th>
+                <td className={`${SX_CELL} ${SX_MARK} ${SX_HERE} ${SX_TICK}`}><span className={`${SX_ICON} ${SX_TICK_I}`}>{sxIc('M4.5 8.2l2.3 2.3 4.7-5')}</span><span className="cu:sr-only">{x.us[1]}: </span>{us}</td>
+                <td className={`${SX_CELL} ${SX_MARK} ${SX_DASH}`}><span className={`${SX_ICON} ${SX_DASH_I}`}>{sxIc('M5 8h6')}</span><span className="cu:sr-only">{x.them[1]}: </span>{them}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <p className={NOTE}>{x.note}</p>
     </div>
   );
 }

@@ -49,6 +49,7 @@ export default function CourseSchedule({ v }) {
           ))}
         </ol>
         </div>
+        {!s.dayHidden && (
         <aside className={`rv ${DAY}`} style={d(0.1)} aria-label={s.dayTitle}>
           <div className={DAY_HEAD}>
             <div>
@@ -76,6 +77,7 @@ export default function CourseSchedule({ v }) {
             ))}
           </div>
         </aside>
+        )}
       </div>
     </div>
   );
