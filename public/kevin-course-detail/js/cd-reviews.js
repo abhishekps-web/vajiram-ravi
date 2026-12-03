@@ -4,8 +4,9 @@
 (() => {
   const btn = document.querySelector('[data-rvw-more]'), list = document.getElementById('cdRvw');
   if (!btn || !list) return;
-  const SHOW = 4, items = [...list.children];
+  const SHOW = matchMedia('(max-width: 640px)').matches ? 2 : 4, items = [...list.children];   // (two on phones, to keep the section short: user 2026-12-03, "optimize the mobile version")
   if (items.length <= SHOW) { btn.hidden = true; return; }
+  items.forEach((li, i) => { if (i >= SHOW) li.hidden = true; });   // (the markup hides from the fifth; on phones from the third)
   const label = (t) => btn.querySelectorAll('.btn__t').forEach(s => { s.textContent = t; });
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';

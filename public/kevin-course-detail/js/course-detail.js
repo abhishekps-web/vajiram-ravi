@@ -266,22 +266,28 @@
   $$('.cd [data-rd]').forEach(rd => {
     let pages = []; try { pages = JSON.parse(rd.dataset.pages || '[]'); } catch (e) { return; }
     const L = $('[data-rd-l]', rd), R = $('[data-rd-r]', rd), prev = $('[data-rd-prev]', rd), next = $('[data-rd-next]', rd), lab = $('[data-rd-label]', rd);
+    // on phones one page at a time (user 2026-12-03, "only show a single page"); two, a spread, on wider screens
+    const one = matchMedia('(max-width: 640px)');
     let at = 0;
+    const step = () => (one.matches ? 1 : 2);
     const show = () => {
+      const n = step();
+      if (n === 2) at -= at % 2;
       L.src = pages[at]; L.alt = `Sample page ${at + 1}`;
-      if (pages[at + 1]) { R.src = pages[at + 1]; R.alt = `Sample page ${at + 2}`; R.hidden = false; } else { R.hidden = true; R.alt = ''; }
-      lab.textContent = pages[at + 1] ? `${at + 1}–${at + 2}` : `${at + 1}`;
-      prev.disabled = at === 0; next.disabled = at + 2 >= pages.length;
-      [pages[at + 2], pages[at + 3]].forEach(u => { if (u) { const im = new Image(); im.src = u; } });   // (the next spread, ready)
+      if (n === 2 && pages[at + 1]) { R.src = pages[at + 1]; R.alt = `Sample page ${at + 2}`; R.hidden = false; } else { R.hidden = true; R.alt = ''; }
+      lab.textContent = n === 2 && pages[at + 1] ? `${at + 1}–${at + 2}` : `${at + 1}`;
+      prev.disabled = at === 0; next.disabled = at + n >= pages.length;
+      pages.slice(at + n, at + 2 * n).forEach(u => { const im = new Image(); im.src = u; });   // (the next page or spread, ready)
     };
-    prev.addEventListener('click', () => { if (at > 0) { at -= 2; show(); } });
-    next.addEventListener('click', () => { if (at + 2 < pages.length) { at += 2; show(); } });
+    prev.addEventListener('click', () => { if (at > 0) { at = Math.max(0, at - step()); show(); } });
+    next.addEventListener('click', () => { if (at + step() < pages.length) { at += step(); show(); } });
+    one.addEventListener('change', show);
     rd.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') prev.click(); if (e.key === 'ArrowRight') next.click(); });
     const full = $('[data-rd-full]', rd);
     if (full) {
       if (!rd.requestFullscreen) full.hidden = true;
       full.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else rd.requestFullscreen().catch(() => {}); });
-      document.addEventListener('fullscreenchange', () => { $$('.btn__t', full).forEach(t => { t.textContent = document.fullscreenElement === rd ? 'Exit full screen' : 'Full screen'; }); });
+      document.addEventListener('fullscreenchange', () => { $$('.btn__t', full).forEach(t => { t.textContent = document.fullscreenElement === rd ? 'Exit full screen' : 'Full screen'; }); full.setAttribute('aria-label', document.fullscreenElement === rd ? 'Exit full screen' : 'Full screen'); });
     }
     show();
   });

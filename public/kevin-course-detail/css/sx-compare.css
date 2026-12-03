@@ -26,18 +26,8 @@
 .sx-cmp--vs tbody td:not(.is-here)::before {
   background: #F1ECE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239A8E83' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8h6'/%3E%3C/svg%3E") center / 14px no-repeat; }
 
-@media (max-width: 860px) {
-  .sx-cmp :is(table, thead, tbody) { display: block; }
-  .sx-cmp tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .sx-cmp tr > :first-child { width: auto; padding-left: 16px; }
-  .sx-cmp :is(th, td) { padding: 14px 16px; font-size: 14.5px; }
-  .sx-cmp thead td:first-child { display: none; }
-  .sx-cmp tbody th { grid-column: 1 / -1; padding: 14px 16px 10px; border-bottom: 0; background: #FCF8F2; font-size: 16px; }
-  .sx-cmp__t { font-size: 18px; }
-  .sx-cmp--vs tbody td { padding-left: 44px; }
-  .sx-cmp--vs tbody td::before { left: 14px; top: 15px; }
-  .sx-cmp tbody tr:last-child > * { border-bottom: 0; }
-}
+/* (the phone layout that split each row into a name bar and two columns is gone: phones keep this desktop table and scroll it sideways,
+   user 2026-12-03 "use the same table as in the desktop version with a scroll bar in it"; course-detail.css) */
 
 /* our ticks in the Enrol now button's orange (user 2026-12-03, "use a bright colour orange icon just like the enrol now CTA in the card"):
    the button's gradient (#F06A2C, #E85020, #C2410C at 135deg) as a solid disc, the tick in white */
@@ -61,9 +51,4 @@ main.cd #compare .sx-cmp[hidden] { display: none; }
 .sx-cmp__fee b { margin-right: 4px; font: 500 26px/1.05 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.02em; color: var(--ink, #1E1A17); font-variant-numeric: lining-nums; }
 .sx-cmp .sx-cmp__go > * { border-bottom: 0; padding-top: 20px; padding-bottom: 24px; }
 .sx-cmp .sx-cmp__go .btn { white-space: nowrap; }
-@media (max-width: 860px) {
-  .sx-cmp .sx-cmp__go td:first-child { display: none; }
-  .sx-cmp .sx-cmp__go td { padding: 14px 12px 16px; }
-  .sx-cmp__fee b { font-size: 22px; }
-}
 main.cd #compare .cd-head .intro { max-width: 640px !important; }

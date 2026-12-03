@@ -31,8 +31,18 @@
   };
   cards.forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a')) choose(c); }));
 
+  // the counsellor form's "and I'm preparing for" follows the enrol card too (user 2026-12-03, "not updating": it stayed on the classroom
+  // GS course after GS + CSAT or LIVE-Online was chosen); set through its select and a change event, so its custom dropdown follows
+  const prog = document.getElementById('fProg');
+  const PROG = { classroom: { 'GS only': 'UPSC GS Course 2028 (Classroom)', 'GS + CSAT': 'UPSC GS + CSAT Course 2028 (Classroom)' }, online: { 'GS only': 'UPSC GS Online Course 2028' } };
+  const syncForm = () => {
+    if (!prog) return;
+    const v = (PROG[modeSel.value] || {})[plan()] || PROG.online['GS only'];
+    if (prog.value !== v && [...prog.options].some(o => o.value === v)) { prog.value = v; prog.dispatchEvent(new Event('change', { bubbles: true })); }
+  };
+
   // follow the enrol card: its plan boxes and Mode select (set by hand, by its Mode tabs or by the programmes' tabs)
-  document.addEventListener('change', e => { if (e.target === modeSel || planBoxes.includes(e.target)) requestAnimationFrame(paint); });
-  document.addEventListener('click', () => requestAnimationFrame(paint));
+  document.addEventListener('change', e => { if (e.target === modeSel || planBoxes.includes(e.target)) setTimeout(() => { paint(); syncForm(); }, 0); });
+  document.addEventListener('click', () => setTimeout(paint, 0));
   paint();
 })();

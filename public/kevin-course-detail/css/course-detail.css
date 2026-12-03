@@ -2510,3 +2510,265 @@ main.cd #admission .cd-fc__t { margin-bottom: 22px; }
 @media (min-width: 901px) { main.cd #admission .cd-fc:not(:has(.cd-fc__alt)) .cd-fc__fee { margin-bottom: calc(8px + 13px * 1.3); } }
 /* LIVE-Online is GS only (user 2026-12-03), so its card has no second fee line and none of the cards keeps room for one */
 @media (min-width: 901px) { main.cd #admission .cd-fc .cd-fc__fee { margin-bottom: 0 !important; } }
+
+/* The sample reader's Download button beside Full screen (user 2026-12-03, "download option is missing"): the same outline button with a
+   small download arrow; it reads "Preparing…" while js/cd-reader-dl.js builds the PDF of the sample pages */
+main.cd .cd-rd__acts { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+main.cd .cd-rd__dl { display: inline-flex; align-items: center; gap: 6px; }
+main.cd .cd-rd__dli { flex: none; }
+main.cd .cd-rd__dl[aria-busy="true"] { opacity: .7; pointer-events: none; }
+@media (max-width: 640px) { main.cd .cd-rd__acts { gap: 8px; } }
+
+/* ---------- Phones (user 2026-12-03, "optimize the mobile version"), from an audit at 375px ---------- */
+@media (max-width: 640px) {
+  /* the hero's five figures were squeezed into one row (900+ hrs ran into 18): three over two, each centred, hairlines between */
+  main.cd .cd-figs__card { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; row-gap: 14px; padding: 16px 6px !important; }
+  main.cd .cd-figs__card li { grid-column: span 2; padding: 2px 6px !important; text-align: center; justify-items: center; border-left: 0 !important; }
+  main.cd .cd-figs__card li:nth-child(n+4) { grid-column: span 3; }
+  main.cd .cd-figs__card li:nth-child(2), main.cd .cd-figs__card li:nth-child(3), main.cd .cd-figs__card li:nth-child(5) { border-left: 1px solid #EFE3D4 !important; }
+  main.cd .cd-figs__card b { font-size: 24px !important; }
+  main.cd .cd-figs__card span { font-size: 12.5px !important; }
+  /* Proof's tab strip ran 150px past the screen: it scrolls sideways inside its pill */
+  main.cd #proof .tabs { max-width: 100%; }
+  main.cd #proof .tabs__list { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+  main.cd #proof .tabs__list::-webkit-scrollbar { display: none; }
+  main.cd #proof .tabs__list .tab { flex: none; }
+  /* the faculty arrows sat 1px past the screen's edge: inside it on phones */
+  main.cd #faculty .cd-fac__nav { left: 4px; right: 4px; }
+  /* text that was too small to read on a phone */
+  main.cd .cd-tl__when { font-size: 11.5px !important; }
+}
+@media (max-width: 640px) {
+  /* How it works and Why choose: one card to a row (two squeezed each heading to a word or two a line) */
+  main.cd :is(#method, #why) .why__cards { grid-template-columns: 1fr !important; }
+  /* the sample reader's bar: its title on a line of its own, Download and Full screen under it (they ran off the screen) */
+  main.cd .cd-rd__bar { flex-wrap: wrap; row-gap: 10px; }
+  main.cd .cd-rd__bar .cd-rd__t { flex: 1 1 100%; }
+}
+/* Proof's grid sized its one column to the tab strip (502px on a 375px screen), so its centred text sat partly off the edge: the column
+   now takes the screen's width and the tab strip scrolls inside it */
+@media (max-width: 640px) { main.cd #proof .cd-get2 { grid-template-columns: minmax(0, 1fr) !important; } main.cd #proof .cd-get2 > * { min-width: 0; } }
+@media (max-width: 640px) {
+  main.cd .cd-rd__bar .cd-rd__acts { flex: 1 1 100%; width: 100%; }
+  main.cd .cd-rd__bar .cd-rd__acts > .btn { flex: 1 1 0; min-width: 0; justify-content: center; }
+}
+
+/* Phones, round two (user 2026-12-03, "fix the tables in the mobile version, padding issues with the cards in Why choose ... and How will
+   ... help you, issues with the toppers section") */
+@media (max-width: 640px) {
+  /* How it works and Why choose: the cards as the swipeable row the components mean on phones (a page rule kept them a grid, so the row's
+     negative side margins applied without its side padding and the cards sat against the screen's left edge): one card wide with the
+     next peeking in, the page's side padding at both ends, snapping card by card */
+  main.cd :is(#method, #why) .why__cards { display: flex !important; gap: 12px !important; overflow-x: auto !important; scroll-snap-type: x mandatory;
+    margin-left: calc(-1 * var(--px, 21px)) !important; margin-right: calc(-1 * var(--px, 21px)) !important;
+    padding: 4px var(--px, 21px) 12px !important; scroll-padding-left: var(--px, 21px); scrollbar-width: none; }
+  main.cd :is(#method, #why) .why__cards::-webkit-scrollbar { display: none; }
+  main.cd :is(#method, #why) .why__cards > li { flex: 0 0 84%; scroll-snap-align: start; display: flex; }
+  main.cd :is(#method, #why) .why__cards > li > article { flex: 1; }
+}
+/* Toppers: the featured topper (portrait, AIR, name) stays pinned while the rank list scrolls beside it on wide screens; on phones the two
+   are one column, so the pinned panel slid over the list as it scrolled (user 2026-12-03, "issues with the toppers section"): it scrolls
+   with the page there */
+@media (max-width: 760px) { main.cd #toppers .tp-pane { position: static !important; top: auto !important; } }
+
+/* ---------- Design critique fixes (user 2026-12-03, "run a design critique and check for design flaws and fix them") ---------- */
+/* P1 contrast: the hero's white intro sat on the gradient's lightest corner (about 3.3:1; body text needs 4.5:1): a warm shade under the
+   text side only, so the words sit on about 4.6:1 while the card side keeps the bright orange */
+main.cd > .cd-hx#top-hero {
+  background: linear-gradient(90deg, rgb(100 30 5 / .28) 0%, rgb(100 30 5 / .2) 45%, rgb(100 30 5 / 0) 72%),
+    radial-gradient(48% 60% at 85% 20%, rgba(255, 190, 130, .3), transparent 70%), radial-gradient(45% 55% at 8% 100%, rgba(170, 70, 30, .25), transparent 70%),
+    linear-gradient(135deg, #E8683A 0%, #D45A2A 55%, #C24E22 100%) !important; }
+/* P1 contrast: the small grey labels (units under the What's included figures, the compare tables' column kickers, Related's "Batch
+   started", the phone table labels) were #8A776A on near-white, about 4.3:1 at 10 to 11.5px: a shade darker, about 6:1 */
+main.cd :is(.sx-card__fig span, .sx-cmp__k, #related .cf-card small) { color: #6E5E52 !important; }
+/* P1 keyboard: several tabs and links (the section tabs, the year tabs, the breadcrumb, the Mode tabs) showed no ring when reached by
+   keyboard: one orange focus ring across the page, for keyboard focus only */
+main.cd :is(a, button, [role="tab"], [tabindex="0"]):focus-visible { outline: 2px solid #C2410C !important; outline-offset: 3px; border-radius: 6px; }
+main.cd #top-hero :is(a, button):focus-visible { outline-color: #fff !important; }
+/* P2 touch targets on phones: the breadcrumb links (16px tall), "23 student reviews" (20px) and the Related dots (24px) get a 44px tall hit
+   area without moving anything */
+@media (max-width: 640px) {
+  main.cd .cd-hx__crumb a, main.cd .cd-hx__stat--rvw { position: relative; }
+  main.cd .cd-hx__crumb a::after, main.cd .cd-hx__stat--rvw::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+  /* (the Related dots keep their 8px shape; a min-height here stretched them into bars, user 2026-12-03 "what is this fix the mistake") */
+}
+/* the hero intro in full white (it was 90% white, which took it under 4.5:1) and the shade a touch deeper across its width */
+main.cd #top-hero .cd-hx__lead { color: #fff !important; }
+main.cd > .cd-hx#top-hero {
+  background: linear-gradient(90deg, rgb(100 30 5 / .3) 0%, rgb(100 30 5 / .26) 45%, rgb(100 30 5 / 0) 72%),
+    radial-gradient(48% 60% at 85% 20%, rgba(255, 190, 130, .3), transparent 70%), radial-gradient(45% 55% at 8% 100%, rgba(170, 70, 30, .25), transparent 70%),
+    linear-gradient(135deg, #E8683A 0%, #D45A2A 55%, #C24E22 100%) !important; }
+/* the card rows run to the screen's right edge too (user 2026-12-03, "remove the crop of the card on the right side"): the list kept a
+   fixed 100% width, so its right-hand negative margin couldn't stretch it and the next card was cut 41px short of the edge */
+@media (max-width: 640px) { main.cd :is(#method, #why) .why__cards { width: auto !important; max-width: none !important; } }
+
+/* Toppers on phones as on the homepage (user 2026-12-03, "the toppers section can be the same as the one in the mobile version of
+   http://localhost:3000/"): below 900px the big featured portrait goes and each rank row shows its small round photo before the AIR pill
+   and the name (a tap opens the topper, js/abhi-proof.js). The markup already carries both (cu:max-[900px]:hidden on the panel,
+   cu:max-[900px]:block on the row photos); this page's generated utility sheet lacked those two rules, so they're set here */
+@media (max-width: 899.98px) {
+  main.cd #toppers .tp-pane:not(.tp-sheet__body) { display: none !important; }   /* (the tap-to-open sheet reuses .tp-pane for its body) */
+  main.cd #toppers .tp-row > img { display: block !important; }
+}
+/* the card rows' dots (js/cd-cardrow-dots.js): centred under the row on phones, as on the homepage; not shown where the cards are a grid */
+main.cd .cd-rowdots { display: none; }
+@media (max-width: 640px) { main.cd .cd-rowdots { display: flex; justify-content: center; margin-top: 16px; } }
+/* the card rows kept the component's -44px bottom margin, which pulled the dots up onto the cards */
+@media (max-width: 640px) { main.cd :is(#method, #why) .why__cards { margin-bottom: 0 !important; } main.cd .cd-rowdots { margin-top: 12px; } }
+
+/* How we compare and the two programmes side by side on phones and small tablets: the desktop table as it is, in a frame that scrolls
+   sideways with a visible scrollbar (user 2026-12-03, "use the same table as in the desktop version with a scroll bar in it"). The table
+   keeps a readable 680px; the first column (the row names) stays pinned at the left on its own ground while the rest slides under it */
+@media (max-width: 860px) {
+  main.cd :is(#vs, #compare) .sx-cmp { overflow-x: auto !important; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: #C9A98A #F3EADF; padding-bottom: 6px; }
+  main.cd :is(#vs, #compare) .sx-cmp::-webkit-scrollbar { height: 6px; }
+  main.cd :is(#vs, #compare) .sx-cmp::-webkit-scrollbar-track { background: #F3EADF; border-radius: 6px; }
+  main.cd :is(#vs, #compare) .sx-cmp::-webkit-scrollbar-thumb { background: #C9A98A; border-radius: 6px; }
+  main.cd :is(#vs, #compare) .sx-cmp > table { min-width: 680px; }
+  main.cd :is(#vs, #compare) .sx-cmp tr > :first-child { position: sticky; left: 0; z-index: 2; background: #FCF8F2; box-shadow: 6px 0 10px -8px rgb(60 32 12 / .25); }
+  main.cd :is(#vs, #compare) .sx-cmp thead tr > :first-child { background: #fff; }
+}
+
+/* Phone tables: a narrower pinned row-name column (user 2026-12-03, "can we reduce the width of these sections") */
+@media (max-width: 860px) {
+  main.cd :is(#vs, #compare) .sx-cmp > table { min-width: 584px; }
+  main.cd :is(#vs, #compare) .sx-cmp tr > :first-child { width: 104px !important; min-width: 104px; max-width: 104px; padding: 16px 10px 16px 16px !important; }
+}
+
+/* Sample reader (user 2026-12-03): Full screen carries an icon like Download; on phones both are icon-only round buttons and the reader
+   shows one page at a time (course-detail.js), that page centred and larger */
+main.cd .cd-rd__full { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 640px) {
+  main.cd :is(.cd-rd__dl, .cd-rd__full) { width: 44px !important; min-width: 44px; height: 44px; padding: 0 !important; justify-content: center; gap: 0; border-radius: 999px; }
+  main.cd :is(.cd-rd__dl, .cd-rd__full) .btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  main.cd :is(.cd-rd__dl, .cd-rd__full) .cd-rd__dli { width: 18px; height: 18px; }
+}
+@media (max-width: 640px) {
+  main.cd .cd-rd__bar .cd-rd__acts { flex: none; width: auto; }
+  main.cd .cd-rd__bar .cd-rd__acts > .btn { flex: none; }
+  /* one page: the spread is a single column and takes the stage's width, the arrows sit over its edges */
+  main.cd .cd-rd__stage { position: relative; padding: 20px 16px; }
+  main.cd .cd-rd__stage .cd-rd__spread { grid-template-columns: minmax(0, 1fr); flex: 0 1 260px; width: 260px; max-width: 100%; }
+  main.cd .cd-rd__spread .cd-rd__pg[hidden] { display: none; }
+  main.cd .cd-rd__stage .cd-rd__arr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; box-shadow: 0 6px 16px -8px rgb(40 20 0 / .45); }
+  main.cd .cd-rd__stage .cd-rd__arr[data-rd-prev] { left: 10px; }
+  main.cd .cd-rd__stage .cd-rd__arr[data-rd-next] { right: 10px; }
+  main.cd .cd-rd__stage .cd-rd__arr:disabled { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 640px) { main.cd .cd-rd__bar .cd-rd__acts { margin-left: auto; justify-content: flex-end; } }
+
+/* Hero stats on phones (user 2026-12-03, "the stats look off"): all five the same width, three on top and two centred under them, a hairline
+   between the rows, and every number on one baseline size */
+@media (max-width: 640px) {
+  main.cd .cd-figs__card { row-gap: 0 !important; padding: 6px 6px !important; }
+  main.cd .cd-figs__card li { grid-column: span 2 !important; padding: 12px 6px !important; border-left: 0 !important; }
+  main.cd .cd-figs__card li:nth-child(-n+3) { border-bottom: 1px solid #EFE3D4; }
+  main.cd .cd-figs__card li:nth-child(2), main.cd .cd-figs__card li:nth-child(3), main.cd .cd-figs__card li:nth-child(5) { border-left: 1px solid #EFE3D4 !important; }
+  main.cd .cd-figs__card li:nth-child(4) { grid-column: 2 / span 2 !important; }
+  main.cd .cd-figs__card b { font-size: 22px !important; line-height: 1.2 !important; white-space: nowrap; }
+}
+
+/* Where the enrol card stacks under the hero, a gap between them (user 2026-12-03, "add a bit of spacing between the hero and the gs course card") */
+@media (max-width: 899.98px) { main.cd #cdSkRail { padding-top: 20px; } }
+
+/* Hero stats on phones, a lead stat over a 2×2 grid (user 2026-12-03, "use common patterns"): five never split evenly into three columns,
+   so the strongest proof, 20 years of topper ranks, takes a full-width row of its own, number and label side by side, and the other four
+   sit in an even 2×2 grid under it, hairlines between them */
+@media (max-width: 640px) {
+  main.cd .cd-figs__card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; padding: 4px 8px !important; }
+  main.cd .cd-figs__card li { grid-column: auto !important; border: 0 !important; padding: 14px 8px !important; }
+  main.cd .cd-figs__card li:nth-child(5) { order: -1; grid-column: 1 / -1 !important; display: flex; align-items: baseline; justify-content: center; gap: 10px;
+    border-bottom: 1px solid #EFE3D4 !important; padding: 16px 8px !important; }
+  main.cd .cd-figs__card li:nth-child(5) b { font-size: 30px !important; }
+  main.cd .cd-figs__card li:nth-child(5) span { font-size: 14px !important; }
+  main.cd .cd-figs__card li:nth-child(-n+2) { border-bottom: 1px solid #EFE3D4 !important; }
+  main.cd .cd-figs__card li:nth-child(2), main.cd .cd-figs__card li:nth-child(4) { border-left: 1px solid #EFE3D4 !important; }
+}
+@media (max-width: 640px) {
+  main.cd ul.cd-figs__card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  main.cd ul.cd-figs__card li:nth-child(n) { grid-column: auto !important; }
+  main.cd ul.cd-figs__card li:nth-child(5) { grid-column: 1 / -1 !important; }
+  main.cd ul.cd-figs__card li:nth-child(3), main.cd ul.cd-figs__card li:nth-child(5) { border-left: 0 !important; }
+}
+
+/* Proof tabs on phones and tablets (user 2026-12-03, "too much space between Straight from the toppers themselves. and Hear it from our
+   students"): the panes share one grid cell, so the box always stood as tall as the tallest pane (the stacked forms, ~960px) and a short
+   tab such as the videos left a blank band under it. Here the closed panes take no room, and the box is the height of the open tab */
+@media (max-width: 899.98px) { main.cd #proof .cd-get2 > .cd-pf__p[hidden] { display: none !important; } }
+/* Phone tables: no shadow on the pinned row-name column (user 2026-12-03, "remove the shadow") */
+@media (max-width: 860px) { main.cd :is(#vs, #compare) .sx-cmp tr > :first-child { box-shadow: none !important; } }
+/* Phone tables: the pinned row-name column is white, as on desktop (user 2026-12-03) */
+@media (max-width: 860px) { main.cd :is(#vs, #compare) .sx-cmp tr > :first-child { background: #fff !important; } }
+
+/* ---------- the phone dock as a course switcher (js/cd-dock-pick.js, user 2026-12-03): the summary button (what is chosen, its fee, a
+   chevron) and Join now in the bar; a tap opens the panel above the bar with Mode and Plan; the page dims behind it */
+.cd-dock__scrim { display: none; }
+@media (max-width: 760px) {
+  .cdp .cd-dock.has-pick { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 0; padding: 8px; border-radius: 30px;
+    transition: opacity .25s ease, transform .3s var(--cd-ease), visibility 0s .3s, border-radius .3s var(--cd-ease); }
+  .cdp .cd-dock.has-pick.is-on { transition: opacity .25s ease, transform .3s var(--cd-ease), visibility 0s, border-radius .3s var(--cd-ease); }
+  .cdp .cd-dock.has-pick.is-open { border-radius: 24px; }
+  .cd-dock__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .cd-dock__sum { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; margin: 0; padding: 4px 10px; border: 0; border-radius: 999px;
+    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cd-dock__sum:active { background: #F6EEE4; }
+  .cd-dock__txt { display: grid; gap: 1px; min-width: 0; }
+  .cdp .cd-dock .cd-dock__sel { font: 600 15px/1.2 var(--cd-sans); color: var(--cd-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cdp .cd-dock .cd-dock__fee { font-size: 13.5px; color: var(--cd-mute); white-space: nowrap; }
+  .cd-dock__chev { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 999px; background: #F6EEE4; color: #C2410C;
+    transition: transform .3s var(--cd-ease); }
+  .cd-dock.is-open .cd-dock__chev { transform: rotate(180deg); }
+
+  /* the panel: grows from nothing to its height (0fr to 1fr), the bar staying put under it */
+  .cd-dock__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--cd-ease); }
+  .cd-dock.is-open .cd-dock__panel { grid-template-rows: 1fr; }
+  .cd-dock__in { min-height: 0; overflow: hidden; padding: 0 8px; opacity: 0; transition: opacity .2s ease; }
+  .cd-dock.is-open .cd-dock__in { opacity: 1; transition: opacity .25s ease .08s; }
+  .cd-dock__hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 6px 2px; }
+  .cdp .cd-dock .cd-dock__hd b { font: 600 16px/1.25 var(--cd-sans); color: var(--cd-ink); }
+  .cd-dock__x { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 -4px 0 0; padding: 0; border: 0; border-radius: 999px; background: #F6EEE4; color: var(--cd-ink); cursor: pointer; }
+  .cd-dock__f { display: grid; gap: 8px; margin-top: 12px; }
+  .cdp .cd-dock .cd-dock__fl { font: 500 12px/1.3 var(--cd-label, inherit); letter-spacing: .08em; text-transform: uppercase; color: #6E5E52; }
+
+  /* Mode: the enrol card's two-way switch */
+  .cd-dock__seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: #F3EADF; }
+  .cd-dock__seg button { min-height: 40px; margin: 0; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--cd-ink);
+    font: 600 14px/1 var(--cd-sans); cursor: pointer; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+  .cd-dock__seg button[aria-checked="true"] { background: #C2410C; color: #fff; box-shadow: 0 4px 10px -6px rgb(120 40 5 / .6); }
+
+  /* Plan: two boxes with their fees, the chosen one with an orange edge; GS + CSAT greyed out in LIVE-Online */
+  .cd-dock__plans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cd-dock__plans button { position: relative; display: grid; gap: 4px; align-content: start; min-height: 72px; margin: 0; padding: 12px 12px 10px; border: 1px solid #E6D6C4;
+    border-radius: 14px; background: #fff; color: var(--cd-ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .cd-dock__plans button[aria-checked="true"] { border-color: #C2410C; background: #FFF7F0; box-shadow: inset 0 0 0 1px #C2410C; }
+  .cdp .cd-dock .cd-dock__pn { font: 600 14.5px/1.2 var(--cd-sans); color: var(--cd-ink); }
+  .cdp .cd-dock .cd-dock__pp { font-size: 13px; color: var(--cd-mute); white-space: nowrap; }
+  .cdp .cd-dock .cd-dock__pp b { font: 700 15px/1.2 var(--cd-sans); color: #C2410C; }
+  .cdp .cd-dock .cd-dock__pq { display: none; font-size: 12px; color: #6E5E52; }
+  .cd-dock__plans button.is-off { cursor: not-allowed; background: #FAF6F1; border-color: #EDE3D7; }
+  .cd-dock__plans button.is-off .cd-dock__pn, .cd-dock__plans button.is-off .cd-dock__pp { opacity: .5; }
+  .cd-dock__plans button.is-off .cd-dock__pp { display: none; }
+  .cdp .cd-dock .cd-dock__plans button.is-off .cd-dock__pq { display: block; }
+  .cdp .cd-dock .cd-dock__note { display: block; margin: 12px 2px 10px; font-size: 13px; color: #6E5E52; }
+  .cd-dock.is-open .cd-dock__bar { padding-top: 8px; border-top: 1px solid #F0E6DA; }
+
+  .cd-dock__scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgb(30 15 5 / .38); opacity: 0; visibility: hidden;
+    transition: opacity .25s ease, visibility 0s .25s; }
+  .cd-dock__scrim.is-on { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .cd-dock__panel, .cd-dock__in, .cd-dock__chev, .cd-dock__scrim, .cdp .cd-dock.has-pick { transition: none !important; }
+}
+/* the dock's chevron: a plain down chevron right after the choice, on its line, no circle (user 2026-12-03, "just a drop down icon") */
+@media (max-width: 760px) {
+  .cd-dock__row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .cd-dock__chev { width: 18px; height: 18px; background: none; border-radius: 0; color: var(--cd-ink); }
+  .cd-dock__chev svg { width: 16px; height: 16px; }
+}
+/* the dock's Mode switch in the enrol card's shape (user 2026-12-03, "use the same tab shape as in the desktop"): a 12px tray, 9px tabs, 36px tall */
+@media (max-width: 760px) {
+  .cd-dock__seg { border-radius: 12px; background: #F9F0E4; }
+  .cd-dock__seg button { min-height: 36px; height: 36px; border-radius: 9px; font-size: 14.5px; box-shadow: none !important; }
+  main.cd ~ .cd-dock .cd-dock__seg button:focus-visible, .cd-dock__seg button:focus-visible { outline-offset: 2px; border-radius: 9px; }
+}
