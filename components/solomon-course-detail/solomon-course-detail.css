@@ -1,0 +1,1412 @@
+/*
+ * The course detail page (/courses/upsc-gs-course): only the parts drawn for this page. Everything else is the team site's own
+ * (his stylesheets in public/css, the base ones from the root layout and course-finder and podium linked by CourseDetailPage: the headings, intro, buttons, tabs, FAQ
+ * rows, course cards, the featured panel, the reveals). These rules use his tokens (--ink, --body, --brand, --sec-y, --hd-*, --px,
+ * --paper, the grounds) and are scoped under .cd-page and .cd-bar.
+ */
+.cd-page { --ease-out: cubic-bezier(.22, 1, .36, 1); --cd-line: #EADBC4; --cd-toc-h: 58px; --cd-dock: calc(var(--hdr-h, 76px) + var(--hdr-gap, 20px)); --cd-ink2: #1B2A52; overflow-x: clip; }
+html.foot-curtain .cd-page { position: relative; z-index: 1; }
+.cd-page .cd-vh, .cd-bar .cd-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cd-page .cd-center { display: flex; justify-content: center; margin-top: 36px; }
+.cd-page .cd-fine { margin-top: 20px; font-size: var(--small-fs); line-height: var(--small-lh); color: var(--muted); }
+.cd-page .cd-ic { flex: none; width: 30px; height: 30px; fill: none; stroke: var(--brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cd-page .cd-stars { display: inline-flex; gap: 1px; font-size: 15px; line-height: 1; }
+.cd-page .cd-stars i { font-style: normal; color: #E2CFB8; }
+.cd-page .cd-stars i.on { color: var(--amber); }
+.cd-page .cd-stars i.half { background: linear-gradient(90deg, var(--amber) 50%, #E2CFB8 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cd-page .cd-paper { background: var(--paper); border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(40, 25, 10, .04), 0 6px 16px -12px rgba(40, 25, 10, .14); }
+
+/* grounds: the homepage's cream and beige jaali, alternating */
+.cd-page .cd-sec { background: var(--ground-jaali); }
+.cd-page .cd-beige { background: var(--ground-beige); }
+.cd-page section[id], .cd-page .cd-anchor { scroll-margin-top: calc(var(--cd-dock) + var(--cd-toc-h) + 8px); }
+
+/* the section head, centred as on the homepage (his .h2 and .intro) */
+.cd-page .cd-hd--c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cd-page .cd-hd--c .h2, .cd-page .cd-hd--c .intro { margin-inline: auto; }
+.cd-page .cd-hd--c .intro { max-width: 600px; }
+.cd-page .cd-h3 { margin: 0; font: 400 clamp(30px, 3.2vw, 44px)/1.06 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
+
+/* the rating pill (the closing call to action's proof pill) */
+.cd-page .cd-pill { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0; height: 38px; box-sizing: border-box; padding: 0 16px 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(120, 95, 55, .18); text-decoration: none; font-size: 14.5px; color: var(--muted); }
+.cd-page .cd-pill b { font: 600 17px/1 var(--f); color: var(--ink); }
+.cd-page .cd-pill--dark { margin: 0; background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: rgba(255, 255, 255, .85); transition: background .25s; }
+.cd-page .cd-pill--dark b { color: #fff; }
+.cd-page .cd-pill--dark:hover { background: rgba(255, 255, 255, .22); }
+
+/* the plan toggle: his tab track, small */
+:is(.cd-page, .cd-bar) .cd-seg { display: inline-flex; align-self: flex-start; margin-top: 6px; padding: 3px; border-radius: 12px; background: #F9F0E4; }
+:is(.cd-page, .cd-bar) .cd-seg__o { appearance: none; border: 0; background: none; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 9px; font: 600 13.5px/1 var(--f); color: var(--ink); transition: background-color .3s, color .3s; }
+:is(.cd-page, .cd-bar) .cd-seg__o:hover { background: rgba(194, 65, 12, .08); color: var(--brand); }
+:is(.cd-page, .cd-bar) .cd-seg__o.is-on, :is(.cd-page, .cd-bar) .cd-seg__o.is-on:hover { background: var(--brand); color: #fff; }
+:is(.cd-page, .cd-bar) .cd-seg__o:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* ---- the figures: the homepage intro's row (figure and words side by side, brand diamonds between) ---- */
+.cd-page .cd-figs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 0; margin: clamp(36px, 4vw, 52px) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-figs li { position: relative; display: flex; align-items: center; gap: 12px; padding: 0 clamp(12px, 1.6vw, 26px); }
+.cd-page .cd-figs li + li::before { content: ""; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--brand); rotate: 45deg; box-shadow: 0 0 0 3px rgba(194, 65, 12, .14); }
+.cd-page .cd-figs b { font: 500 clamp(34px, 3vw, 46px)/1 var(--f-title); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.cd-page .cd-figs span { max-width: 7.6em; font-size: 14.5px; line-height: 1.3; color: #4A4038; }
+/* the syllabus's coverage: the same row, held in a paper strip as wide as the subject rows under it */
+.cd-page .cd-figs--sm { max-width: 1080px; margin: calc(var(--hd-gap) + 28px) auto 0; padding: 20px 12px; justify-content: space-evenly; gap: 14px 0; border-radius: var(--r-card);
+  background: var(--paper); box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 6px 16px -12px rgba(40, 25, 10, .14); }
+.cd-page .cd-figs--sm li { flex-direction: column; align-items: center; gap: 6px; padding: 0 clamp(10px, 1.6vw, 22px); text-align: center; }
+.cd-page .cd-figs--sm b { font-size: clamp(28px, 2.4vw, 36px); }
+.cd-page .cd-figs--sm span { max-width: none; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+
+/* the index's place in the column (it keeps its height while the bar is docked); docked, the bar runs the page's width under his
+   band, its links on the column's left edge, one rule and a soft shadow beneath; it lifts away as the page ends */
+.cd-page .cd-toc-slot { height: calc(var(--cd-toc-h) + 1px); }
+.cd-page .cd-toc { padding: 0; background: transparent; border-bottom: 1px solid rgba(122, 42, 10, .12); transition: translate .35s var(--ease-out), opacity .25s; }
+.cd-page .cd-toc.is-fixed { position: fixed; top: var(--cd-dock); left: 0; right: 0; padding: 0 var(--px); background: #FFFAF3;
+  border-bottom-color: rgba(122, 42, 10, .12); box-shadow: 0 14px 24px -22px rgba(60, 25, 5, .4); }
+.cd-page .cd-toc.is-gone { translate: 0 -100%; opacity: 0; pointer-events: none; }
+/* ---- the in-page index: the courses page's filter bar (cream, docked under the header once it sticks) ---- */
+.cd-page .cd-toc { position: relative; z-index: 30; padding: 0 var(--px); background: #FFFAF3; border-bottom: 1px solid rgba(122, 42, 10, .1); transition: box-shadow .3s; }
+.cd-page .cd-toc__in { display: flex; align-items: center; gap: 28px; height: var(--cd-toc-h); overflow-x: auto; scrollbar-width: none; }
+.cd-page .cd-toc__in::-webkit-scrollbar { display: none; }
+.cd-page .cd-toc a { position: relative; flex: none; display: inline-flex; align-items: center; height: 100%; font: 500 15px/1 var(--f); color: var(--body); text-decoration: none; transition: color .25s; }
+.cd-page .cd-toc a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+.cd-page .cd-toc a:hover { color: var(--brand); }
+.cd-page .cd-toc a.is-on { color: var(--ink); font-weight: 600; }
+.cd-page .cd-toc a.is-on::after { transform: none; }
+
+/* ---- the four words: the About page's photograph panels (about.css .ab-val) ---- */
+.cd-page .cd-vals .ab-vals__row { margin-top: calc(var(--hd-gap) + 32px); height: 440px; }
+
+/* ---- his tab track (tabs.css), centred over its panels ---- */
+.cd-page .cd-tabs-wrap { display: flex; justify-content: center; margin-top: calc(var(--hd-gap) + 24px); }
+.cd-page .cd-tabs-wrap--dark .tabs__ind, .cd-page .cd-tabs-wrap--dark .tab[aria-selected="true"]:not(.has-ind *) { background: #2B1206; }
+
+/* what's included: the cards (his course card's frame) */
+.cd-page .cd-inc { display: grid; gap: 20px; margin-top: 32px; }
+.cd-page .cd-inc--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cd-page .cd-inc--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cd-page .cd-inc--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 960px; margin-inline: auto; }
+.cd-page .cd-card { display: flex; flex-direction: column; padding: 26px; border-radius: var(--r-card); background: #fff; border: 1px solid var(--cd-line); transition: translate .45s var(--ease), border-color .45s, box-shadow .45s; }
+.cd-page .cd-card:hover { translate: 0 -6px; border-color: #DCC8AE; box-shadow: 0 24px 36px -26px rgba(122, 42, 10, .34); }
+.cd-page .cd-card__fig { display: flex; align-items: baseline; gap: 8px; margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--cd-line); }
+.cd-page .cd-card__fig b { font: 500 46px/1 var(--f-title); color: var(--brand); letter-spacing: -.03em; }
+.cd-page .cd-card__fig span { font: 600 11px/1.2 var(--f); color: #8A776A; text-transform: uppercase; letter-spacing: .08em; }
+.cd-page .cd-card h3 { margin: 0; font: 600 18px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-card p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-ticks { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; }
+.cd-page .cd-ticks li { position: relative; padding-left: 24px; }
+.cd-page .cd-ticks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: rgba(194, 65, 12, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+/* ---- the syllabus: his FAQ rows (.qas .qa), with the subject's number and module count, the modules in columns ---- */
+.cd-page .cd-qas { max-width: 1080px; margin: 28px auto 0 !important; }   /* his wrapper sets .qas to the 12px heading gap; here it follows the strip */
+.cd-page .cd-qas summary { gap: 14px; }
+.cd-page .cd-qa__n { font: 400 22px/1 var(--f-title); color: var(--brand); min-width: 28px; }
+.cd-page .cd-qa__m { margin-left: auto; font: 400 14px/1 var(--f); color: var(--muted); white-space: nowrap; }
+.cd-page .cd-mods { columns: 3; column-gap: 32px; margin: 0; padding: 4px 0 8px 42px; list-style: none; font-size: 15px; line-height: 1.45; }
+.cd-page .cd-mods li { position: relative; break-inside: avoid; padding: 5px 0 5px 18px; }
+.cd-page .cd-mods li::before { content: ""; position: absolute; left: 0; top: 13px; width: 6px; height: 6px; background: var(--brand); rotate: 45deg; opacity: .7; }
+
+/* ---- rails (his courses page: the row runs on, its arrows at the sides) ---- */
+.cd-page .cd-railwrap { position: relative; margin-top: calc(var(--hd-gap) + 32px); }
+.cd-page .cd-rail { display: grid; grid-auto-flow: column; gap: 20px; margin: -10px -10px -24px; padding: 10px 10px 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 10px; scrollbar-width: none; list-style: none; }
+.cd-page .cd-rail::-webkit-scrollbar { display: none; }
+.cd-page .cd-rail > * { scroll-snap-align: start; }
+.cd-page .cd-rail > .cf-card, .cd-page .cd-rail .cf-card { animation: none; }
+.cd-page .cd-arrows { position: absolute; inset: 0 -22px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.cd-page .cd-railwrap.is-static .cd-arrows { display: none; }
+.cd-page .cd-arrow { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--brand); cursor: pointer; box-shadow: 0 0 0 1px rgba(122, 42, 10, .14), 0 10px 20px -10px rgba(60, 25, 5, .45); transition: opacity .3s, scale .3s var(--spring), background .3s, color .3s; }
+.cd-page .cd-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cd-page .cd-arrow:hover { background: var(--brand); color: #fff; scale: 1.06; }
+.cd-page .cd-arrow:disabled { opacity: 0; pointer-events: none; }
+.cd-page .cd-phases, .cd-page .cd-rel { grid-auto-columns: calc((100% - 60px) / 4); }
+.cd-page .cd-ph__p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.cd-page .cd-ph__tag { font: 700 11px/1 var(--f); text-transform: uppercase; letter-spacing: .08em; color: #8A776A; }
+.cd-page .cd-ph__tag--free { padding: 6px 10px; border-radius: 999px; background: rgba(194, 65, 12, .1); color: var(--brand); }
+.cd-page .cd-rel > li { display: flex; }
+.cd-page .cd-rel > li > .cf-card { flex: 1; }
+
+/* a normal day: one paper strip, its head at the left, the day's parts side by side */
+.cd-page .cd-day { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); margin-top: 28px; overflow: hidden; }
+.cd-page .cd-day__hd { display: flex; flex-direction: column; justify-content: center; padding: 22px 24px; border-right: 1.5px dashed #D9B89A; }
+.cd-page .cd-day__hd h3 { margin: 0; font: 500 24px/1.1 var(--f-title); color: var(--ink); }
+.cd-page .cd-day__hd p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.cd-page .cd-day ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cd-page .cd-day li { display: flex; flex-direction: column; gap: 8px; padding: 22px 18px; transition: background-color .25s; }
+.cd-page .cd-day li + li { border-left: 1px solid rgba(120, 95, 55, .14); }
+.cd-page .cd-day li:hover { background: rgba(255, 255, 255, .5); }
+.cd-page .cd-day li b { font: 700 11.5px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-day li span { font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+
+/* ---- the Yellow Books, on the homepage Programmes shelf (the plank, its brackets) ---- */
+.cd-page .cd-shelves { display: grid; gap: 52px; max-width: 1080px; margin: calc(var(--hd-gap) + 36px) auto 0; }
+.cd-page .cd-shelf { position: relative; padding-bottom: 112px; }
+.cd-page .cd-shelf__books { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); align-items: end; margin: 0; padding: 0 clamp(28px, 4vw, 58px); list-style: none; }
+.cd-page .cd-book { position: relative; display: flex; flex-direction: column; }
+.cd-page .cd-book img { width: 100%; aspect-ratio: 340 / 476; object-fit: cover; border-radius: 2px 5px 5px 2px; margin-bottom: -8px; box-shadow: inset 4px 0 0 rgba(0, 0, 0, .12), 0 8px 10px rgba(43, 18, 6, .28); transform-origin: 50% 100%; transition: translate .45s var(--spring), rotate .45s var(--spring), box-shadow .45s; }
+.cd-page .cd-book:hover img { translate: 0 -12px; rotate: -1.5deg; box-shadow: 0 24px 26px -12px rgba(43, 18, 6, .45); }
+.cd-page .cd-book p { position: absolute; top: calc(100% + 72px); left: -10px; right: -10px; display: grid; gap: 2px; margin: 0; text-align: center; }
+.cd-page .cd-book p b { font: 600 13.5px/1.25 var(--f); color: var(--ink); }
+.cd-page .cd-book p span { font-size: 12.5px; color: var(--muted); }
+.cd-page .cd-plank { position: absolute; left: 0; right: 0; bottom: 78px; height: 34px; pointer-events: none;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='80'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.42' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.11 0 0 0 0 0.04 2 0 0 0 -0.66'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.cd-page .cd-plank i:first-child { position: absolute; left: 6px; right: 6px; top: 0; height: 12px; background-image: var(--grain), linear-gradient(180deg, #6e4222 0%, #a8733f 30%, #c99560 100%); background-size: 640px 80px, auto; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 100%, 0 100%); }
+.cd-page .cd-plank i:last-child { position: absolute; left: 0; right: 0; top: 12px; bottom: 0; border-radius: 0 0 3px 3px; background-image: var(--grain), linear-gradient(180deg, #a56d3d 0%, #8b5530 50%, #6c3f21 100%); background-size: 640px 80px, auto;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 184, .55), inset 0 -2px 0 rgba(43, 18, 6, .25), 0 26px 30px -18px rgba(60, 28, 8, .5), 0 6px 10px -6px rgba(60, 28, 8, .45); }
+.cd-page .cd-plank::before, .cd-page .cd-plank::after { content: ""; position: absolute; top: 34px; left: 9%; width: 16px; height: 26px; background: linear-gradient(90deg, #5a341b, #7a4a28 50%, #5a341b); clip-path: polygon(0 0, 100% 0, 50% 100%, 0 100%); box-shadow: 0 8px 10px -6px rgba(60, 28, 8, .4); }
+.cd-page .cd-plank::after { left: auto; right: 9%; scale: -1 1; }
+
+/* ---- results: the homepage toppers reel's cards (.dr__item: the cut-out portrait rising out of its shield, clip #pdPhotoTall) ---- */
+.cd-page .cd-reel { display: flex; justify-content: center; margin: calc(var(--hd-gap) + 40px) calc(var(--px) * -1) 0; padding: 0 var(--px); list-style: none; }
+.cd-page .cd-dr { --dw: clamp(96px, 7.6vw, 118px); --dh: calc(var(--dw) * 1.24089); flex: none; box-sizing: content-box; width: var(--dw); padding: 0 calc(var(--dw) * .1); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cd-page .cd-dr__fig { position: relative; width: var(--dw); height: var(--dh); }
+.cd-page .cd-dr__gem { position: absolute; inset: 0; background: url(/assets/img/toppers/figma/shield2-gs.svg) 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 8px 12px rgba(80, 48, 16, .16)); }
+.cd-page .cd-dr__fig--pre .cd-dr__gem { background-image: url(/assets/img/toppers/figma/shield2-pre.svg); }
+.cd-page .cd-dr__fig--mains .cd-dr__gem { background-image: url(/assets/img/toppers/figma/shield2-mains.svg); }
+.cd-page .cd-dr__pic { position: absolute; inset: 0; top: calc(var(--dh) * -.4); z-index: 2; pointer-events: none; clip-path: url(#cdPhotoTall); }
+.cd-page .cd-dr__pic img { position: absolute; left: 50%; top: calc(var(--dh) * .33); width: calc(var(--dw) * 1.32); max-width: none; height: auto; translate: -50% 0; transition: translate .5s var(--ease-out); }
+.cd-page .cd-dr:hover .cd-dr__pic img { translate: -50% -6px; }
+.cd-page .cd-dr__n { margin: 12px 0 0; font: 800 27px/.9 var(--f); letter-spacing: -.02em; -webkit-background-clip: text; background-clip: text; color: transparent; background-image: linear-gradient(180deg, #E0661F 0%, #C2410C 55%, #9A3412 100%); }
+.cd-page .cd-dr__n small { font-size: .7em; letter-spacing: .05em; }
+.cd-page .cd-dr__name { margin: 7px 0 0; font: 800 11.5px/1.2 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.cd-page .cd-proof { margin-top: clamp(56px, 6vw, 88px); text-align: center; }
+.cd-page .cd-proof__p { max-width: 560px; margin: 12px auto 0; font-size: var(--body-fs); line-height: var(--body-lh); color: var(--body); }
+.cd-page .cd-proof .cd-railwrap { margin-top: 28px; }
+.cd-page .cd-shots { grid-auto-columns: calc((100% - 80px) / 5); justify-content: center; }
+.cd-page .cd-shot { padding: 10px 10px 12px; background: var(--paper); border-radius: 4px; box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), 0 1px 1px rgba(40, 25, 10, .18), 0 16px 24px -16px rgba(40, 25, 10, .5); text-align: left; transition: translate .45s var(--spring), rotate .45s var(--spring); }
+.cd-page .cd-shot:nth-child(odd) { rotate: -1.2deg; }
+.cd-page .cd-shot:nth-child(even) { rotate: 1deg; }
+.cd-page .cd-shot:hover { rotate: 0deg; translate: 0 -6px; }
+.cd-page .cd-shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 2px; background: #fff; }
+.cd-page .cd-shot p { display: grid; margin: 10px 0 0; }
+.cd-page .cd-shot b { font: 600 20px/1.1 Caveat, "Segoe Script", cursive; color: var(--cd-ink2); }
+.cd-page .cd-shot span { font: 500 16px/1.2 Caveat, "Segoe Script", cursive; color: rgba(27, 42, 82, .7); }
+.cd-page .cd-proof .cd-tabs-wrap { margin-top: 18px; }
+
+/* ---- reviews: the homepage's postcards (stories: .pst) ---- */
+.cd-page .cd-reviews { overflow: hidden; }
+.cd-page .cd-cards-row { display: flex; margin: calc(var(--hd-gap) + 24px) calc(var(--px) * -1) 0; padding: 40px calc(var(--px) + 24px) 56px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cd-page .cd-cards-row::-webkit-scrollbar { display: none; }
+.cd-page .cd-pc { position: relative; z-index: var(--z); flex: none; width: 400px; margin: 0 -8px; rotate: var(--t); translate: 0 var(--y); outline: 0; transition: rotate .55s var(--ease), translate .55s var(--ease), scale .55s var(--ease), filter .45s var(--ease), opacity .45s var(--ease); }
+.cd-page .cd-pc:hover, .cd-page .cd-pc:focus-visible { z-index: 30; rotate: 0deg; scale: 1.1; translate: 0 calc(var(--y) - 16px); }
+.cd-page .cd-cards-row:has(.cd-pc:hover) .cd-pc:not(:hover) { filter: blur(2.5px); opacity: .6; }
+.cd-page .cd-pc__paper { position: relative; display: flex; flex-direction: column; aspect-ratio: 1.6; padding: 14px 28px; border-radius: 4px; color: var(--cd-ink2); background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 1px rgba(40, 25, 10, .18), 0 6px 10px -4px rgba(40, 25, 10, .3), 0 26px 30px -18px rgba(40, 25, 10, .5); }
+.cd-page .cd-pc:focus-visible .cd-pc__paper { box-shadow: 0 0 0 2px var(--brand), 0 26px 30px -18px rgba(40, 25, 10, .5); }
+.cd-page .cd-pc__k { margin: 0; font: 600 11px/1 var(--f); letter-spacing: .32em; color: rgba(27, 42, 82, .5); }
+.cd-page .cd-pc .cd-stars { position: absolute; top: 12px; right: 24px; font-size: 13px; }
+.cd-page .cd-pc blockquote { flex: 1; margin: 10px 0 0; overflow: hidden; font: 500 21px/25px Caveat, "Segoe Script", cursive; color: var(--cd-ink2); text-wrap: pretty; }
+.cd-page .cd-pc footer { display: grid; padding-top: 6px; border-top: 1px solid rgba(27, 42, 82, .25); }
+.cd-page .cd-pc footer b { font: 600 23px/24px Caveat, "Segoe Script", cursive; }
+.cd-page .cd-pc footer em { font: 500 17px/19px Caveat, "Segoe Script", cursive; font-style: normal; color: rgba(27, 42, 82, .75); }
+
+/* ---- who should join: the homepage's paper cards with the drawn icons (why-choose's cards) ---- */
+.cd-page .cd-cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin: calc(var(--hd-gap) + 32px) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-pcard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 14px; padding: 26px; color: #5a4632; transition: translate .45s var(--ease-out), box-shadow .45s; }
+.cd-page .cd-pcard:hover { translate: 0 -5px; box-shadow: 0 0 0 1px rgba(194, 65, 12, .26), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 20px 30px -22px rgba(40, 25, 10, .4); }
+.cd-page .cd-pcard__ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(120, 95, 55, .14), 0 6px 12px -8px rgba(60, 30, 10, .4); transition: rotate .5s var(--spring); }
+.cd-page .cd-pcard:hover .cd-pcard__ic { rotate: -8deg; }
+.cd-page .cd-pcard h3 { margin: 0; font: 500 21px/1.2 var(--f-title); color: var(--ink); }
+.cd-page .cd-pcard p { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.55; }
+
+/* ---- the comparison: the toppers record's framed box ---- */
+.cd-page .cd-frame { position: relative; max-width: 1120px; margin: calc(var(--hd-gap) + 32px) auto 0; padding: 26px clamp(18px, 3vw, 40px) 18px; border: 1.5px solid rgba(194, 65, 12, .55); background: rgba(255, 252, 247, .7); }
+.cd-page .cd-frame::before, .cd-page .cd-frame::after { content: ""; position: absolute; top: -5px; width: 8px; height: 8px; background: var(--brand); rotate: 45deg; }
+.cd-page .cd-frame::before { left: -5px; }
+.cd-page .cd-frame::after { right: -5px; }
+.cd-page .cd-frame__hd, .cd-page .cd-frame__rows li { display: grid; grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cd-page .cd-frame__hd { padding: 0 14px 14px; border-bottom: 1px solid rgba(120, 80, 40, .2); font: 800 13px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+.cd-page .cd-frame__hd .cd-frame__us { color: var(--brand); }
+.cd-page .cd-frame__rows { margin: 0; padding: 0; list-style: none; }
+.cd-page .cd-frame__rows li { padding: 16px 14px; border-radius: 10px; border-bottom: 1px solid rgba(120, 80, 40, .16); transition: background-color .25s; }
+.cd-page .cd-frame__rows li:last-child { border-bottom: 0; }
+.cd-page .cd-frame__rows li:hover { background: #F7F0E6; }
+.cd-page .cd-frame__k { font: 500 20px/1.25 var(--f-title); color: var(--ink); }
+.cd-page .cd-frame__rows p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.cd-page p.cd-frame__us { color: var(--ink); font-weight: 500; }
+.cd-page p.cd-frame__them { color: var(--muted); }
+
+/* ---- how to join: the five steps in a row ---- */
+.cd-page .cd-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: calc(var(--hd-gap) + 32px) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-steps li { position: relative; padding-top: 4px; }
+.cd-page .cd-steps li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--brand); font: 600 16px/1 var(--f); font-variant-numeric: lining-nums tabular-nums; color: var(--brand); transition: background .3s, color .3s; }
+.cd-page .cd-steps li:not(:last-child)::after { content: ""; position: absolute; left: 52px; right: -8px; top: 24px; border-top: 1.5px dashed #D9B89A; }
+.cd-page .cd-steps li:hover > span { background: var(--brand); color: #fff; }
+.cd-page .cd-steps__go { margin-top: 10px; }
+/* a closing line under a list, its action a text link (his "View all batches") */
+.cd-page .cd-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin: 24px 0 0; font-size: 15.5px; color: var(--body); }
+/* his FAQ's own "Talk to a counsellor" sits between its intro and the questions; here Talk to us follows at once, so it is not repeated */
+
+.cd-page .cd-steps h3 { margin: 14px 0 0; font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-steps p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+
+/* his stylesheet gives #toppers the homepage's "sheet rising over the section above" shadow; here the sections sit flat */
+html .cd-page #toppers { box-shadow: none !important; }
+
+/* ---- the record, year by year (his ToppersRecord inside his .dr), under a small head ---- */
+.cd-page .cd-subhd { margin-top: clamp(56px, 6vw, 84px); }
+.cd-page .cd-subhd .cd-h3 { margin-top: var(--hd-lbl); }
+.cd-page .cd-record { margin: 0 calc(var(--px) * -1); }
+.cd-page .cd-ranks .dr__cta { margin-top: 28px; }
+
+/* ---- the proof: the photographs take turns in their frame ---- */
+.cd-page .cd-shots--photos { grid-auto-columns: calc((100% - 40px) / 3); }
+.cd-page .cd-shot__car { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: #fff; }
+.cd-page .cd-shot__car img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center; opacity: 0; transition: opacity .9s ease-out; }
+.cd-page .cd-shot__car img.on { opacity: 1; }
+.cd-page .cd-shot__many { position: absolute; right: 10px; bottom: 10px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: rgba(30, 20, 12, .6); color: #fff; font: 600 12px/1.2 var(--f); }
+
+/* ---- reviews: the rating, its breakdown and the tools, in one paper strip ---- */
+.cd-page .cd-score { display: grid; grid-template-columns: auto minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 20px clamp(24px, 3vw, 44px); max-width: 1120px; margin: calc(var(--hd-gap) + 28px) auto 0; padding: 22px 28px; }
+.cd-page .cd-score__big { display: flex; align-items: center; gap: 14px; margin: 0; }
+.cd-page .cd-score__big b { font: 400 60px/1 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
+.cd-page .cd-score__big span { display: grid; gap: 4px; }
+.cd-page .cd-score__big small { font-size: 13.5px; color: var(--muted); }
+.cd-page .cd-score__bars { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.cd-page .cd-score__bars li { display: grid; grid-template-columns: 34px minmax(0, 1fr) 36px; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.cd-page .cd-score__bars i { position: relative; height: 7px; border-radius: 99px; background: #EBDDCB; overflow: hidden; }
+.cd-page .cd-score__bars i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: inherit; background: var(--brand); }
+.cd-page .cd-score__bars li span:last-child { text-align: right; }
+.cd-page .cd-score__tools { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.cd-page .cd-tabs-wrap--start { margin: 0; justify-content: flex-end; }
+.cd-page .cd-sort { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1 var(--f); color: var(--muted); }
+.cd-page .cd-sort select { height: 38px; padding: 0 34px 0 12px; border: 0; border-radius: 10px; background: #F9F0E4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") right 10px center / 14px no-repeat; font: 600 14px/1 var(--f); color: var(--ink); appearance: none; cursor: pointer; }
+.cd-page .cd-sort select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cd-page .cd-pc[hidden] { display: none; }
+
+/* ---- the books open for a closer look ---- */
+.cd-page .cd-book__open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.cd-page .cd-book__open:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
+.cd-page .cd-book__open:focus-visible img { translate: 0 -12px; rotate: -1.5deg; box-shadow: 0 24px 26px -12px rgba(43, 18, 6, .45); }
+
+/* ---- the two programmes, side by side: the framed box, the courses as its column heads ---- */
+.cd-page .cd-two .cd-frame__rows li, .cd-page .cd-two__hd { grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.cd-page .cd-two__hd { display: grid; align-items: end; padding: 0 14px 16px; border-bottom: 1px solid rgba(120, 80, 40, .2); }
+.cd-page .cd-two__c { position: relative; display: grid; gap: 4px; padding: 14px 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--cd-line); }
+.cd-page .cd-two__c.is-here { box-shadow: 0 0 0 1.5px var(--brand); background: #FFF6EC; }
+.cd-page .cd-two__here { position: absolute; top: -10px; left: 14px; padding: 3px 9px; border-radius: 999px; background: var(--brand); color: #fff; font: 700 10.5px/1.3 var(--f); letter-spacing: .06em; text-transform: uppercase; }
+.cd-page .cd-two__c h3 { margin: 0; font: 500 21px/1.15 var(--f-title); color: var(--ink); }
+.cd-page .cd-two__c p { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.cd-page .cd-two__c b { font: 600 20px/1.1 var(--f-title); color: var(--ink); }
+.cd-page .cd-two .cd-two__go { border-bottom: 0; }
+.cd-page .cd-two__this { font: 700 12px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-two[hidden] { display: none; }
+/* the course on this page: its column shaded down the whole box, as its card (the band runs edge to edge of each row) */
+.cd-page .cd-two .cd-frame__rows li { align-items: stretch; }
+.cd-page .cd-two .cd-frame__rows p.cd-frame__us { margin: -16px -12px; padding: 16px 12px; background: #FFF6EC; }
+.cd-page .cd-two .cd-frame__rows li:first-child p.cd-frame__us { margin-top: -16px; }
+.cd-page .cd-two .cd-frame__rows li:hover p.cd-frame__us { background: #FFEFDD; }
+.cd-page .cd-two__go > div:empty { margin: -16px -12px; background: #FFF6EC; border-radius: 0 0 10px 10px; }
+
+/* the proof flows straight into his videos rail (they belong together): a shorter foot, so the gap above the rail matches the
+   gap below it (proof foot + his compact top = his compact bottom + Stories' compact top) */
+.cd-page #proof { padding-bottom: calc(var(--sec-y) * .6) !important; }
+
+/* ---- read the material: the reader (a paper panel, its bar, the spread on a beige stage, the arrows at its sides) ---- */
+.cd-page .cd-reader { max-width: 1120px; margin: calc(var(--hd-gap) + 28px) auto 0; overflow: hidden; border-radius: var(--r-box); background: #fff; box-shadow: 0 0 0 1px var(--cd-line), 0 24px 40px -30px rgba(60, 25, 5, .45); }
+.cd-page .cd-reader__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px 14px 24px; border-bottom: 1px solid var(--cd-line); }
+.cd-page .cd-reader__t { margin: 0; font: 600 16px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-reader__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cd-page .cd-reader__stage { position: relative; display: flex; justify-content: center; padding: clamp(18px, 2.4vw, 32px) clamp(56px, 6vw, 84px); background: #EDE3D5; }
+.cd-page .cd-reader__spread { display: flex; justify-content: center; align-items: center; gap: 0; width: 100%; min-height: 200px; }
+.cd-page .cd-reader__spread canvas { display: block; max-width: 50%; height: auto; background: #fff; box-shadow: 0 14px 26px -16px rgba(40, 20, 5, .55); }
+.cd-page .cd-reader__spread canvas:only-child { max-width: 100%; }
+/* the turning page: a leaf hinged on the spine, its two faces back to back, a shadow sweeping over each as it turns */
+.cd-page .cd-reader__spread { position: relative; perspective: 2200px; }
+.cd-page .cd-leaf { position: absolute; z-index: 2; transform-style: preserve-3d; will-change: transform; pointer-events: none; }
+.cd-page .cd-leaf__face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; box-shadow: 0 18px 30px -18px rgba(40, 20, 5, .6); }
+.cd-page .cd-leaf__face--back { transform: rotateY(180deg); }
+.cd-page .cd-leaf__face canvas { display: block; width: 100% !important; max-width: none !important; height: 100%; box-shadow: none; }
+.cd-page .cd-leaf__shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(90deg, rgba(30, 15, 5, .5), rgba(30, 15, 5, .08) 40%, rgba(255, 255, 255, .12) 70%, rgba(30, 15, 5, .25)); }
+.cd-page .cd-reader__wait { margin: 0; font-size: 15px; color: var(--muted); }
+.cd-page .cd-reader__prev, .cd-page .cd-reader__next { position: absolute; top: 50%; translate: 0 -50%; }
+.cd-page .cd-reader__prev { left: clamp(8px, 1.4vw, 20px); }
+.cd-page .cd-reader__next { right: clamp(8px, 1.4vw, 20px); }
+.cd-page .cd-reader__prev:disabled, .cd-page .cd-reader__next:disabled { opacity: .35; pointer-events: none; }
+.cd-page .cd-reader__count { margin: 0; padding: 12px; border-top: 1px solid var(--cd-line); text-align: center; font: 600 13.5px/1 var(--f); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cd-page .cd-reader:fullscreen { display: flex; flex-direction: column; max-width: none; border-radius: 0; }
+.cd-page .cd-reader:fullscreen .cd-reader__stage { flex: 1; align-items: center; }
+.cd-page .cd-reader:fullscreen .cd-reader__spread canvas { max-height: calc(100vh - 160px); width: auto; }
+@media (max-width: 640px) {
+  .cd-page .cd-reader__stage { padding: 14px 44px; }
+  .cd-page .cd-reader__spread canvas { max-width: 100%; }
+  .cd-page .cd-reader__bar { padding: 12px 14px; }
+}
+
+/* his Contact us is a "half" section on the homepage (between two related bands); here it follows the orange Talk to us band
+   and comes before Related courses, so it takes the full section rhythm */
+.cd-page #visit { padding-top: var(--sec-y) !important; padding-bottom: var(--sec-y) !important; }
+
+/* ---- the pop-ups (his .dlg): their forms ---- */
+/* his .dlg is centred by the browser's own dialog rules; our global reset sets margins to 0, so they are put back */
+dialog.dlg { position: fixed; inset: 0; margin: auto; overflow: auto; overscroll-behavior: contain; }
+dialog.dlg:not([open]) { display: none; }
+.cd-dlg { padding: 18px 24px 26px; font-family: var(--f); color: var(--body); }
+.cd-dlg__p { margin: 0 0 16px; font-size: 15.5px; line-height: 1.55; }
+.cd-dlg__form { display: grid; gap: 14px; }
+.cd-dlg .cd-field { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; font: 600 13.5px/1.3 var(--f); color: var(--ink); }
+.cd-dlg .cd-field legend { margin-bottom: 8px; padding: 0; }
+.cd-dlg .cd-field input:not([type=radio]):not([type=file]), .cd-dlg .cd-field textarea { width: 100%; box-sizing: border-box; padding: 11px 14px; border: 0; border-radius: 10px; background: #FFF9F1; box-shadow: inset 0 0 0 1px #E8D6C2; font: 400 15.5px/1.4 var(--f); color: var(--ink); resize: vertical; transition: box-shadow .2s; }
+.cd-dlg .cd-field input:focus, .cd-dlg .cd-field textarea:focus { outline: 0; box-shadow: inset 0 0 0 1.5px var(--brand); }
+.cd-dlg .cd-field input[type=file] { font: 400 14px/1.4 var(--f); color: var(--body); }
+.cd-dlg .is-bad input, .cd-dlg .is-bad textarea { box-shadow: inset 0 0 0 1.5px #B42318 !important; }
+.cd-dlg fieldset.is-bad legend, .cd-dlg .cd-check.is-bad { color: #B42318; }
+.cd-dlg .cd-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cd-dlg .cd-field--chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cd-dlg .cd-field--chips legend { width: 100%; }
+.cd-dlg .cd-chip { position: relative; }
+.cd-dlg .cd-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.cd-dlg .cd-chip span { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 10px; background: #F9F0E4; font: 600 14px/1 var(--f); color: var(--ink); cursor: pointer; transition: background .25s, color .25s; }
+.cd-dlg .cd-chip:hover span { background: rgba(194, 65, 12, .1); color: var(--brand); }
+.cd-dlg .cd-chip input:checked + span { background: var(--brand); color: #fff; }
+.cd-dlg .cd-chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cd-dlg .cd-stars-in { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.cd-dlg .cd-stars-in legend { width: 100%; }
+.cd-dlg .cd-stars-in label { position: relative; }
+.cd-dlg .cd-stars-in input { position: absolute; opacity: 0; }
+.cd-dlg .cd-stars-in span { font-size: 30px; line-height: 1; color: #E2CFB8; cursor: pointer; transition: color .15s, scale .2s; }
+.cd-dlg .cd-stars-in label:hover span, .cd-dlg .cd-stars-in label:hover ~ label span, .cd-dlg .cd-stars-in input:checked + span, .cd-dlg .cd-stars-in label:has(input:checked) ~ label span { color: var(--amber); }
+.cd-dlg .cd-stars-in label:hover span { scale: 1.12; }
+.cd-dlg .cd-check { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 13.5px; line-height: 1.45; }
+.cd-dlg .cd-check input { margin-top: 3px; accent-color: var(--brand); }
+.cd-dlg__note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.cd-dlg__alt { margin: 0; text-align: center; font-size: 14px; }
+.cd-dlg__alt a { color: var(--brand); font-weight: 600; }
+.cd-dlg__done { margin: 0; padding: 12px 14px; border-radius: 10px; background: #EEF7F0; color: #2F6B45; font-weight: 600; }
+.cd-dlg__form.is-sent .btn[type=submit] { opacity: .5; pointer-events: none; }
+.cd-dlg--book { padding-top: 22px; }
+.cd-bookview { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cd-bookview img { width: 100%; height: auto; border-radius: 3px 6px 6px 3px; box-shadow: inset 4px 0 0 rgba(0, 0, 0, .12), 0 18px 26px -14px rgba(43, 18, 6, .5); }
+.cd-bookview h4 { margin: 0; font: 500 28px/1.1 var(--f-title); color: var(--ink); }
+.cd-bookview [data-book-vols] { margin: 6px 0 14px; font: 700 12px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.cd-bookview .cd-dlg__note { margin: 12px 0 16px; }
+@media (max-width: 640px) { .cd-dlg .cd-field-row, .cd-bookview { grid-template-columns: minmax(0, 1fr); } .cd-bookview img { max-width: 200px; } }
+
+/* ---- the enrol bar ---- */
+/* the enrol bar: a floating pill like his header (white, rounded, soft shadow), centred at the foot of the screen and clear of its
+   corners (the WhatsApp button keeps the right corner); it slides up once the enrol panel has gone and away again from Talk to us */
+.cd-bar { position: fixed; z-index: 40; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(960px, calc(100% - 200px)); box-sizing: border-box; padding: 8px 8px 8px 24px;
+  border-radius: 999px; background: rgba(255, 255, 255, .97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgba(122, 42, 10, .1), 0 18px 40px -18px rgba(60, 25, 5, .45); font-family: var(--f);
+  translate: -50% calc(100% + 32px); opacity: 0; pointer-events: none; transition: translate .5s cubic-bezier(.22, 1, .36, 1), opacity .3s; }
+.cd-bar.is-on { translate: -50% 0; opacity: 1; pointer-events: auto; }
+.cd-bar__in { display: flex; align-items: center; gap: 20px; }
+.cd-bar p { margin: 0; }
+.cd-bar__c { display: grid; flex: 1; min-width: 0; }
+.cd-bar__c b { overflow: hidden; font: 500 18px/1.2 var(--f-title); color: var(--ink); white-space: nowrap; text-overflow: ellipsis; }
+.cd-bar__c span, .cd-bar__plan > span { overflow: hidden; font: 700 10.5px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.cd-bar__plan { display: grid; gap: 3px; padding-left: 20px; border-left: 1px solid #EADBC4; }
+.cd-bar__plan .cd-seg { margin: 0; }
+.cd-bar__plan .cd-seg__o { height: 30px; padding: 0 11px; font-size: 13px; }
+.cd-bar__fee { display: grid; gap: 3px; padding-left: 20px; border-left: 1px solid #EADBC4; }
+.cd-bar__fee span { font: 700 10.5px/1.2 var(--f); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.cd-bar__fee b { font: 600 21px/1 var(--f-title); color: var(--ink); }
+.cd-bar__btns { display: flex; gap: 8px; }
+
+/* ==== the course: head and reading column on the left, the fee card on the right (held in view down the column) ==== */
+.cd-page .cd-top { --blk: clamp(52px, 5.4vw, 84px); --cd-after-hd: calc(var(--hd-gap) + 20px); --cd-line-y: calc(var(--cd-toc-h) + 24px); display: grid; grid-template-columns: minmax(0, 1fr) 372px; column-gap: clamp(40px, 4.6vw, 76px);
+  padding: 0 var(--px); background: var(--ground-jaali); }
+/* the head: his page head's beige, run edge to edge behind the column (the fee card sits over it) */
+.cd-page .cd-top { position: relative; z-index: 5; isolation: isolate; }
+.cd-page .cd-head { position: relative; grid-column: 1; grid-row: 1; padding: var(--cd-line-y) 0 calc(var(--sec-y) * .62); }
+.cd-page .cd-head::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: calc(-1 * (var(--hdr-h, 76px) + 20px)); bottom: 0; background: var(--hero-beige, #F3E8D6); }
+.cd-page .cd-head .lbl { margin-bottom: var(--hd-lbl); }
+.cd-page .cd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; font: 500 14px/1.3 var(--f); color: rgba(42, 26, 12, .55); }
+.cd-page .cd-crumbs a { color: #2A1A0C; text-decoration: underline; text-decoration-color: rgba(42, 26, 12, .25); text-underline-offset: 4px; transition: color .25s, text-decoration-color .25s; }
+.cd-page .cd-crumbs a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+.cd-page .cd-head__t { margin: 0; font: 400 clamp(40px, 4.6vw, 64px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; text-wrap: balance; }
+.cd-page .cd-head__lede { max-width: 640px; margin: 18px 0 0; font: 500 18px/1.55 var(--f); color: #3A2410; text-wrap: pretty; }
+.cd-page .cd-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.cd-page .cd-head__meta .cd-pill { margin: 0; }
+.cd-page .cd-head__tag { display: inline-flex; align-items: center; height: 38px; padding: 0 15px; border-radius: 999px; background: rgba(255, 255, 255, .55); box-shadow: 0 0 0 1px rgba(120, 95, 55, .18); font: 500 14px/1 var(--f); color: var(--ink); }
+/* the facts: his course card's (icon, then the words), in one paper strip */
+.cd-page .cd-facts { display: grid; grid-template-columns: .8fr 1.1fr 1.1fr 1fr; margin: 30px 0 0; padding: 0; list-style: none; border-radius: var(--r-card); background: var(--paper, #fff);
+  box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 6px 16px -12px rgba(40, 25, 10, .14); }
+.cd-page .cd-facts li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px; }
+.cd-page .cd-facts li + li { border-left: 1px solid rgba(120, 95, 55, .16); }
+.cd-page .cd-facts svg { flex: none; width: 20px; height: 20px; color: var(--brand); }
+.cd-page .cd-facts span { display: grid; gap: 5px; }
+.cd-page .cd-facts small { font: 700 11px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+.cd-page .cd-facts b { font: 500 17.5px/1.25 var(--f-title); color: var(--ink); text-wrap: balance; }
+
+/* the fee card: his course card's cover, then the plan, the fee, the two ways in and what the fee covers */
+.cd-page .cd-buy { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; z-index: 5; top: var(--buy-top, calc(var(--cd-dock) + var(--cd-line-y))); margin-top: var(--cd-line-y); margin-bottom: calc(var(--sec-y) * .9); }
+.cd-page .cd-buy__card { overflow: hidden; border-radius: var(--r-box); background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .1), 0 32px 60px -34px rgba(60, 25, 5, .42); }
+.cd-page .cd-buy__body { padding: 22px 24px 20px; }
+.cd-page .cd-buy__k { margin: 0; font: 700 11.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-buy__fee { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 10px 0 14px; }
+.cd-page .cd-buy__fee b { font: 500 36px/1 var(--f-title); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums; }
+.cd-page .cd-buy__fee span { font-size: 13.5px; color: var(--muted); }
+.cd-page .cd-buy .cd-seg { display: flex; margin: 0; }
+.cd-page .cd-buy .cd-seg__o { flex: 1; }
+.cd-page .cd-buy__go { margin-top: 14px; }
+.cd-page .cd-buy__more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px 0 0; }
+.cd-page .cd-buy__inc { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #E2C7A8; }
+.cd-page .cd-buy__inc h3 { margin: 0; font: 700 11px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.cd-page .cd-buy__inc .cd-ticks { gap: 6px; margin-top: 10px; font-size: 13.5px; color: var(--ink); }
+.cd-page .cd-buy__inc .cd-ticks li::before { top: 1px; }
+.cd-page .cd-buy__alt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: #FFF6EC; border-top: 1px solid #F3DFC8; text-decoration: none; transition: background .25s; }
+.cd-page .cd-buy__alt span { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+.cd-page .cd-buy__alt b { font: 600 15px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-buy__alt svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--ease-out); }
+.cd-page .cd-buy__alt:hover { background: #FFEEDC; }
+.cd-page .cd-buy__alt:hover svg { translate: 4px 0; }
+
+/* the reading column: the index at its top, the sections in one ground, ruled apart */
+.cd-page .cd-body { grid-column: 1; grid-row: 2; min-width: 0; padding-bottom: var(--sec-y); }
+/* at rest it lies on the page's own ground (no box of its own); once held under the header it takes the ground's cream so the
+   column scrolls cleanly beneath it */
+.cd-page .cd-blk { padding-top: var(--blk); }
+.cd-page .cd-toc-slot + .cd-blk { padding-top: 48px; }
+.cd-page .cd-blk + .cd-blk { margin-top: var(--blk); border-top: 1px solid rgba(120, 95, 55, .16); }
+.cd-page .cd-blk .lbl + .h2 { margin-top: var(--hd-lbl); }
+.cd-page .cd-blk .h2 { font-size: clamp(32px, 3.1vw, 44px); }
+.cd-page .cd-blk .intro { max-width: 640px; margin-top: var(--hd-in); }
+.cd-page .cd-blk .cd-tabs-wrap { justify-content: flex-start; margin-top: var(--cd-after-hd); }
+/* what's included: one spec sheet, a row to each item (the figure and its unit at the left, the words at the right) */
+.cd-page .cd-blk .cd-inc { display: block; margin-top: 24px; padding: 0 28px; border-radius: var(--r-card); background: #fff; border: 1px solid var(--cd-line); }
+.cd-page .cd-blk .cd-inc[hidden] { display: none; }
+.cd-page .cd-blk .cd-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; padding: 24px 0; border: 0; border-radius: 0; background: none; transition: none; }
+.cd-page .cd-blk .cd-card + .cd-card { border-top: 1px solid var(--cd-line); }
+.cd-page .cd-blk .cd-card:hover { translate: none; box-shadow: none; }
+.cd-page .cd-blk .cd-card__fig { grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 0; border: 0; }
+.cd-page .cd-blk .cd-card__fig b { font: 500 34px/1 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
+.cd-page .cd-blk .cd-card__fig span { font: 600 11.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+.cd-page .cd-blk .cd-card h3 { font: 600 17px/1.35 var(--f); }
+.cd-page .cd-blk .cd-card p { margin-top: 6px; }
+.cd-page .cd-blk .cd-figs--sm { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: 0; max-width: none; margin: var(--cd-after-hd) 0 0; padding: 20px 6px; }
+.cd-page .cd-blk .cd-figs--sm span { line-height: 1.35; text-wrap: balance; }
+.cd-page .cd-blk .cd-qas { max-width: none; margin: 20px 0 0 !important; }
+.cd-page .cd-blk .cd-mods { columns: 2; }
+.cd-page .cd-after--l { justify-content: flex-start; }
+
+/* overview: the words and the three things, the classroom beside them */
+.cd-page .cd-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 270px); gap: clamp(28px, 3.4vw, 48px); margin-top: var(--cd-after-hd); align-items: start; }
+.cd-page .cd-ov__p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--body); }
+.cd-page .cd-ov__pts { display: grid; gap: 20px; margin: 26px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-ov__pts li, .cd-page .cd-fit li { display: flex; align-items: flex-start; gap: 16px; }
+.cd-page .cd-ov__pts h3, .cd-page .cd-fit h3 { margin: 0; font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-ov__pts p, .cd-page .cd-fit p { margin: 5px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-ov__pic { margin: 0; }
+.cd-page .cd-ov__pic img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-card); }
+.cd-page .cd-ov__pic figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.cd-page .cd-figs--ov { margin-top: 36px !important; }
+
+/* the schedule: a timeline, each phase's number in its family's ticket colour */
+.cd-page .cd-tl { margin: var(--cd-after-hd) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-tl li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 20px; padding-bottom: 28px; }
+.cd-page .cd-tl li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 50px; bottom: 6px; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--c) 28%, transparent); }
+.cd-page .cd-tl__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; font: 600 15px/1 var(--f); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .02em; box-shadow: 0 8px 16px -10px var(--c); }
+.cd-page .cd-tl__b { padding-top: 3px; }
+.cd-page .cd-tl__k { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font: 700 11.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.cd-page .cd-tl h3 { margin: 6px 0 0; font: 500 22px/1.2 var(--f-title); color: var(--ink); }
+.cd-page .cd-tl__b > p:not(.cd-tl__k) { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); max-width: 620px; }
+.cd-page .cd-blk .cd-day { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+.cd-page .cd-blk .cd-day__hd { border-right: 0; border-bottom: 1.5px dashed #D9B89A; }
+.cd-page .cd-blk .cd-day ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cd-page .cd-blk .cd-day li:nth-child(4) { border-left: 0; }
+.cd-page .cd-blk .cd-day li:nth-child(n+4) { border-top: 1px solid rgba(120, 95, 55, .14); }
+
+/* who it is for: the six, two to a row */
+.cd-page .cd-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-fit li { padding: 20px; border-radius: 12px; background: #fff; border: 1px solid var(--cd-line); }
+
+/* fee and admission: the plans (the chosen one ringed, following the fee card's toggle), then the steps down the column */
+.cd-page .cd-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-plan { display: flex; flex-direction: column; padding: 22px 22px 22px; border-radius: var(--r-card); background: #fff; border: 1px solid var(--cd-line); }
+.cd-page .cd-plan__k { margin: 0; font: 700 11.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-plan__fee { display: grid; gap: 4px; margin: 12px 0 0; }
+.cd-page .cd-plan__fee b { font: 500 32px/1 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
+.cd-page .cd-plan__fee span { font-size: 13px; color: var(--muted); }
+.cd-page .cd-plan__t { flex: 1; margin: 14px 0 18px; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-plan .btn { align-self: flex-start; }
+
+.cd-page .cd-steps--col { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 36px; }
+.cd-page .cd-steps--col li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; padding: 0 0 22px; }
+.cd-page .cd-steps--col li > span { grid-row: span 3; }
+.cd-page .cd-steps--col li:not(:last-child)::after { left: 19px; right: auto; top: 46px; bottom: 4px; border-top: 0; border-left: 1.5px dashed #D9B89A; }
+.cd-page .cd-steps--col h3 { margin: 8px 0 0; }
+.cd-page .cd-steps--col p { margin: 4px 0 0; }
+.cd-page .cd-steps--col .cd-steps__go { justify-self: start; margin-top: 6px; }
+
+
+@media (prefers-reduced-motion: reduce) { .cd-page *, .cd-bar { transition: none !important; } }
+
+/* ---- tablet ---- */
+@media (max-width: 1100px) {
+  .cd-bar { width: calc(100% - 120px); }
+  .cd-bar__c { display: none; }
+  .cd-page .cd-enrol__grid { grid-auto-columns: calc((100% - 12px) / 2); }
+  .cd-page .cd-inc--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-phases, .cd-page .cd-rel { grid-auto-columns: calc((100% - 40px) / 2.6); }
+  .cd-page .cd-shots { grid-auto-columns: calc((100% - 40px) / 3.4); justify-content: start; }
+  .cd-page .cd-cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-mods { columns: 2; }
+  .cd-page .cd-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .cd-page .cd-steps li:nth-child(3)::after { display: none; }
+  .cd-page .cd-frame__hd, .cd-page .cd-frame__rows li { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .cd-page .cd-day { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-day__hd { border-right: 0; border-bottom: 1.5px dashed #D9B89A; }
+  .cd-page .cd-day ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-page .cd-day li:nth-child(4) { border-left: 0; }
+  .cd-page .cd-day li:nth-child(n+4) { border-top: 1px solid rgba(120, 95, 55, .14); }
+  .cd-page .cd-arrows { inset: 0 -14px; }
+  .cd-page .cd-score { grid-template-columns: auto minmax(0, 1fr); }
+  .cd-page .cd-score__tools { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .cd-page .cd-shots--photos { grid-auto-columns: calc((100% - 20px) / 2); }
+  .cd-page .cd-two .cd-frame__rows li, .cd-page .cd-two__hd { grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .cd-page .cd-reel { justify-content: flex-start; overflow-x: auto; padding-top: 4px; padding-bottom: 8px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+}
+
+/* ---- phones and small tablets ---- */
+@media (max-width: 860px) {
+  .cd-page .cd-vals .ab-vals__row { height: auto; }
+  .cd-page .cd-frame { padding: 10px 12px; }
+  .cd-page .cd-frame__hd { display: none; }
+  .cd-page .cd-frame__rows li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 6px; }
+  .cd-page .cd-frame__rows .cd-vh { position: static !important; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; display: block; margin-bottom: 4px; font: 700 11.5px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+  .cd-page p.cd-frame__them .cd-vh { color: #8A776A; }
+  .cd-page .cd-arrows { display: none; }
+  .cd-page .cd-two__hd { grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 4px; }
+  .cd-page .cd-two__hd > span:first-child { display: none; }
+  .cd-page .cd-two .cd-frame__rows li { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .cd-page .cd-two .cd-frame__rows li .cd-frame__k { grid-column: 1 / -1; }
+  .cd-page .cd-two .cd-frame__rows .cd-vh { display: none; }
+  .cd-page .cd-two__go > span:first-child { display: none; }
+}
+@media (max-width: 640px) {
+  .cd-page { --cd-toc-h: 50px; }
+  .cd-page .cd-enrol__grid { grid-auto-columns: 86%; }
+  .cd-page .cd-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .cd-page .cd-figs li { padding: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cd-page .cd-figs li::before { display: none; }
+  .cd-page .cd-figs:not(.cd-figs--sm) li:last-child { grid-column: 1 / -1; }
+  .cd-page .cd-figs--sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-page .cd-toc__links { gap: 20px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 32px; }
+  .cd-page .cd-toc a { font-size: 14px; }
+  .cd-page .cd-inc--4, .cd-page .cd-inc--3, .cd-page .cd-inc--2 { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-card { padding: 22px; }
+  .cd-page .cd-card__fig b { font-size: 40px; }
+  .cd-page .cd-cards3 { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-pcard { padding: 22px; }
+  .cd-page .cd-qa__m { display: none; }
+  .cd-page .cd-mods { columns: 1; padding-left: 36px; }
+  .cd-page .cd-phases, .cd-page .cd-rel { grid-auto-columns: 82%; }
+  .cd-page .cd-shots { grid-auto-columns: 62%; }
+  .cd-page .cd-shots--photos { grid-auto-columns: 82%; }
+  .cd-page .cd-score { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .cd-page .cd-score__tools { align-items: flex-start; }
+  .cd-page .cd-two__c h3 { font-size: 17px; }
+  .cd-page .cd-rail { margin-inline: calc(var(--px) * -1); padding-inline: var(--px); scroll-padding-inline: var(--px); }
+  .cd-page .cd-pc { width: min(330px, 84vw); margin: 0 -6px; }
+  .cd-page .cd-pc blockquote { font-size: 19px; line-height: 23px; }
+  .cd-page .cd-cards-row { padding-top: 28px; padding-bottom: 40px; }
+  .cd-page .cd-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cd-page .cd-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; padding: 14px 0; }
+  .cd-page .cd-steps li > span { grid-row: span 2; }
+  .cd-page .cd-steps li::after { display: none; }
+  .cd-page .cd-steps h3 { margin-top: 8px; }
+  .cd-page .cd-day ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-day li:nth-child(n) { border-left: 0; border-top: 1px solid rgba(120, 95, 55, .14); padding: 16px; }
+  .cd-page .cd-day li:nth-child(even) { border-left: 1px solid rgba(120, 95, 55, .14); }
+  .cd-page .cd-day li:nth-child(-n+2) { border-top: 0; }
+  .cd-page .cd-shelves { gap: 20px; }
+  .cd-page .cd-shelf { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--px) * -1); padding: 0 var(--px) 130px; }
+  .cd-page .cd-shelf::-webkit-scrollbar { display: none; }
+  .cd-page .cd-shelf__books { width: 560px; padding: 12px 24px 0; gap: 18px; }
+  .cd-page .cd-plank { left: var(--px); right: auto; width: 560px; bottom: 96px; }
+  .cd-page .cd-book p { left: -9px; right: -9px; }
+  .cd-page .cd-book p b { font-size: 12.5px; }
+  .cd-bar { width: calc(100% - 96px); left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px 6px 6px 18px; translate: 0 calc(100% + 28px); }
+  .cd-bar.is-on { translate: 0 0; }
+  .cd-bar__in { gap: 10px; }
+  .cd-bar__c, .cd-bar__plan { display: none; }
+  .cd-bar__fee { justify-items: start; margin-right: auto; padding-left: 0; border-left: 0; }
+  .cd-bar__fee b { font-size: 19px; }
+  .cd-bar__btns .btn--outline { display: none; }
+}
+
+/* ---- the course's column: short screens, tablet and phone ---- */
+@media (max-width: 1100px) {
+  .cd-page .cd-top { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-head { padding: calc(var(--sec-y) * .42) 0 0; }
+  .cd-page .cd-buy { grid-column: 1; grid-row: 2; position: relative; top: auto; margin: 28px 0 0; max-width: 640px; }
+  .cd-page .cd-buy::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -30px; height: calc(45% + 30px); background: var(--hero-beige, #F3E8D6); }
+  .cd-page .cd-body { grid-row: 3; }
+}
+@media (max-width: 860px) {
+  .cd-page .cd-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-facts li:nth-child(3) { border-left: 0; }
+  .cd-page .cd-facts li:nth-child(n+3) { border-top: 1px solid rgba(120, 95, 55, .16); }
+  .cd-page .cd-ov { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-ov__pic img { aspect-ratio: 16 / 10; }
+  .cd-page .cd-plans, .cd-page .cd-fit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .cd-page .cd-head__lede { font-size: 16.5px; }
+  .cd-page .cd-head__tag { height: 34px; font-size: 13px; }
+  .cd-page .cd-facts { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-facts li { flex-direction: row; align-items: center; gap: 14px; padding: 13px 16px; }
+  .cd-page .cd-facts li + li { border-left: 0; border-top: 1px solid rgba(120, 95, 55, .16); }
+  .cd-page .cd-facts span { gap: 3px; }
+  .cd-page .cd-facts b { font-size: 16px; }
+  .cd-page .cd-blk .cd-inc { padding: 0 18px; }
+  .cd-page .cd-blk .cd-card { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  .cd-page .cd-blk .cd-card__fig { grid-row: auto; flex-direction: row; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .cd-page .cd-blk .cd-card__fig b { font-size: 28px; }
+  .cd-page .cd-blk .cd-mods { columns: 1; }
+  .cd-page .cd-blk .cd-day ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-buy__body { padding: 20px; }
+  .cd-page .cd-tl li { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; }
+  .cd-page .cd-tl__n { width: 36px; height: 36px; font-size: 14px; }
+  .cd-page .cd-tl li:not(:last-child)::before { left: 17px; top: 42px; }
+  .cd-page .cd-tl h3 { font-size: 20px; }
+  .cd-page .cd-blk .cd-figs--sm { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .cd-page .cd-blk .cd-figs--sm li::before { display: none; }
+  .cd-page .cd-blk .cd-figs--sm li { align-items: center; text-align: center; }
+}
+
+/* ---- the two programmes: a comparison table, the course on this page one outlined column from its head to its button ---- */
+.cd-page .cd-cmp { max-width: 1120px; margin: calc(var(--hd-gap) + 28px) auto 0; overflow: hidden; border-radius: var(--r-box); background: #fff; border: 1px solid var(--cd-line); box-shadow: 0 24px 48px -36px rgba(60, 25, 5, .3); }
+.cd-page .cd-cmp[hidden] { display: none; }
+.cd-page .cd-cmp table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.cd-page .cd-cmp :is(th, td) { padding: 18px 26px; border-bottom: 1px solid var(--cd-line); text-align: left; vertical-align: top; font-size: 15.5px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-cmp tr > :first-child { width: 24%; padding-left: 30px; }
+.cd-page .cd-cmp thead :is(th, td) { padding-top: 26px; padding-bottom: 22px; vertical-align: bottom; }
+.cd-page .cd-cmp tbody th { font: 500 17px/1.35 var(--f-title); color: var(--ink); }
+.cd-page .cd-cmp tbody tr:not(.cd-cmp__go):hover > * { background: #FCF8F2; }
+.cd-page .cd-cmp .cd-cmp__go > * { border-bottom: 0; padding-top: 20px; padding-bottom: 24px; }
+.cd-page .cd-cmp__k { display: block; font: 700 11.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+.cd-page .cd-cmp__t { display: block; margin-top: 8px; font: 500 23px/1.15 var(--f-title); letter-spacing: -.01em; color: var(--ink); }
+.cd-page .cd-cmp__facts { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.cd-page .cd-cmp__facts > span { white-space: nowrap; }
+.cd-page .cd-cmp__facts > span:not(:last-child)::after { content: "·"; margin: 0 7px; }
+.cd-page .cd-cmp__fee { display: block; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.cd-page .cd-cmp__fee b { margin-right: 4px; font: 500 24px/1 var(--f-title); color: var(--ink); }
+.cd-page .cd-cmp__who { display: none; }
+/* the course on this page: tinted, ruled in brand down both sides, closed at its foot */
+.cd-page .cd-cmp .is-here { background: #FFF8F0; color: var(--ink); border-bottom-color: #F1DCC6; box-shadow: inset 2px 0 0 var(--brand), inset -2px 0 0 var(--brand); }
+.cd-page .cd-cmp thead .is-here { box-shadow: inset 2px 0 0 var(--brand), inset -2px 0 0 var(--brand), inset 0 3px 0 var(--brand); }
+.cd-page .cd-cmp .cd-cmp__go .is-here { box-shadow: inset 2px 0 0 var(--brand), inset -2px 0 0 var(--brand), inset 0 -2px 0 var(--brand); }
+.cd-page .cd-cmp tbody tr:not(.cd-cmp__go):hover > .is-here { background: #FFF1E2; }
+.cd-page .cd-cmp .is-here .cd-cmp__k { color: var(--brand); }
+@media (max-width: 860px) {
+  .cd-page .cd-cmp :is(table, thead, tbody) { display: block; }
+  .cd-page .cd-cmp tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cd-page .cd-cmp tr > :first-child { width: auto; padding-left: 16px; }
+  .cd-page .cd-cmp :is(th, td) { padding: 14px 16px; font-size: 14.5px; }
+  .cd-page .cd-cmp thead td:first-child, .cd-page .cd-cmp .cd-cmp__go td:first-child { display: none; }
+  .cd-page .cd-cmp tbody th { grid-column: 1 / -1; padding-bottom: 2px; border-bottom: 0; background: #FCF8F2; font-size: 16px; }
+  .cd-page .cd-cmp tbody tr:not(.cd-cmp__go) th { padding-top: 14px; padding-bottom: 10px; }
+  .cd-page .cd-cmp__t { font-size: 18px; }
+  .cd-page .cd-cmp__fee b { font-size: 20px; }
+  .cd-page .cd-cmp .cd-cmp__go td { padding: 14px 12px 16px; }
+}
+
+/* ---- his nav band (fixed behind the header on course pages; cream with a rule): here it takes the head's beige while the head is
+   under it, so the header floats on the page head with no strip of its own, and turns cream once the docked index meets it ---- */
+html body:has(.cd-page) .nav-band { background: #F3E8D6; background-image: none; border-bottom-color: transparent; transition: background-color .25s; }
+html.cd-docked body:has(.cd-page) .nav-band { background: #FFFAF3; }
+
+
+/* ==== the client's sections after the column (1 Dec 2026): full width, in his section rhythm ==== */
+/* who should join: three to a row */
+.cd-page .cd-fit--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); max-width: 1180px; margin: calc(var(--hd-gap) + 28px) auto 0; }
+.cd-page .cd-fit--wide li { padding: 24px; }
+/* the fee options, centred; then "How to join" and the five steps in a row */
+.cd-page .cd-plans--wide { gap: var(--card-gap); max-width: 1080px; margin: calc(var(--hd-gap) + 28px) auto 0; }
+.cd-page .cd-subt { max-width: 1080px; margin: clamp(48px, 5vw, 64px) auto 0; text-align: center; font: 400 clamp(26px, 2.4vw, 32px)/1.1 var(--f-title); letter-spacing: -.015em; color: var(--ink); }
+.cd-page .cd-subt + .cd-steps { max-width: 1080px; margin: 24px auto 0; }
+.cd-page #admission .cd-after { justify-content: center; margin-top: 32px; font-size: 15px; color: var(--muted); }
+
+/* the course's own reviews under his postcards: the rating, all of them, writing one (his sheet's paper, its foot) */
+.cd-page .cd-revbar { padding: 0 var(--px) var(--sec-y); background: inherit; }
+.cd-page .cd-revbar__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; max-width: 880px; margin: 0 auto; padding: 18px 24px; border-radius: var(--r-box);
+  background: #fff; box-shadow: 0 0 0 1px rgba(120, 95, 55, .14), 0 16px 30px -24px rgba(60, 25, 5, .35); }
+.cd-page .cd-revbar__score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; font-size: 15px; color: var(--muted); }
+.cd-page .cd-revbar__score b { font: 500 30px/1 var(--f-title); color: var(--ink); }
+.cd-page .cd-revbar__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+/* how this compares: the comparison table, the course's column outlined */
+.cd-page .cd-cmp--vs { max-width: 1080px; }
+.cd-page .cd-cmp--vs tr > :first-child { width: 22%; }
+
+/* the FAQ: its topics over the questions, at the right of his FAQ's title */
+.cd-page .cd-faq { min-width: 0; }
+.cd-page .cd-tabs-wrap--l { justify-content: center; margin-top: calc(var(--hd-gap) + 16px); }
+.cd-page #faq .cd-faq .qas { margin-top: 20px !important; }
+.cd-page #faq .faq__l .lbl + .h2 { margin-top: var(--hd-lbl); }
+
+/* the topper videos in the proof */
+.cd-page .cd-shots--vids { grid-auto-columns: calc((100% - 3 * 20px) / 3.4); }
+.cd-page .cd-vid__b { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-card); overflow: hidden; cursor: pointer; background: #1E1A17; aspect-ratio: 16 / 9; }
+.cd-page .cd-vid__b img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease-out); }
+.cd-page .cd-vid__b:hover img { scale: 1.04; }
+.cd-page .cd-vid__play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(0deg, rgba(30, 10, 2, .45), transparent 55%); }
+.cd-page .cd-vid__play svg { width: 60px; height: 42px; fill: #E8392F; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); transition: scale .3s var(--spring); }
+.cd-page .cd-vid__b:hover .cd-vid__play svg { scale: 1.08; }
+
+/* the pop-ups: a video; all the reviews */
+.cd-dlg--video { padding: 0 !important; }
+.cd-video { aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-card); overflow: hidden; }
+.cd-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+dialog#dlgVideo { width: min(960px, calc(100vw - 32px)); max-width: none; }
+.cd-rvsum { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 28px; padding: 4px 0 18px; border-bottom: 1px solid var(--cd-line); }
+.cd-rvsum__score { display: grid; justify-items: start; gap: 6px; margin: 0; font-size: 14px; color: var(--muted); }
+.cd-rvsum__score b { font: 500 44px/1 var(--f-title); color: var(--ink); }
+.cd-rvsum__bars { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.cd-rvsum__bars li { display: grid; grid-template-columns: 34px minmax(0, 1fr) 36px; align-items: center; gap: 10px; }
+.cd-rvsum__bars i { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--amber) var(--w), #F1E4D2 var(--w)); }
+.cd-rvlist { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.cd-rvlist li { padding: 16px 0; border-bottom: 1px solid var(--cd-line); }
+.cd-rvlist__h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: 13.5px; color: var(--muted); }
+.cd-rvlist__h b { font: 600 15.5px/1.3 var(--f); color: var(--ink); }
+.cd-rvlist__h .cd-stars { margin-left: auto; }
+.cd-rvlist__t { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-linkbtn { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.cd-dlg--reviews .cd-stars, .cd-dlg .cd-stars { display: inline-flex; gap: 1px; font-size: 14px; }
+.cd-dlg .cd-stars i { font-style: normal; color: #E2CFB8; }
+.cd-dlg .cd-stars i.on { color: var(--amber); }
+.cd-dlg .cd-stars i.half { background: linear-gradient(90deg, var(--amber) 50%, #E2CFB8 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1100px) {
+  .cd-page .cd-fit--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-shots--vids { grid-auto-columns: calc((100% - 20px) / 2.2); }
+}
+@media (max-width: 860px) {
+  .cd-page .cd-plans--wide { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-cmp--vs tr > :first-child { width: auto; }
+}
+@media (max-width: 640px) {
+  .cd-page .cd-fit--wide { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-fit--wide li { padding: 20px; }
+  .cd-page .cd-shots--vids { grid-auto-columns: 82%; }
+  .cd-page .cd-revbar__in { justify-content: flex-start; }
+  .cd-rvsum { grid-template-columns: minmax(0, 1fr); }
+}
+/* the sample pages continue the Yellow Books' band (one study-material section, as in the Figma) */
+.cd-page .cd-sec--joined { padding-top: 0 !important; }
+
+/* ---- the docked bar (upGrad's pattern, in our parts): the course's name, the index, and once the fee card has gone, the fee and
+   Enrol; it replaces the bottom bar on wider screens (phones keep the bottom bar) ---- */
+.cd-page .cd-toc__in { gap: 24px; overflow: visible; }
+.cd-page .cd-toc__links { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 28px; height: 100%; overflow-x: auto; scrollbar-width: none; }
+.cd-page .cd-toc__links::-webkit-scrollbar { display: none; }
+.cd-page .cd-toc__name { display: none; flex: none; margin: 0; padding-right: 24px; border-right: 1px solid var(--cd-line); font: 500 18px/1.2 var(--f-title); color: var(--ink); white-space: nowrap; }
+.cd-page .cd-toc.is-fixed .cd-toc__name { display: block; }
+.cd-page .cd-toc__act { display: none; flex: none; align-items: center; gap: 14px; }
+.cd-page .cd-toc.is-act .cd-toc__act { display: flex; }
+.cd-page .cd-toc__fee { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.cd-page .cd-toc__fee b { font: 500 21px/1 var(--f-title); color: var(--ink); }
+.cd-page .cd-toc__fee span { font-size: 12.5px; color: var(--muted); }
+@media (min-width: 861px) { .cd-bar { display: none !important; } }
+@media (max-width: 1100px) { .cd-page .cd-toc.is-fixed .cd-toc__name { display: none; } }
+@media (max-width: 860px) { .cd-page .cd-toc.is-act .cd-toc__act { display: none; } }
+
+/* ---- choose your batch, in the fee card (the client's Classroom and LIVE-Online batches): each a radio row ---- */
+.cd-page .cd-buy__k { margin: 0; }
+.cd-page .cd-batch { display: grid; gap: 8px; margin-top: 12px; }
+.cd-page .cd-batch__o { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 11px 14px 11px 40px; border: 1px solid var(--cd-line); border-radius: var(--r-card);
+  background: #fff; cursor: pointer; text-align: left; font: inherit; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.cd-page .cd-batch__o::before { content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #CDB8A0; background: #fff; transition: box-shadow .2s; }
+.cd-page .cd-batch__o:hover { border-color: #DCC8AE; }
+.cd-page .cd-batch__o.is-on { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); background: #FFF8F0; }
+.cd-page .cd-batch__o.is-on::before { box-shadow: inset 0 0 0 5px var(--brand); }
+.cd-page .cd-batch__o:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cd-page .cd-batch__m, .cd-page .cd-batch__d { display: grid; gap: 3px; }
+.cd-page .cd-batch__m { font: 600 15px/1.2 var(--f); color: var(--ink); }
+.cd-page .cd-batch__d { text-align: right; font: 600 13.5px/1.2 var(--f); color: var(--ink); }
+.cd-page .cd-batch small { font: 400 12.5px/1.25 var(--f); color: var(--muted); }
+.cd-page .cd-buy__plan { margin-top: 12px; }
+.cd-page .cd-buy__plan[hidden], .cd-bar__plan[hidden] { display: none !important; }
+.cd-page .cd-buy__plan + .cd-buy__fee, .cd-page .cd-batch + .cd-buy__plan[hidden] + .cd-buy__fee { margin-top: 14px; }
+
+/* results: a topper's course, where the record gives it */
+.cd-page .cd-dr__course { margin: 3px 0 0; font: 700 10.5px/1.3 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+
+/* ==== the test (1 Dec 2026): version B (default) keeps the faculty, results and reviews in the column beside the fee card;
+   ?v=a (html.cd-v-a) shows version A, the earlier full-width homepage sections ==== */
+.cd-va { display: none; }
+html.cd-v-a .cd-va { display: contents; }
+.cd-vb { display: contents; }
+html.cd-v-a .cd-vb { display: none; }
+.cd-page .cd-vb > .cd-blk { margin-top: var(--blk); border-top: 1px solid rgba(120, 95, 55, .16); }
+
+/* who teaches: a row to each subject, its teacher (photo, name, experience) or "to be confirmed" */
+.cd-page .cd-teach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px var(--card-gap); margin: var(--cd-after-hd) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-teach li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-card); background: #fff; border: 1px solid var(--cd-line); }
+.cd-page .cd-teach img, .cd-page .cd-teach__ph { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; background: #F3E8D6; }
+.cd-page .cd-teach__ph { box-shadow: inset 0 0 0 1.5px #E2CFB8; background: #FBF4EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9B49A' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='9' r='3.5'/%3E%3Cpath d='M5.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5'/%3E%3C/svg%3E") center / 26px no-repeat; }
+.cd-page .cd-teach__s { margin: 0; font: 700 11px/1.3 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-teach h3 { margin: 4px 0 0; font: 600 16.5px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-teach__m { margin: 3px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.cd-page .cd-teach li.is-tbc { background: transparent; border-style: dashed; }
+.cd-page .cd-teach li.is-tbc h3 { font-weight: 500; color: var(--muted); }
+
+/* results: the figures, then the top ten as a compact grid of portraits */
+.cd-page .cd-res { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-res img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: var(--r-card); background: #F3E8D6; }
+.cd-page .cd-res p { display: grid; gap: 2px; margin: 8px 0 0; }
+.cd-page .cd-res b { font: 700 11.5px/1.2 var(--f); letter-spacing: .06em; color: var(--brand); }
+.cd-page .cd-res span { font: 600 13.5px/1.3 var(--f); color: var(--ink); }
+
+/* reviews: the rating and its breakdown beside the first four reviews */
+.cd-page .cd-rv { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; margin: var(--cd-after-hd) 0 0; align-items: start; }
+.cd-page .cd-rv__sum { display: grid; gap: 14px; }
+.cd-page .cd-rv__score { display: grid; justify-items: start; gap: 6px; margin: 0; font-size: 14px; color: var(--muted); }
+.cd-page .cd-rv__score b { font: 500 52px/1 var(--f-title); color: var(--ink); }
+.cd-page .cd-rv .cd-rvsum__bars { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.cd-page .cd-rv .cd-rvsum__bars li { display: grid; grid-template-columns: 30px minmax(0, 1fr) 34px; align-items: center; gap: 8px; }
+.cd-page .cd-rv .cd-rvsum__bars i { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--amber) var(--w), #F1E4D2 var(--w)); }
+.cd-page .cd-rv__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin: 0; padding: 0; list-style: none; }
+.cd-page .cd-rv__list li { display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: var(--r-card); background: #fff; border: 1px solid var(--cd-line); }
+.cd-page .cd-rv__t { flex: 1; margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-rv__by { display: grid; gap: 2px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--cd-line); font-size: 13px; color: var(--muted); }
+.cd-page .cd-rv__by b { font: 600 14.5px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-rv__go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
+
+@media (max-width: 860px) {
+  .cd-page .cd-teach { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-res { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-page .cd-rv { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .cd-page .cd-rv__list { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==== the quiet column (1 Dec 2026): every course section in the column beside the fee card ==== */
+/* how it helps: the four words, numbered, two to a row */
+.cd-page .cd-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin: var(--cd-after-hd) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-how li { display: flex; align-items: flex-start; gap: 16px; padding: 20px; border-radius: var(--r-card); background: #fff; border: 1px solid var(--cd-line); }
+.cd-page .cd-how__n { flex: none; font: 500 26px/1 var(--f-title); color: var(--brand); font-variant-numeric: lining-nums; }
+.cd-page .cd-how h3 { margin: 2px 0 0; font: 500 21px/1.2 var(--f-title); color: var(--ink); }
+.cd-page .cd-how p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+
+/* the Yellow Books: the covers in a grid, five to a row; then the sample pages */
+.cd-page .cd-books { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 16px; margin: var(--cd-after-hd) 0 0; padding: 0; list-style: none; }
+.cd-page .cd-books__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.cd-page .cd-books img { display: block; width: 100%; height: auto; aspect-ratio: 340 / 476; object-fit: cover; border-radius: 2px 5px 5px 2px;
+  box-shadow: inset 3px 0 0 rgba(0, 0, 0, .12), 0 12px 18px -12px rgba(60, 30, 5, .45); transition: translate .35s var(--ease-out), box-shadow .35s; }
+.cd-page .cd-books__open:hover img { translate: 0 -4px; box-shadow: inset 3px 0 0 rgba(0, 0, 0, .12), 0 18px 24px -14px rgba(60, 30, 5, .5); }
+.cd-page .cd-books p { display: grid; gap: 2px; margin: 10px 0 0; }
+.cd-page .cd-books b { font: 600 13.5px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-books span { font-size: 12.5px; color: var(--muted); }
+.cd-page .cd-subt--l { max-width: none; margin: clamp(40px, 4vw, 52px) 0 0; text-align: left; }
+.cd-page .cd-subp { max-width: 640px; margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-blk .cd-reader { margin: 20px 0 0; max-width: none; }
+.cd-page .cd-blk .cd-cmp { margin: var(--cd-after-hd) 0 0; max-width: none; }
+.cd-page .cd-blk .cd-fine { margin-top: 14px; }
+
+/* video counselling: a quiet paper panel (words at the left, the two ways at the right) */
+.cd-page .cd-help { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 32px; padding: 26px 28px; border-radius: var(--r-box); background: #FFF6EC; border: 1px solid #F1DCC6; }
+.cd-page .cd-help__k { margin: 0; font: 700 11.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-help__t { margin: 8px 0 0; font: 400 clamp(24px, 2.2vw, 30px)/1.1 var(--f-title); letter-spacing: -.01em; color: var(--ink); }
+.cd-page .cd-help__p { max-width: 460px; margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-help__go { display: grid; justify-items: center; gap: 10px; }
+.cd-page .cd-help__go a { font: 600 14px/1.3 var(--f); color: var(--brand); text-underline-offset: 3px; }
+.cd-page #counsel { padding-top: var(--blk); }
+
+/* talk to a counsellor: his form on its paper, at the column's width */
+.cd-page .cd-talk { margin-top: var(--cd-after-hd); max-width: 640px; }
+
+@media (max-width: 860px) {
+  .cd-page .cd-how { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-page .cd-help { grid-template-columns: minmax(0, 1fr); }
+  .cd-page .cd-help__go { justify-items: start; }
+}
+@media (max-width: 640px) {
+  .cd-page .cd-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* the index row fades at its right edge wherever it is narrower than its links (it scrolls; the current one is kept in view) */
+.cd-page .cd-toc__links { padding-right: 36px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+
+/* ==== the column in his listing pages' language (courses, upcoming batches, infographics; 1 Dec 2026) ==== */
+/* sections: his group heading, spaced like his batch groups (no rules between them) */
+.cd-page .cd-top { --cd-after-hd: 28px; }
+.cd-page .cd-blk { padding-top: 64px; }
+.cd-page .cd-blk + .cd-blk, .cd-page .cd-vb > .cd-blk { margin-top: 0; border-top: 0; }
+.cd-page .cd-toc-slot + .cd-blk { padding-top: 48px; }
+.cd-page .cd-gh { max-width: 680px; }
+.cd-page .cd-gh .cf-group__sub { max-width: 640px; }
+
+/* proof: tiles as his infographics' (hairline frame, soft shadow; on hover it lifts, the image zooms a little, a small white
+   action appears), four to a row, the name and rank under each */
+.cd-page .cd-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-tiles[hidden] { display: none; }
+.cd-page .cd-tile { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-card); }
+.cd-page .cd-tile:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.cd-page .cd-tile__f { position: relative; isolation: isolate; display: block; overflow: hidden; border-radius: var(--r-card); background: #EADBC4;
+  border: 1px solid rgba(45, 18, 4, .08); box-shadow: 0 18px 36px -26px rgba(45, 18, 4, .55); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.cd-page .cd-tiles--photo .cd-tile__f { aspect-ratio: 4 / 5; }
+.cd-page .cd-tiles--video .cd-tile__f { aspect-ratio: 16 / 9; }
+.cd-page .cd-tiles--doc .cd-tile__f { aspect-ratio: 3 / 4; }
+.cd-page .cd-tile__f img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s var(--ease); }
+.cd-page .cd-tile__go { position: absolute; left: 50%; bottom: 14px; z-index: 1; padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--ink);
+  font: 600 13px/1 var(--f); box-shadow: 0 6px 16px -8px rgba(45, 18, 4, .5); translate: -50% 0; scale: .75; opacity: 0; pointer-events: none;
+  transition: opacity .25s var(--ease-out), scale .35s cubic-bezier(.22, 1, .36, 1), transform .4s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .cd-page .cd-tile:hover .cd-tile__f { transform: translateY(-6px); box-shadow: 0 28px 44px -24px rgba(45, 18, 4, .55); }
+  .cd-page .cd-tile:hover .cd-tile__f img { transform: scale(1.05); }
+  .cd-page .cd-tile:hover .cd-tile__go { scale: 1; opacity: 1; transform: translateY(-6px); }
+}
+.cd-page .cd-tile:focus-visible .cd-tile__go { scale: 1; opacity: 1; }
+.cd-page .cd-tile__c { display: grid; gap: 2px; margin: 10px 0 0; }
+.cd-page .cd-tile__c b { font: 600 14.5px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-tile__c span { font-size: 13px; color: #8A776A; }
+
+/* results' portraits: the same tile frame */
+.cd-page .cd-res img { border: 1px solid rgba(45, 18, 4, .08); box-shadow: 0 18px 36px -26px rgba(45, 18, 4, .55); }
+
+/* video counselling: his help card (upcoming batches page), shown here at every width */
+.cd-page .cd-cfhelp { display: grid !important; justify-items: start; gap: 6px; margin-top: 0; padding: 24px; }
+.cd-page .cd-cfhelp .cf-help__p { max-width: 560px; }
+.cd-page .cd-cfhelp__go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.cd-page .cd-cfhelp__go a { font: 600 14px/1.3 var(--f); color: var(--brand); text-underline-offset: 3px; }
+
+/* the pop-up for one image */
+.cd-imgview { margin: 0; }
+.cd-imgview img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--r-card); background: #F6EDE0; }
+.cd-imgview figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .cd-page .cd-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cd-page .cd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .cd-page .cd-blk { padding-top: 52px; }
+}
+
+/* reason cards (Why, Who should join): his "Why Vajiram & Ravi" card (why-choose.jsx): the drawn icon in a white circle beside a
+   serif title, the text below across the card's whole width, on his paper card */
+.cd-page .cd-fit li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; align-content: start; padding: 22px 22px 24px;
+  border: 0; border-radius: var(--r-card); background: var(--paper, #fff);
+  box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(40, 25, 10, .04), 0 6px 16px -12px rgba(40, 25, 10, .14); }
+.cd-page .cd-fit li > div { display: contents; }
+.cd-page .cd-fit .cd-ic { box-sizing: border-box; width: 52px; height: 52px; padding: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(120, 95, 55, .1); }
+.cd-page .cd-fit h3 { margin: 0; font: 600 20px/1.2 var(--f-title); letter-spacing: -.015em; color: #2A2016; text-wrap: balance; }
+.cd-page .cd-fit p { grid-column: 1 / -1; margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: #5a4632; }
+@media (max-width: 640px) { .cd-page .cd-fit li { padding: 20px; } .cd-page .cd-fit .cd-ic { width: 44px; height: 44px; padding: 9px; } .cd-page .cd-fit h3 { font-size: 18.5px; } }
+
+/* the fee card, in the order a buyer reads it: the course (what it is, what it includes), then the batch and plan, then the price */
+.cd-page .cd-buy__t { margin: 6px 0 0; font: 500 23px/1.15 var(--f-title); letter-spacing: -.015em; color: var(--ink); }
+.cd-page .cd-ticks.cd-buy__inc { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; border: 0; font-size: 13.5px; color: var(--ink); }
+.cd-page .cd-buy__choose { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #E2C7A8; }
+.cd-page .cd-buy__lab { margin: 0; font: 700 11px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+.cd-page .cd-buy__choose .cd-batch { margin-top: 10px; }
+.cd-page .cd-buy__choose + .cd-buy__fee { margin: 16px 0 0; }
+
+/* reviews: the actions under the rating summary */
+.cd-page .cd-rv__acts { display: grid; justify-items: center; gap: 10px; margin-top: 4px; }
+.cd-page .cd-rv__write { padding: 0; border: 0; background: none; cursor: pointer; font: 600 14px/1.3 var(--f); color: var(--brand); text-decoration: underline; text-decoration-color: rgba(194, 65, 12, .3); text-underline-offset: 3px; }
+.cd-page .cd-rv__write:hover { text-decoration-color: var(--brand); }
+.cd-page .cd-teach img { width: 64px; height: 64px; }
+.cd-page .cd-teach li { align-items: center; padding: 16px 18px; }
+.cd-page .cd-teach__s { line-height: 1.4; }
+.cd-page .cd-teach img { width: 64px; height: 64px; }
+.cd-page .cd-teach li { align-items: center; padding: 16px 18px; }
+.cd-page .cd-teach__s { line-height: 1.4; }
+
+/* ---- the sidebar (1 Dec 2026): the fee card held in view down the column, then his help card (.cf-help) under it at the
+   column's end, as his courses page has its help card under the index; phones and tablets show the help card in the column ---- */
+.cd-page .cd-buy { position: relative; top: auto; align-self: stretch; display: flex; flex-direction: column; margin-bottom: 0; }
+.cd-page .cd-buy__stick { flex: 1; }
+.cd-page .cd-buy__card { position: sticky; top: var(--buy-top, calc(var(--cd-dock) + var(--cd-line-y))); }
+.cd-page .cd-railhelp { display: grid !important; gap: 6px; margin: 24px 0 calc(var(--sec-y) * .9); padding: 22px; }
+.cd-page .cd-railhelp .btn, .cd-page .cd-cfhelp .btn { margin-top: 4px; }
+@media (min-width: 1101px) { .cd-page #counsel { display: none; } }
+@media (max-width: 1100px) {
+  .cd-page .cd-buy { align-self: auto; display: block; }
+  .cd-page .cd-buy__card { position: static; }
+  .cd-page .cd-railhelp { display: none !important; }
+}
+.cd-page .cd-cfhelp { max-width: 420px; }
+
+/* a section's own action at its heading's right (his text link), level with the title */
+.cd-page .cd-gh--act { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 24px; max-width: none; }
+.cd-page .cd-gh--act > div:first-child { max-width: 560px; }
+.cd-page .cd-gh__act { flex: none; padding-top: 6px; }
+.cd-page .cd-gh__act .btn { white-space: nowrap; }
+@media (max-width: 640px) { .cd-page .cd-gh--act { flex-direction: column; } .cd-page .cd-gh__act { padding-top: 0; } }
+
+/* ==== his Indian motifs, at his storybook's scale ("quiet enough to sit behind text"), 1 Dec 2026 ==== */
+/* mandala: a faint ring behind the course's title (his intro has it behind the logo) */
+.cd-page .cd-head__mandala { position: absolute; z-index: -1; left: 38%; top: -40px; width: 460px; aspect-ratio: 1; pointer-events: none; opacity: .07;
+  background: var(--brand); -webkit-mask: url(/assets/img/patterns/mandala.svg) center / contain no-repeat; mask: url(/assets/img/patterns/mandala.svg) center / contain no-repeat; }
+/* lotus: faint in the corner of the fee card (his batch tickets carry it) and of the help card */
+/* (the fee card is already positioned: it is sticky; only the help cards need a position for the lotus) */
+.cd-page .cd-buy__card { isolation: isolate; }
+.cd-page .cd-railhelp, .cd-page .cd-cfhelp { position: relative; isolation: isolate; }
+.cd-page .cd-buy__card::after, .cd-page .cd-railhelp::after, .cd-page .cd-cfhelp::after { content: ""; position: absolute; z-index: -1; right: -6px; top: -4px; width: 150px; height: 80px; pointer-events: none; opacity: .09;
+  background: var(--brand); -webkit-mask: url(/assets/img/brand/lotus-ticket.svg) right top / contain no-repeat; mask: url(/assets/img/brand/lotus-ticket.svg) right top / contain no-repeat; }
+.cd-page .cd-buy__card, .cd-page .cd-railhelp, .cd-page .cd-cfhelp { overflow: hidden; }
+/* buti: the block-print flower that marks notes: the small labels, and the syllabus modules' bullets */
+.cd-page .cd-buy__k, .cd-page .cd-buy__lab, .cd-page .cf-help__k { display: flex; align-items: center; gap: 7px; }
+.cd-page .cd-buy__k::before, .cd-page .cd-buy__lab::before, .cd-page .cf-help__k::before { content: ""; flex: none; width: 11px; height: 11px; background: currentColor;
+  -webkit-mask: url(/assets/img/about/butta.svg) center / contain no-repeat; mask: url(/assets/img/about/butta.svg) center / contain no-repeat; }
+.cd-page .cd-buy__lab::before { background: var(--brand); }
+.cd-page .cd-mods li::before { top: 9px; width: 10px; height: 10px; rotate: 0deg; opacity: .75; background: var(--brand);
+  -webkit-mask: url(/assets/img/about/butta.svg) center / contain no-repeat; mask: url(/assets/img/about/butta.svg) center / contain no-repeat; }
+@media (max-width: 1100px) {
+  .cd-page .cd-head__mandala { left: auto; right: -120px; top: -20px; width: 340px; }
+}
+
+/* the index at rest, in its slot: no padding of its own, its first link on the column's edge, level with the headings below
+   (the older full-width rule above gave it the page gutter); docked, the bar takes the page gutter again */
+.cd-page .cd-body .cd-toc:not(.is-fixed) { padding: 0; }
+.cd-page .cd-body .cd-toc.is-fixed { padding: 0 var(--px); }
+
+/* the head's facts: two by two where the column is narrower (beside the fee card, up to 1280px), so no value breaks over lines */
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .cd-page .cd-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-facts li { flex-direction: row; align-items: center; gap: 12px; padding: 14px 18px; }
+  .cd-page .cd-facts li:nth-child(3) { border-left: 0; }
+  .cd-page .cd-facts li:nth-child(n+3) { border-top: 1px solid rgba(120, 95, 55, .16); }
+  .cd-page .cd-facts span { gap: 3px; }
+}
+
+/* results: his toppers cards (the shield, the cut-out portrait rising out of it, AIR, the name), five to a row in the column, with
+   his programme line under each (.dr__prog) and a mark on those who took this course */
+.cd-page .cd-shields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px 8px; margin: 40px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-shields .cd-dr { --dw: clamp(92px, 8vw, 112px); --dh: calc(var(--dw) * 1.24089); width: auto; padding: 0; }
+.cd-page .cd-dr__prog { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 140px; margin: 5px 0 0;
+  font: 600 9.5px/1.4 var(--f); letter-spacing: .06em; text-transform: uppercase; color: #6b5d50; }
+.cd-page .cd-dr__this { margin: 8px 0 0; padding: 3px 9px; border-radius: 999px; background: rgba(194, 65, 12, .1); font: 700 10px/1.3 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+@media (max-width: 860px) { .cd-page .cd-shields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cd-page .cd-shields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 8px; } }
+
+/* ==== Polish (1 Dec 2026, "lacks polish"): the page set on Abhishek's system, measured from his /courses, /upcoming-batches,
+   /infographics and homepage. One rhythm, one type scale, one card, his link. ====
+   rhythm    sections 56px apart with a hairline between (his groups are 56px apart); heading block -> content --hd-gap 24px (team main,
+             2026-11-27); group title 34px (cf-group__t), its line 16/24 at 8px
+   type      fig 34 / 26 serif 500 . card title serif 22/600 (cf-help__t) . sub-section 24/600 . name 17/600 (cf-card__t)
+             body 15/1.55 #4A4A4A (cf-help__p) . meta 14 . kicker 12/600 caps brand (cf-help__k) . label 11/600 caps #8A776A
+   card      white, 1px #EADBC4, 12px (cf-card); no shadow
+   links     his Button link (serif 16/600 brand, arrow) */
+.cd-page { --cd-hair: #EADBC4; --cd-label: #8A776A; --cd-sep: clamp(44px, 4.4vw, 56px); }
+
+/* rhythm: sections */
+.cd-page .cd-top .cd-blk { padding-top: var(--cd-sep); }
+.cd-page .cd-top .cd-blk + .cd-blk { margin-top: var(--cd-sep); border-top: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-toc-slot + .cd-blk { padding-top: 48px; }
+.cd-page .cd-top .cd-blk > .cd-gh + * { margin-top: 24px; }
+.cd-page .cd-top .cd-gh .cf-group__t { text-wrap: balance; }
+.cd-page .cd-top .cd-gh .cf-group__sub { max-width: 600px; text-wrap: pretty; }
+.cd-page .cd-top .cd-subt { margin: 48px 0 0; font: 600 24px/1.2 var(--f-title); letter-spacing: -.01em; color: var(--ink); text-align: left; max-width: none; }
+.cd-page .cd-top .cd-subt + * { margin-top: 16px; }
+.cd-page .cd-top .cd-subt + .cd-subp { margin-top: 8px; }
+.cd-page .cd-top .cd-subp { font-size: 16px; line-height: 1.5; color: var(--body); max-width: 600px; }
+
+/* type: figures */
+.cd-page .cd-top :is(.cd-figs b, .cd-card__fig b, .cd-buy__fee b, .cd-rv__score b) { font: 500 34px/1 var(--f-title); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.cd-page .cd-top :is(.cd-plan__fee b, .cd-cmp__fee b) { font: 500 26px/1.05 var(--f-title); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.cd-page .cd-top :is(.cd-how__n, .cd-qa__n) { font: 500 22px/1.25 var(--f-title); }
+
+/* type: titles */
+.cd-page .cd-top :is(.cd-fit h3, .cd-how h3, .cd-tl__b h3, .cd-day__hd h3, .cd-buy__t, .cd-cmp__t) { font: 600 22px/1.25 var(--f-title); letter-spacing: -.005em; color: var(--ink); }
+.cd-page .cd-top :is(.cd-card h3, .cd-teach h3, .cd-ov__pts h3, .cd-who h3, .cd-steps li > span) { font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-top :is(.cd-tile__c b, .cd-rv__by b) { font: 600 15px/1.35 var(--f); color: var(--ink); }
+
+/* type: running text */
+.cd-page .cd-top :is(.cd-fit p, .cd-card p:not(.cd-card__fig), .cd-tl__b > p:not(.cd-tl__k), .cd-how p, .cd-ov__pts p, .cd-rv__t, .cd-plan__t, .cd-who p) { font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-top :is(.cd-teach__m, .cd-day__hd p, .cd-day li > span, .cd-fine, .cd-tile__c span, .cd-rv__by span, .cd-ov__pic figcaption, .cd-plan__fee span, .cd-buy__fee span, .cd-cmp__facts span, .cd-rv__score > span) { font-size: 14px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; }
+.cd-page .cd-top :is(.cd-batch small, .cd-books p span, .cd-rvsum__bars span) { font-size: 13px; }
+.cd-page .cd-top .cd-books p b { font-size: 14px; }
+.cd-page .cd-top .cd-buy__inc li { font-size: 14px; }
+
+/* type: kickers (brand caps) and labels (muted caps) */
+.cd-page .cd-top :is(.cd-buy__k, .cd-plan__k, .cd-tl__k, .cd-dr__this, .cd-ph__tag, .cd-day li > b, .cd-cmp .is-here .cd-cmp__k) { font: 600 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; }
+.cd-page .cd-top :is(.cd-buy__lab, .cd-card__fig span, .cd-cmp__k, .cd-figs li > span) { font: 600 11px/1.3 var(--f); letter-spacing: .1em; text-transform: uppercase; color: var(--cd-label); }
+.cd-page .cd-top .cd-cmp .is-here .cd-cmp__k { color: var(--brand); }
+/* a teacher's subjects read as words, not a shouted caps line */
+.cd-page .cd-top .cd-teach__s { font: 600 13px/1.35 var(--f); letter-spacing: 0; text-transform: none; color: var(--brand); }
+
+/* the card: one look for every box in the column */
+.cd-page .cd-top :is(.cd-figs, .cd-day, .cd-inc, .cd-plan, .cd-cmp, .cd-reader) { border-radius: 12px; }
+.cd-page .cd-top :is(.cd-figs, .cd-day) { background: #fff; box-shadow: none; border: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-cmp { box-shadow: none; }
+.cd-page .cd-top .cd-day li + li { border-left-color: var(--cd-hair); }
+.cd-page .cd-top .cd-day__hd { border-color: var(--cd-hair); }
+
+/* links: his link button; the phone number as plain words under it */
+.cd-page .cd-top .cd-buy__tel { font: 400 14px/1.3 var(--f); color: var(--body); text-decoration: none; transition: color .25s; }
+.cd-page .cd-top .cd-buy__tel:hover { color: var(--brand); }
+.cd-page .cd-top .cd-rv__acts { display: grid; justify-items: center; gap: 14px; }
+
+/* toppers: the programme a topper took, in words */
+.cd-page .cd-top .cd-dr__prog { max-width: 160px; margin-top: 6px; font: 400 13px/1.35 var(--f); letter-spacing: 0; text-transform: none; color: var(--body); }
+
+/* proof: three photographs fill the row */
+.cd-page .cd-top .cd-tiles--photo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* who should join: a checklist */
+.cd-page .cd-top .cd-who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-who li { position: relative; padding-left: 34px; }
+.cd-page .cd-top .cd-who li::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(194, 65, 12, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 15px no-repeat; }
+.cd-page .cd-top .cd-who h3 { margin: 0; }
+.cd-page .cd-top .cd-who p { margin: 4px 0 0; }
+
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-who { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cd-page .cd-top .cd-tiles--photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-top :is(.cd-figs b, .cd-card__fig b, .cd-buy__fee b, .cd-rv__score b) { font-size: 30px; }
+  .cd-page .cd-top .cd-subt { margin-top: 40px; font-size: 22px; }
+  /* the figure strips: three to a row, so no figure is left alone on a line */
+  .cd-page .cd-top .cd-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; padding: 20px 4px; }
+  .cd-page .cd-top .cd-figs li { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 0 6px; text-align: center; }
+  .cd-page .cd-top .cd-figs li::before { display: none; }
+  .cd-page .cd-top .cd-figs b { font-size: 26px; }
+  .cd-page .cd-top .cd-figs li > span { font-size: 10.5px; letter-spacing: .08em; }
+}
+
+/* card grids: every card in a grid the same size (each row as tall as the tallest card, not only its own neighbour);
+   the number sits on the title's line */
+.cd-page .cd-top :is(.cd-how, .cd-fit, .cd-teach, .cd-rv__list) { grid-auto-rows: 1fr; }
+.cd-page .cd-top .cd-how h3 { margin-top: 0; }
+@media (max-width: 640px) { .cd-page .cd-top :is(.cd-how, .cd-fit, .cd-teach, .cd-rv__list) { grid-auto-rows: auto; } }
+
+/* ==== Life (1 Dec 2026, "feels like an AI build ... give it breathing space, a life, a personality"): his homepage's voice,
+   used in a few chosen places, not everywhere.
+   - titles in his display voice (light serif, tight tracking), one phrase in the brand colour on each chapter's first title
+   - his section rhythm (--sec-y) and no rule under every section; the page's three later chapters each open with his
+     stats-line ornament (a hairline with a diamond), so the column reads as parts, not a list of seventeen boxes
+   - "How the programme helps" set open (numbers and words, no boxes); reviews set as quotations in the serif
+   - one note in the hand of his postcards and form, by the topper who took this course; the classroom photo's caption ==== */
+.cd-page .cd-top .cd-gh .cf-group__t { font: 400 clamp(32px, 3vw, 42px)/1.08 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
+.cd-page .cd-top .cd-gh .cf-group__t em { font-style: normal; color: var(--brand); }
+.cd-page .cd-top .cd-gh .cf-group__sub { margin-top: 12px; max-width: 620px; font-size: 17px; line-height: 1.6; color: #4A3F35; }
+
+.cd-page .cd-top .cd-blk { padding-top: var(--sec-y); }
+.cd-page .cd-top .cd-blk + .cd-blk { margin-top: 0; border-top: 0; }
+.cd-page .cd-top .cd-toc-slot + .cd-blk { padding-top: 48px; }
+
+.cd-page .cd-top .cd-chap { display: flex; align-items: center; gap: 18px; margin: var(--sec-y) 0 0; font: 600 12px/1 var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-top .cd-chap::before, .cd-page .cd-top .cd-chap::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(226, 199, 168, 0), #E2C7A8); }
+.cd-page .cd-top .cd-chap::after { background: linear-gradient(90deg, #E2C7A8, rgba(226, 199, 168, 0)); }
+.cd-page .cd-top .cd-chap span { display: inline-flex; align-items: center; gap: 12px; }
+.cd-page .cd-top .cd-chap span::before, .cd-page .cd-top .cd-chap span::after { content: ""; width: 6px; height: 6px; background: var(--flame, #E85020); transform: rotate(45deg); }
+.cd-page .cd-top .cd-chap + .cd-blk { padding-top: 44px; }
+
+/* how it helps: open, the numbers carry it */
+.cd-page .cd-top .cd-how { gap: 36px 48px; grid-auto-rows: auto; }
+.cd-page .cd-top .cd-how li { flex-direction: column; gap: 12px; padding: 20px 0 0; border: 0; border-top: 1px solid #E2C7A8; border-radius: 0; background: none; }
+.cd-page .cd-top .cd-how__n { font: 400 44px/1 var(--f-title); letter-spacing: -.02em; color: var(--brand); }
+.cd-page .cd-top .cd-how p { margin-top: 6px; }
+
+/* reviews: what students said, as quotations */
+.cd-page .cd-top .cd-rv__list li { padding: 22px 22px 18px; }
+.cd-page .cd-top .cd-rv__t { margin-top: 12px; font: 400 18px/1.5 var(--f-title); color: var(--ink); text-wrap: pretty; }
+.cd-page .cd-top .cd-rv__q { display: inline-block; height: 0; margin-right: 3px; font: 400 44px/0 var(--f-title); color: rgba(194, 65, 12, .45); vertical-align: -.32em; }
+
+/* the hand: his postcards' and form's Caveat */
+.cd-page .cd-top .cd-shields .cd-dr .cd-dr__this.cd-hand { display: flex; align-items: flex-start; gap: 2px; margin: 6px 0 0; padding: 0; border-radius: 0; background: none;
+  font: 600 20px/1 var(--font-hand), Caveat, "Segoe Script", cursive; letter-spacing: 0; text-transform: none; color: var(--brand); transform: rotate(-4deg); }
+.cd-page .cd-top .cd-hand svg { flex: none; width: 30px; height: 18px; margin-top: -8px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cd-page .cd-top .cd-ov .cd-ov__pic figcaption { margin-top: 8px; font: 600 20px/1.1 var(--font-hand), Caveat, "Segoe Script", cursive; color: #6B4A2E; transform: rotate(-1.5deg); transform-origin: left; }
+
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-how { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cd-page .cd-top .cd-how__n { font-size: 38px; }
+  .cd-page .cd-top .cd-rv__t { font-size: 17px; }
+}
+
+/* the accented phrase stays whole on wide screens ("Vajiram & Ravi" never splits) */
+@media (min-width: 641px) { .cd-page .cd-top .cd-gh .cf-group__t em { white-space: nowrap; } }
+.cd-page .cd-top .cd-shields .cd-dr .cd-dr__this.cd-hand { justify-content: center; white-space: nowrap; }
+@media (max-width: 640px) {
+  /* three photographs on a phone: the first across the column, the other two side by side under it (none left alone) */
+  .cd-page .cd-top .cd-tiles--photo > li:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+  .cd-page .cd-top .cd-tiles--photo > li:first-child:nth-last-child(3) .cd-tile__f { aspect-ratio: 16 / 11; }
+}
+@media (max-width: 640px) { .cd-page .cd-top .cd-shields .cd-dr .cd-dr__this.cd-hand { font-size: 17px; } .cd-page .cd-top .cd-hand svg { width: 22px; } }
+
+/* a normal day (replaces the six caps-labelled cells): a note of the day, in two parts */
+.cd-page .cd-top .cd-day2 { margin-top: 28px; padding: 26px 28px 28px; border: 1px solid var(--cd-hair); border-radius: 12px; background: #fff; }
+.cd-page .cd-top .cd-day2__hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 18px; border-bottom: 1px dashed #E2C7A8; }
+.cd-page .cd-top .cd-day2__hd h3 { margin: 0; font: 600 22px/1.25 var(--f-title); color: var(--ink); }
+.cd-page .cd-top .cd-day2__hd p { margin: 0; font-size: 14px; color: var(--muted); }
+.cd-page .cd-top .cd-day2__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; padding-top: 22px; }
+.cd-page .cd-top .cd-day2__cols > div + div { padding-left: 40px; border-left: 1px solid var(--cd-hair); margin-left: -40px; padding-left: 40px; }
+.cd-page .cd-top .cd-day2__t { margin: 0; font: 600 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-top .cd-day2__time { display: grid; gap: 2px; margin: 12px 0 0; }
+.cd-page .cd-top .cd-day2__time b { font: 400 28px/1.1 var(--f-title); letter-spacing: -.015em; color: var(--ink); }
+.cd-page .cd-top .cd-day2__time span { font-size: 15px; color: var(--body); }
+.cd-page .cd-top .cd-day2 ul { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-day2 li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.cd-page .cd-top .cd-day2 li::before { content: ""; position: absolute; left: 1px; top: .55em; width: 6px; height: 6px; background: var(--flame, #E85020); transform: rotate(45deg); }
+.cd-page .cd-top .cd-day2 li small { display: block; margin-top: 1px; font-size: 13.5px; color: var(--muted); }
+.cd-page .cd-top .cd-day2__cols > div:last-child ul { margin-top: 14px; gap: 14px; }
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-day2 { padding: 22px 20px 24px; }
+  .cd-page .cd-top .cd-day2__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .cd-page .cd-top .cd-day2__cols > div + div { margin-left: 0; padding: 22px 0 0; border-left: 0; border-top: 1px dashed #E2C7A8; }
+  .cd-page .cd-top .cd-day2__time b { font-size: 24px; }
+}
+
+/* the free stages: one quiet line (an open lock, "Free on qualifying Prelims"), not a caps label beside a pill */
+.cd-page .cd-top .cd-tl__free { display: flex; align-items: center; gap: 8px; margin: 0; font: 400 14.5px/1.3 var(--f); color: var(--body); }
+.cd-page .cd-top .cd-tl__free svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cd-page .cd-top .cd-tl__free b { font-weight: 700; color: var(--brand); }
+
+/* who teaches: his faculty card (portrait first) in three columns */
+.cd-page .cd-top .cd-teach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; grid-auto-rows: auto; margin-top: 24px; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-teach li { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--cd-hair); border-radius: 12px; background: #fff; }
+.cd-page .cd-top .cd-teach__pic { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #EADBC4; }
+.cd-page .cd-top .cd-teach__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; transition: transform .6s var(--ease, ease); }
+.cd-page .cd-top .cd-teach li:hover .cd-teach__pic img { transform: scale(1.04); }
+.cd-page .cd-top .cd-teach__b { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 20px; }
+.cd-page .cd-top .cd-teach h3 { margin: 0; font: 600 20px/1.15 var(--f-title); letter-spacing: -.01em; color: var(--ink); }
+.cd-page .cd-top .cd-teach__s { margin: 6px 0 0; font: 600 13px/1.35 var(--f); color: var(--brand); }
+.cd-page .cd-top .cd-teach__m { margin: 12px 0 0; padding-top: 12px; border-top: 0; background: linear-gradient(90deg, #D9A441, rgba(217, 164, 65, 0)) top / 100% 1px no-repeat; font-size: 13.5px; line-height: 1.5; color: var(--body); }
+@media (max-width: 900px) { .cd-page .cd-top .cd-teach { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
+@media (max-width: 640px) { .cd-page .cd-top .cd-teach__b { padding: 12px 12px 16px; } .cd-page .cd-top .cd-teach h3 { font-size: 18px; } }
+.cd-page .cd-top .cd-teach li .cd-teach__b h3 { font: 600 20px/1.15 var(--f-title); letter-spacing: -.01em; }
+@media (max-width: 640px) { .cd-page .cd-top .cd-teach li .cd-teach__b h3 { font-size: 18px; } }
+
+/* comparison tables: our column a soft tint under one brand line at its head (a chosen tab), not a heavy frame;
+   in "how this compares", each answer marked (a brand tick for ours, a grey dash for elsewhere) and theirs a shade quieter */
+.cd-page .cd-top .cd-cmp .is-here { box-shadow: none; background: #FFF8F0; border-bottom-color: #F3E2CF; }
+.cd-page .cd-top .cd-cmp thead .is-here { box-shadow: inset 0 3px 0 var(--brand); }
+.cd-page .cd-top .cd-cmp .cd-cmp__go .is-here { box-shadow: none; }
+.cd-page .cd-top .cd-cmp tbody tr:not(.cd-cmp__go):hover > * { background: inherit; }
+.cd-page .cd-top .cd-cmp tbody tr:not(.cd-cmp__go):hover > .is-here { background: #FFF8F0; }
+.cd-page .cd-top .cd-cmp--vs tbody td { position: relative; padding-left: 60px; }
+.cd-page .cd-top .cd-cmp--vs tbody td::before { content: ""; position: absolute; left: 26px; top: 20px; width: 20px; height: 20px; border-radius: 50%; }
+.cd-page .cd-top .cd-cmp--vs tbody td.is-here { color: var(--ink); }
+.cd-page .cd-top .cd-cmp--vs tbody td.is-here::before {
+  background: rgba(194, 65, 12, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.cd-page .cd-top .cd-cmp--vs tbody td:not(.is-here) { color: #6B6B6B; }
+.cd-page .cd-top .cd-cmp--vs tbody td:not(.is-here)::before {
+  background: #F1ECE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239A8E83' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8h6'/%3E%3C/svg%3E") center / 14px no-repeat; }
+@media (max-width: 860px) {
+  .cd-page .cd-top .cd-cmp--vs tbody td { padding-left: 44px; }
+  .cd-page .cd-top .cd-cmp--vs tbody td::before { left: 14px; top: 15px; width: 20px; height: 20px; }
+}
+/* chapter marks carry his eyebrow (SectionLabel, the brand cartouche) between the hairlines */
+.cd-page .cd-top .cd-chap > .lbl { flex: none; }
+.cd-page .cd-top .cd-chap { gap: 16px; }
+
+/* micro-interactions: his course card's hover (course-finder.css .cf-card): rise 6px, the hairline warms, a soft shadow;
+   on mouse devices only, and none when motion is reduced. The fee options also draw a brand line across their head. */
+.cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li) {
+  transition: opacity .7s var(--ease, ease), translate .45s var(--ease, ease), box-shadow .45s var(--ease, ease), border-color .3s ease; }
+.cd-page .cd-top .cd-plan { position: relative; overflow: hidden; }
+.cd-page .cd-top .cd-plan::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li):hover { translate: 0 -6px; border-color: #DCC8AE; box-shadow: 0 24px 36px -26px rgba(122, 42, 10, .34); }
+  .cd-page .cd-top .cd-plan:hover::before { transform: scaleX(1); }
+  .cd-page .cd-top .cd-plan:hover .cd-plan__fee b { color: var(--brand); }
+}
+.cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li):focus-within { border-color: var(--brand); }
+.cd-page .cd-top .cd-plan__fee b { transition: color .3s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li), .cd-page .cd-top .cd-plan::before { transition: none; }
+}
+
+/* the toggles: his FAQ ring (v49.css #faq .qa__ic) for the syllabus and the questions: an outlined brand ring, nudging down
+   on hover; open, filled brand with the chevron turned up. The questions also take his open row (warm ground, dashed rule). */
+.cd-page .cd-top .qa summary .qa__ic { flex: none; box-sizing: content-box; width: 16px; height: 16px; padding: 5px; border-radius: 50%;
+  border: 1px solid var(--brand); color: var(--brand); background: transparent; transition: transform .3s var(--ease, ease), background-color .3s, border-color .3s, color .3s; }
+.cd-page .cd-top .qa:not([open]) summary:hover .qa__ic { transform: translateY(2px); background: rgba(194, 65, 12, .08); }
+.cd-page .cd-top .qa[open] summary .qa__ic { transform: rotate(180deg); background: var(--brand); border-color: var(--brand); color: #fff; }
+.cd-page .cd-top .qa.is-closing summary .qa__ic { transform: none; }
+.cd-page .cd-top .cd-qas .qa { transition: background-color .3s, box-shadow .3s; }
+.cd-page .cd-top .cd-qas .qa[open] { background: #FFF4E8; box-shadow: inset 0 0 0 1px rgba(194, 65, 12, .32), 0 18px 34px -22px rgba(120, 50, 10, .45); }
+.cd-page .cd-top .cd-qas .qa[open] summary { color: var(--brand); }
+.cd-page .cd-top .cd-qas .qa[open] > p { margin-top: 2px; padding-top: 14px; border-top: 1px dashed rgba(194, 65, 12, .3); color: var(--ink); }
+
+/* one booking per view: the "Talk to us" card leaves the side column (where it met the form at the page's end, beside the
+   fee card's own link) and sits in the column after the fee, where the reference's counselling banner was. On wide screens
+   it lies across the column: the words, then the button at its right. */
+.cd-page .cd-top .cd-railhelp { display: none !important; }
+@media (min-width: 1101px) {
+  .cd-page #counsel { display: block; }
+  .cd-page .cd-top #counsel .cd-cfhelp { max-width: none; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding: 28px 32px; }
+  .cd-page .cd-top #counsel .cd-cfhelp > :not(.btn) { grid-column: 1; }
+  .cd-page .cd-top #counsel .cd-cfhelp > .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: auto; margin: 0; }
+}
+
+/* talk to a counsellor: the heading and a call line beside the form (his /contact layout) */
+.cd-page .cd-top .cd-talkwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 32px 48px; align-items: center; }
+.cd-page .cd-top .cd-talkwrap > .cd-talk { margin: 0; width: 100%; max-width: none; }
+.cd-page .cd-top .cd-talkwrap__call { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-talkwrap__k { margin: 0; font: 600 20px/1.1 var(--font-hand), Caveat, "Segoe Script", cursive; color: #6B4A2E; }
+.cd-page .cd-top .cd-talkwrap__call a { display: inline-block; margin-top: 6px; font: 400 28px/1.1 var(--f-title); letter-spacing: -.01em; color: var(--ink); text-decoration: none; transition: color .25s; }
+.cd-page .cd-top .cd-talkwrap__call a:hover { color: var(--brand); }
+.cd-page .cd-top .cd-talkwrap__call p:last-child { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 1260px) { .cd-page .cd-top .cd-talkwrap { grid-template-columns: minmax(0, 1fr); } .cd-page .cd-top .cd-talkwrap__call { display: none; } }
+
+/* the rating summary: the score large with its stars and count beside it; counts at the bars; the actions on the left edge */
+.cd-page .cd-top .cd-rv__score { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; padding-bottom: 16px; border-bottom: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-rv__score > b { grid-row: 1 / span 2; font: 400 52px/.9 var(--f-title); letter-spacing: -.03em; color: var(--ink); }
+.cd-page .cd-top .cd-rv__score .cd-stars { align-self: end; font-size: 17px; letter-spacing: 1px; }
+.cd-page .cd-top .cd-rv__score > span:last-child { align-self: start; font-size: 14px; color: var(--muted); }
+.cd-page .cd-top .cd-rv__sum .cd-rvsum__bars { margin-top: 16px; }
+.cd-page .cd-top .cd-rv__sum .cd-rvsum__bars li > span:last-child { min-width: 18px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cd-page .cd-top .cd-rv__acts { justify-items: start; gap: 12px; margin-top: 20px; }
+/* talk to a counsellor (second try): the page's own pattern, the heading above, the form across the whole column */
+.cd-page .cd-top .cd-talkwrap { display: block; }
+.cd-page .cd-top .cd-talkwrap > .cd-talk { margin-top: 24px; width: 100%; max-width: none; }
+
+/* who should join: a self-check. Each statement a tile to tick (an empty ring; ticked, the brand fill and the tile warms),
+   and the tally under it */
+.cd-page .cd-top .cd-who { gap: 12px; }
+.cd-page .cd-top .cd-who li { padding: 0; }
+.cd-page .cd-top .cd-who li::before { content: none; }
+.cd-page .cd-top .cd-who__o { display: flex; align-items: flex-start; gap: 14px; width: 100%; height: 100%; padding: 18px 20px; border: 1px solid var(--cd-hair); border-radius: 12px; background: #fff;
+  text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease, translate .35s var(--ease, ease); }
+.cd-page .cd-top .cd-who__o > span:last-child { display: grid; gap: 4px; }
+.cd-page .cd-top .cd-who__o b { font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-top .cd-who__o b + span { font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.cd-page .cd-top .cd-who__c { flex: none; position: relative; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid #D9B89A; border-radius: 50%; background: #fff; transition: background-color .25s ease, border-color .25s ease, transform .3s var(--spring, ease); }
+.cd-page .cd-top .cd-who__c::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 14px no-repeat; opacity: 0; transition: opacity .2s ease; }
+.cd-page .cd-top .cd-who__o[aria-pressed="true"] { border-color: rgba(194, 65, 12, .45); background: #FFF8F0; }
+.cd-page .cd-top .cd-who__o[aria-pressed="true"] .cd-who__c { border-color: var(--brand); background: var(--brand); transform: scale(1.06); }
+.cd-page .cd-top .cd-who__o[aria-pressed="true"] .cd-who__c::after { opacity: 1; }
+.cd-page .cd-top .cd-who__o:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .cd-page .cd-top .cd-who__o:hover { border-color: #DCC8AE; box-shadow: 0 18px 30px -24px rgba(122, 42, 10, .34); translate: 0 -2px; }
+  .cd-page .cd-top .cd-who__o:hover .cd-who__c { border-color: var(--brand); }
+}
+.cd-page .cd-top .cd-who__out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; padding: 16px 20px; border: 1px dashed #E2C7A8; border-radius: 12px; }
+.cd-page .cd-top .cd-who__out p { margin: 0; font: 400 18px/1.4 var(--f-title); color: var(--ink); }
+.cd-page .cd-top .cd-who__out p b { font-weight: 600; color: var(--brand); }
+.cd-page .cd-top .cd-who__out [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .cd-page .cd-top :is(.cd-who__o, .cd-who__c) { transition: none; } }
+
+/* the counsellor form across the column: its button at its own size, centred, and the consent line centred under it */
+.cd-page .cd-top .cd-talk > .btn.btn--full { display: grid; width: fit-content; min-width: 300px; margin-inline: auto; }
+.cd-page .cd-top .cd-talk > .btn.btn--full + p { max-width: 620px; margin-inline: auto; text-align: center; text-wrap: balance; }
+@media (max-width: 640px) { .cd-page .cd-top .cd-talk > .btn.btn--full { width: 100%; min-width: 0; } }
+/* a full-width disc button set at its own width: the label's track sized to the label (his grid lets it shrink to nothing,
+   which ran the words under the disc) */
+.cd-page .cd-top :is(.cd-talk > .btn.btn--full.btn--disc, #counsel .cd-cfhelp > .btn.btn--full.btn--disc) { grid-template-columns: var(--btn-disc) minmax(max-content, 1fr) var(--btn-disc); column-gap: 8px; }
+@media (max-width: 640px) { .cd-page .cd-top .cd-talk > .btn.btn--full.btn--disc { grid-template-columns: var(--btn-disc) minmax(0, 1fr) var(--btn-disc); } }
+
+/* who should join (third version): one warm panel holding the six statements, each with its drawn icon; nothing to tick */
+.cd-page .cd-top .cd-who2 { margin-top: 24px; padding: 30px 32px; border-radius: var(--r-box, 16px); background: #FDF1E4; box-shadow: 0 0 0 1px rgba(194, 65, 12, .14); }
+.cd-page .cd-top .cd-who2 ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; margin: 0; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-who2 li { display: flex; align-items: flex-start; gap: 16px; }
+.cd-page .cd-top .cd-who2 .cd-ic { width: 28px; height: 28px; margin-top: 1px; }
+.cd-page .cd-top .cd-who2 h3 { margin: 0; font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-top .cd-who2 p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-who2 { padding: 22px 20px; }
+  .cd-page .cd-top .cd-who2 ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+/* the docked menu's current-section marker: 3px, on the bar's bottom edge, rounded at the top; a faint one previews on hover */
+.cd-page .cd-toc a::after { bottom: 0; height: 3px; border-radius: 3px 3px 0 0; }
+@media (hover: hover) and (pointer: fine) { .cd-page .cd-toc a:not(.is-on):hover::after { transform: none; background: rgba(194, 65, 12, .25); } }
+.cd-page .cd-toc a.btn::after { content: none; }   /* the marker is for the section links, not the Enrol button */
+/* proof photographs: pictures to look at, not to open; nothing on hover suggests a click */
+.cd-page .cd-top .cd-tile--still { cursor: default; }
+.cd-page .cd-top .cd-tile--still:hover .cd-tile__f { transform: none; box-shadow: 0 18px 36px -26px rgba(45, 18, 4, .55); }
+.cd-page .cd-top .cd-tile--still:hover .cd-tile__f img { transform: none; }
+/* the free stages' line as a small chip (user 1 Dec 2026: keep the lock, a chip ground, tighter inside, more room below) */
+.cd-page .cd-top .cd-tl__free { display: inline-flex; width: fit-content; gap: 5px; padding: 4px 11px 4px 8px; border-radius: 999px;
+  background: rgba(194, 65, 12, .08); box-shadow: inset 0 0 0 1px rgba(194, 65, 12, .16); line-height: 1.25; }
+.cd-page .cd-top .cd-tl__free svg { width: 15px; height: 15px; }
+.cd-page .cd-top .cd-tl__free + h3 { margin-top: 10px; }
+
+/* the handwriting face: our repo set --font-hand with next/font; here Caveat comes from the root layout's Google Fonts link */
+.cd-page { --font-hand: "Caveat"; }
