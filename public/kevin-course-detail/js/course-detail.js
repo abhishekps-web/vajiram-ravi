@@ -105,7 +105,7 @@
     $$('.cd [data-hx-sel]').forEach(box => box.classList.toggle('is-online', online));
     $$('.cd [data-hx-panel]').forEach(p => { p.hidden = p.dataset.hxPanel !== mode; });
     planSels.forEach(s => s.setAttribute('aria-disabled', String(online)));
-    planBoxes.forEach(r => { r.disabled = online && r.value !== 'GS only'; });
+    planBoxes.forEach(r => { r.disabled = online && r.value !== 'GS only'; });   // (LIVE-Online is GS only: user 2026-12-03, "in the LIVE-Online we will not have the GS + CSAT")
     planBoxes.forEach(r => { const b = r.parentElement.querySelector('.cd-plans__p b'); if (b) b.textContent = (online && r.dataset.feeOnline) || r.dataset.fee; });   // (GS only shows the LIVE-Online fee in that mode: the price line is gone, user 2026-12-03)
     if (online) setPlan('GS only');
   };
@@ -185,8 +185,20 @@
   // phones the dots follow the card nearest the row's start, and a tap on a dot brings its card in
   $$('.cd .rail').forEach(rail => {
     const track = $('.rail__track', rail), prev = $('.cbtn--prev', rail), next = $('.cbtn--next', rail); if (!track) return;
+    // Related courses (user 2026-12-03, "add a carousel indicator and arrow buttons for the courses if there are more than 4 courses"):
+    // one dot per course card, however many there are (the markup has four), and the dots shown only while the row has more than fits
+    // (four across on a wide screen); the arrows already hide at their ends, so with four courses neither shows
+    const relDots = rail.closest('#related') && $('.rail__dots', rail.closest('section'));
+    if (relDots && relDots.children.length) {
+      const tpl = relDots.children[0];
+      while (relDots.children.length < track.children.length) {
+        const b = tpl.cloneNode(true); b.removeAttribute('aria-current'); b.setAttribute('aria-label', `Show card ${relDots.children.length + 1}`); relDots.appendChild(b);
+      }
+      while (relDots.children.length > track.children.length) relDots.lastElementChild.remove();
+    }
     const cardStep = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
     const sync = () => { const max = track.scrollWidth - track.clientWidth;
+      if (relDots) relDots.parentElement.hidden = max <= 2;
       if (prev) prev.style.visibility = track.scrollLeft <= 2 ? 'hidden' : '';
       if (next) next.style.visibility = track.scrollLeft >= max - 2 ? 'hidden' : ''; };
     if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -cardStep(), behavior: smooth() }));

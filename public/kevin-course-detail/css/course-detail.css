@@ -2035,3 +2035,478 @@ main.cd .cd-hx__sel > .cd-hx__f--mode { grid-column: 1 / -1; }
 /* tighter (user 2026-12-03, "reduce the spacing in between"): heading to rating 8px (was 14), rating to intro 10px (was 16) */
 main.cd #top-hero .cd-hx__h + .cd-hx__stats { margin-top: 8px; }
 main.cd #top-hero .cd-hx__stats + .cd-hx__lead { margin-top: 10px; }
+
+/* The enrol card, folded (user 2026-12-03, after Udemy's course card; js/cd-compact.js sets .is-compact once the hero has scrolled away,
+   from 1280px): the picture folds up and out, and the course's name shows at the top of the card as a line of text: the category in small
+   orange capitals over the name in the page's serif, with a hairline under it. Scrolling back to the hero unfolds it */
+main.cd .cd-hx__tk .cd-hx__pic { overflow: hidden; max-height: 160px;
+  transition: max-height .4s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, margin .4s cubic-bezier(.22, 1, .36, 1); }
+main.cd .cd-hx__tk.is-compact .cd-hx__pic { max-height: 0; opacity: 0; margin-top: 0; margin-bottom: 0; }
+main.cd .cd-hx__mini { display: grid; gap: 2px; max-height: 0; overflow: hidden; opacity: 0; margin: 0 6px; padding: 0;
+  border-bottom: 0 solid transparent;
+  transition: max-height .4s cubic-bezier(.22, 1, .36, 1), opacity .3s ease .1s, padding .4s cubic-bezier(.22, 1, .36, 1), border-color .3s ease; }
+main.cd .cd-hx__tk.is-compact .cd-hx__mini { max-height: 90px; opacity: 1; padding: 8px 0 12px; margin-bottom: 8px; border-bottom-width: 1px; border-bottom-color: #EFE4D6; }
+main.cd .cd-hx__mini-k { font: 600 11.5px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--brand, #C2410C); }
+main.cd .cd-hx__mini-t { font: 600 21px/1.2 Newsreader, Georgia, serif; color: var(--ink, #1E1A17); }
+@media (prefers-reduced-motion: reduce) { main.cd .cd-hx__tk .cd-hx__pic, main.cd .cd-hx__mini { transition: none; } }
+
+/* ---------- Who teaches the programme (user 2026-12-03, the idea of Udemy's "Meet the creator of the course", not its layout): under the
+   section's heading, one wide card: the teacher's portrait on the left as a tall photo with a "General Studies" tag on it; on the right
+   their subject in orange capitals, the name in the page's serif, their own approach as a quote with an orange rule, two facts
+   (experience, qualification) side by side over a hairline, and a link to the whole faculty. Stacks on phones ---------- */
+main.cd #faculty .cd-fac__card { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: stretch; margin-top: 24px;
+  padding: 16px; border: 1px solid #EFE4D6; border-radius: 20px; background: #fff; box-shadow: 0 18px 40px -30px rgb(80 40 10 / .35); }
+main.cd #faculty .cd-fac__ph { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: #F6ECDF; aspect-ratio: 4 / 5; }
+main.cd #faculty .cd-fac__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+main.cd #faculty .cd-fac__tag { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: rgb(255 255 255 / .92);
+  font: 600 11.5px/1 var(--f, "Mukta"), sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--brand, #C2410C); }
+main.cd #faculty .cd-fac__body { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 16px 8px 0; }
+main.cd #faculty .cd-fac__focus { margin: 0; font: 600 12px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--brand, #C2410C); }
+main.cd #faculty .cd-fac__n { margin: 6px 0 0; font: 500 32px/1.15 Newsreader, Georgia, serif; color: var(--ink, #1E1A17); }
+main.cd #faculty .cd-fac__q { margin: 16px 0 0; padding: 2px 0 2px 16px; border-left: 3px solid #E85020; }
+main.cd #faculty .cd-fac__q p { margin: 0; max-width: 520px; font: italic 400 19px/1.5 Newsreader, Georgia, serif; color: #3A332D; }
+main.cd #faculty .cd-fac__facts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 40px; margin: auto 0 0; padding-top: 20px; width: 100%;
+  border-top: 1px solid #EFE4D6; margin-top: 24px; }
+main.cd #faculty .cd-fac__facts dt { font: 500 12.5px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #faculty .cd-fac__facts dd { margin: 4px 0 0; font: 600 15.5px/1.35 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #faculty .cd-fac__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font: 600 15px/1 var(--f, "Mukta"), sans-serif;
+  color: var(--brand, #C2410C); text-decoration: none; }
+main.cd #faculty .cd-fac__more span { transition: transform .25s ease; }
+main.cd #faculty .cd-fac__more:hover span { transform: translateX(4px); }
+main.cd #faculty .cd-fac__more:focus-visible { outline: 2px solid #C2410C; outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 760px) {
+  main.cd #faculty .cd-fac__card { grid-template-columns: 1fr; gap: 18px; padding: 12px; }
+  main.cd #faculty .cd-fac__ph { aspect-ratio: 4 / 3; }
+  main.cd #faculty .cd-fac__body { padding: 0 6px 6px; }
+  main.cd #faculty .cd-fac__n { font-size: 28px; }
+  main.cd #faculty .cd-fac__q p { font-size: 17.5px; }
+  main.cd #faculty .cd-fac__facts { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+}
+
+/* Who teaches the programme, as three people (user 2026-12-03, "use a similar layout, show 3 faculties": Udemy's creator block): in a
+   row of three, each a round portrait with a halo of orange dots behind its right side, the name and subject beside it, and a short
+   bio under. Replaces the single wide card above; one under another on phones */
+main.cd #faculty .cd-fac__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin: 28px 0 0; padding: 0; list-style: none; }
+main.cd #faculty .cd-fac__who { display: flex; align-items: center; gap: 16px; }
+main.cd #faculty .cd-fac__av { position: relative; flex: none; width: 84px; height: 84px; }
+main.cd #faculty .cd-fac__av::before { content: ""; position: absolute; inset: -6px -10px -6px 14px; border-radius: 50%;
+  background: radial-gradient(circle, #E85020 1.1px, transparent 1.4px) 0 0 / 5px 5px; opacity: .7;
+  -webkit-mask: linear-gradient(90deg, transparent 35%, #000 75%); mask: linear-gradient(90deg, transparent 35%, #000 75%); }
+main.cd #faculty .cd-fac__av img { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%;
+  border: 1px solid #1E1A17; background: #F6ECDF; }
+main.cd #faculty .cd-fac__n { margin: 0; font: 700 18px/1.25 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #faculty .cd-fac__r { margin: 4px 0 0; font: 400 15px/1.35 var(--f, "Mukta"), sans-serif; color: #4A4A4A; }
+main.cd #faculty .cd-fac__bio { margin: 20px 0 0; font: 400 15.5px/1.6 var(--f, "Mukta"), sans-serif; color: var(--body, #4A4A4A); }
+main.cd #faculty > .cd-fac__more { margin-top: 28px; }
+@media (max-width: 900px) { main.cd #faculty .cd-fac__list { grid-template-columns: 1fr; gap: 28px; } main.cd #faculty .cd-fac__bio { margin-top: 14px; } }
+/* the faculty as portrait, name and subject only: no bio, no dotted halo (user 2026-12-03, "remove the body copy, and the graphic element in the photo") */
+main.cd #faculty .cd-fac__av::before { content: none; }
+
+/* The faculty as the homepage's educator cards (user 2026-12-03, "use cards like this in the faculty section"; Abhishek's
+   CircularCarousel card on staging): a square photo from its top, a dark fade over its lower half, the name in white Newsreader 22px
+   and the subject under it in light gold 13px, 16px in from the bottom left. Three across; one under another on phones */
+main.cd #faculty .cd-fac__list { gap: 24px; }
+main.cd #faculty .cd-fac__card2 { position: relative; margin: 0; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #EAD9C2;
+  box-shadow: 0 18px 36px -24px rgb(77 31 8 / .45); transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
+main.cd #faculty .cd-fac__card2 img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+main.cd #faculty .cd-fac__card2::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 52%, rgb(30 14 6 / .55) 76%, rgb(30 14 6 / .88) 100%); }
+main.cd #faculty .cd-fac__card2 figcaption { position: absolute; z-index: 1; inset: auto 0 0; display: flex; flex-direction: column; gap: 2px; padding: 0 16px 16px; text-align: left; }
+main.cd #faculty .cd-fac__card2 .cd-fac__n { margin: 0; font: 500 22px/1.15 Newsreader, Georgia, serif; letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 12px rgb(20 8 2 / .35); }
+main.cd #faculty .cd-fac__card2 .cd-fac__r { margin: 0; font: 600 13px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .02em; color: #FFD9A8; }
+@media (hover: hover) { main.cd #faculty .cd-fac__card2:hover { translate: 0 -6px; } }
+@media (max-width: 900px) { main.cd #faculty .cd-fac__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 640px) { main.cd #faculty .cd-fac__list { grid-template-columns: 1fr; gap: 16px; } main.cd #faculty .cd-fac__card2 .cd-fac__n { font-size: 19px; } }
+
+/* ---------- Faculty cards: the homepage's hover details and a rail with arrows (user 2026-12-03, "when hovered over the faculty card it
+   should show their experience, refer home page", "add an arrow button to navigate the faculties if there are more than 3").
+   Hover, keyboard focus or a tap (js/cd-faculty.js) fades the name off the photo and brings up Abhishek's details face: the photo blurred,
+   a cream fade over its lower part, a white inner edge, then the name (Newsreader 20px), the subject, a gold hairline and the facts.
+   Three cards to a view; the rest scroll sideways, with the two arrow buttons under the row (shown only when there is more to see) ---------- */
+main.cd #faculty .cd-fac__rail { margin-top: 24px; }
+main.cd #faculty .cd-fac__list { display: flex; gap: 24px; margin: 0; padding: 8px 0 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+main.cd #faculty .cd-fac__list::-webkit-scrollbar { display: none; }
+main.cd #faculty .cd-fac__p { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
+main.cd #faculty .cd-fac__card2 { cursor: default; outline: none; }
+main.cd #faculty .cd-fac__card2:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #C2410C; }
+main.cd #faculty .cd-fac__lab, main.cd #faculty .cd-fac__card2::after { transition: opacity .4s ease; }
+main.cd #faculty .cd-fac__info { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+  border-radius: inherit; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .4s ease; text-align: left; }
+main.cd #faculty .cd-fac__info::before { content: ""; position: absolute; inset: 0; z-index: -2; background: #EAD9C2 var(--ph) 50% 0 / cover no-repeat;
+  filter: blur(3px) saturate(1.1); transform: scale(1.04); }
+main.cd #faculty .cd-fac__info::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, rgb(243 232 214 / .02) 0%, rgb(243 232 214 / .1) 12%, rgb(243 232 214 / .32) 24%, rgb(243 232 214 / .67) 36%, rgb(243 232 214 / .93) 48%, #F3E8D6 62%, #F3E8D6 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), inset 0 1px 0 rgb(255 255 255 / .9); }
+main.cd #faculty .cd-fac__info > * { translate: 0 8px; transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
+main.cd #faculty .cd-fac__in { display: block; font: 600 20px/1.15 Newsreader, Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+main.cd #faculty .cd-fac__if { display: block; margin-top: 4px; font: 500 12.5px/1.35 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #faculty .cd-fac__hr { display: block; height: 1px; width: 100%; margin-top: 12px; background: linear-gradient(90deg, #D9A441, rgb(217 164 65 / 0)); }
+main.cd #faculty .cd-fac__fx { display: block; margin-top: 12px; font: 400 13px/1.5 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); text-wrap: pretty; }
+main.cd #faculty .cd-fac__fx b { font-weight: 600; }
+main.cd #faculty .cd-fac__card2:is(:hover, :focus-within, [data-open]) .cd-fac__info { opacity: 1; pointer-events: auto; }
+main.cd #faculty .cd-fac__card2:is(:hover, :focus-within, [data-open]) .cd-fac__info > * { translate: 0 0; }
+main.cd #faculty .cd-fac__card2:is(:hover, :focus-within, [data-open]) :is(.cd-fac__lab) { opacity: 0; }
+main.cd #faculty .cd-fac__card2:is(:hover, :focus-within, [data-open])::after { opacity: 0; }
+main.cd #faculty .cd-fac__card2[data-open] { translate: 0 -6px; }
+main.cd #faculty .cd-fac__nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+main.cd #faculty .cd-fac__nav[hidden] { display: none; }
+main.cd #faculty .cd-fac__b:disabled { opacity: .4; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { main.cd #faculty .cd-fac__list { scroll-behavior: auto; } main.cd #faculty :is(.cd-fac__info, .cd-fac__info > *, .cd-fac__lab) { transition: none; } }
+/* phones: about one and a half cards in view, so the row reads as one to swipe; the arrows stay under it */
+@media (max-width: 900px) { main.cd #faculty .cd-fac__list { gap: 12px; } main.cd #faculty .cd-fac__p { flex-basis: calc((100% - 24px) / 3); } }
+@media (max-width: 640px) { main.cd #faculty .cd-fac__list { grid-template-columns: none; gap: 12px; } main.cd #faculty .cd-fac__p { flex-basis: 72%; } }
+/* the blurred photo on the details face is its own element with the photo set inline (a url() in a CSS variable resolves against the
+   stylesheet's folder, css/, not the page's) */
+main.cd #faculty .cd-fac__info::before { content: none; }
+main.cd #faculty .cd-fac__bg { position: absolute; inset: 0; z-index: -2; translate: none !important; background: #EAD9C2 50% 0 / cover no-repeat;
+  filter: blur(3px) saturate(1.1); transform: scale(1.04); }
+
+/* Talk to a counsellor: the form card as wide as the homepage's Talk to us card (user 2026-12-03, "the card length should be the same
+   as the home page": there it is 600px, its column capped at minmax(0, 600px); here it ran the full column, 797px at 1400px) */
+main.cd #counsel #cdForm { width: 100%; max-width: 600px; }
+
+/* Related courses, centred and four across (user 2026-12-03, "make this section center aligned and show 4 cards at once"): it now comes
+   after Talk to a counsellor, below the enrol card's rail, so it takes the page's full width (the 468px kept for the card on its right
+   goes); the heading, the line under it, the dots and "See all courses" centre; the four course cards fill the row, a quarter each.
+   Narrower screens keep the rail's own two-up and one-up columns */
+@media (min-width: 1181px) {
+  main.cd #related { padding-right: var(--px, 60px) !important; }
+  main.cd #related .rail__track { grid-auto-columns: calc((100% - 3 * var(--bgap, 16px)) / 4) !important; grid-template-columns: none !important; }
+}
+main.cd #related :is(h2.h2--sec, .intro) { text-align: center; margin-left: auto !important; margin-right: auto !important; }
+main.cd #related h2.h2--sec + .rv { display: flex; justify-content: center; }
+/* the Related courses dots: shown by js/course-detail.js only while there are more courses than fit (more than four on a wide screen) */
+main.cd #related div:has(> .rail__dots)[hidden] { display: none !important; }
+main.cd #related h2.h2--sec { text-align: center !important; }
+
+/* Faculty arrows over the cards (user 2026-12-03, "the button should be overlayed on top of the card when hovered"): no longer a row
+   under the cards; they sit on the row's left and right edges, level with the middle of the photos, white so they read over a photo,
+   and come in when the pointer is over the row (or a key is in it). An arrow at its end of the row is hidden, not greyed. On touch
+   screens, with no hover, they stay shown */
+main.cd #faculty .cd-fac__rail { position: relative; }
+main.cd #faculty .cd-fac__nav { position: absolute; z-index: 3; left: 0; right: 0; top: 8px; bottom: 12px; margin: 0; padding: 0 12px;
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+main.cd #faculty .cd-fac__b { pointer-events: auto; background: #fff !important; box-shadow: 0 8px 20px -8px rgb(60 20 0 / .45);
+  opacity: 0; translate: var(--fx, 0) 0; transition: opacity .3s ease, translate .35s cubic-bezier(.22, 1, .36, 1); }
+main.cd #faculty .cd-fac__b[data-fac="-1"] { --fx: 8px; }
+main.cd #faculty .cd-fac__b[data-fac="1"] { --fx: -8px; }
+main.cd #faculty .cd-fac__rail:is(:hover, :focus-within) .cd-fac__b:not(:disabled) { opacity: 1; translate: 0 0; }
+main.cd #faculty .cd-fac__b:disabled { opacity: 0 !important; pointer-events: none; }
+@media (hover: none) { main.cd #faculty .cd-fac__b:not(:disabled) { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { main.cd #faculty .cd-fac__b { transition: none; } }
+
+/* Who teaches the programme to The Yellow Books (user 2026-12-03, "reduce the spacing between the section"): both on white, so the two
+   sections' paddings (57px each) and the card row's 12px shadow room stacked to 126px from the cards to the next heading; the faculty
+   section's bottom padding goes to 4px, leaving 72px */
+main.cd #faculty { padding-bottom: 4px !important; }
+
+/* ---------- The Yellow Books as one fanned deck (user 2026-12-03, "redesign the yellow books section with a much better design"; the
+   reference fanned two or three covers per subject, ours showed one cover each for ten subjects in two rows). Every cover we have, the
+   16 Yellow Books covers and 3 issues of The Recitals, sits in a single row across the column, each overlapping the one before it, turned
+   a little away from the middle and dropping a little towards the ends, so the row reads as books fanned out on a table. Under it the ten
+   subjects as an index, five to a row. Pointing at a subject (or a cover of it) lifts its covers out of the deck and fades the rest
+   (js/cd-books.js). One row of covers plus two lines of names: shorter than the old two rows of covers ---------- */
+main.cd #books .cd-yb2 { --w: 132px; margin-top: 24px; }
+main.cd #books .cd-yb2__deck { display: flex; align-items: flex-end; margin: 0; padding: 30px 0 18px; list-style: none; }
+main.cd #books .cd-yb2__bk { --c: calc(var(--i) - (var(--n) - 1) / 2); position: relative; flex: none; width: var(--w); aspect-ratio: 340 / 477;
+  margin-left: calc((100% - var(--n) * var(--w)) / (var(--n) - 1)); transform-origin: 50% 100%;
+  transform: translateY(calc(var(--c) * var(--c) * .42px)) rotate(calc(var(--c) * 1.5deg));
+  transition: translate .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, filter .3s ease; }
+main.cd #books .cd-yb2__bk:first-child { margin-left: 0; }
+main.cd #books .cd-yb2__bk img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px 6px 6px 3px;
+  box-shadow: -8px 0 14px -8px rgb(40 20 0 / .45), 0 14px 22px -14px rgb(40 20 0 / .5); background: #F7E04A; }
+main.cd #books .cd-yb2[data-on] .cd-yb2__bk:not(.is-on) { opacity: .45; filter: saturate(.7); }
+main.cd #books .cd-yb2__bk.is-on { translate: 0 -22px; z-index: 2; }
+main.cd #books .cd-yb2__idx { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 20px; margin: 10px 0 0; padding: 0; list-style: none; }
+main.cd #books .cd-yb2__sub { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 12px 0 14px; border: 0;
+  border-top: 1px solid #EFE4D6; background: none; text-align: left; cursor: pointer; position: relative; }
+main.cd #books .cd-yb2__sub::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--brand, #C2410C);
+  transition: width .35s cubic-bezier(.22, 1, .36, 1); }
+main.cd #books .cd-yb2__sub b { font: 600 14.5px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); transition: color .2s ease; }
+main.cd #books .cd-yb2__sub span { font: 400 12.5px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #books .cd-yb2__sub.is-on::before { width: 100%; }
+main.cd #books .cd-yb2__sub.is-on b { color: var(--brand, #C2410C); }
+main.cd #books .cd-yb2__sub:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { main.cd #books :is(.cd-yb2__bk, .cd-yb2__sub::before) { transition: none; } }
+/* phones and narrow screens: the deck scrolls sideways at a fixed overlap, and the index goes two to a row */
+@media (max-width: 760px) {
+  main.cd #books .cd-yb2 { --w: 112px; }
+  main.cd #books .cd-yb2__deck { overflow-x: auto; scrollbar-width: none; padding: 30px 16px 22px; margin: 0 -16px; }
+  main.cd #books .cd-yb2__deck::-webkit-scrollbar { display: none; }
+  main.cd #books .cd-yb2__bk { margin-left: -58px; }
+  main.cd #books .cd-yb2__idx { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+}
+/* a gentler fan: the ends turned less and dropping less, kept inside the column and clear of the subject names */
+main.cd #books .cd-yb2__deck { padding: 26px 16px 34px; }
+main.cd #books .cd-yb2__bk { transform: translateY(calc(var(--c) * var(--c) * .2px)) rotate(calc(var(--c) * .75deg)); }
+@media (max-width: 760px) { main.cd #books .cd-yb2__deck { padding: 26px 16px 30px; } }
+/* the covers not picked out stay solid and go quiet (washed-out colour), so the overlaps don't show through */
+main.cd #books .cd-yb2[data-on] .cd-yb2__bk:not(.is-on) { opacity: 1; filter: saturate(.2) brightness(1.06) contrast(.85); }
+
+/* ---------- The Yellow Books on two shelves (user 2026-12-03, "in this design we cannot see books individually, find something else",
+   after the fanned deck): every cover we have, 16 Yellow Books covers and 3 issues of The Recitals, stands whole and upright, side by side,
+   on two wooden shelves, grouped by subject; under each group, below the shelf, the subject and its count. Nineteen books in about the
+   height the old ten took in two rows. A cover lifts a little when pointed at ---------- */
+main.cd #books .cd-ys { --bw: 72px; --bh: calc(var(--bw) * 477 / 340); margin-top: 28px; display: grid; gap: 30px; }
+main.cd #books .cd-ys__shelf { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* the shelf board under the books, running the width of the row */
+main.cd #books .cd-ys__shelf::before { content: ""; position: absolute; z-index: 0; left: -10px; right: -10px; top: var(--bh); height: 10px; border-radius: 2px;
+  background: linear-gradient(180deg, #E8D2AE 0%, #D9BC8E 60%, #C8A877 100%);
+  box-shadow: 0 10px 16px -10px rgb(90 50 10 / .45), inset 0 1px 0 rgb(255 255 255 / .5); }
+main.cd #books .cd-ys__g { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 92px; }
+main.cd #books .cd-ys__bks { display: flex; gap: 6px; height: var(--bh); margin: 0; padding: 0; list-style: none; }
+main.cd #books .cd-ys__bk { flex: none; width: var(--bw); height: var(--bh); transition: translate .35s cubic-bezier(.22, 1, .36, 1); }
+main.cd #books .cd-ys__bk img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px 4px 4px 2px; background: #F7E04A;
+  box-shadow: inset 3px 0 0 rgb(0 0 0 / .06), 0 8px 12px -8px rgb(60 30 0 / .55), -2px 0 6px -3px rgb(60 30 0 / .3); transition: box-shadow .35s ease; }
+main.cd #books .cd-ys__bk:hover { translate: 0 -8px; }
+main.cd #books .cd-ys__bk:hover img { box-shadow: 0 16px 20px -10px rgb(60 30 0 / .5), -2px 0 6px -3px rgb(60 30 0 / .3); }
+main.cd #books .cd-ys__l { display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 22px 0 0; max-width: max(100%, 92px); text-align: center; }
+main.cd #books .cd-ys__l b { font: 600 13px/1.25 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); text-wrap: balance; }
+main.cd #books .cd-ys__l span { font: 400 11.5px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+@media (prefers-reduced-motion: reduce) { main.cd #books .cd-ys__bk { transition: none; } }
+/* phones: the groups wrap onto as many shelves as they need, each group on its own short board */
+@media (max-width: 760px) {
+  main.cd #books .cd-ys { --bw: 60px; gap: 26px; }
+  main.cd #books .cd-ys__shelf { flex-wrap: wrap; justify-content: flex-start; gap: 26px 18px; }
+  main.cd #books .cd-ys__shelf::before { content: none; }
+  main.cd #books .cd-ys__bks { position: relative; }
+  main.cd #books .cd-ys__bks::after { content: ""; position: absolute; left: -8px; right: -8px; top: 100%; height: 8px; border-radius: 2px;
+    background: linear-gradient(180deg, #E8D2AE 0%, #D9BC8E 60%, #C8A877 100%); box-shadow: 0 8px 12px -8px rgb(90 50 10 / .45); }
+  main.cd #books .cd-ys__l { margin-top: 18px; }
+}
+main.cd #books .cd-ys__g { min-width: 84px; }
+/* phones: each shelf stays one row and scrolls sideways (wrapping stacked the groups 1,288px tall) */
+@media (max-width: 760px) {
+  main.cd #books .cd-ys__shelf { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 24px 4px; gap: 22px; }
+  main.cd #books .cd-ys__shelf::-webkit-scrollbar { display: none; }
+  main.cd #books .cd-ys__g { flex: none; }
+}
+
+/* ---------- The Yellow Books as one row of large covers (user 2026-12-03, "remove the shelf idea and bring better visibility to all books"):
+   all 19 covers, each whole at 150px wide (twice the shelf's), its subject under it in the page's card type, in one row that slides
+   sideways; five and a bit fit the column, so the next cover always shows at the edge. White arrows over the row on hover (as the faculty
+   row), and a thin bar under it whose orange thumb shows how much is in view and how far along you are (js/cd-books.js) ---------- */
+main.cd #books .cd-yr { --cw: 150px; --ch: calc(var(--cw) * 477 / 340); position: relative; margin-top: 24px; }
+main.cd #books .cd-yr__list { display: flex; gap: 18px; margin: 0; padding: 10px 0 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+main.cd #books .cd-yr__list::-webkit-scrollbar { display: none; }
+main.cd #books .cd-yr__it { flex: none; width: var(--cw); display: flex; flex-direction: column; scroll-snap-align: start; }
+main.cd #books .cd-yr__cv { display: block; height: var(--ch); border-radius: 3px 6px 6px 3px; overflow: hidden; background: #F7E04A;
+  box-shadow: inset 4px 0 0 rgb(0 0 0 / .05), 0 14px 20px -14px rgb(60 30 0 / .55), 0 2px 4px rgb(60 30 0 / .08); transition: translate .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
+main.cd #books .cd-yr__cv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+main.cd #books .cd-yr__it:hover .cd-yr__cv { translate: 0 -6px; box-shadow: inset 4px 0 0 rgb(0 0 0 / .05), 0 22px 26px -16px rgb(60 30 0 / .5), 0 2px 4px rgb(60 30 0 / .08); }
+main.cd #books .cd-yr__t { margin-top: 12px; font: 600 14.5px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #books .cd-yr__s { margin-top: 2px; font: 400 12.5px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+/* arrows over the covers, level with their middle; shown while the pointer is over the row (always on touch screens) */
+main.cd #books .cd-yr__nav { position: absolute; z-index: 3; left: 0; right: 0; top: 10px; height: var(--ch); display: flex; justify-content: space-between;
+  align-items: center; padding: 0 10px; pointer-events: none; }
+main.cd #books .cd-yr__b { pointer-events: auto; background: #fff !important; box-shadow: 0 8px 20px -8px rgb(60 20 0 / .45); opacity: 0;
+  transition: opacity .3s ease, translate .35s cubic-bezier(.22, 1, .36, 1); }
+main.cd #books .cd-yr__b[data-yr="-1"] { translate: 8px 0; }
+main.cd #books .cd-yr__b[data-yr="1"] { translate: -8px 0; }
+main.cd #books .cd-yr:is(:hover, :focus-within) .cd-yr__b:not(:disabled) { opacity: 1; translate: 0 0; }
+main.cd #books .cd-yr__b:disabled { opacity: 0 !important; pointer-events: none; }
+@media (hover: none) { main.cd #books .cd-yr__b:not(:disabled) { opacity: 1; translate: 0 0; } }
+/* the progress bar under the row */
+main.cd #books .cd-yr__bar { position: relative; height: 3px; margin-top: 22px; border-radius: 3px; background: #EFE4D6; overflow: hidden; }
+main.cd #books .cd-yr__bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 30%; border-radius: inherit; background: var(--brand, #C2410C); transition: translate .15s linear; }
+main.cd #books .cd-yr[data-fits] :is(.cd-yr__bar, .cd-yr__nav) { display: none; }
+@media (prefers-reduced-motion: reduce) { main.cd #books .cd-yr__list { scroll-behavior: auto; } main.cd #books :is(.cd-yr__cv, .cd-yr__b, .cd-yr__bar i) { transition: none; } }
+@media (max-width: 760px) { main.cd #books .cd-yr { --cw: 128px; } main.cd #books .cd-yr__list { gap: 14px; margin: 0 -16px; padding: 10px 16px 6px; scroll-padding-left: 16px; } }
+
+/* ---------- The Yellow Books as ten fanned stacks (user 2026-12-03, after the reference page's: "all yellow books in 2 lines ... each book
+   visible with a hover effect ... grouped perfectly ... we need something better"). Two rows of five subjects; each subject a small fan of
+   its covers (one to three), turned out from the middle and dropping at the sides, with a spine shade and a soft gloss on each cover.
+   Beyond the reference: pointing at a stack spreads its fan so every cover in it shows; pointing at a cover brings it to the front, turned
+   straight, lifted and a little larger; and the line under the stack names that volume (js/cd-books.js) ---------- */
+main.cd #books .cd-yf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 18px; margin: 28px 0 0; padding: 0; list-style: none; }
+main.cd #books .cd-yf__g { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+main.cd #books .cd-yf__fan { position: relative; width: 100%; aspect-ratio: 1 / 1.08; }
+main.cd #books .cd-yf__bk { --c: calc(var(--j) - (var(--n) - 1) / 2); --a: max(var(--c), calc(var(--c) * -1));
+  position: absolute; left: 50%; bottom: 12px; width: 62%; aspect-ratio: 340 / 477; padding: 0; border: 0; background: #F6E08A; cursor: pointer;
+  border-radius: 2px 6px 6px 2px; overflow: hidden; transform-origin: 50% 100%;
+  box-shadow: 0 8px 16px -6px rgb(31 19 16 / .28), 0 18px 34px -14px rgb(31 19 16 / .3);
+  transform: translateX(calc(-50% + var(--c) * 26%)) translateY(calc(var(--a) * 8px)) rotate(calc(var(--c) * 9deg));
+  transition: transform .42s cubic-bezier(.2, .7, .3, 1), box-shadow .42s ease; }
+main.cd #books .cd-yf__bk:nth-child(2):nth-last-child(2) { z-index: 2; }   /* (a stack of three: the middle cover in front) */
+main.cd #books .cd-yf__bk img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+main.cd #books .cd-yf__bk::before { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 6px; background: linear-gradient(90deg, rgb(31 19 16 / .28), rgb(31 19 16 / .04) 60%, transparent); }
+main.cd #books .cd-yf__bk::after { content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / .28) 0 16%, transparent 36%); }
+/* a stack pointed at (or holding focus): its fan opens out */
+main.cd #books .cd-yf__g:is(:hover, :focus-within) .cd-yf__bk {
+  transform: translateX(calc(-50% + var(--c) * 46%)) translateY(calc(var(--a) * 4px)) rotate(calc(var(--c) * 5deg)); }
+/* the cover pointed at: in front, straight, lifted, a little larger */
+main.cd #books .cd-yf__g .cd-yf__bk:is(:hover, :focus-visible) { z-index: 9;
+  transform: translateX(calc(-50% + var(--c) * 46%)) translateY(-14px) rotate(0deg) scale(1.08);
+  box-shadow: 0 16px 28px -8px rgb(31 19 16 / .32), 0 34px 60px -20px rgb(31 19 16 / .32); }
+main.cd #books .cd-yf__bk:focus-visible { outline: 2px solid #C2410C; outline-offset: 3px; }
+main.cd #books .cd-yf__l { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 8px 0 0; text-align: center; }
+main.cd #books .cd-yf__l b { font: 600 14.5px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); text-wrap: balance; }
+main.cd #books .cd-yf__l span { font: 400 12.5px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; transition: color .2s ease; }
+main.cd #books .cd-yf__g[data-named] .cd-yf__l span { color: var(--brand, #C2410C); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { main.cd #books .cd-yf__bk { transition: none; } }
+@media (max-width: 1040px) { main.cd #books .cd-yf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { main.cd #books .cd-yf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } }
+/* phones: the ten stacks slide sideways in one row (two to a row stacked them 1,374px tall), about two and a half in view */
+@media (max-width: 640px) {
+  main.cd #books .cd-yf { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 20px -16px 0; padding: 6px 16px 10px; scroll-padding-left: 16px; }
+  main.cd #books .cd-yf::-webkit-scrollbar { display: none; }
+  main.cd #books .cd-yf__g { flex: 0 0 138px; scroll-snap-align: start; }
+}
+
+/* Enrol card: no "Plan" label over the two fee boxes (user 2026-12-03, "remove the plan text and adjust the spacing"); it stays for
+   screen readers as the group's name. The boxes now sit 16px under the picture (was 41px with the label) */
+main.cd .cd-hx__f--plan > legend.cd-hx__fl { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+main.cd .cd-hx__body > .cd-hx__sel { margin-top: 12px !important; }
+
+/* Enrol card shadow (user 2026-12-03, "make the shadow much more professional; on a white background the card might look merged"): it had
+   only a deep shadow under its bottom edge and no edge of its own, so on white its sides and top disappeared. Now a faint warm hairline
+   all round, and a stack of soft warm shadows from tight to wide, so it lifts evenly off white and off the orange hero alike */
+main.cd .cd-hx__tk {
+  box-shadow:
+    0 0 0 1px rgb(60 32 12 / .08),
+    0 1px 2px rgb(60 32 12 / .06),
+    0 4px 10px -2px rgb(60 32 12 / .07),
+    0 14px 28px -8px rgb(60 32 12 / .12),
+    0 32px 56px -20px rgb(60 32 12 / .18) !important;
+}
+
+/* Faculty arrows on the row's edges (user 2026-12-03, "see the control arrow position, follow that", a card with its arrow sitting half
+   over its right edge): each arrow is centred on the edge of the row, half over the end card and half outside it, level with the middle
+   of the photos. They still come in on hover (always on touch screens) and hide at their end of the row */
+main.cd #faculty .cd-fac__nav { left: -22px; right: -22px; padding: 0; }
+main.cd #faculty .cd-fac__b { border: 1.5px solid rgb(194 65 12 / .35) !important; }
+
+/* The two foundation programmes, side by side: the column heads aligned (user 2026-12-03, "alignment issues, and make the ₹ in the same
+   position"). They sat on the cells' bottoms, so a one-line title ("UPSC GS Course 2028") pushed its label 28px below the next column's
+   (whose title runs to two lines). Now the heads sit at the top and every title keeps room for two lines, so the label, the title, the
+   facts and the ₹ fee start at the same height in every column */
+main.cd #compare .sx-cmp thead th { vertical-align: top !important; }
+main.cd #compare .sx-cmp thead .sx-cmp__t { display: block; min-height: calc(2 * 27.5px); }
+
+/* ---------- Fee and how to join: the plan cards (user 2026-12-03, "make the card UI even better ... the GS only card selected ... see the
+   selection change when they switch to GS + CSAT", and the LIVE-Online card's CTA checked against the live site). A Classroom /
+   LIVE-Online switch over two plan cards that show that mode's fee; the plan chosen in the enrol card is the selected card: an orange
+   edge, a warm ground, a filled radio, a "Your selection" tag and a filled Enrol button. Each card: the radio and plan name, the fee in
+   the page's serif, a line on what it is, three ticks, and its Enrol button (the admission form, as on the live site) ---------- */
+main.cd #admission .cd-fz { margin-top: 24px; }
+main.cd #admission .cd-fz__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+main.cd #admission .cd-fz__q { margin: 0; font: 600 15px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fz__mode { width: 290px; flex: none; }
+main.cd #admission .cd-fz__plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+main.cd #admission .cd-fz__plan { position: relative; display: flex; flex-direction: column; padding: 22px 22px 24px; border-radius: 16px; background: #fff; cursor: pointer;
+  box-shadow: 0 0 0 1px #EBDDCB, 0 1px 2px rgb(60 32 12 / .05), 0 10px 24px -14px rgb(60 32 12 / .18);
+  transition: box-shadow .3s ease, background-color .3s ease, translate .35s cubic-bezier(.22, 1, .36, 1); }
+main.cd #admission .cd-fz__plan:hover { translate: 0 -3px; box-shadow: 0 0 0 1px #D9C3A5, 0 2px 4px rgb(60 32 12 / .06), 0 18px 32px -16px rgb(60 32 12 / .24); }
+main.cd #admission .cd-fz__plan.is-on { background: linear-gradient(180deg, #FFF6EC 0%, #FFFDF9 55%); translate: 0 0;
+  box-shadow: 0 0 0 2px #C2410C, 0 2px 4px rgb(194 65 12 / .08), 0 22px 40px -20px rgb(194 65 12 / .35); }
+main.cd #admission .cd-fz__pick { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+main.cd #admission .cd-fz__pick:focus-visible { outline: 2px solid #C2410C; outline-offset: 4px; border-radius: 6px; }
+main.cd #admission .cd-fz__dot { flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #C9B497; background: #fff; transition: box-shadow .25s ease; }
+main.cd #admission .is-on .cd-fz__dot { box-shadow: inset 0 0 0 5px #C2410C; }
+main.cd #admission .cd-fz__n { font: 700 17px/1.2 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fz__sel { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #C2410C; color: #fff; font: 600 11.5px/1.2 var(--f, "Mukta"), sans-serif;
+  letter-spacing: .02em; opacity: 0; transform: scale(.9); transition: opacity .25s ease, transform .25s ease; }
+main.cd #admission .is-on .cd-fz__sel { opacity: 1; transform: none; }
+main.cd #admission .cd-fz__fee { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 18px 0 0; }
+main.cd #admission .cd-fz__fee b { font: 500 36px/1 Newsreader, Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fz__fee span { font: 400 13px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #admission .cd-fz__fee i { font-style: normal; }
+main.cd #admission .cd-fz__d { margin: 12px 0 0; font: 400 14.5px/1.55 var(--f, "Mukta"), sans-serif; color: var(--body, #4A4A4A); }
+main.cd #admission .cd-fz__inc { display: grid; gap: 8px; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid #F0E5D6; list-style: none; }
+main.cd #admission .cd-fz__inc li { display: flex; align-items: flex-start; gap: 8px; font: 400 14px/1.4 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fz__inc svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: #C2410C; }
+main.cd #admission .cd-fz__cta { align-self: flex-start; margin-top: 22px; }
+main.cd #admission .cd-fz__note { margin: 14px 0 0; font: 400 13.5px/1.5 var(--f, "Mukta"), sans-serif; color: #6B6058; }
+@media (prefers-reduced-motion: reduce) { main.cd #admission :is(.cd-fz__plan, .cd-fz__dot, .cd-fz__sel) { transition: none; } }
+@media (max-width: 760px) {
+  main.cd #admission .cd-fz__top { flex-direction: column; align-items: stretch; }
+  main.cd #admission .cd-fz__mode { width: 100%; }
+  main.cd #admission .cd-fz__plans { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* ---------- Fee and how to join: one fee grid (user 2026-12-03, "the same thing is repeating ... we need to show how to study but not
+   like this"; it replaces the plan cards with their own mode switch, a copy of the enrol card). A white card holding a small table: the
+   two ways of studying across the top, each with an icon and a line on what it means; the two plans down the side, each with a line on
+   what it includes; the four fees in between. The fee for what the enrol card holds is ringed in orange on a warm ground with a
+   "Selected" tag, and its column head and row name turn orange; any fee can be tapped to choose it. Under the grid, that choice named
+   in words beside one Enrol button ---------- */
+main.cd #admission .cd-fg { margin-top: 24px; padding: 8px 8px 0; border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 1px #EBDDCB, 0 1px 2px rgb(60 32 12 / .05), 0 14px 30px -18px rgb(60 32 12 / .2); }
+main.cd #admission .cd-fg__t { width: 100%; border-collapse: separate; border-spacing: 8px; table-layout: fixed; }
+main.cd #admission .cd-fg__t thead td { width: 34%; }
+main.cd #admission .cd-fg__t thead th { padding: 14px 14px 6px; text-align: left; vertical-align: top; font-weight: 400; }
+main.cd #admission .cd-fg__m { display: flex; align-items: center; gap: 8px; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fg__m svg { flex: none; color: #9A8A78; transition: color .25s ease; }
+main.cd #admission .cd-fg__m b { font: 700 16px/1.2 var(--f, "Mukta"), sans-serif; transition: color .25s ease; }
+main.cd #admission .cd-fg__md { display: block; margin-top: 6px; font: 400 13px/1.45 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #admission .cd-fg__t thead th.is-on .cd-fg__m :is(svg, b) { color: var(--brand, #C2410C); }
+main.cd #admission .cd-fg__t tbody th { padding: 14px 10px 14px 14px; text-align: left; vertical-align: middle; font-weight: 400; border-top: 1px solid #F0E5D6; }
+main.cd #admission .cd-fg__t tbody tr:first-child th { border-top: 0; }
+main.cd #admission .cd-fg__t tbody th b { display: block; font: 700 16px/1.2 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); transition: color .25s ease; }
+main.cd #admission .cd-fg__t tbody th span { display: block; margin-top: 5px; font: 400 13px/1.45 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #admission .cd-fg__t tbody tr.is-on th b { color: var(--brand, #C2410C); }
+main.cd #admission .cd-fg__t td { padding: 0; vertical-align: middle; }
+main.cd #admission .cd-fg__fee { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; width: 100%; min-height: 96px;
+  padding: 16px 18px; border: 0; border-radius: 12px; background: #FBF6EF; text-align: left; cursor: pointer;
+  box-shadow: inset 0 0 0 1px #EFE3D2; transition: background-color .25s ease, box-shadow .25s ease, translate .3s cubic-bezier(.22, 1, .36, 1); }
+main.cd #admission .cd-fg__fee b { font: 500 30px/1 Newsreader, Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fg__fee span { font: 400 12.5px/1.2 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #admission .cd-fg__fee:hover { background: #FFF6EC; box-shadow: inset 0 0 0 1px #E2C9A8; }
+main.cd #admission .cd-fg__fee.is-on { background: linear-gradient(180deg, #FFF3E6, #FFFAF4); box-shadow: inset 0 0 0 2px #C2410C, 0 12px 24px -16px rgb(194 65 12 / .5); }
+main.cd #admission .cd-fg__fee:focus-visible { outline: 2px solid #C2410C; outline-offset: 3px; }
+main.cd #admission .cd-fg__tag { position: absolute; top: 12px; right: 12px; padding: 3px 9px; border-radius: 999px; background: #C2410C; color: #fff;
+  font: 600 11px/1.3 var(--f, "Mukta"), sans-serif; font-style: normal; letter-spacing: .02em; opacity: 0; transform: scale(.9); transition: opacity .2s ease, transform .2s ease; }
+main.cd #admission .cd-fg__fee.is-on .cd-fg__tag { opacity: 1; transform: none; }
+main.cd #admission .cd-fg__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px -8px 0; padding: 16px 22px; border-top: 1px solid #F0E5D6; border-radius: 0 0 18px 18px; background: #FFFBF6; }
+main.cd #admission .cd-fg__now { margin: 0; font: 400 14px/1.4 var(--f, "Mukta"), sans-serif; color: #6B6058; }
+main.cd #admission .cd-fg__now b { font-weight: 700; color: var(--ink, #1E1A17); }
+@media (prefers-reduced-motion: reduce) { main.cd #admission :is(.cd-fg__fee, .cd-fg__tag) { transition: none; } }
+/* phones: the plan names go above their two fees, and the footer stacks */
+@media (max-width: 640px) {
+  main.cd #admission .cd-fg__t, main.cd #admission .cd-fg__t tbody { display: block; }
+  main.cd #admission .cd-fg__t thead { display: none; }
+  main.cd #admission .cd-fg__t tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 6px; }
+  main.cd #admission .cd-fg__t tbody th { grid-column: 1 / -1; padding: 0 4px 2px; border: 0; }
+  main.cd #admission .cd-fg__t tbody tr + tr { border-top: 1px solid #F0E5D6; }
+  main.cd #admission .cd-fg__t td { display: block; }
+  main.cd #admission .cd-fg__fee b { font-size: 24px; }
+  main.cd #admission .cd-fg__fee::before { content: attr(data-mode); font: 600 11px/1.2 var(--f, "Mukta"), sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #9A8A78; }
+  main.cd #admission .cd-fg__fee[data-mode="online"]::before { content: "LIVE-Online"; }
+  main.cd #admission .cd-fg__fee[data-mode="classroom"]::before { content: "Classroom"; }
+  main.cd #admission .cd-fg__tag { top: 8px; right: 8px; }
+  main.cd #admission .cd-fg__foot { flex-direction: column; align-items: stretch; text-align: center; }
+}
+@media (max-width: 640px) { main.cd #admission .cd-fg__tag { top: auto; bottom: 10px; right: 10px; } }
+
+/* ---------- Fee and how to join: the three fee cards, developed (user 2026-12-03, "the first card approach was fine ... develop that").
+   The original three (Classroom · GS only, Classroom · GS + CSAT, LIVE-Online), refined: white cards with a warm hairline edge and soft
+   shadow; the label in orange capitals, the fee large in the page's serif, a line on what it is, an Enrol button at the foot. The card of
+   what the enrol card holds is selected: an orange edge, a warm ground, a "Your selection" tag at its top right and a filled Enrol button;
+   the others lift a little on hover and can be tapped to choose them. The LIVE-Online card adds its other fee in a small line ---------- */
+main.cd #admission .cd-fcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+main.cd #admission .cd-fc { position: relative; display: flex; flex-direction: column; padding: 24px 22px 22px; border-radius: 16px; background: #fff; cursor: pointer;
+  box-shadow: 0 0 0 1px #EBDDCB, 0 1px 2px rgb(60 32 12 / .05), 0 12px 26px -16px rgb(60 32 12 / .2);
+  transition: box-shadow .3s ease, background-color .3s ease, translate .35s cubic-bezier(.22, 1, .36, 1); }
+main.cd #admission .cd-fc:hover { translate: 0 -3px; box-shadow: 0 0 0 1px #D9C3A5, 0 2px 4px rgb(60 32 12 / .06), 0 20px 34px -18px rgb(60 32 12 / .26); }
+main.cd #admission .cd-fc.is-on { translate: 0 0; background: linear-gradient(180deg, #FFF4E8 0%, #FFFCF8 60%);
+  box-shadow: 0 0 0 2px #C2410C, 0 2px 4px rgb(194 65 12 / .08), 0 22px 40px -22px rgb(194 65 12 / .4); }
+main.cd #admission .cd-fc__sel { position: absolute; top: -11px; right: 18px; padding: 4px 10px; border-radius: 999px; background: #C2410C; color: #fff;
+  font: 600 11px/1.2 var(--f, "Mukta"), sans-serif; letter-spacing: .03em; box-shadow: 0 6px 12px -6px rgb(194 65 12 / .6);
+  opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+main.cd #admission .cd-fc.is-on .cd-fc__sel { opacity: 1; transform: none; }
+main.cd #admission .cd-fc__k { margin: 0; font: 700 12px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--brand, #C2410C); }
+main.cd #admission .cd-fc__fee { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 14px 0 0; }
+main.cd #admission .cd-fc__fee b { font: 500 34px/1 Newsreader, Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+main.cd #admission .cd-fc__fee span { font: 400 13px/1.3 var(--f, "Mukta"), sans-serif; color: #7A6E64; }
+main.cd #admission .cd-fc__alt { margin: 8px 0 0; font: 600 13px/1.3 var(--f, "Mukta"), sans-serif; color: #6B6058; }
+main.cd #admission .cd-fc__t { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid #F0E5D6; font: 400 14.5px/1.55 var(--f, "Mukta"), sans-serif; color: var(--body, #4A4A4A); }
+main.cd #admission .cd-fc__cta { align-self: flex-start; margin-top: auto; }
+main.cd #admission .cd-fc__t { margin-bottom: 22px; }
+@media (prefers-reduced-motion: reduce) { main.cd #admission :is(.cd-fc, .cd-fc__sel) { transition: none; } }
+@media (max-width: 900px) { main.cd #admission .cd-fcs { grid-template-columns: 1fr; gap: 20px; } }
+/* the two classroom cards keep room for the LIVE-Online card's second fee line, so the hairlines and descriptions line up across the row */
+@media (min-width: 901px) { main.cd #admission .cd-fc:not(:has(.cd-fc__alt)) .cd-fc__fee { margin-bottom: calc(8px + 13px * 1.3); } }
+/* LIVE-Online is GS only (user 2026-12-03), so its card has no second fee line and none of the cards keeps room for one */
+@media (min-width: 901px) { main.cd #admission .cd-fc .cd-fc__fee { margin-bottom: 0 !important; } }
