@@ -5,7 +5,7 @@ import '@/app/tailwind-sections.css';
 
 const CARD = [
   'cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white',
-  'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_30px_60px_-30px_rgba(60,25,5,.45)]',
+  'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)]',
 ].join(' ');
 const PHOTO_WRAP = 'cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]';
 const PHOTO = 'cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0';
@@ -19,7 +19,7 @@ const SUM_SHARE = 'cu:relative cu:shrink-0 cu:self-start';
 const SUM_NOTE = 'cu:absolute cu:right-full cu:top-1/2 cu:mr-2 cu:-translate-y-1/2 cu:whitespace-nowrap cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-8px_rgba(60,25,5,.35)] cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100';
 const SUM_TXT = 'cu:min-w-0 cu:flex-1';
 const SUM_T = 'cu:m-0 cu:[font:700_15px/1.3_var(--f)] cu:text-(--ink) cu:line-clamp-2';
-const SUM_R = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-1.5 cu:gap-y-0.5 cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)';
+const SUM_R = 'cu:flex cu:items-center cu:gap-1.5 cu:whitespace-nowrap cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)';
 const SUM_N = 'cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]';
 const SUM_STARS = 'cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]';
 const SUM_STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0';
@@ -91,7 +91,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
                   <p className={SUM_R}>
                     <b className={SUM_N}>{course.rating.value}</b>
                     <span className={SUM_STARS}>{FIVE}<span className={SUM_STARS_ON} style={{ width: `${(parseFloat(course.rating.value) / 5) * 100}%` }}>{FIVE}</span></span>
-                    <span className="cu:whitespace-nowrap">{course.rating.label}</span>
+                    <span>({course.rating.count})</span>
                   </p>
                 )}
               </div>

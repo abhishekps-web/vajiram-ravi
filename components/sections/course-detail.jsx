@@ -1,4 +1,7 @@
 import Button from '@/components/ui/button';
+import CourseCard from '@/components/ui/course-card';
+import { FaqItem, FaqCta } from '@/components/sections/home/faq';
+import { FAQS, FAQ_SECTION } from '@/lib/data/faq';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import CourseFeeCard, { initCourseShare, initCourseAddon, initCourseCard } from '@/components/ui/course-fee-card';
 import Tabs, { initTabs } from '@/components/ui/tabs';
@@ -24,7 +27,7 @@ const STARS = 'cu:relative cu:inline-flex cu:text-[rgba(255,248,238,.22)] cu:[&_
 const STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#FFC25C] cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none';
 const STAR = <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>;
 const FIVE = [0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents">{STAR}</span>);
-const GLOW = 'cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.34),transparent)] cu:max-[1100px]:hidden';
+const GLOW = 'cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.12),transparent)] cu:max-[1100px]:hidden';
 
 const CRUMBS = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/1.4_var(--f)] cu:text-[rgba(255,248,238,.55)]';
 const CRUMB_A = 'cu:text-[#FFD48A] cu:no-underline cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:hover:[background-size:100%_1px] cu:focus-visible:[background-size:100%_1px] cu:focus-visible:outline-none';
@@ -56,13 +59,18 @@ const STAT_LBL = 'cu:block cu:mt-1.5 cu:[font:500_13px/1.35_var(--f)] cu:text-(-
 
 const FIGS = 'cu:m-0 cu:p-0 cu:list-none cu:grid! cu:grid-cols-5 cu:max-[900px]:grid-cols-3 cu:max-[560px]:grid-cols-2';
 const FIG = [
-  'cu:group cu:flex cu:flex-col cu:gap-1.5 cu:px-5 cu:py-5 cu:min-w-0 cu:border-0 cu:border-l cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:border-l-0',
-  'cu:max-[900px]:[&:nth-child(3n+1)]:border-l-0 cu:max-[900px]:[&:nth-child(n+4)]:border-t cu:max-[560px]:[&:nth-child(3n+1)]:border-l cu:max-[560px]:odd:border-l-0 cu:max-[560px]:[&:nth-child(n+3)]:border-t',
+  'cu:group cu:relative cu:flex cu:flex-col cu:items-start cu:gap-3 cu:px-6 cu:py-5 cu:min-w-0',
+  'cu:min-[901px]:not-first:before:content-[""] cu:min-[901px]:not-first:before:absolute cu:min-[901px]:not-first:before:left-[-4px] cu:min-[901px]:not-first:before:top-1/2 cu:min-[901px]:not-first:before:-mt-1 cu:min-[901px]:not-first:before:size-2 cu:min-[901px]:not-first:before:bg-(--brand) cu:min-[901px]:not-first:before:rotate-45 cu:min-[901px]:not-first:before:[box-shadow:0_0_0_3px_rgba(194,65,12,.14)]',
+  'cu:max-[560px]:px-4',
 ].join(' ');
-const FIG_N = 'cu:block cu:[font:700_30px/1_var(--f-n,var(--f-title,serif))] cu:text-(--brand) cu:[transition:transform_.35s_var(--ease)] cu:fine:group-hover:[transform:translateY(-3px)]';
-const FIG_SUF = 'cu:ml-0.5 cu:[font:700_17px/1_var(--f)]';
-const FIG_L = 'cu:block cu:[font:500_13.5px/1.35_var(--f)] cu:text-(--body) cu:text-balance cu:line-clamp-2';
-const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-8 cu:mt-10';
+const FIG_N = [
+  'cu:relative cu:inline-block cu:whitespace-nowrap cu:[font:500_clamp(32px,2.6vw,40px)/1_var(--f-title,Georgia),serif] cu:tracking-[-.02em] cu:text-(--ink) cu:[font-variant-numeric:lining-nums_tabular-nums]',
+  'cu:[transition:translate_.35s_cubic-bezier(.22,1,.36,1)] cu:fine:group-hover:[translate:0_-3px] cu:motion-reduce:transition-none',
+  'cu:after:content-[""] cu:after:absolute cu:after:inset-x-0 cu:after:-bottom-[7px] cu:after:h-[2px] cu:after:bg-(--brand) cu:after:origin-left cu:after:[transform:scaleX(0)] cu:after:[transition:transform_.45s_cubic-bezier(.7,0,.2,1)] cu:fine:group-hover:after:[transform:scaleX(1)] cu:motion-reduce:after:transition-none',
+].join(' ');
+const FIG_SUF = 'cu:ml-1 cu:[font:500_.5em/1_var(--f-title,Georgia),serif] cu:tracking-normal';
+const FIG_L = 'cu:block cu:[font:400_14.5px/1.35_var(--f)] cu:text-[#4A4038] cu:text-balance cu:line-clamp-2';
+const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-12 cu:mt-12 cu:max-[640px]:gap-10';
 const ANCHOR = 'cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]';
 const OV_K = 'cu:m-0 cu:[font:700_12.5px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-(--brand)';
 const OV_LEAD = 'cu:mt-4 cu:mb-0 cu:max-w-[68ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty';
@@ -73,10 +81,54 @@ const OV_B = 'cu:block cu:[font:700_15px/1.35_var(--f)] cu:text-(--ink)';
 const OV_P = 'cu:block cu:mt-1 cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body)';
 const INC_LEAD = 'cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty';
 const INC_TABS = 'cu:mt-6 cu:max-w-full';
-const INC_LIST = 'cu:mt-5 cu:mb-0 cu:-mx-3 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
+const SCH_GRID = 'cu:grid cu:gap-7 cu:mt-7';
+const SCH_TL = 'cu:m-0 cu:pl-[34px] cu:list-none';
+const SCH_I = [
+  'cu:group cu:relative cu:pb-6 cu:last:pb-0 cu:min-[760px]:grid cu:min-[760px]:grid-cols-[170px_minmax(0,1fr)] cu:min-[760px]:gap-x-6',
+  'cu:after:absolute cu:after:left-[-25px] cu:after:top-[24px] cu:after:-bottom-[3px] cu:after:w-0.5 cu:after:rounded-full cu:after:bg-[linear-gradient(180deg,var(--brand),rgba(194,65,12,.3))] cu:after:content-[""] cu:last:after:hidden',
+  'cu:before:absolute cu:before:left-[-33px] cu:before:top-[3px] cu:before:size-[18px] cu:before:box-border cu:before:rounded-full cu:before:bg-white cu:before:border-[3px] cu:before:border-solid cu:before:border-(--brand) cu:before:content-[""]',
+  'cu:before:[transition:transform_.35s_var(--spring,ease),background-color_.3s_var(--ease)] cu:motion-reduce:before:transition-none cu:fine:hover:before:[transform:scale(1.2)] cu:fine:hover:before:bg-[#FFE7C2]',
+  'cu:first:before:bg-[#FCE9DC] cu:first:before:shadow-[0_0_0_4px_rgba(194,65,12,.08)]',
+].join(' ');
+const SCH_WHEN = 'cu:m-0 cu:[font:700_12px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--brand) cu:min-[760px]:pt-[4px]';
+const SCH_H = 'cu:mt-1 cu:mb-0 cu:[font:650_16.5px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:fine:group-hover:text-[#9A2E07] cu:min-[760px]:mt-0';
+const SCH_P = 'cu:mt-1 cu:mb-0 cu:max-w-[64ch] cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body) cu:text-pretty';
+const DAY = 'cu:rounded-xl cu:bg-[#FBF6EE] cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:p-5 cu:min-[640px]:px-6';
+const DAY_HEAD = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:pb-4 cu:mb-2 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)]';
+const DAY_HIC = 'cu:grid cu:place-items-center cu:shrink-0 cu:size-10 cu:rounded-full cu:bg-(--brand) cu:text-white cu:[&_svg]:size-5';
+const DAY_H = 'cu:m-0 cu:[font:650_16px/1.3_var(--f)] cu:text-(--ink)';
+const DAY_SUB = 'cu:mt-0.5 cu:mb-0 cu:[font:400_13px/1.4_var(--f)] cu:text-[#8A7A6C]';
+const DAY_LIST = 'cu:grid cu:grid-cols-3 cu:m-0 cu:p-0 cu:list-none cu:max-[900px]:grid-cols-1 cu:max-[900px]:gap-4';
+const DAY_ROW = 'cu:flex cu:items-center cu:gap-3 cu:py-2 cu:min-w-0';
+const DAY_IC = 'cu:grid cu:place-items-center cu:shrink-0 cu:size-9 cu:rounded-[10px] cu:bg-white cu:text-(--brand) cu:border cu:border-solid cu:border-[rgba(194,65,12,.18)] cu:[&_svg]:size-[18px]';
+const DAY_T = 'cu:block cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)';
+const DAY_G = 'cu:min-w-0 cu:pt-2 cu:min-[901px]:px-5 cu:min-[901px]:first:pl-0 cu:min-[901px]:last:pr-0 cu:min-[901px]:not-first:border-0 cu:min-[901px]:not-first:border-l cu:min-[901px]:not-first:border-solid cu:min-[901px]:not-first:border-[rgba(45,18,4,.08)]';
+const DAY_GL = 'cu:m-0 cu:p-0 cu:list-none';
+const DAY_K = 'cu:m-0 cu:mb-1.5 cu:[font:700_11px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-(--brand)';
+const VENUE_A = [
+  'cu:group cu:flex cu:items-center cu:gap-4 cu:ml-auto cu:px-4 cu:py-2.5 cu:max-[640px]:ml-0 cu:max-[640px]:w-full cu:rounded-[10px] cu:bg-white cu:no-underline cu:border cu:border-solid cu:border-[rgba(194,65,12,.22)]',
+  'cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:fine:hover:border-(--brand) cu:fine:hover:shadow-[0_10px_22px_-16px_rgba(122,42,10,.5)]',
+  'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
+].join(' ');
+const VENUE_K = 'cu:block cu:[font:700_10.5px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[#8A7A6C]';
+const VENUE_L = 'cu:block cu:mt-0.5 cu:[font:600_14.5px/1.35_var(--f)] cu:text-(--brand)';
+const VENUE_GO = 'cu:ml-auto cu:shrink-0 cu:text-(--brand) cu:[&_svg]:size-[18px] cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(3px)]';
+const dIc = (d) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>;
+const DAY_ICONS = {
+  day: dIc(<><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>),
+  class: dIc(<><rect x="3.5" y="4.5" width="17" height="11" rx="1.5" /><path d="M8 19.5h8M12 15.5v4" /></>),
+  read: dIc(<><path d="M12 6.5c-2-1.4-4.6-2-7.5-2v13c2.9 0 5.5.6 7.5 2 2-1.4 4.6-2 7.5-2v-13c-2.9 0-5.5.6-7.5 2z" /><path d="M12 6.5v13" /></>),
+  news: dIc(<><rect x="4" y="4.5" width="13" height="15" rx="1.5" /><path d="M17 8.5h2.5v9a2 2 0 0 1-2 2M7.5 8.5h6M7.5 12h6M7.5 15.5h4" /></>),
+  test: dIc(<><rect x="5" y="4.5" width="14" height="16" rx="2" /><path d="M9 4.5V3.5h6v1M8.5 11l2 2 4-4M8.5 17h7" /></>),
+  mentor: dIc(<><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z" /><path d="M8.5 9.5h7M8.5 12.5h4.5" /></>),
+  play: dIc(<><circle cx="12" cy="12" r="8.5" /><path d="M10.5 8.8v6.4l5-3.2z" /></>),
+  replay: dIc(<><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" /><path d="M4.5 4.5V9H9" /><path d="M10.5 9.5v5l4-2.5z" /></>),
+};
+const VENUE_ARROW = dIc(<path d="M5 12h14M13 6l6 6-6 6" />);
+const INC_LIST = 'cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
 const INC_ROW = [
-  'cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-2 cu:py-5 cu:px-3 cu:rounded-lg cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:last:border-b-0',
-  'cu:[transition:background-color_.3s_var(--ease)] cu:fine:hover:bg-[#FFF8EE] cu:max-[560px]:grid-cols-1',
+  'cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-2 cu:py-5 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:last:border-b-0',
+  'cu:max-[560px]:grid-cols-1',
 ].join(' ');
 const INC_FIG = 'cu:m-0 cu:flex cu:flex-col cu:gap-1';
 const INC_N = 'cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:group-hover:text-(--brand)';
@@ -85,7 +137,7 @@ const INC_T = 'cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)';
 const INC_P = 'cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)';
 const INC_PTS = 'cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none';
 const INC_PT = 'cu:relative cu:pl-5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:before:absolute cu:before:left-0 cu:before:top-[.55em] cu:before:size-1.5 cu:before:rounded-full cu:before:bg-(--brand) cu:before:content-[""]';
-const BOX = 'cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:px-7 cu:py-7 cu:max-[640px]:px-5 cu:max-[640px]:py-6';
+const BOX = 'cu:pt-12 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:max-[640px]:pt-10';
 const BOX_H = 'cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
 const LEARN = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-4 cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:max-[760px]:grid-cols-1';
 const LEARN_I = 'cu:flex cu:gap-3 cu:[font:400_15.5px/1.55_var(--f)] cu:text-(--body) cu:[&_svg]:mt-1 cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-(--brand)';
@@ -113,6 +165,61 @@ const INST_TRACK = [
   'cu:flex cu:[justify-content:safe_center] cu:gap-5 cu:mt-4 cu:mb-0 cu:-mx-2 cu:px-2 cu:pt-4 cu:pb-3 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden',
   'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
+const FAQ_BOX = 'cu:[background:none]! cu:text-left';
+const FAQ_LIST = 'qas cu:mt-6! cu:mx-0! cu:max-w-none! cu:w-full';
+const CMP_WRAP = 'cu:mt-7 cu:overflow-x-auto cu:rounded-(--r-box,16px) cu:border cu:border-solid cu:border-[rgba(122,42,10,.14)] cu:bg-white cu:shadow-[0_14px_32px_-26px_rgba(60,25,5,.3)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
+const CMP = 'cu:w-full cu:min-w-[760px] cu:border-collapse cu:[font:400_15px/1.55_var(--f)] cu:text-(--ink)';
+const CMP_TH = 'cu:sticky cu:left-0 cu:z-1 cu:w-[140px] cu:bg-white cu:text-left cu:align-top cu:px-[18px] cu:py-4 cu:[font:700_11.5px/1.35_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#7A6A5C] cu:shadow-[1px_0_0_rgba(122,42,10,.12)]';
+const CMP_HEAD = 'cu:text-left cu:align-bottom cu:px-[18px] cu:pt-[22px] cu:pb-4 cu:[font:500_18px/1.25_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:text-balance';
+const CMP_TD = 'cu:align-top cu:px-[18px] cu:py-4 cu:text-pretty';
+const CMP_CUR = 'cu:bg-[#FFF6EC]';
+const CMP_TR = 'cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(122,42,10,.1)] cu:[transition:background-color_.25s_var(--ease)] cu:fine:hover:bg-[#FFFBF6] cu:fine:hover:[&>th]:bg-[#FFFBF6]';
+const CMP_TAG = 'cu:inline-flex cu:items-center cu:h-7 cu:px-3 cu:rounded-full cu:bg-[#FCE9DC] cu:text-[#9A2E07] cu:[font:700_12px/1_var(--f)] cu:tracking-[.04em]';
+const CMP_A = 'cu:group cu:inline-flex cu:items-center cu:gap-1.5 cu:[font:600_15px/1.4_var(--f)] cu:text-(--brand) cu:no-underline cu:[&_svg]:size-4 cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:fine:hover:[&_svg]:[transform:translateX(3px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-sm';
+const CARDS = 'cu:mt-6! cu:grid-cols-[repeat(auto-fill,minmax(240px,1fr))]! cu:max-[560px]:grid-cols-1!';
+const BUILT = new Date();
+const PAIR_MODE = 'cu:flex cu:items-center cu:gap-2 cu:m-0 cu:[font:700_13px/1.3_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-(--ink)';
+const PAIR_N = 'cu:inline-grid cu:place-items-center cu:min-w-5 cu:h-5 cu:px-1.5 cu:rounded-full cu:bg-[#FCE9DC] cu:text-[#9A2E07] cu:[font:700_11px/1_var(--f)] cu:tracking-normal';
+const PAIR_WRAP = 'cu:mt-3 cu:overflow-x-auto cu:rounded-(--r-box,16px) cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:shadow-[0_14px_32px_-26px_rgba(60,25,5,.3)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
+const PAIR = 'cu:w-full cu:min-w-[640px] cu:border-collapse cu:[font:400_15px/1.55_var(--f)] cu:text-(--ink)';
+const PAIR_HEAD = 'cu:w-[37%] cu:text-left cu:align-top cu:px-6 cu:pt-6 cu:pb-5 cu:font-normal cu:border-0 cu:border-b cu:border-solid cu:border-[#F3E2CF]';
+const PAIR_HERE = 'cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)]';
+const PAIR_K = 'cu:block cu:[font:700_11px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[#7A6A5C]';
+const PAIR_T = 'cu:block cu:mt-1.5 cu:[font:500_21px/1.25_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:text-balance';
+const PAIR_FACTS = 'cu:flex cu:flex-wrap cu:gap-x-2 cu:mt-2.5 cu:[font:400_13.5px/1.6_var(--f)] cu:text-[#6B6158] cu:[&>span:not(:last-child)]:after:content-["·"] cu:[&>span:not(:last-child)]:after:ml-2';
+const PAIR_FEE = 'cu:block cu:mt-3 cu:[font:400_13.5px/1.3_var(--f)] cu:text-[#6B6158] cu:[&_b]:[font:600_18px/1.2_var(--f)] cu:[&_b]:text-(--ink) cu:[&_b]:mr-1';
+const PAIR_TH = 'cu:w-[26%] cu:text-left cu:align-top cu:pl-6 cu:pr-5 cu:py-4 cu:[font:500_16.5px/1.35_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4]';
+const PAIR_TD = 'cu:align-top cu:px-6 cu:py-4 cu:text-pretty cu:border-0 cu:border-b cu:border-solid cu:border-[#F3E2CF]';
+const PAIR_TR = 'cu:[transition:background-color_.25s_var(--ease)] cu:fine:hover:bg-[#FFFBF6]';
+const RV = 'cu:grid cu:gap-7 cu:mt-7 cu:min-[901px]:grid-cols-[200px_minmax(0,1fr)]';
+const RV_SUM = 'cu:grid cu:content-start cu:gap-4';
+const RV_SCORE = 'cu:grid cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-3 cu:gap-y-0.5 cu:m-0 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.1)]';
+const RV_N = 'cu:row-span-2 cu:[font:500_52px/.9_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-(--ink)';
+const RV_STARS = 'cu:relative cu:inline-flex cu:w-max cu:text-[#EADBC4] cu:[&_svg]:size-[15px]';
+const RV_STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#E8A317] cu:[&_svg]:size-[15px] cu:[&_svg]:shrink-0';
+const RV_COUNT = 'cu:[font:400_14px/1.3_var(--f)] cu:text-[#6B6158]';
+const RV_BARS = 'cu:grid cu:gap-1.5 cu:m-0 cu:p-0 cu:list-none cu:max-[900px]:max-w-[360px]';
+const RV_BAR = 'cu:grid cu:grid-cols-[30px_minmax(0,1fr)_34px] cu:items-center cu:gap-2 cu:[font:500_12.5px/1.5_var(--f)] cu:text-[#6B6158]';
+const RV_TRACK = 'cu:relative cu:block cu:h-1.5 cu:rounded-full cu:bg-[#F1E4D2] cu:overflow-hidden';
+const RV_FILL = 'cu:absolute cu:inset-y-0 cu:left-0 cu:rounded-full cu:bg-[#E8A317] cu:origin-left cu:[transition:transform_.9s_cubic-bezier(.22,1,.36,1)_.3s] cu:[transform:scaleX(0)] cu:[.in_&]:[transform:scaleX(1)] cu:motion-reduce:transition-none';
+const RV_LIST = 'cu:grid cu:gap-5 cu:m-0 cu:p-0 cu:list-none cu:min-[640px]:grid-cols-2';
+const RV_CARD = [
+  'cu:group cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]',
+  'cu:[transition:translate_.35s_cubic-bezier(.22,1,.36,1),border-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:[translate:0_-4px] cu:fine:hover:border-[rgba(194,65,12,.4)] cu:fine:hover:shadow-[0_16px_30px_-22px_rgba(122,42,10,.45)]',
+].join(' ');
+const RV_T = 'cu:m-0 cu:flex-1 cu:[font:400_15px/1.55_var(--f-title,Newsreader,Georgia,serif)] cu:text-[#4A4038] cu:text-pretty';
+const RV_Q = 'cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]';
+const RV_BY = 'cu:flex cu:items-center cu:gap-3 cu:m-0 cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]';
+const RV_PIC = 'cu:block cu:shrink-0 cu:size-11 cu:rounded-full cu:object-cover cu:object-top cu:bg-[#F3E8D6] cu:ring-2 cu:ring-white cu:shadow-[0_0_0_1px_#EADBC4] cu:[transition:transform_.35s_cubic-bezier(.22,1,.36,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.06)]';
+const RV_NAME = 'cu:[font:600_15px/1.35_var(--f)] cu:text-(--ink)';
+const RV_META = 'cu:[font:400_14px/1.45_var(--f)] cu:text-[#6B6158]';
+const rvStars = (n, label) => (
+  <span className={RV_STARS} role="img" aria-label={label}>
+    {FIVE}
+    <span className={RV_STARS_ON} style={{ width: `${(n / 5) * 100}%` }}>{FIVE}</span>
+  </span>
+);
 const INST_CARD = [
   'cu:group cu:relative cu:shrink-0 cu:snap-start cu:basis-[calc((100%-40px)/3)] cu:mt-14 cu:px-5 cu:pt-[72px] cu:pb-7 cu:text-center cu:no-underline cu:text-(--ink)',
   'cu:rounded-(--r-box,16px) cu:bg-[#FBF6EE] cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)]',
@@ -128,7 +235,12 @@ const INST_PIC = [
 ].join(' ');
 const INST_NAME = 'cu:m-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:fine:group-hover:text-(--brand)';
 const INST_SUB = 'cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:text-balance';
-const INST_NAV = 'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden';
+const INST_RAIL = 'cu:relative';
+const INST_NAV = [
+  'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden',
+  'cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-[72px] cu:min-[1024px]:bottom-3 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto',
+  'cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]',
+].join(' ');
 const LIST = 'cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
 const ROW = [
   'cu:group cu:flex cu:items-center cu:gap-4 cu:py-4 cu:no-underline cu:text-(--ink) cu:[font:500_16px/1.4_var(--f)]',
@@ -202,8 +314,8 @@ export default function CourseDetail({ view: v }) {
   const StatTag = v.stat.href ? 'a' : 'div';
   const C = P.chapters;
   const chapters = [
-    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.includes.length, 'includes', C.includes], [v.content.length, 'content', C.content],
-    [v.instructors.length, 'instructors', C.instructors], [v.list.length, 'more', C.more],
+    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.content.length, 'content', C.content], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
+    [v.instructors.length, 'instructors', C.instructors], [v.pair ? 1 : 0, 'programmes', C.pair], [v.compare ? 1 : 0, 'compare', C.compare], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
   ].filter(([n]) => n > 0);
   return (
     <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip]">
@@ -281,7 +393,7 @@ export default function CourseDetail({ view: v }) {
           <ul className={`rv ${STRIP} ${FIGS}`} style={d(0.36)}>
             {v.stats.map(([fig, suf, label], i) => (
               <li key={label} className={`rv ${FIG}`} style={d(0.42 + i * 0.07)}>
-                <b className={FIG_N}>{fig}{suf && <span className={FIG_SUF}>{suf}</span>}</b>
+                <b className={FIG_N}><span data-course-fig-n={fig}>{fig}</span>{suf?.startsWith('+') && '+'}{suf?.replace(/^\+\s*/, '') && <span className={FIG_SUF}>{suf.replace(/^\+\s*/, '')}</span>}</b>
                 <span className={FIG_L}>{label}</span>
               </li>
             ))}
@@ -346,26 +458,6 @@ export default function CourseDetail({ view: v }) {
               ))}
             </div>
           )}
-          {!v.overview && v.learn.length > 0 && (
-            <div id="learn" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
-              <h2 className={BOX_H}>{P.learnTitle}</h2>
-              <ul className={LEARN}>
-                {v.learn.map((t, i) => (
-                  <li key={t} className={`rv ${LEARN_I}`} style={d(0.1 + i * 0.06)}>{CHECK}<span>{t}</span></li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {v.includes.length > 0 && (
-            <div id="includes" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
-              <h2 className={BOX_H}>{P.includesTitle}</h2>
-              <ul className={INCS}>
-                {v.includes.map(([icon, t], i) => (
-                  <li key={t} className={`rv ${INCS_I}`} style={d(0.1 + i * 0.05)}>{INC_ICON[icon] ?? CHECK}<span>{t}</span></li>
-                ))}
-              </ul>
-            </div>
-          )}
           {v.content.length > 0 && (
             <div id="content" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-cc>
               <h2 className={BOX_H}>{P.contentTitle}</h2>
@@ -394,6 +486,82 @@ export default function CourseDetail({ view: v }) {
               )}
             </div>
           )}
+          {v.schedule && (() => {
+            const s = v.schedule;
+            const now = v.modes?.find((m) => m.current);
+            const alt = v.modes?.find((m) => !m.current);
+            const ven = now && alt && s.venue[now.key];
+            return (
+              <div id="schedule" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+                <p className={OV_K}>{s.eyebrow}</p>
+                <h2 className={`${BOX_H} cu:mt-2`}>{s.title}</h2>
+                <p className={INC_LEAD}>{s.lead}</p>
+                <div className={SCH_GRID}>
+                  <ol className={SCH_TL}>
+                    {s.phases.map(([w, h, x], i) => (
+                      <li key={h} className={`rv ${SCH_I}`} style={d(0.1 + i * 0.06)}>
+                        <p className={SCH_WHEN}>{w}</p>
+                        <div>
+                          <h3 className={SCH_H}>{h}</h3>
+                          <p className={SCH_P}>{x}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  <aside className={`rv ${DAY}`} style={d(0.1)} aria-label={s.dayTitle}>
+                    <div className={DAY_HEAD}>
+                      <span className={DAY_HIC}>{DAY_ICONS.day}</span>
+                      <div>
+                        <h3 className={DAY_H}>{s.dayTitle}</h3>
+                        <p className={DAY_SUB}>{s.daySub}</p>
+                      </div>
+                      {ven && (
+                        <a className={VENUE_A} href={alt.href} data-course-mode="">
+                          <span><span className={VENUE_K}>{ven.k}</span><span className={VENUE_L}>{ven.link}</span></span>
+                          <span className={VENUE_GO}>{VENUE_ARROW}</span>
+                        </a>
+                      )}
+                    </div>
+                    <div className={DAY_LIST}>
+                      {s.day.map((g, gi) => (
+                        <div key={g.k} className={DAY_G}>
+                          <h4 className={DAY_K}>{g.k}</h4>
+                          <ul className={DAY_GL}>
+                            {g.items.map(([ic, t], i) => (
+                              <li key={t} className={`rv ${DAY_ROW}`} style={d(0.16 + gi * 0.1 + i * 0.05)}>
+                                <span className={DAY_IC}>{DAY_ICONS[ic]}</span>
+                                <span className={DAY_T}>{t}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            );
+          })()}
+          {!v.overview && v.learn.length > 0 && (
+            <div id="learn" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+              <h2 className={BOX_H}>{P.learnTitle}</h2>
+              <ul className={LEARN}>
+                {v.learn.map((t, i) => (
+                  <li key={t} className={`rv ${LEARN_I}`} style={d(0.1 + i * 0.06)}>{CHECK}<span>{t}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!v.included && v.includes.length > 0 && (
+            <div id="includes" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+              <h2 className={BOX_H}>{P.includesTitle}</h2>
+              <ul className={INCS}>
+                {v.includes.map(([icon, t], i) => (
+                  <li key={t} className={`rv ${INCS_I}`} style={d(0.1 + i * 0.05)}>{INC_ICON[icon] ?? CHECK}<span>{t}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
           {v.instructors.length > 0 && (
             <div id="instructors" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-inst>
               <div className={INST_HEAD}>
@@ -401,6 +569,7 @@ export default function CourseDetail({ view: v }) {
                 <p className={INST_COUNT}>{PEOPLE}<span>{P.instructorsCount(v.instructors.length)}</span></p>
               </div>
               <p className={INST_INTRO}>{P.instructorsIntro}</p>
+              <div className={INST_RAIL}>
               <ul className={INST_TRACK} tabIndex={0} aria-label={P.instructorsTitle(v.instructors.length)} data-inst-track>
                 {v.instructors.map((t, i) => (
                   <li key={t.name} className={`rv ${INST_CARD}`} style={d(0.1 + i * 0.07)}>
@@ -411,14 +580,176 @@ export default function CourseDetail({ view: v }) {
                 ))}
               </ul>
               <div className={INST_NAV} data-inst-nav hidden>
-                <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" shadow={false} label={P.instructorsPrev} data-inst-prev="" />
-                <Button variant="outline" size="sm" iconOnly iconStart="arrow" shadow={false} label={P.instructorsNext} data-inst-next="" />
+                <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={P.instructorsPrev} data-inst-prev="" />
+                <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={P.instructorsNext} data-inst-next="" />
+              </div>
+              </div>
+            </div>
+          )}
+          {v.pair && (
+            <div id="programmes" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-course-pair>
+              <h2 className={`${BOX_H} cu:text-balance`}>{v.pair.title}</h2>
+              <p className={INC_LEAD}>{v.pair.lead}</p>
+              {v.pair.panels.map((pn) => (
+                <section key={pn.id} className="rv cu:mt-6 cu:first-of-type:mt-6" style={d(0.1)} aria-labelledby={`pairH-${pn.id}`}>
+                <h3 id={`pairH-${pn.id}`} className={PAIR_MODE}>{pn.label}<span className={PAIR_N}>{pn.cols.length}</span></h3>
+                <div className={PAIR_WRAP} tabIndex={0} role="region" aria-label={pn.caption}>
+                  <table className={PAIR}>
+                    <caption className="cu:sr-only">{pn.caption}</caption>
+                    <thead>
+                      <tr>
+                        <td className={PAIR_HEAD.replace('cu:w-[37%] ', 'cu:w-[26%] ')}></td>
+                        {pn.cols.map((x) => (
+                          <th key={x.href} scope="col" className={`${PAIR_HEAD}${x.current ? ` ${PAIR_HERE}` : ''}`}>
+                            <span className={`${PAIR_K}${x.current ? ' cu:text-(--brand)!' : ''}`}>{x.kind}</span>
+                            <span className={PAIR_T}>{x.title}</span>
+                            <span className={PAIR_FACTS}>{x.facts.map((f) => <span key={f}>{f}</span>)}</span>
+                            {x.fee && <span className={PAIR_FEE}><b>{x.fee}</b>{v.pair.gst}</span>}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.entries(v.pair.rows).map(([k, label]) => (
+                        <tr key={k} className={PAIR_TR}>
+                          <th scope="row" className={PAIR_TH}>{label}</th>
+                          {pn.cols.map((x) => <td key={x.href} className={`${PAIR_TD}${x.current ? ' cu:bg-[#FFF8F0]' : ''}`}>{x[k]}</td>)}
+                        </tr>
+                      ))}
+                      <tr>
+                        <td className="cu:px-6 cu:py-5"></td>
+                        {pn.cols.map((x) => (
+                          <td key={x.href} className={`cu:px-6 cu:py-5${x.current ? ' cu:bg-[#FFF8F0]' : ''}`}>
+                            {x.current
+                              ? <Button href="/#contact" size="sm" iconEnd="arrow" data-talk="">{v.pair.enrol}</Button>
+                              : <Button href={x.href} variant="outline" size="sm" iconEnd="arrow">{v.pair.view}</Button>}
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                </section>
+              ))}
+            </div>
+          )}
+          {v.compare && (() => {
+            const c = v.compare;
+            const cell = (k) => c.cols.map((x) => <td key={x.href} className={`${CMP_TD}${x.current ? ` ${CMP_CUR}` : ''}`}>{x[k]}</td>);
+            const rows = [
+              ['mode', cell('mode')], ['start', cell('start')], ['dur', cell('dur')], ['time', cell('time')],
+              ['who', cell('who')], ['assumes', cell('assumes')], ['load', cell('load')],
+              ['teaching', c.cols.map((x) => (
+                <td key={x.href} className={`${CMP_TD}${x.current ? ` ${CMP_CUR}` : ''}`}>
+                  {x.teaching.map(([b, t]) => <span key={b} className="cu:block"><b className="cu:font-semibold">{b}</b>{t}</span>)}
+                </td>
+              ))],
+              ['how', cell('how')],
+              ['fee', c.cols.map((x) => <td key={x.href} className={`${CMP_TD}${x.current ? ` ${CMP_CUR}` : ''}`}><b className="cu:font-semibold">{x.fee}</b></td>)],
+              ['page', c.cols.map((x) => (
+                <td key={x.href} className={`${CMP_TD}${x.current ? ` ${CMP_CUR}` : ''}`}>
+                  {x.current ? <span className={CMP_TAG}>{c.currentLabel}</span> : <a className={CMP_A} href={x.href}>{c.view}{VENUE_ARROW}</a>}
+                </td>
+              ))],
+            ];
+            return (
+              <div id="compare" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+                <h2 className={BOX_H}>{c.title}</h2>
+                <p className={INC_LEAD}>{c.lead}</p>
+                <div className={`rv ${CMP_WRAP}`} style={d(0.12)} tabIndex={0} role="region" aria-label={c.region}>
+                  <table className={CMP}>
+                    <thead>
+                      <tr>
+                        <th scope="col" className={`${CMP_TH} cu:align-bottom`}>{c.head}</th>
+                        {c.cols.map((x) => <th key={x.href} scope="col" className={`${CMP_HEAD}${x.current ? ` ${CMP_CUR}` : ''}`}>{x.title}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map(([k, cells]) => (
+                        <tr key={k} className={CMP_TR}>
+                          <th scope="row" className={CMP_TH}>{c.rows[k]}</th>
+                          {cells}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })()}
+          {v.vs && (
+            <div id="vs" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+              <h2 className={`${BOX_H} cu:text-balance`}>{v.vs.title}</h2>
+              <p className={INC_LEAD}>{v.vs.lead}</p>
+              <div className={`rv ${CMP_WRAP}`} style={d(0.12)} tabIndex={0} role="region" aria-label={v.vs.region}>
+                <table className={`${CMP} cu:min-w-[620px]`}>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={`${CMP_TH} cu:align-middle!`}>{v.vs.head[0]}</th>
+                      <th scope="col" className={`${CMP_HEAD} ${CMP_CUR} cu:align-middle!`}>
+                        <span className="cu:inline-flex cu:items-center cu:gap-2.5"><img src="/assets/img/brand/logo-emblem.webp" alt="" width="30" height="30" className="cu:size-[30px] cu:object-contain" loading="lazy" decoding="async" />{v.vs.head[1]}</span>
+                      </th>
+                      <th scope="col" className={`${CMP_HEAD} cu:align-middle!`}>{v.vs.head[2]}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {v.vs.rows.map(([k, us, them]) => (
+                      <tr key={k} className={CMP_TR}>
+                        <th scope="row" className={CMP_TH}>{k}</th>
+                        <td className={`${CMP_TD} ${CMP_CUR}`}>{us}</td>
+                        <td className={`${CMP_TD} cu:text-(--body)`}>{them}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+          {v.reviews && v.rating && (
+            <div id="reviews" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+              <h2 className={BOX_H}>{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--brand)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
+              <div className={RV}>
+                <div className={`rv ${RV_SUM}`} style={d(0.1)}>
+                  <p className={RV_SCORE}>
+                    <span className="cu:sr-only">{v.rating.sr}</span>
+                    <b className={RV_N} aria-hidden="true">{v.rating.value}</b>
+                    <span aria-hidden="true" className="cu:contents">{rvStars(parseFloat(v.rating.value))}</span>
+                    <span className={RV_COUNT} aria-hidden="true">{P.reviewsCount(v.rating.count)}</span>
+                  </p>
+                  <ul className={RV_BARS}>
+                    {v.reviews.bars.map(([n, pc]) => (
+                      <li key={n} className={RV_BAR}>
+                        <span className="cu:sr-only">{P.reviewsBar(n, pc)}</span>
+                        <span aria-hidden="true">{n} ★</span>
+                        <span className={RV_TRACK} aria-hidden="true"><span className={RV_FILL} style={{ width: `${pc}%` }}></span></span>
+                        <span className="cu:text-right" aria-hidden="true">{pc}%</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <ul className={RV_LIST}>
+                  {v.reviews.items.map(([n, t, name, mode, y, pic], i) => (
+                    <li key={name} className={`rv ${RV_CARD}`} style={d(0.14 + i * 0.06)}>
+                      {rvStars(n, P.reviewsStars(n))}
+                      <p className={RV_T}><span className={RV_Q} aria-hidden="true">“</span>{t}</p>
+                      <div className={RV_BY}>
+                        {pic && <img className={RV_PIC} src={pic} alt="" width="44" height="44" loading="lazy" decoding="async" />}
+                        <p className="cu:grid cu:gap-0.5 cu:m-0"><b className={RV_NAME}>{name}</b><span className={RV_META}>{P.reviewsBatch(mode, y)}</span></p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           )}
           {v.list.length > 0 && (
             <div id="more" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
               <h2 className={BOX_H}>{v.listTitle}</h2>
+              {v.cards ? (
+                <div className={`cf-grid ${CARDS}`}>
+                  {v.cards.map((it) => <CourseCard key={it.id} it={it} now={BUILT} />)}
+                </div>
+              ) : (
               <ol className={LIST}>
                 {v.list.map((x, i) => (
                   <li key={x.href + i} className="rv" style={d(0.1 + i * 0.05)}>
@@ -430,6 +761,7 @@ export default function CourseDetail({ view: v }) {
                   </li>
                 ))}
               </ol>
+              )}
               {v.listMore && (
                 <div className="rv cu:mt-5" style={d(0.1)}>
                   <Button variant="secondary" size="sm" href={v.listMore.href} iconEnd="arrow">{v.listMore.label}</Button>
@@ -437,6 +769,14 @@ export default function CourseDetail({ view: v }) {
               )}
             </div>
           )}
+          <div id="faq" className={`rv ${BOX} ${ANCHOR} ${FAQ_BOX}`} style={d(0.05)} aria-labelledby="faqH">
+            <h2 id="faqH" className={BOX_H}>{FAQ_SECTION.title}</h2>
+            <p className={INC_LEAD}>{FAQ_SECTION.intro}</p>
+            <FaqCta more className="cu:flex cu:justify-start! cu:mt-5!" d=".12s" />
+            <div className={FAQ_LIST} id="faqList">
+              {FAQS.map((it) => <FaqItem key={it.q} item={it} />)}
+            </div>
+          </div>
         </div>
 
         <div className={CARD_PLACE}>
@@ -489,7 +829,27 @@ export function initCourseInstructors() {
   sync();
 }
 
+export function initCourseFigs() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-course-fig-n]:not([data-rolled])').forEach((el, i) => {
+    el.dataset.rolled = '';
+    const to = parseFloat(el.dataset.courseFigN);
+    if (!Number.isFinite(to) || String(to) !== el.dataset.courseFigN) return;
+    el.textContent = '0';
+    setTimeout(() => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / 700);
+        el.textContent = String(Math.round(to * (1 - (1 - p) ** 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, 420 + i * 70);
+  });
+}
+
 export function initCourseContent() {
+  initCourseFigs();
   initCourseIncluded();
   initCourseInstructors();
   const cc = document.querySelector('[data-cc]');

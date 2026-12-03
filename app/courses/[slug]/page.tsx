@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import NavigationBar from "@/components/layout/navigation-bar";
 import Footer from "@/components/layout/footer";
 import CourseDetail from "@/components/sections/course-detail";
+import Stylesheet from "@/components/ui/stylesheet";
 import { coursePages } from "@/lib/data/course-details";
 
 /**
@@ -31,6 +32,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     <>
       <NavigationBar />
       <main id="top" className="course-page">
+        <Stylesheet href="/css/course-finder.css" />
         <CourseDetail view={v} />
       </main>
       <Footer />

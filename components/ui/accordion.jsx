@@ -1,4 +1,8 @@
+let bound = false;
+
 export default function init() {
+  if (bound) return;
+  bound = true;
   const SEL = 'details.qa, details.rs-yv-more';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EASE = 'cubic-bezier(.2, .7, .2, 1)';
