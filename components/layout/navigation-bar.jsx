@@ -166,7 +166,7 @@ const DISC = 'cu:flex-none cu:grid cu:place-items-center cu:size-7 cu:rounded-fu
 const DISC_PLAIN = 'cu:bg-white cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.35)]';
 const DISC_FEAT = 'cu:bg-[var(--brand)] cu:text-white';
 const ROW = 'cu:group/row cu:grid cu:-ml-2.5 cu:px-2.5 cu:rounded-[var(--r-box,16px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
-const ROW_T = 'cu:[font:500_16px/1.25_var(--f-d)] cu:tracking-[-.005em] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:text-[var(--brand)]';
+const ROW_T = 'cu:[font:500_16.5px/1.25_var(--f)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:text-[var(--brand)]';
 const ROW_D = 'cu:[font:400_13px/1.45_var(--f)] cu:text-[#6B5D52]';
 const ASIDE = 'cu:flex cu:flex-col cu:items-start cu:bg-[var(--sand,#FFF2E6)] cu:border-l cu:border-[rgba(194,65,12,.12)]';
 
@@ -203,7 +203,7 @@ function studyMenu() {
     <ul class="cu:grid cu:gap-0.5 cu:m-0 cu:p-0 cu:list-none">${items.map(([t, d, n, href]) => `<li><a class="${ROW} cu:gap-0.5 cu:pt-2 cu:pb-[9px]" ${href ? `href="${href}"` : `href="${SITE}" target="_blank" rel="noopener"`} data-mega-close><span class="${ROW_T} cu:text-[15.5px]">${esc(t)}</span><span class="${ROW_D} cu:line-clamp-2">${n ? `<b class="cu:mr-1.5 cu:[font:700_10.5px/1_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-[var(--brand)]">${esc(n)}</b>` : ''}${esc(d)}</span></a></li>`).join('')}</ul>
   </section>`;
   }).join('');
-  const heads = HEADLINES.map(([k, t, path]) => `<li><a class="cu:group/h cu:grid cu:gap-[3px] cu:-mx-2.5 cu:p-2.5 cu:rounded-[var(--r-card,12px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${SITE}${path}" target="_blank" rel="noopener" data-mega-close><span class="cu:justify-self-start cu:[font:700_10px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]">${esc(k)}</span><span class="cu:[font:500_14px/1.35_var(--f-d)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/h:text-[var(--brand)]">${esc(t)}</span></a></li>`).join('');
+  const heads = HEADLINES.map(([k, t, path]) => `<li><a class="cu:group/h cu:grid cu:gap-[3px] cu:-mx-2.5 cu:p-2.5 cu:rounded-[var(--r-card,12px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${SITE}${path}" target="_blank" rel="noopener" data-mega-close><span class="cu:justify-self-start cu:[font:700_10px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]">${esc(k)}</span><span class="cu:[font:500_14px/1.35_var(--f)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/h:text-[var(--brand)]">${esc(t)}</span></a></li>`).join('');
   return `<div class="cu:grid cu:grid-cols-[minmax(0,1.18fr)_repeat(3,minmax(0,1fr))] cu:items-start cu:gap-x-1.5 cu:pt-[26px] cu:pr-[18px] cu:pb-[26px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
   <aside class="${ASIDE} cu:gap-3.5 cu:pt-6 cu:px-[22px] cu:pb-[22px]" data-mega-col>
     <p class="${KICKER} cu:tracking-[.1em]">Today’s headlines</p>

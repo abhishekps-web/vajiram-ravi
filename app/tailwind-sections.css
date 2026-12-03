@@ -37,11 +37,14 @@
 @source "../components/ui/page-hero.jsx";
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
+@source "../components/sections/course";
 @source "../components/sections/answer-sheets-page.jsx";
 @source "../components/sections/answer-sheets-info.jsx";
 @source "../components/ui/reason-cards.jsx";
 @source "../app/answer-sheets";
 @source "../components/ui/course-fee-card.jsx";
+@source "../components/ui/review-form.jsx";
+@source "../components/ui/reviews-dialog.jsx";
 @source "../components/sections/home/toppers.jsx";
 @source "../components/sections/home/hero-intro.jsx";
 @source "../components/sections/home/hero.jsx";

@@ -109,7 +109,7 @@ export default function TalkForm({ p = '', className = '', style, source = 'home
 
 const optgroup = (label, items) => `<optgroup label="${esc(label)}">${items.map(t => `<option>${esc(t)}</option>`).join('')}</optgroup>`;
 
-async function send(url, body) {
+export async function send(url, body) {
   if (!url) throw new Error('not-configured');
   const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 12000);
   try {

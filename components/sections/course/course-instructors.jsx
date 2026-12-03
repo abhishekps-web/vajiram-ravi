@@ -1,0 +1,87 @@
+import Button from '@/components/ui/button';
+import { COURSE_PAGE as P } from '@/lib/data/course-details';
+import { BOX, BOX_H, ANCHOR, svg, d } from './shared';
+
+const INST_HEAD = 'cu:flex cu:items-start cu:justify-between cu:gap-4 cu:flex-wrap';
+const INST_COUNT = 'cu:inline-flex cu:items-center cu:gap-2 cu:mt-2 cu:mb-0 cu:[font:500_15px/1.3_var(--f)] cu:text-(--body) cu:[&_svg]:size-5 cu:[&_svg]:text-[#A98B73] cu:[&_svg]:[stroke-width:1.6]';
+const INST_INTRO = 'cu:mt-3 cu:mb-0 cu:max-w-[68ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty';
+const INST_TRACK = [
+  'cu:flex cu:[justify-content:safe_center] cu:gap-5 cu:mt-4 cu:mb-0 cu:-mx-2 cu:px-2 cu:pt-4 cu:pb-3 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden',
+  'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
+].join(' ');
+const INST_CARD = [
+  'cu:group cu:relative cu:shrink-0 cu:snap-start cu:basis-[calc((100%-60px)/4)] cu:mt-14 cu:px-4 cu:pt-[72px] cu:pb-7 cu:text-center cu:no-underline cu:text-(--ink)',
+  'cu:rounded-(--r-box,16px) cu:bg-[#FBF6EE] cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)]',
+  'cu:[transition:transform_.4s_var(--ease),border-color_.3s_var(--ease),box-shadow_.4s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:[transform:translateY(-4px)] cu:fine:hover:border-[rgba(194,65,12,.35)] cu:fine:hover:shadow-[0_16px_30px_-22px_rgba(122,42,10,.45)]',
+  'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
+  'cu:max-[900px]:basis-[calc((100%-40px)/3)] cu:max-[760px]:basis-[calc((100%-20px)/2)] cu:max-[480px]:basis-[70%]',
+].join(' ');
+const INST_PIC = [
+  'cu:absolute cu:left-1/2 cu:top-0 cu:-ml-14 cu:-mt-14 cu:block cu:size-28 cu:rounded-full cu:object-cover cu:object-top cu:bg-[#EADBC4]',
+  'cu:border-[6px] cu:border-solid cu:border-white cu:shadow-[0_10px_24px_-14px_rgba(60,25,5,.5)]',
+  'cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]',
+].join(' ');
+const INST_NAME = 'cu:m-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:fine:group-hover:text-(--brand)';
+const INST_SUB = 'cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:text-balance';
+const INST_RAIL = 'cu:relative';
+const INST_NAV = [
+  'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden',
+  'cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-[72px] cu:min-[1024px]:bottom-3 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto',
+  'cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]',
+].join(' ');
+const PEOPLE = svg(<><circle cx="9" cy="8.5" r="3.2" /><path d="M3 19.5c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7" /><path d="M15.5 5.5a3 3 0 0 1 0 6M17.5 14.9c1.9.6 3.1 2.2 3.5 4.6" /></>);
+
+export default function CourseInstructors({ v }) {
+  if (!v.instructors.length) return null;
+  return (
+    <div id="instructors" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-inst>
+      <div className={INST_HEAD}>
+        <h2 className={BOX_H}>{P.instructorsTitle(v.instructors.length)}</h2>
+        <p className={INST_COUNT}>{PEOPLE}<span>{P.instructorsCount(v.instructors.length)}</span></p>
+      </div>
+      <p className={INST_INTRO}>{P.instructorsIntro}</p>
+      <div className={INST_RAIL}>
+      <ul className={INST_TRACK} tabIndex={0} aria-label={P.instructorsTitle(v.instructors.length)} data-inst-track>
+        {v.instructors.map((t) => (
+          <li key={t.name} className={INST_CARD}>
+            <img className={INST_PIC} src={t.photo} alt="" width="112" height="112" loading="lazy" decoding="async" />
+            <h3 className={INST_NAME}><a className="cu:text-inherit cu:no-underline cu:after:absolute cu:after:inset-0 cu:after:content-[''] cu:after:rounded-(--r-box,16px)" href={P.faculty.href}>{t.name}</a></h3>
+            <p className={INST_SUB}>{t.focus}</p>
+          </li>
+        ))}
+      </ul>
+      <div className={INST_NAV} data-inst-nav hidden>
+        <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={P.instructorsPrev} data-inst-prev="" />
+        <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={P.instructorsNext} data-inst-next="" />
+      </div>
+      </div>
+    </div>
+  );
+}
+
+export function initCourseInstructors() {
+  const box = document.querySelector('[data-inst]');
+  if (!box || box.dataset.bound) return;
+  box.dataset.bound = '';
+  const track = box.querySelector('[data-inst-track]');
+  const nav = box.querySelector('[data-inst-nav]');
+  const prev = box.querySelector('[data-inst-prev]');
+  const next = box.querySelector('[data-inst-next]');
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const step = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    nav.hidden = max <= 2;
+    track.tabIndex = max <= 2 ? -1 : 0;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth() }));
+  track.addEventListener('keydown', (e) => { if (e.target !== track) return; if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  track.addEventListener('transitionend', sync);
+  addEventListener('resize', sync, { passive: true });
+  sync();
+}
