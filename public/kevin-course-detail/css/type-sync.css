@@ -1,0 +1,65 @@
+/* ---------- Type sync with Abhishek's staging course page, http://localhost:3000/courses/upsc-gs-course/ (user 2026-12-03, "use the same
+   text size as in this"). Values read from components/sections/course-detail.jsx and components/ui/course-fee-card.jsx in staging.
+   This replaces the earlier site-wide sync (64px hero, 60px section headings) from the same day.
+   Where staging's course page has no matching text (FAQ, syllabus rows, enrolment steps, toppers, reviews, contact), the page keeps
+   its own styles. Loads last, so every rule here wins over the earlier stylesheets. ---------- */
+
+/* Hero title and intro line: Newsreader 500 clamp(32px, 3.4vw, 48px)/1.08, tracking -0.02em; Mukta 400 19px/1.55 */
+main.cd .cd-hx__h {
+  font: 500 clamp(32px, 3.4vw, 48px)/1.08 var(--f-title, "Newsreader"), Georgia, serif;
+  letter-spacing: -.02em;
+}
+main.cd .cd-hx__lead { font: 400 19px/1.55 var(--f, "Mukta"), sans-serif; }
+
+/* Section headings, and the headings that open a block inside a section ("What's included.", "Enrol in five steps."):
+   Newsreader 500 clamp(24px, 2.2vw, 30px)/1.15, tracking -0.01em */
+main.cd .h2.h2--sec,
+main.cd .cd-h2,
+main.cd .cd-fees__h,
+main.cd #overview .cd-inc__h {
+  font-family: var(--f-title, "Newsreader"), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+/* Section intros: Mukta 400 15.5px/1.65 */
+main.cd .intro,
+main.cd .cd-intro,
+main.cd .cd-ov3__lead { font-size: 15.5px; line-height: 1.65; letter-spacing: normal; }
+
+/* Overview and included lists: title Mukta 700 15px, description Mukta 400 14.5px/1.55 */
+main.cd #overview .cd-ov3__list .cd-ov3__t,
+main.cd #overview .cd-inc__t { font-size: 15px; font-weight: 700; line-height: 1.55; }
+main.cd #overview .cd-ov3__list .cd-ov3__d,
+main.cd .cd-inc__d,
+main.cd #overview :is(.cd-ov3__list, .cd-inc) li { font-size: 14.5px; line-height: 1.55; }
+
+/* Card titles and small call-out headings: staging's only Newsreader card title (the instructor name), 500 22px/1.2 */
+main.cd #overview .cd-inc__gh,
+main.cd #helps h3,
+main.cd .cd-tl h3,
+main.cd .cd-cur__h,
+main.cd #reviewH { font: 500 22px/1.2 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: normal; }
+
+/* Card text: Mukta 400 14.5px/1.6 */
+main.cd #helps article p,
+main.cd .cd-tl h3 + p { font-size: 14.5px; line-height: 1.6; }
+
+/* Syllabus topics: Mukta 400 14.5px/1.5 */
+main.cd .cd-syl__mods li { font-size: 14.5px; line-height: 1.5; }
+
+/* Eyebrow-style labels: Geist 500 */
+main.cd .cd-tl__when { font-weight: 500; }
+/* the timeline's dates 2px smaller, 12px to 10px (user 2026-12-03, "reduce the size of the 27 November 2026 by a bit, maybe down by 2px") */
+main.cd .cd-tl__when { font-size: 10px; }
+
+/* Figures under the hero: Newsreader 30px (staging asks for 700 but only 600 is loaded), labels Mukta 500 13.5px/1.35 */
+main.cd .cd-figs__card b { font: 600 clamp(22px, 2.2vw, 30px)/1 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: normal; white-space: nowrap; }
+main.cd .cd-figs__card span { font-size: 13.5px; font-weight: 500; line-height: 1.35; }
+
+/* Fee card: staging's CourseFeeCard price (Mukta 700 34px/1.1, tracking -0.01em), "incl. GST" 500, facts 14.5px/600 */
+main.cd .cd-hx__amt b { font-size: 34px; line-height: 1.1; letter-spacing: -.01em; }
+main.cd .cd-hx__amt span { font-weight: 500; }
+/* (the facts rows set their own size in course-detail.css) */

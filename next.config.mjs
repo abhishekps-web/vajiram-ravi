@@ -11,11 +11,11 @@ const base = {
 };
 
 // The static pages in public/ (the course finder) are served by Cloudflare as folder/index.html. The dev server does not do that, so
-// in development /coursefinder, /toppers and /gs-postal-books go to their folder/ (trailing slashes, so the pages' relative css/ and js/ links resolve) and that to its index.html.
+// in development /coursefinder, /toppers, /gs-postal-books and /kevin-course-detail go to their folder/ (trailing slashes, so the pages' relative css/ and js/ links resolve) and that to its index.html.
 const devStatic = {
   allowedDevOrigins: ['192.168.*.*', '10.*.*.*', '172.16.*.*'],
   trailingSlash: true,
-  async rewrites() { return ['coursefinder', 'toppers', 'gs-postal-books'].map(p => ({ source: `/${p}/`, destination: `/${p}/index.html` })); },
+  async rewrites() { return ['coursefinder', 'toppers', 'gs-postal-books', 'kevin-course-detail'].map(p => ({ source: `/${p}/`, destination: `/${p}/index.html` })); },
 };
 
 export default phase => (phase === PHASE_DEVELOPMENT_SERVER ? { ...base, ...devStatic } : base);

@@ -1,0 +1,60 @@
+/* ---------- What's included: Solomon's "Everything in the fee" (user 2026-12-03, "replace the What's included section with the section
+   ... from Solomon's course detail page"). Rules from his components/solomon-course-detail/solomon-course-detail.css (.cd-blk .cd-inc,
+   .cd-card, .cd-card__fig, .cd-ticks, .cd-tabs-wrap; abhishekps-web/vajiram-ravi staging, e2227f8), renamed sx- because this page already
+   uses .cd-inc and .cd-card for other things. The tab strip is Abhishek's Tabs (.tabs, .tabs__list, .tab, .tabs__ind), styled by
+   abhi-components.css; js/sx-included.js switches the panels and slides the pill ---------- */
+
+#features.sx-incsec { --sx-line: #EADBC4; position: relative; padding-top: calc(var(--sec-y) * .65); padding-bottom: calc(var(--sec-y) * .65); padding-left: var(--px); }
+/* (the page's other sections take this padding from their utility classes; from 1280px the right padding, clear of the enrol card, is the
+   page's own rule in cd-sticky.css; below that it matches the left) */
+@media (max-width: 1279.98px) { #features.sx-incsec { padding-right: var(--px); } }
+.sx-incsec .lbl + .h2 { margin-top: var(--hd-lbl); }
+.sx-incsec .h2 + .intro { margin-top: var(--hd-in); max-width: 640px; }
+
+/* the tab strip: left-aligned under the heading, as in his reading column */
+.sx-incsec .sx-tabs { display: flex; justify-content: flex-start; margin-top: calc(var(--hd-gap, 40px) + 4px); }
+.sx-incsec .sx-tabs .tabs__list { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.sx-incsec .sx-tabs .tabs__list::-webkit-scrollbar { display: none; }
+
+/* one white panel per tab, its items as rows: the figure on the left, the title and text on the right */
+.sx-incsec .sx-inc { display: block; margin-top: 24px; padding: 0 28px; border: 1px solid var(--sx-line); border-radius: var(--r-card, 20px); background: #fff; }
+.sx-incsec .sx-inc[hidden] { display: none; }
+.sx-incsec .sx-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; padding: 24px 0; }
+.sx-incsec .sx-card + .sx-card { border-top: 1px solid var(--sx-line); }
+.sx-incsec .sx-card__fig { grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
+.sx-incsec .sx-card__fig b { font: 500 34px/1 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.02em; color: var(--ink, #1E1A17); }
+.sx-incsec .sx-card__fig span { font: 600 11.5px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8A776A; }
+.sx-incsec .sx-card h3 { margin: 0; font: 600 17px/1.35 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+.sx-incsec .sx-card > p:not(.sx-card__fig) { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--body, #4A4A4A); }
+
+/* the ticked lists (Mains support, what unlocks next) */
+.sx-incsec .sx-ticks { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; color: var(--body, #4A4A4A); }
+.sx-incsec .sx-ticks li { position: relative; padding-left: 24px; }
+.sx-incsec .sx-ticks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+  background: rgba(194, 65, 12, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+/* phones: the figure sits above its title, beside its unit */
+@media (max-width: 640px) {
+  .sx-incsec .sx-inc { padding: 0 18px; }
+  .sx-incsec .sx-card { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  .sx-incsec .sx-card__fig { grid-row: auto; flex-direction: row; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .sx-incsec .sx-card__fig b { font-size: 28px; }
+}
+
+/* ---------- type: the page's scale (user 2026-12-03, "the text size and weight should follow the same as this" page), which is staging's
+   course page (components/sections/course-detail.jsx, its "in the fee" rows): figure Newsreader 400 clamp(30px, 3vw, 38px)/1, unit Mukta
+   700 11.5px/1.3 in capitals, title Mukta 700 16px/1.35, text Mukta 400 14.5px/1.6, list Mukta 400 14.5px/1.5. The heading, intro and
+   tabs already take the page's sizes (type-sync.css, abhi-components.css) ---------- */
+.sx-incsec .sx-card__fig b { font: 400 clamp(30px, 3vw, 38px)/1 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: normal; }
+.sx-incsec .sx-card__fig span { font: 700 11.5px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .1em; }
+.sx-incsec .sx-card h3 { font: 700 16px/1.35 var(--f, "Mukta"), sans-serif; }
+.sx-incsec .sx-card > p:not(.sx-card__fig) { font-size: 14.5px; line-height: 1.6; }
+.sx-incsec .sx-ticks { font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 640px) { .sx-incsec .sx-card__fig b { font-size: 28px; } }
+
+/* closer to Course overview above it (user 2026-12-03, "reduce the spacing in between"): the overview's bottom padding alone makes the gap */
+#features.sx-incsec { padding-top: 0; }
+
+/* plain bullets instead of the ticks (user 2026-12-03, "instead of checks use bullet points") */
+.sx-incsec .sx-ticks li { padding-left: 18px; }
+.sx-incsec .sx-ticks li::before { top: calc(.75em - 2.5px); left: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--body, #4A4A4A); }
