@@ -3,7 +3,7 @@ import Button from '@/components/ui/button';
 import { buttonHTML } from '@/components/ui/button';
 import { $, $$, esc, reduce, SITE } from '@/lib/site';
 import { CATS, CAT_D, STAGES } from '@/lib/data/courses';
-import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, HEADLINES } from '@/lib/data/navigation';
+import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, HEADLINES, TOPPERS_MENU } from '@/lib/data/navigation';
 import TalkModal from '@/components/layout/talk-modal';
 
 const MORE_GAP = 40;
@@ -49,12 +49,12 @@ function Logo() {
   );
 }
 
-function MegaMenu({ id, wrapId, btnId, label, wide }) {
-  const size = wide
+function MegaMenu({ id, wrapId, btnId, label, wide, plain, more }) {
+  const size = plain ? '' : wide
     ? 'cu:grid-cols-[minmax(0,1fr)_272px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_248px]'
     : 'cu:grid-cols-[minmax(0,1fr)_300px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_270px]';
   return (
-    <div className="cu:group/mega cu:static" id={wrapId}>
+    <div className="cu:group/mega cu:static cu:data-[over]:hidden" id={wrapId} data-more={more}>
       <button className={`${LINK} cu:gap-1.5`} id={btnId} type="button" aria-expanded="false" aria-controls={id}>
         <span>{label}</span>
         <svg className={`${CHEVRON} cu:group-data-[open]/mega:rotate-180`} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
@@ -89,8 +89,10 @@ const SUB_A = 'cu:block cu:py-2 cu:px-3.5 cu:rounded-[10px] cu:text-[var(--ink)]
 function DrawerMenu({ id, label, href }) {
   const groups = id === 'courses'
     ? STAGES.map(s => [s.k, s.cats.map(c => [CATS[c].t, cfHref(c)])])
-    : STUDY_MENU.map(([k, items]) => [k, items.map(([t, , , own]) => [t, own || null])]);
-  const all = id === 'courses' ? [DRAWER_MENU.allCourses, '/courses'] : [DRAWER_MENU.allStudy, null];
+    : id === 'toppers'
+      ? [['', TOPPERS_MENU.map(([k, , , n, h]) => [`${k.replace('toppers', 'Toppers')} · ${n} ranks`, h])]]
+      : STUDY_MENU.map(([k, items]) => [k, items.map(([t, , , own]) => [t, own || null])]);
+  const all = id === 'courses' ? [DRAWER_MENU.allCourses, '/courses'] : id === 'toppers' ? null : [DRAWER_MENU.allStudy, null];
   const ext = { target: '_blank', rel: 'noopener' };
   return (
     <div className="cu:group/dm" data-dm>
@@ -102,14 +104,14 @@ function DrawerMenu({ id, label, href }) {
         <div className="cu:min-h-0 cu:overflow-hidden">
           <div className="cu:ml-3.5 cu:mb-2 cu:border-l cu:border-[rgba(194,65,12,.18)] cu:pl-1">
             {groups.map(([k, items]) => (
-              <section key={k}>
-                <p className={SUB_K}>{k}</p>
+              <section key={k || id}>
+                {k && <p className={SUB_K}>{k}</p>}
                 <ul className="cu:m-0 cu:p-0 cu:list-none">
                   {items.map(([t, h]) => <li key={t}><a className={SUB_A} href={h || SITE} {...(h ? {} : ext)}>{t}</a></li>)}
                 </ul>
               </section>
             ))}
-            <a className={`${SUB_A} cu:mt-2 cu:font-semibold! cu:text-[var(--brand)]!`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]} →</a>
+            {all && <a className={`${SUB_A} cu:mt-2 cu:font-semibold! cu:text-[var(--brand)]!`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]} →</a>}
           </div>
         </div>
       </div>
@@ -127,7 +129,7 @@ export default function NavigationBar() {
           <Logo />
           <nav className="cu:flex cu:items-center cu:gap-0.5 cu:max-[1600px]:gap-0 cu:max-[1023.98px]:hidden" id="navLinks" aria-label="Main">
             <MegaMenu id="mega" wrapId="explore" btnId="exploreBtn" label="All courses" wide />
-            <a className={LINK} href="/toppers/" data-more="toppers">Toppers</a>
+            <MegaMenu id="megaTp" wrapId="toppersNav" btnId="toppersBtn" label="Toppers" plain more="toppers" />
             <MegaMenu id="megaSm" wrapId="studyNav" btnId="studyBtn" label="Study materials" />
             <a className={LINK} href="/upcoming-batches" data-more="batches">Upcoming batches</a>
             <a className={LINK} href="/faqs" data-more="faq">FAQs</a>
@@ -189,6 +191,14 @@ function coursesMenu() {
       ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', 'data-talk': '' } })}
       <a class="${ALL_LINK} cu:mt-auto" href="/courses" data-mega-close>View all ${total} courses${ARROW_SVG}</a>
     </aside>`;
+}
+
+function toppersMenu() {
+  const cols = TOPPERS_MENU.map(([k, t, line, n, href], i) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
+      <p class="${KICKER} cu:mb-3"><b class="${DISC} ${DISC_PLAIN}">${num(i)}</b>${esc(k)}</p>
+      <ul class="cu:grid cu:gap-1 cu:m-0 cu:p-0 cu:list-none"><li><a class="${ROW} cu:gap-[3px] cu:pt-2.5 cu:pb-[11px]" href="${href}" data-mega-close><span class="${ROW_T}">${esc(t)}</span><span class="${ROW_D}">${esc(line)}</span><span class="cu:justify-self-start cu:mt-1 cu:py-0.5 cu:px-2 cu:rounded-full cu:bg-[rgba(194,65,12,.08)] cu:[font:700_12px/1.5_var(--f)] cu:tracking-[.02em] cu:text-[var(--brand)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:bg-[var(--brand)] cu:fine:group-hover/row:text-white">${n} ranks</span></a></li></ul>
+    </section>`).join('');
+  return `<div class="cu:grid cu:grid-cols-[repeat(2,minmax(0,340px))] cu:gap-x-6 cu:pt-[26px] cu:pr-3 cu:pb-[22px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>`;
 }
 
 function studyMenu() {
@@ -280,7 +290,9 @@ export function initNavMenus() {
   $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
   $('#mega').innerHTML = coursesMenu();
   $('#megaSm').innerHTML = studyMenu();
+  $('#megaTp').innerHTML = toppersMenu();
   navMega($('#explore'), $('#exploreBtn'), '/courses');
+  navMega($('#toppersNav'), $('#toppersBtn'), '/toppers/');
   navMega($('#studyNav'), $('#studyBtn'));
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setDrawer(false); } });
 }
@@ -296,6 +308,7 @@ export function initNavCurrent() {
   });
   if (path === '/courses' || path.startsWith('/courses/')) $('#exploreBtn')?.setAttribute('data-current', '');
   if ($$('#megaSm a[href^="/"]').some(a => norm(a.getAttribute('href')) === path)) $('#studyBtn')?.setAttribute('data-current', '');
+  if (path === '/toppers' || path.startsWith('/toppers/')) $('#toppersBtn')?.setAttribute('data-current', '');
 }
 
 export function initNavScrolled() {
@@ -310,7 +323,7 @@ export function initNavScrolled() {
 export function initNavMore() {
   const wrap = $('#navMore'), btn = $('#moreBtn'), menu = $('#moreMenu'), links = $('#navLinks'), end = $('#navEnd');
   if (!wrap || !btn || !menu || !links || !end) return;
-  const barLink = k => links.querySelector(`:scope > a[data-more="${k}"]`);
+  const barLink = k => links.querySelector(`:scope > [data-more="${k}"]`);
   const twin = k => menu.querySelector(`[data-more="${k}"]`);
   const isOpen = () => wrap.hasAttribute('data-open');
   const setOpen = open => {
@@ -343,7 +356,7 @@ export function initNavMore() {
   document.addEventListener('click', e => { if (isOpen() && !wrap.contains(e.target)) setOpen(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
   wrap.addEventListener('focusout', e => { if (isOpen() && !wrap.contains(e.relatedTarget)) setOpen(false); });
-  ['#exploreBtn', '#studyBtn'].forEach(s => $(s)?.addEventListener('click', () => setOpen(false)));
+  ['#exploreBtn', '#toppersBtn', '#studyBtn'].forEach(s => $(s)?.addEventListener('click', () => setOpen(false)));
   addEventListener('resize', refit);
   document.fonts?.ready.then(refit);
   fit();
