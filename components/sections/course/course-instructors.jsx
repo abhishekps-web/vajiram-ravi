@@ -6,7 +6,7 @@ const PEOPLE = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 export default function CourseInstructors({ v }) {
   if (!v.instructors.length) return null;
   return (
-    <div id="instructors" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-inst>
+    <div id="instructors" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-inst>
       <div className="cu:flex cu:items-start cu:justify-between cu:gap-4 cu:flex-wrap">
         <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.instructorsTitle(v.instructors.length)}</h2>
         <p className="cu:inline-flex cu:items-center cu:gap-2 cu:mt-2 cu:mb-0 cu:[font:500_15px/1.3_var(--f)] cu:text-(--body) cu:[&_svg]:size-5 cu:[&_svg]:text-[#A98B73] cu:[&_svg]:[stroke-width:1.6]">{PEOPLE}<span>{P.instructorsCount(v.instructors.length)}</span></p>
@@ -19,6 +19,7 @@ export default function CourseInstructors({ v }) {
             <img className="cu:absolute cu:left-1/2 cu:top-0 cu:-ml-14 cu:-mt-14 cu:block cu:size-28 cu:rounded-full cu:object-cover cu:object-top cu:bg-[#EADBC4] cu:border-[6px] cu:border-solid cu:border-white cu:shadow-[0_10px_24px_-14px_rgba(60,25,5,.5)] cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]" src={t.photo} alt="" width="112" height="112" loading="lazy" decoding="async" />
             <h3 className="cu:m-0 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:[transition:color_.3s_var(--ease)] cu:fine:group-hover:text-(--brand)"><a className="cu:text-inherit cu:no-underline cu:after:absolute cu:after:inset-0 cu:after:content-[''] cu:after:rounded-(--r-box,16px)" href={P.faculty.href}>{t.name}</a></h3>
             <p className="cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:text-balance">{t.focus}</p>
+            {t.years && <p className="cu:mt-1.5 cu:mb-0 cu:[font:400_13.5px/1.45_var(--f)] cu:text-[#6B5A4E]">{t.years}</p>}
           </li>
         ))}
       </ul>

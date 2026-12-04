@@ -10,7 +10,7 @@ export default function CourseReader({ v }) {
   const n = x.pages.length;
   const copy = { alt: x.alt, full: x.full, exitFull: x.exitFull, preparing: x.preparing, retry: x.retry, download: x.download, file: x.file };
   return (
-    <div id="reader" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="reader" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
       <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:mx-0 cu:mb-0 cu:mt-6 cu:overflow-hidden cu:rounded-[18px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:flex cu:[&:fullscreen]:flex-col cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:flex cu:data-[full]:flex-col cu:data-[full]:rounded-none cu:data-[full]:border-0 cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
         <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-5 cu:py-4 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[640px]:flex-wrap cu:max-[640px]:gap-y-2.5">

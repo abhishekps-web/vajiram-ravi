@@ -102,7 +102,7 @@ export default function CourseDock({ v }) {
           ) : (
             <p className={`${STATIC} cu:m-0`}><span className={SEL}>{sel}</span><span className={FEE}>{feeLine}</span></p>
           )}
-          <Button href="/#contact" size="sm" iconEnd="arrow" shadow={false} className="cu:shrink-0 cu:w-[156px]!" tabIndex={-1} data-talk="">{P.card.primary}</Button>
+          <Button href="/#contact" size="sm" shadow={false} className="cu:shrink-0 cu:w-[132px]!" tabIndex={-1} data-talk="">{P.card.primary}</Button>
         </div>
       </div>
     </>

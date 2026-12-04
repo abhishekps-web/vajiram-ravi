@@ -1,4 +1,5 @@
 import Stylesheet from '@/components/ui/stylesheet';
+import Button from '@/components/ui/button';
 import { TOPPERS_2025 } from '@/lib/data/toppers';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
@@ -7,7 +8,7 @@ const TOP = TOPPERS_2025.filter((t) => t.rank <= 10).sort((a, b) => a.rank - b.r
 export default function CourseToppers() {
   const T = P.toppers;
   return (
-    <div id="rank-holders" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH">
+    <div id="rank-holders" className="rv cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH">
       <Stylesheet href="/css/podium.css" />
       <svg width="0" height="0" aria-hidden="true" focusable="false" className="cu:absolute">
         <clipPath id="pdPhoto" clipPathUnits="objectBoundingBox">
@@ -22,8 +23,8 @@ export default function CourseToppers() {
       <ul aria-label={T.label} className="cu:grid cu:grid-cols-[repeat(5,minmax(0,160px))] cu:gap-x-3 cu:gap-y-7 cu:mt-(--hd-gap,24px) cu:mb-0 cu:p-0 cu:list-none cu:[--dw:clamp(100px,8.4vw,128px)] cu:[--dh:calc(var(--dw)*1.24089)] cu:max-[1023px]:grid-cols-[repeat(3,minmax(0,160px))] cu:max-[1023px]:gap-y-7 cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6">
         {TOP.map((t, i) => (
           <li key={t.rank} className="rv dr__item cu:w-auto! cu:min-w-0 cu:m-0! cu:p-0! cu:flex cu:flex-col cu:items-center cu:text-center cu:after:content-none!" style={{ '--d': `${0.1 + (i % 5) * 0.06}s` }}>
-            <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'} cu:[filter:drop-shadow(0_8px_12px_rgba(80,48,16,.16))]`}>
-              <span className="dr__gem" aria-hidden="true"><i></i></span>
+            <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
+              <span className="dr__gem cu:[filter:none]!" aria-hidden="true"><i></i></span>
               <span className="dr__pic"><img src={t.photo.replace(/\.webp$/, '-460.webp')} alt="" width="360" height="360" loading="lazy" decoding="async" /></span>
             </div>
             <p className="dr__n cu:mt-0.5! cu:[background-image:linear-gradient(180deg,#E0661F_0%,#C2410C_55%,#9A3412_100%)]! cu:[filter:none]!" aria-hidden="true"><small>AIR</small> {t.rank}</p>
@@ -32,6 +33,7 @@ export default function CourseToppers() {
           </li>
         ))}
       </ul>
+      <p className="rv cu:flex cu:justify-center cu:max-w-[848px] cu:mt-8 cu:mb-0 cu:max-[1023px]:max-w-[504px] cu:max-[640px]:max-w-none" style={{ '--d': '0.2s' }}><Button href={T.allHref} variant="outline" iconEnd="arrow">{T.all}</Button></p>
     </div>
   );
 }

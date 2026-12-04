@@ -41,7 +41,7 @@ const PLAN_T = 'cu:[font:600_14.5px/1.3_var(--f)] cu:text-(--body) cu:[transitio
 const PLAN_FIG = 'cu:mt-1 cu:[font:700_22px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)';
 const PLAN_DOT = 'cu:absolute cu:top-3 cu:right-3 cu:size-4 cu:rounded-full cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.25)] cu:bg-white cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover/plan:border-[rgba(194,65,12,.5)] cu:group-has-checked/plan:border-(--brand) cu:group-has-checked/plan:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_8px_var(--brand)]';
 const PLAN_NOTE = 'cu:mt-0.5 cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)';
-const SUMMARY = 'cu:mt-4 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:mt-0 cu:first:pt-0 cu:first:border-t-0';
+const SUMMARY = 'cu:mt-4 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:mt-0 cu:first:pt-0';
 const START = 'cu:inline-flex cu:items-center cu:gap-2 cu:mt-3 cu:mb-0 cu:px-3 cu:py-1.5 cu:rounded-full cu:bg-[#FDEBDD] cu:text-[#7A2A0A] cu:[font:600_13.5px/1.2_var(--f)] cu:[&_svg]:size-4';
 const FACTS = 'cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:gap-y-2.5 cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.45_var(--f)]';
 const FACT_K = 'cu:text-(--body)';
@@ -202,6 +202,7 @@ export function initCourseCard() {
     if (!card) return;
     const tabs = document.querySelector('[data-page-chaps]');
     const on = tabs ? tabs.getBoundingClientRect().top - parseFloat(getComputedStyle(tabs).top) <= 1 : scrollY > 8;
+    if (tabs && on !== tabs.hasAttribute('data-stuck')) tabs.toggleAttribute('data-stuck', on);
     if (on !== card.hasAttribute('data-scrolled')) card.toggleAttribute('data-scrolled', on);
     const folded = on && wide.matches;
     const sum = card.querySelector('[data-course-sum]');

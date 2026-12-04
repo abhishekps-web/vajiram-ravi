@@ -4,7 +4,7 @@ export default function CourseVs({ v }) {
   if (!v.vs) return null;
   const x = v.vs;
   return (
-    <div id="vs" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="vs" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{x.title}</h2>
       <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
       <div className="rv cu:mt-7 cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>
@@ -26,7 +26,7 @@ export default function CourseVs({ v }) {
           <tbody className="cu:max-[860px]:block">
             {x.rows.map(([k, us, them]) => (
               <tr key={k} className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <th scope="row" className="cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[30px] cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[tr:last-child>&]:border-b-0 cu:[font:500_17px/1.35_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink) cu:max-[860px]:w-auto cu:max-[860px]:col-span-full cu:max-[860px]:px-4 cu:max-[860px]:pt-3.5 cu:max-[860px]:pb-2.5 cu:max-[860px]:border-b-0 cu:max-[860px]:bg-[#FCF8F2] cu:max-[860px]:text-[16px]">{k}</th>
+                <th scope="row" className="cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[30px] cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[tr:last-child>&]:border-b-0 cu:[font:500_17px/1.35_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink) cu:max-[860px]:w-auto cu:max-[860px]:col-span-full cu:max-[860px]:px-4 cu:max-[860px]:pt-3.5 cu:max-[860px]:pb-2.5 cu:max-[860px]:border-b! cu:max-[860px]:border-b-[#EADBC4] cu:max-[860px]:bg-[#FCF8F2] cu:max-[860px]:text-[16px]">{k}</th>
                 <td className="cu:relative cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[60px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#F3E2CF] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:bg-[#FFF8F0] cu:[tr:last-child>&]:border-b-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:max-[860px]:px-4 cu:max-[860px]:py-3.5 cu:max-[860px]:pl-11 cu:max-[860px]:text-[14.5px]">
                   <span className="cu:absolute cu:left-[26px] cu:top-5 cu:grid cu:place-items-center cu:size-5 cu:rounded-full cu:bg-[linear-gradient(135deg,#F06A2C_0%,#E85020_45%,#C2410C_100%)] cu:text-white cu:shadow-[0_3px_8px_-3px_rgb(194_65_12/.55)] cu:[&_svg]:size-3.5 cu:[&_path]:[stroke-width:2.2] cu:max-[860px]:left-3.5 cu:max-[860px]:top-[15px]">{sxIc('M4.5 8.2l2.3 2.3 4.7-5')}</span>
                   <span className="cu:sr-only">{x.us[1]}: </span>{us}

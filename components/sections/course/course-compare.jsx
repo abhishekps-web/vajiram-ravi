@@ -8,7 +8,7 @@ export default function CourseCompare({ v }) {
     ? x.teaching.map(([b, rest]) => <span key={b} className="cu:block cu:[&+&]:mt-1.5 cu:[&_b]:font-semibold"><b>{b}</b>{rest}</span>)
     : x[k]);
   return (
-    <div id="compare" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-compare>
+    <div id="compare" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-compare>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{c.title}</h2>
       <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{c.lead}</p>
       <Tabs className="cu:mt-6 cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />
@@ -32,7 +32,7 @@ export default function CourseCompare({ v }) {
             <tbody className="cu:max-[860px]:block">
               {Object.entries(c.rows).map(([k, label]) => (
                 <tr key={k} className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                  <th scope="row" className="cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[30px] cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[tr:last-child>&]:border-b-0 cu:[font:500_17px/1.35_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink) cu:max-[860px]:w-auto cu:max-[860px]:col-span-full cu:max-[860px]:px-4 cu:max-[860px]:pt-3.5 cu:max-[860px]:pb-2.5 cu:max-[860px]:border-b-0 cu:max-[860px]:bg-[#FCF8F2] cu:max-[860px]:text-[16px]">{label}</th>
+                  <th scope="row" className="cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[30px] cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[tr:last-child>&]:border-b-0 cu:[font:500_17px/1.35_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink) cu:max-[860px]:w-auto cu:max-[860px]:col-span-full cu:max-[860px]:px-4 cu:max-[860px]:pt-3.5 cu:max-[860px]:pb-2.5 cu:max-[860px]:border-b! cu:max-[860px]:border-b-[#EADBC4] cu:max-[860px]:bg-[#FCF8F2] cu:max-[860px]:text-[16px]">{label}</th>
                   {g.cols.map((x) => (
                     <td key={x.href} className={`cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:max-[860px]:px-4 cu:max-[860px]:py-3.5 cu:max-[860px]:text-[14.5px] cu:[tr:last-child>&]:border-b-0 ${x.current ? 'cu:bg-[#FFF8F0] cu:border-b-[#F3E2CF]' : ''}`}>
                       <span className="cu:sr-only">{x.title}: </span>{rowVal(k, x)}
@@ -45,8 +45,8 @@ export default function CourseCompare({ v }) {
                 {g.cols.map((x) => (
                   <td key={x.href} className={`cu:text-left cu:align-top cu:px-[26px] cu:py-5 cu:border-0 cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:max-[860px]:px-4 ${x.current ? 'cu:bg-[#FFF8F0]' : ''}`}>
                     {x.current
-                      ? <Button href="#contact" data-talk size="sm" iconEnd="arrow">{c.enrol}</Button>
-                      : <Button href={x.href} variant="outline" size="sm" iconEnd="arrow">{c.view}</Button>}
+                      ? <Button href="#contact" data-talk size="sm" iconEnd="arrow" className="cu:max-[640px]:[&>.btn\_\_disc]:hidden!">{c.enrol}</Button>
+                      : <Button href={x.href} variant="outline" size="sm" iconEnd="arrow" className="cu:max-[640px]:[&>.btn\_\_disc]:hidden!">{c.view}</Button>}
                   </td>
                 ))}
               </tr>

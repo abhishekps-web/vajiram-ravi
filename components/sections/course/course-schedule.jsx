@@ -24,7 +24,7 @@ export default function CourseSchedule({ v }) {
         </ol>
         </div>
         {!s.dayHidden && (
-        <aside className="rv cu:pt-7 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)]" style={{ '--d': '0.1s' }} aria-label={s.dayTitle}>
+        <aside className="rv cu:pt-7" style={{ '--d': '0.1s' }} aria-label={s.dayTitle}>
           <div className="cu:flex cu:flex-wrap cu:items-end cu:justify-between cu:gap-x-6 cu:gap-y-3 cu:mb-6">
             <div>
               <h3 className="cu:mt-1.5 cu:mb-0 cu:[font:500_24px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink) cu:mt-0!">{s.dayTitle}</h3>

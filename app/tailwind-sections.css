@@ -15,6 +15,7 @@
 @source "../components/sections/home/faculties.tsx";
 @source "../components/sections/home/faculty-card.tsx";
 @source "../components/sections/home/faq.jsx";
+@source "../components/ui/faq.jsx";
 
 @custom-variant stacked (@media (max-width: 860px));
 @custom-variant xs (@media (max-width: 640px));   /* phones and small tablets: the map above the details (beside them only from 641px) */

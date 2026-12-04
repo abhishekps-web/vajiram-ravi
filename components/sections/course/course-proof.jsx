@@ -9,7 +9,7 @@ const YT = (
 
 export default function CourseProof() {
   return (
-    <div id="proof" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-proof>
+    <div id="proof" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-proof>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{R.title}</h2>
       <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{R.lead}</p>
       <Tabs className="cu:mt-6 cu:max-w-full" label={R.label} items={R.tabs.map((t) => ({ id: t.id, label: t.label, domId: `prfT-${t.id}` }))} />
@@ -53,7 +53,7 @@ export default function CourseProof() {
             </div>
           )}
           {t.id === 'forms' && (
-            <div className="cu:grid cu:grid-cols-3 cu:gap-x-5 cu:gap-y-6 cu:mt-4 cu:max-[640px]:grid-cols-2">
+            <div className="cu:grid cu:grid-cols-3 cu:gap-x-5 cu:gap-y-6 cu:mt-5 cu:max-[640px]:grid-cols-2">
               {R.forms.map(([src, cap, w, h]) => (
                 <figure key={src} className="cu:group cu:m-0" data-proof-item>
                   <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]">
@@ -65,7 +65,7 @@ export default function CourseProof() {
             </div>
           )}
           {t.id === 'notes' && (
-            <div className="cu:grid cu:grid-cols-3 cu:gap-5 cu:mt-4 cu:items-start cu:max-[760px]:grid-cols-1">
+            <div className="cu:grid cu:grid-cols-3 cu:gap-5 cu:mt-5 cu:items-start cu:max-[760px]:grid-cols-1">
               {R.notes.map(([src, cap, w, h]) => (
                 <figure key={src} className="cu:m-0" data-proof-item>
                   <span className="cu:group cu:relative cu:block cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto"><img src={src} alt={R.noteAlt(cap)} width={w} height={h} loading="lazy" decoding="async" /></span>

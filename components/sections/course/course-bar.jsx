@@ -60,7 +60,8 @@ export function initCourseBar() {
       const h = wide ? `${pin.offsetHeight}px` : null;
       if (h && document.documentElement.style.getPropertyValue('--cbar-h') !== h) document.documentElement.style.setProperty('--cbar-h', h);
     }
-    const on = !wide && (pin || h1).getBoundingClientRect().bottom < top;
+    const course = document.getElementById('course');
+    const on = !wide && (pin || h1).getBoundingClientRect().bottom < top && (!course || course.getBoundingClientRect().bottom > top + bar.offsetHeight);
     const line = top + bar.offsetHeight + 56;
     let cur = null;
     let best = -Infinity;
