@@ -4,33 +4,6 @@ import { bindModal } from '@/components/ui/modal';
 import { COURSE_PROOF as R } from '@/lib/data/course-proof';
 import { BOX, BOX_H, ANCHOR, INC_LEAD, INC_TABS, d } from './shared';
 
-const NOTE = 'cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)';
-const RAIL = 'cu:relative cu:mt-4';
-const ROW = 'cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)';
-const NAV = [
-  'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden',
-  'cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-[52px] cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto',
-  'cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]',
-].join(' ');
-const PHOTO = 'cu:group cu:shrink-0 cu:basis-[clamp(200px,24%,260px)] cu:snap-start cu:m-0';
-const MEDIA = 'cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6]';
-const IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]';
-const CAP = 'cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]';
-const VID = 'cu:group cu:shrink-0 cu:basis-[clamp(240px,32%,300px)] cu:snap-start';
-const VID_BTN = 'cu:block cu:w-full cu:p-0 cu:border-0 cu:bg-transparent cu:text-left cu:cursor-pointer cu:rounded-[10px] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
-const PLAY = 'cu:absolute cu:left-3 cu:bottom-3 cu:w-10 cu:h-7 cu:[transition:transform_.3s_var(--ease)] cu:fine:group-hover:[transform:scale(1.1)]';
-const GRID = 'cu:grid cu:grid-cols-3 cu:gap-x-5 cu:gap-y-6 cu:mt-4 cu:max-[640px]:grid-cols-2';
-const FORM = 'cu:group cu:m-0';
-const FORM_MEDIA = `${MEDIA} cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]`;
-const BADGE = 'cu:absolute cu:right-2.5 cu:top-2.5 cu:grid cu:justify-items-center cu:px-2.5 cu:py-1.5 cu:rounded-lg cu:bg-(--brand) cu:text-white cu:[&_b]:[font:700_14px/1.1_var(--f)] cu:[&_small]:[font:500_11px/1.2_var(--f)] cu:[&_small]:opacity-85';
-const NOTES = 'cu:grid cu:grid-cols-3 cu:gap-5 cu:mt-4 cu:items-start cu:max-[760px]:grid-cols-1';
-const NOTE_MEDIA = 'cu:group cu:relative cu:block cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto';
-const DLG = [
-  'cu:w-[min(960px,calc(100vw-32px))] cu:max-w-none cu:m-auto cu:p-0 cu:border-0 cu:rounded-[12px] cu:bg-black cu:overflow-hidden cu:outline-none',
-  'cu:backdrop:bg-[rgba(26,10,2,.72)] cu:backdrop:backdrop-blur-[6px]',
-].join(' ');
-const DLG_CLOSE = 'cu:fixed cu:top-4 cu:right-4';
-
 const YT = (
   <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><rect width="40" height="28" rx="7" fill="#FF0000" /><path d="M16 8.5v11l9.5-5.5z" fill="#fff" /></svg>
 );
@@ -43,72 +16,72 @@ export default function CourseProof() {
       <Tabs className={INC_TABS} label={R.label} items={R.tabs.map((t) => ({ id: t.id, label: t.label, domId: `prfT-${t.id}` }))} />
       {R.tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`prf-${t.id}`} aria-labelledby={`prfT-${t.id}`} hidden={i > 0 || undefined} data-proof-panel={t.id}>
-          <p className={NOTE}>{t.note}</p>
+          <p className="cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{t.note}</p>
           {t.id === 'photos' && (
-            <div className={RAIL} data-proof-rail>
-            <ul className={ROW} data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
+            <div className="cu:relative cu:mt-4" data-proof-rail>
+            <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
               {R.photos.map(([src, name, line, w, h]) => (
-                <li key={src} className={PHOTO} data-proof-item>
-                  <span className={`${MEDIA} cu:aspect-[5/6]`}><img className={IMG} src={src} alt={`${name}, ${line}`} width={w} height={h} loading="lazy" decoding="async" /></span>
-                  <p className={CAP}><b>{name}</b><small>{line}</small></p>
+                <li key={src} className="cu:group cu:shrink-0 cu:basis-[calc((100%-48px)/3.5)] cu:max-[900px]:basis-[calc((100%-32px)/2.5)] cu:max-[560px]:basis-[78%] cu:snap-start cu:m-0" data-proof-item>
+                  <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/6]"><img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={`${name}, ${line}`} width={w} height={h} loading="lazy" decoding="async" /></span>
+                  <p className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{name}</b><small>{line}</small></p>
                 </li>
               ))}
             </ul>
-            <div className={NAV} data-proof-nav hidden>
+            <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-[52px] cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-proof-nav hidden>
               <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
               <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
             </div>
             </div>
           )}
           {t.id === 'videos' && (
-            <div className={RAIL} data-proof-rail>
-            <ul className={ROW} data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
+            <div className="cu:relative cu:mt-4" data-proof-rail>
+            <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
               {R.videos.map((v) => (
-                <li key={v.id} className={VID} data-proof-item>
-                  <button type="button" className={VID_BTN} aria-label={R.play(v)} aria-haspopup="dialog" data-proof-vid={v.id}>
-                    <span className={`${MEDIA} cu:aspect-video`}>
-                      <img className={IMG} src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
-                      <span className={PLAY}>{YT}</span>
+                <li key={v.id} className="cu:group cu:shrink-0 cu:basis-[clamp(240px,32%,300px)] cu:snap-start" data-proof-item>
+                  <button type="button" className="cu:block cu:w-full cu:p-0 cu:border-0 cu:bg-transparent cu:text-left cu:cursor-pointer cu:rounded-[10px] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" aria-label={R.play(v)} aria-haspopup="dialog" data-proof-vid={v.id}>
+                    <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-video">
+                      <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                      <span className="cu:absolute cu:left-3 cu:bottom-3 cu:w-10 cu:h-7 cu:[transition:transform_.3s_var(--ease)] cu:fine:group-hover:[transform:scale(1.1)]">{YT}</span>
                     </span>
-                    <span className={CAP}><b>{v.name}</b><small>AIR {v.rank} · {v.kind}</small></span>
+                    <span className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{v.name}</b><small>AIR {v.rank} · {v.kind}</small></span>
                   </button>
                 </li>
               ))}
             </ul>
-            <div className={NAV} data-proof-nav hidden>
+            <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-[52px] cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-proof-nav hidden>
               <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
               <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
             </div>
             </div>
           )}
           {t.id === 'forms' && (
-            <div className={GRID}>
+            <div className="cu:grid cu:grid-cols-3 cu:gap-x-5 cu:gap-y-6 cu:mt-4 cu:max-[640px]:grid-cols-2">
               {R.forms.map(([src, name, rank, year, w, h]) => (
-                <figure key={src} className={FORM} data-proof-item>
-                  <span className={FORM_MEDIA}>
-                    <img className={IMG} src={src} alt={R.formAlt(name)} width={w} height={h} loading="lazy" decoding="async" />
-                    <span className={BADGE}><b>AIR {rank}</b><small>{year}</small></span>
+                <figure key={src} className="cu:group cu:m-0" data-proof-item>
+                  <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]">
+                    <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={R.formAlt(name)} width={w} height={h} loading="lazy" decoding="async" />
+                    <span className="cu:absolute cu:right-2.5 cu:top-2.5 cu:grid cu:justify-items-center cu:px-2.5 cu:py-1.5 cu:rounded-lg cu:bg-(--brand) cu:text-white cu:[&_b]:[font:700_14px/1.1_var(--f)] cu:[&_small]:[font:500_11px/1.2_var(--f)] cu:[&_small]:opacity-85"><b>AIR {rank}</b><small>{year}</small></span>
                   </span>
-                  <figcaption className={CAP}><b>{name}</b><small>{R.formKind}</small></figcaption>
+                  <figcaption className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{name}</b><small>{R.formKind}</small></figcaption>
                 </figure>
               ))}
             </div>
           )}
           {t.id === 'notes' && (
-            <div className={NOTES}>
+            <div className="cu:grid cu:grid-cols-3 cu:gap-5 cu:mt-4 cu:items-start cu:max-[760px]:grid-cols-1">
               {R.notes.map(([src, name, line, w, h]) => (
                 <figure key={src} className="cu:m-0" data-proof-item>
-                  <span className={NOTE_MEDIA}><img src={src} alt={R.noteAlt(name)} width={w} height={h} loading="lazy" decoding="async" /></span>
-                  <figcaption className={CAP}><b>{name}</b><small>{line}</small></figcaption>
+                  <span className="cu:group cu:relative cu:block cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto"><img src={src} alt={R.noteAlt(name)} width={w} height={h} loading="lazy" decoding="async" /></span>
+                  <figcaption className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{name}</b><small>{line}</small></figcaption>
                 </figure>
               ))}
             </div>
           )}
         </div>
       ))}
-      <dialog className={DLG} id="proofVid" tabIndex={-1} aria-label={R.tabs[1].label}>
+      <dialog className="cu:w-[min(960px,calc(100vw-32px))] cu:max-w-none cu:m-auto cu:p-0 cu:border-0 cu:rounded-[12px] cu:bg-black cu:overflow-hidden cu:outline-none cu:backdrop:bg-[rgba(26,10,2,.72)] cu:backdrop:backdrop-blur-[6px]" id="proofVid" tabIndex={-1} aria-label={R.tabs[1].label}>
         <div className="cu:aspect-video" data-proof-frame />
-        <Button variant="outline" size="sm" iconOnly iconStart="close" label={R.close} shadow={false} className={`${DLG_CLOSE} cu:[--btn-bg:#fff]!`} data-proof-close="" />
+        <Button variant="outline" size="sm" iconOnly iconStart="close" label={R.close} shadow={false} className="cu:fixed cu:top-4 cu:right-4 cu:[--btn-bg:#fff]!" data-proof-close="" />
       </dialog>
     </div>
   );

@@ -1,8 +1,6 @@
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import { BOX, BOX_H, ANCHOR, CHECK, GLOBE, svg, d } from './shared';
 
-const INCS = 'cu:grid cu:grid-cols-2 cu:gap-x-10 cu:gap-y-3.5 cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:max-[760px]:grid-cols-1';
-const INCS_I = 'cu:flex cu:items-start cu:gap-3.5 cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:[&_svg]:mt-[1px] cu:[&_svg]:size-[18px] cu:[&_svg]:shrink-0 cu:[&_svg]:text-(--ink) cu:[&_svg]:[stroke-width:1.6]';
 const CAL = svg(<><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>);
 const INC_ICON = {
   lecture: svg(<><rect x="3" y="4.5" width="18" height="13" rx="2" /><path d="M10 8.5v5l4-2.5z" /><path d="M8 21h8" /></>),
@@ -24,9 +22,9 @@ export default function CourseIncludes({ v }) {
   return (
     <div id="includes" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
       <h2 className={BOX_H}>{P.includesTitle}</h2>
-      <ul className={INCS}>
+      <ul className="cu:grid cu:grid-cols-2 cu:gap-x-10 cu:gap-y-3.5 cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:max-[760px]:grid-cols-1">
         {v.includes.map(([icon, t], i) => (
-          <li key={t} className={`rv ${INCS_I}`} style={d(0.1 + i * 0.05)}>{INC_ICON[icon] ?? CHECK}<span>{t}</span></li>
+          <li key={t} className="rv cu:flex cu:items-start cu:gap-3.5 cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:[&_svg]:mt-[1px] cu:[&_svg]:size-[18px] cu:[&_svg]:shrink-0 cu:[&_svg]:text-(--ink) cu:[&_svg]:[stroke-width:1.6]" style={d(0.1 + i * 0.05)}>{INC_ICON[icon] ?? CHECK}<span>{t}</span></li>
         ))}
       </ul>
     </div>

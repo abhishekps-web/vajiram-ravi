@@ -3,45 +3,29 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import { FIVE } from './shared';
 import CourseTabs from './course-tabs';
 
-const BAR = [
-  'cu:fixed cu:inset-x-0 cu:z-30 cu:top-(--cbar-top,76px) cu:bg-[#FFFAF3] cu:text-(--ink) cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(122,42,10,.1)] cu:shadow-[0_10px_24px_-18px_rgba(60,25,5,.35)]',
-  'cu:[transform:translateY(-12px)] cu:opacity-0 cu:invisible cu:pointer-events-none',
-  'cu:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s_.35s] cu:motion-reduce:transition-none',
-  'cu:data-[on]:[transform:none] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:pointer-events-auto cu:data-[on]:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s]',
-].join(' ');
-const BAR_IN = 'cu:flex cu:min-[1101px]:hidden cu:items-center cu:gap-6 cu:px-(--px,24px) cu:py-3';
-const BAR_TXT = 'cu:flex-1 cu:min-w-0';
-const BAR_T = 'cu:m-0 cu:truncate cu:[font:700_17px/1.3_var(--f)] cu:max-[640px]:text-[15px]';
-const BAR_SUB = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-0.5 cu:mt-1 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)';
-const BAR_N = 'cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]';
-const BAR_STARS = 'cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]';
-const BAR_STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0';
-const BAR_END = 'cu:flex cu:items-center cu:gap-4 cu:shrink-0 cu:min-[1101px]:hidden cu:max-[640px]:hidden';
-const BAR_FEE = 'cu:[font:700_18px/1_var(--f)] cu:max-[480px]:hidden';
-
 export default function CourseBar({ v, chapters }) {
   const C = P.chapters;
   return (
-    <div className={BAR} data-course-bar>
-      <div className={BAR_IN}>
-        <div className={BAR_TXT}>
-          <p className={BAR_T} lang={v.lang}>{v.title}</p>
+    <div className="cu:fixed cu:inset-x-0 cu:z-30 cu:top-(--cbar-top,76px) cu:bg-[#FFFAF3] cu:text-(--ink) cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(122,42,10,.1)] cu:shadow-[0_10px_24px_-18px_rgba(60,25,5,.35)] cu:[transform:translateY(-12px)] cu:opacity-0 cu:invisible cu:pointer-events-none cu:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s_.35s] cu:motion-reduce:transition-none cu:data-[on]:[transform:none] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:pointer-events-auto cu:data-[on]:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s]" data-course-bar>
+      <div className="cu:flex cu:min-[1101px]:hidden cu:items-center cu:gap-6 cu:px-(--px,24px) cu:py-3">
+        <div className="cu:flex-1 cu:min-w-0">
+          <p className="cu:m-0 cu:truncate cu:[font:700_17px/1.3_var(--f)] cu:max-[640px]:text-[15px]" lang={v.lang}>{v.title}</p>
           {v.rating && (
-            <p className={BAR_SUB}>
+            <p className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-0.5 cu:mt-1 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)">
               <a className="cu:inline-flex cu:items-center cu:gap-1.5 cu:text-inherit cu:no-underline cu:hover:text-(--brand)" href="#reviews" data-local="">
                 <span className="cu:sr-only">{v.rating.sr}</span>
-                <b className={BAR_N} aria-hidden="true">{v.rating.value}</b>
-                <span className={BAR_STARS} aria-hidden="true">
+                <b className="cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]" aria-hidden="true">{v.rating.value}</b>
+                <span className="cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]" aria-hidden="true">
                   {FIVE}
-                  <span className={BAR_STARS_ON} style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{FIVE}</span>
+                  <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{FIVE}</span>
                 </span>
                 <span aria-hidden="true">{v.rating.label}</span>
               </a>
             </p>
           )}
         </div>
-        <div className={BAR_END} data-bar-end>
-          {v.price && <b className={BAR_FEE}>{v.price.fig}</b>}
+        <div className="cu:flex cu:items-center cu:gap-4 cu:shrink-0 cu:min-[1101px]:hidden cu:max-[640px]:hidden" data-bar-end>
+          {v.price && <b className="cu:[font:700_18px/1_var(--f)] cu:max-[480px]:hidden">{v.price.fig}</b>}
           <Button href="/#contact" size="sm" iconEnd="arrow" data-talk="">{P.card.primary}</Button>
         </div>
       </div>

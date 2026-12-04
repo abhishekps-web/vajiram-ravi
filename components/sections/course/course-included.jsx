@@ -1,19 +1,6 @@
 import Tabs, { initTabs } from '@/components/ui/tabs';
 import { BOX, BOX_H, ANCHOR, INC_LEAD, INC_TABS, CHECK, d } from './shared';
 
-const INC_LIST = 'cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]';
-const INC_ROW = [
-  'cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-2 cu:py-5 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:last:border-b-0',
-  'cu:max-[560px]:grid-cols-1',
-].join(' ');
-const INC_FIG = 'cu:m-0 cu:flex cu:flex-col cu:gap-1';
-const INC_N = 'cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)';
-const INC_U = 'cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)';
-const INC_T = 'cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)';
-const INC_P = 'cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)';
-const INC_PTS = 'cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none';
-const INC_PT = 'cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:mt-[.2em] cu:[&_svg]:text-(--brand) cu:[&_svg]:[stroke-width:2.2]';
-
 export default function CourseIncluded({ v }) {
   if (!v.included) return null;
   return (
@@ -26,14 +13,14 @@ export default function CourseIncluded({ v }) {
         items={v.included.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))}
       />
       {v.included.tabs.map((t, ti) => (
-        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} className={INC_LIST} data-inc-panel={t.id} hidden={ti > 0 || undefined}>
+        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} className="cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)]" data-inc-panel={t.id} hidden={ti > 0 || undefined}>
           {t.items.map(([n, u, h, x, pts]) => (
-            <li key={h} className={INC_ROW} data-inc-row>
-              <p className={INC_FIG}><b className={INC_N}>{n}</b><span className={INC_U}>{u}</span></p>
+            <li key={h} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-2 cu:py-5 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:last:border-b-0 cu:max-[560px]:grid-cols-1" data-inc-row>
+              <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1"><b className="cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)">{n}</b><span className="cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)">{u}</span></p>
               <div>
-                <h3 className={INC_T}>{h}</h3>
-                <p className={INC_P}>{x}</p>
-                {pts && <ul className={INC_PTS}>{pts.map((q) => <li key={q} className={INC_PT}>{CHECK}<span>{q}</span></li>)}</ul>}
+                <h3 className="cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)">{h}</h3>
+                <p className="cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)">{x}</p>
+                {pts && <ul className="cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none">{pts.map((q) => <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:mt-[.2em] cu:[&_svg]:text-(--brand) cu:[&_svg]:[stroke-width:2.2]">{CHECK}<span>{q}</span></li>)}</ul>}
               </div>
             </li>
           ))}
