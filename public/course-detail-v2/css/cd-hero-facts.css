@@ -174,3 +174,31 @@ main.cd #top-hero .cd-hx__stat--rate .cd-stars__bg svg { color: rgb(80 22 0 / .3
 main.cd #top-hero .cd-hx__h + .cd-hx__lead { margin-top: 12px; }
 main.cd #top-hero .cd-hx__lead + .cd-hx__stats { margin-top: 32px; }
 main.cd #top-hero .cd-kf { margin-top: 48px !important; }
+
+/* The list diamond a little smaller and stronger (user 2026-12-04, "reduce the size of the diamond by a bit and add a bit more contrast"):
+   6px (was 7px) at full --brand (Curriculum's had .75 opacity, so it read as a pale orange); centred on the first line as before. Course
+   overview's diamond follows, so the page keeps one marker */
+main.cd .cd-syl__mods li::before { top: calc(.75em - 3px) !important; width: 6px !important; height: 6px !important; opacity: 1 !important; }
+main.cd #overview .cd-ov3__list > li::before { top: 9.5px !important; width: 6px !important; height: 6px !important; opacity: 1 !important; }
+/* (user 2026-12-04, "fix the alignment issues"): the diamond's centre sat on the line box's middle, half a pixel under the capitals' middle,
+   and 11px of air before the text (more than the diamond is wide) left it floating. Centred on the cap height now (Mukta's capitals are
+   .62em tall, their middle .72em down a 1.5 line) and the text 9px after the diamond's tip */
+main.cd .cd-syl__mods li { padding-left: 18px !important; }
+main.cd .cd-syl__mods li::before { top: calc(.75em - 3.5px) !important; }
+main.cd #overview .cd-ov3__list > li::before { left: -16px !important; top: 8.6px !important; }
+/* (user 2026-12-04, "eye ball it"): measured on the rendered pixels, Mukta's capitals sit about 1px higher than its font metrics say, so the
+   diamond still read low, its bottom tip under the baseline. It is now centred between the capitals' middle and the lowercase middle,
+   where it looks level with the words, its tip clear of the baseline */
+main.cd .cd-syl__mods li::before { top: calc(.75em - 4.1px) !important; }
+main.cd #overview .cd-ov3__list > li::before { top: 7.9px !important; }
+/* (user 2026-12-04, "eye ball it", second pass): an absolute diamond is placed from the line box, and where the font sits in that box differs
+   by about a pixel between renderers (the user's screen drew it low, the preview high). The diamond now rides on the text itself: an inline
+   block on the first line, raised from the baseline so its centre is .28em up, between the lowercase middle (.24em) and the capitals'
+   middle (.31em), the optical centre of a mixed-case line. It hangs in the 18px indent (-16px in, 10px out), so wrapped lines stay aligned */
+main.cd .cd-syl__mods li::before { position: static !important; display: inline-block !important; top: auto !important; left: auto !important;
+  margin: 0 10px 0 -16px !important; vertical-align: calc(.28em - 3px) !important; }
+
+/* Hero rating gold (user 2026-12-04, "can use a brighter yellow for this"): the pale #FFD36B read dull on the orange hero; a saturated
+   gold for the score and the filled stars (the empty part of a star stays the dark tint above) */
+main.cd #top-hero .cd-hx__stat--rate b { color: #FFC61A; }
+main.cd #top-hero .cd-hx__stat--rate .cd-stars__fg svg { color: #FFC61A !important; }

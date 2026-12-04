@@ -1834,7 +1834,7 @@ main.cd #fit .sx-who p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; co
    heading with its second half in the brand colour, the intro, then the three ways in as white cards: a label, the fee, "incl. GST", a
    line, and an outlined button with its arrow disc. One column on phones ---------- */
 main.cd #admission .cd-head { margin-bottom: 28px; }
-main.cd #admission .sx-em { color: var(--brand, #C2410C); }
+main.cd #admission .sx-em { color: inherit; }   /* (the heading's own black, no orange: user 2026-12-04, "use black text"; as the reviews heading) */
 main.cd #admission .sx-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
 main.cd #admission .sx-plan { display: flex; flex-direction: column; padding: 22px; border: 1px solid #EADBC4; border-radius: var(--r-card, 12px); background: #fff; }
 main.cd #admission .sx-plan p { margin: 0; }

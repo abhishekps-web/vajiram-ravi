@@ -224,13 +224,17 @@
   });
 
   // ---------- phones: the dock with Join now, once the ticket's Enroll now has gone by, until the closing card or the footer
-  const dock = $('#cdDock'), tkJoin = $('#cdTkJoin'), ready = $('#ready'), foot = $('#site-footer') || $('footer');
+  // (it also steps aside over the fee cards, which carry their own Enrol buttons, and over the counsellor form, which took the closing
+  // card's place: #ready is gone, so the dock sat on the form's fields; user 2026-12-04, mobile detail pass)
+  const dock = $('#cdDock'), tkJoin = $('#cdTkJoin'), aside = [$('#admission .cd-fcs'), $('#counsel'), $('#site-footer') || $('footer')];
   if (dock && tkJoin) {
     const inView = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
     let raf = 0;
     const set = () => {
       raf = 0;
-      const on = tkJoin.getBoundingClientRect().bottom < 0 && !inView(ready) && !inView(foot);
+      // (on phones the enrol card is hidden, so its Enrol now never goes by: the dock is there from the first screen, user 2026-12-04)
+      const passed = !tkJoin.getClientRects().length || tkJoin.getBoundingClientRect().bottom < 0;
+      const on = passed && !aside.some(inView);
       if (on === dock.classList.contains('is-on')) return;
       dock.classList.toggle('is-on', on); dock.setAttribute('aria-hidden', String(!on));
       const a = $('a', dock); if (a) a.tabIndex = on ? 0 : -1;
@@ -353,7 +357,7 @@
 
   // ---------- How the 11 months are structured: the stepper fills as you read (user 2026-11-27). A reading line sits 60% down the
   // window; the solid line grows from the first dot to wherever the reading line is (never past the last dot), each dot it has reached
-  // fills (.is-on) and the latest one is ringed (.is-cur). Scrolling back up empties it again. The dots' centres are 12px below each step's top
+  // fills (.is-on) and the latest one is ringed (.is-cur). Scrolling back up empties it again. The dots sit on the date line (centre read from the CSS)
   $$('.cd .cd-tl').forEach(tl => {
     const items = $$(':scope > li', tl); if (!items.length) return;
     tl.classList.add('is-live');
@@ -361,7 +365,9 @@
     const update = () => {
       raf = 0;
       const y = innerHeight * 0.6 - tl.getBoundingClientRect().top;   // (the reading line, in the list's own coordinates)
-      const centres = items.map(li => li.offsetTop + 12), first = centres[0], last = centres[centres.length - 1];
+      // (the dot's centre comes from its own CSS, since it sits on the date line and that differs by breakpoint: user 2026-12-04)
+      const dot = getComputedStyle(items[0], '::before'), dc = (parseFloat(dot.top) || 8) + (parseFloat(dot.height) || 8) / 2;
+      const centres = items.map(li => li.offsetTop + dc), first = centres[0], last = centres[centres.length - 1];
       tl.style.setProperty('--tl-fill', `${Math.max(0, Math.min(y, last) - first)}px`);
       let cur = -1;
       centres.forEach((c, i) => { const on = y >= c - 1; items[i].classList.toggle('is-on', on); if (on) cur = i; });
@@ -632,4 +638,24 @@
     new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) { gal.classList.add('is-in'); schedule(); } }, { threshold: .3 }).observe(track);
     if (!auto) gal.classList.add('is-in');
   })();
+})();
+
+// ---------- tab strips wider than a phone (What's included, the toppers' proof): the strip scrolls sideways, so its edge fades while more
+// tabs sit past it, and a chosen tab scrolls fully into view (user 2026-12-04, mobile detail pass: "Tests & M" and "Admission form" were
+// cut at the edge with no sign the strip moves)
+(() => {
+  document.querySelectorAll('main.cd .tabs__list').forEach(list => {
+    const mark = () => {
+      const more = list.scrollWidth > list.clientWidth + 2;
+      list.classList.toggle('is-more-r', more && list.scrollLeft + list.clientWidth < list.scrollWidth - 2);
+      list.classList.toggle('is-more-l', more && list.scrollLeft > 2);
+    };
+    list.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+    list.addEventListener('click', e => {
+      const tab = e.target.closest('[role="tab"]'); if (!tab || list.scrollWidth <= list.clientWidth + 2) return;
+      const l = tab.offsetLeft - list.offsetLeft, r = l + tab.offsetWidth, pad = 24;
+      if (l - pad < list.scrollLeft) list.scrollTo({ left: l - pad, behavior: 'smooth' });
+      else if (r + pad > list.scrollLeft + list.clientWidth) list.scrollTo({ left: r + pad - list.clientWidth, behavior: 'smooth' });
+    });
+  });
 })();

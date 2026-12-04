@@ -27,7 +27,7 @@ main.cd .cd-tl h3 + p { margin-top: 8px; max-width: 58ch; color: var(--body, #4A
    "remove the cta"); the chevrons point apart to expand, together to collapse ---------- */
 main.cd #curriculum .cd-cur__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px;
   padding: 0 4px 12px; border-bottom: 1px solid #EFE3D4; }
-main.cd #curriculum .cd-cur__sum { margin: 0; font: 500 14.5px/1.4 var(--f, "Mukta"), sans-serif; color: #6B5A4E; }
+main.cd #curriculum .cd-cur__sum { margin: 0; font: 600 15px/1.4 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }   /* (heavier and in the headings' ink: user 2026-12-04, "add a bit more hierarchy for this text") */
 main.cd #curriculum .cd-cur__all { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 2px; border: 0; background: none;
   font: 600 15px/1.2 var(--f, "Mukta"), sans-serif; color: var(--brand, #C2410C); cursor: pointer;
   text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
@@ -98,12 +98,7 @@ main.cd #curriculum .cd-syl__mods { padding-left: 30px !important; }
 /* Two-way toggles (user 2026-12-04, "there is a contrast issue to understand the tab"): the enrol card's Classroom / LIVE-Online and the
    compare section's tabs had a #F9F0E4 track on white or cream (about 1.1:1), so the unselected option read as loose text. The track now has
    the beige ground and a hairline edge; the unselected option shows the brand on hover */
-main.cd .cd-mode, main.cd #compare .tabs { background: #F3E8D6 !important; box-shadow: inset 0 0 0 1px rgb(122 42 10 / .2) !important; }
-main.cd .cd-mode button[aria-checked="false"], main.cd .cd-mode button[aria-pressed="false"], main.cd .cd-mode button:not(.is-on):not([aria-checked="true"]):not([aria-pressed="true"]) { color: #3A2A1E !important; }
-main.cd #compare .tabs .tab[aria-selected="false"] { color: #3A2A1E !important; }
-@media (hover: hover) and (pointer: fine) {
-  main.cd #compare .tabs .tab[aria-selected="false"]:hover { color: var(--brand, #C2410C) !important; }
-}
+/* (the tab bars below are back on the repo's tabs.css track, user 2026-12-04, "use the latest from abhishek repo"; the enrol card's mode switch keeps this) */
 
 /* Talk to a counsellor (user 2026-12-04, "side padding is wrong ... maybe a better layout, use the same component"): its centred wrap kept
    60px more on the right than every other section (897 against 957); it now runs to the same edge. From 1400px the heading stands beside the
@@ -124,9 +119,6 @@ main.cd #proof .cd-get2 > .cd-pf__p:not([hidden]) { animation: cdPfIn .35s var(-
 @keyframes cdPfIn { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { main.cd #proof .cd-get2 > .cd-pf__p:not([hidden]) { animation: none; } }
 /* its tabs get the same visible track as the other toggles */
-main.cd #proof .tabs { background: #F3E8D6 !important; box-shadow: inset 0 0 0 1px rgb(122 42 10 / .2) !important; }
-main.cd #proof .tabs .tab[aria-selected="false"] { color: #3A2A1E !important; }
-@media (hover: hover) and (pointer: fine) { main.cd #proof .tabs .tab[aria-selected="false"]:hover { color: var(--brand, #C2410C) !important; } }
 
 /* Timeline (user 2026-12-04: "no need to blink and move", then "animation is missing"): the line fills as you read, as before, and each
    dot it reaches fills in with a soft colour change. What is gone is the blink: no solid "current" dot jumping from step to step, no ring
@@ -223,3 +215,49 @@ main.cd .cd-fees__box .cd-steps--five li > span { color: rgb(255 255 255 / .9) !
   opacity: 0; transition: opacity .2s ease; }
 .cd-sn__ind.is-on { opacity: 1; transition: transform .35s cubic-bezier(.22, .8, .24, 1), width .35s cubic-bezier(.22, .8, .24, 1), opacity .2s ease; }
 @media (prefers-reduced-motion: reduce) { .cd-sn__ind, .cd-sn__ind.is-on { transition: none; } }
+
+/* Timeline dots on the date line (user 2026-12-04, "the dot and the date need to be parallel"): the dot was centred at 12px, set for the
+   old 12px date, while the date shrank (10px desktop, 11.5px phones), so every dot sat 5px below its line. Each dot is now centred on its
+   date line (half the line-height), and the track and the scroll fill start from that centre */
+main.cd .cd-tl li::before, main.cd .cd-tl.is-live li::before, main.cd .cd-tl.is-live li.is-cur::before { top: 2.5px !important; }
+main.cd .cd-tl.is-live::before { top: 6.5px !important; }
+main.cd .cd-tl li:not(:last-child)::after { top: 14.5px !important; }
+@media (max-width: 640px) {
+  main.cd .cd-tl li::before, main.cd .cd-tl.is-live li::before, main.cd .cd-tl.is-live li.is-cur::before { top: 3.5px !important; }
+  main.cd .cd-tl.is-live::before { top: 7.5px !important; }
+  main.cd .cd-tl li:not(:last-child)::after { top: 15.5px !important; }
+}
+
+/* ---------- The enrol card's Mode switch and the phone dock's, as the repo's tab bar (user 2026-12-04, "tab not updated here"; components/ui/
+   tabs.jsx + public/css/tabs.css, its full-width .tabs--fill): the #F9F0E4 track, no edge, 14px corners and 4px inset; 40px tabs with 10px
+   corners, 600 15px ink labels (14px on phones), a brand hover tint, a press settle and an inset focus ring; one flat brand pill under the
+   chosen label that springs across as tabs.css's does ---------- */
+main.cd .cd-mode { gap: 0 !important; padding: 4px !important; border-radius: 14px !important; background: #F9F0E4 !important; box-shadow: none !important; }
+main.cd .cd-mode > button { height: 40px !important; padding: 0 14px !important; border-radius: 10px !important; font: 600 15px/1 var(--f, "Mukta"), sans-serif !important;
+  color: var(--ink, #1D1712) !important; transition: background-color .3s var(--ease, ease), color .3s var(--ease, ease) .05s !important; }
+main.cd .cd-mode > button[aria-checked="false"]:hover { background: rgba(194, 65, 12, .08) !important; color: var(--brand, #C2410C) !important; }
+main.cd .cd-mode > button[aria-checked="true"] { color: #fff !important; }
+main.cd .cd-mode > button:focus-visible { outline: 2px solid var(--brand, #C2410C) !important; outline-offset: -2px !important; }
+main.cd .cd-mode > button:active { scale: .97; }
+main.cd .cd-mode::before { width: calc((100% - 8px) / 2) !important; border-radius: 10px !important; background: var(--brand, #C2410C) !important; box-shadow: none !important;
+  transition: transform .45s cubic-bezier(.7, 0, .2, 1) !important; }
+@supports (transition-timing-function: linear(0, 1)) { main.cd .cd-mode::before { transition: transform .57s var(--spring-pill, cubic-bezier(.7, 0, .2, 1)) !important; } }
+main.cd .cd-mode:has(> button:nth-of-type(2)[aria-checked="true"])::before { transform: translateX(100%) !important; }
+@media (max-width: 760px) {
+  .cdp .cd-dock .cd-dock__seg { gap: 0 !important; padding: 4px !important; border-radius: 14px !important; background: #F9F0E4 !important; box-shadow: none !important; }
+  .cdp .cd-dock .cd-dock__seg button { height: 40px !important; min-height: 40px !important; border-radius: 10px !important; font: 600 14px/1 var(--f, "Mukta"), sans-serif !important;
+    color: var(--ink, #1D1712) !important; box-shadow: none !important; }
+  .cdp .cd-dock .cd-dock__seg button[aria-checked="true"] { background: var(--brand, #C2410C) !important; color: #fff !important; }
+  .cdp .cd-dock .cd-dock__seg button:focus-visible { outline: 2px solid var(--brand, #C2410C) !important; outline-offset: -2px !important; border-radius: 10px !important; }
+  .cdp .cd-dock .cd-dock__seg button:active { scale: .97; }
+}
+@media (max-width: 640px) { main.cd .cd-mode > button { font-size: 14px !important; padding: 0 12px !important; } }
+@media (prefers-reduced-motion: reduce) { main.cd .cd-mode::before { transition: none !important; } main.cd .cd-mode > button:active, .cdp .cd-dock .cd-dock__seg button:active { scale: none; } }
+
+/* "How to join" over Enrol in five steps (user 2026-12-04): the dark cartouche eyebrow of Talk to a counsellor's "Free counselling" (the brand
+   cartouche.svg as a 9-slice border image, white Geist 12px uppercase, 30px tall), 16px to the heading as every eyebrow */
+main.cd .cd-fees__box .cd-fees__lbl { display: flex; margin: 0; }
+main.cd .cd-fees__box .cd-fees__lbl span { display: inline-flex; align-items: center; box-sizing: border-box; height: 30px; padding: 0 11px;
+  border: solid transparent; border-width: 0 13px; border-image: url(/assets/img/brand/cartouche.svg) 0 13 fill / 0 13px / 0 stretch;
+  font: 500 12px/16px "Geist", var(--f, "Mukta"), sans-serif; letter-spacing: .96px; text-transform: uppercase; white-space: nowrap; color: #fff; }
+main.cd .cd-fees__box .cd-fees__lbl + .cd-fees__h { margin-top: 16px !important; }
