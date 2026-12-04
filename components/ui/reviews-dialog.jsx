@@ -43,7 +43,7 @@ export default function ReviewsDialog({ reviews, rating }) {
             <h2 className={TITLE} id="rvdH">{R.title}</h2>
             {rating && <p className={SCORE}><b>{rating.value}</b><span className={STARS} aria-hidden="true">{stars(Math.round(parseFloat(rating.value)))}</span><span className="cu:sr-only">{rating.sr}</span><span aria-hidden="true">{rating.label}</span></p>}
           </div>
-          <Button variant="outline" size="sm" iconOnly iconStart="close" label={R.close} shadow={false} data-reviews-close="" />
+          <Button variant="outline" size="xs" iconOnly iconStart="close" label={R.close} shadow={false} data-reviews-close="" />
         </div>
         <div className={BARS}>
           <div className={GROUP} role="group" aria-label={R.sortLabel}>

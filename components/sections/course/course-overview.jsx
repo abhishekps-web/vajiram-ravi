@@ -10,7 +10,7 @@ export default function CourseOverview({ v }) {
         <ul className="cu:grid cu:gap-5 cu:mt-6 cu:mb-0 cu:p-0 cu:list-none">
           {v.overview.pillars.map(([b, t], i) => (
             <li key={b} className="rv cu:group cu:relative cu:pl-5" style={{ '--d': `${0.06 + i * 0.06}s` }}>
-              <span className="cu:absolute cu:left-0.5 cu:top-[9px] cu:size-[7px] cu:bg-(--brand) cu:rotate-45 cu:[transition:scale_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:scale-135" aria-hidden="true"></span>
+              <span className="cu:absolute cu:left-0.5 cu:top-[8px] cu:size-[7px] cu:bg-(--brand) cu:rotate-45 cu:[transition:scale_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:scale-135" aria-hidden="true"></span>
               <b className="cu:block cu:[font:600_18px/1.4_var(--f)] cu:text-(--ink)">{b}</b>
               <span className="cu:block cu:mt-1.5 cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body) cu:text-pretty">{t}</span>
             </li>

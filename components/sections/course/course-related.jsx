@@ -1,9 +1,12 @@
 import Button from '@/components/ui/button';
+import CarouselDots from '@/components/ui/carousel-dots';
 import CourseCard from '@/components/ui/course-card';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 const BUILT = new Date();
+// most dots the indicator shows; with more positions than this each dot stands for a stretch of the rail (as CardRail does)
+const MAX_DOTS = 7;
 
 export default function CourseRelated({ v }) {
   if (!v.cards?.length) return null;
@@ -12,12 +15,16 @@ export default function CourseRelated({ v }) {
     <SectionWrapper id="related" labelledBy="relH" tight data-related>
       <h2 id="relH" className="h2 h2--sec rv" style={{ '--d': '0.05s' }}>{R.title}</h2>
       <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
-      <div className="rv cu:relative cu:mt-(--hd-gap)" style={{ '--d': '0.16s' }}>
-        <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-2 cu:px-2 cu:pt-2 cu:pb-6 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} data-related-track>
+      <div className="rv cu:relative cu:mt-(--hd-gap) cu:min-[1024px]:has-[[data-related-nav]:not([hidden])]:mb-6" style={{ '--d': '0.16s' }}>
+        <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-2 cu:px-2 cu:pt-2 cu:pb-6 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>
           {v.cards.map((it) => <li key={it.id} className="cu:shrink-0 cu:snap-start cu:flex cu:basis-[calc((100%-60px)/4)] cu:max-[1180px]:basis-[calc((100%-40px)/3)] cu:max-[860px]:basis-[calc((100%-20px)/2)] cu:max-[560px]:basis-[82%] cu:[&>*]:w-full"><CourseCard it={it} now={BUILT} /></li>)}
         </ul>
-        <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-2 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-6 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-related-nav hidden>
+        <div className="cu:flex cu:items-center cu:justify-center cu:gap-3 cu:mt-2 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-6 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-related-nav hidden>
           <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-related-prev="" />
+          {/* carousel indicator (user 2026-12-04, "add a carousel indicator here"): between the arrows below 1024px, centred under the cards from 1024px
+              where the arrows sit on the rail's edges. One dot per scroll position, at most MAX_DOTS; the behaviour hides the spare ones */}
+          <CarouselDots id="relDots" tone="light" label={R.dots} labels={Array.from({ length: Math.min(v.cards.length, MAX_DOTS) }, (_, k) => R.dot(k + 1, Math.min(v.cards.length, MAX_DOTS)))} active={0}
+            controls="relTrack" className="cu:min-[1024px]:absolute cu:min-[1024px]:left-1/2 cu:min-[1024px]:top-[calc(100%+12px)] cu:min-[1024px]:-translate-x-1/2" />
           <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-related-next="" />
         </div>
       </div>
@@ -33,15 +40,35 @@ export function initCourseRelated() {
   const nav = box.querySelector('[data-related-nav]');
   const prev = box.querySelector('[data-related-prev]');
   const next = box.querySelector('[data-related-next]');
+  const dots = [...box.querySelectorAll('#relDots > button')];
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const step = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
+  // scroll positions: one per card that can lead the rail (cards minus those in view, plus one), shown on at most MAX_DOTS dots
+  const stops = () => {
+    const c = track.children;
+    if (c.length < 2) return 1;
+    const s = step(), gap = s - c[0].getBoundingClientRect().width;
+    return Math.max(1, c.length - Math.max(1, Math.floor((track.clientWidth - 16 + gap + 1) / s)) + 1);
+  };
   const sync = () => {
     const max = track.scrollWidth - track.clientWidth;
     nav.hidden = max <= 2;
     track.tabIndex = max <= 2 ? -1 : 0;
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= max - 2;
+    const n = stops(), d = Math.min(n, MAX_DOTS);
+    const at = track.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, Math.round(track.scrollLeft / (step() || 1)));
+    const on = n > 1 ? Math.round(at / (n - 1) * (d - 1)) : 0;
+    dots.forEach((b, k) => {
+      b.hidden = k >= d;
+      b.setAttribute('aria-label', P.related.dot(k + 1, d));
+      if (k === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
   };
+  dots.forEach((b, k) => b.addEventListener('click', () => {
+    const n = stops(), d = Math.min(n, MAX_DOTS);
+    track.scrollTo({ left: (d > 1 ? Math.round(k / (d - 1) * (n - 1)) : 0) * step(), behavior: smooth() });
+  }));
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth() }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth() }));
   track.addEventListener('keydown', (e) => { if (e.target !== track) return; if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
