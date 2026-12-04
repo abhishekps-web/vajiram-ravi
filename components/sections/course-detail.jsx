@@ -69,6 +69,7 @@ export default function CourseDetail({ view: v }) {
           <YellowBooks v={v} />
           <CourseReader v={v} />
           <CourseSchedule v={v} />
+          <CourseInstructors v={v} />
           <CourseFit v={v} />
           <CourseToppers />
           <CourseProof />
@@ -76,7 +77,6 @@ export default function CourseDetail({ view: v }) {
           <CourseJoin v={v} />
           <CourseCompare v={v} />
           <CourseVs v={v} />
-          <CourseInstructors v={v} />
           <CourseMore v={v} />
           <CourseFaq v={v} />
         </div>
