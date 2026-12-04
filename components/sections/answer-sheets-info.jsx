@@ -1,7 +1,7 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
 import ReasonCards from '@/components/ui/reason-cards';
-import { FaqItem } from '@/components/sections/home/faq';
+import FaqSection from '@/components/ui/faq';
 import { SHEETS_WHY as W, SHEETS_FAQ as F } from '@/lib/data/answer-sheets';
 import '@/app/tailwind-sections.css';
 
@@ -48,15 +48,5 @@ export function SheetsWhy() {
 }
 
 export function SheetsFaq() {
-  return (
-    <SectionWrapper id="faq" labelledBy="faqH" compact className="sheet sheet--pad sheet--gap faq">
-      <div className="faq__l">
-        <h2 id="faqH" className="h2 h2--sec rv cu:mt-0!" style={{ '--d': '.12s' }}>{F.title}</h2>
-        <p className="intro rv" style={{ '--d': '.2s' }}>{F.intro}</p>
-      </div>
-      <div className="qas" id="faqList">
-        {F.items.map(it => <FaqItem key={it.q} item={it} />)}
-      </div>
-    </SectionWrapper>
-  );
+  return <FaqSection title={F.title} intro={F.intro} items={F.items} cta={false} />;
 }

@@ -8,8 +8,10 @@ import CourseStrip, { initCourseFigs } from '@/components/sections/course/course
 import CourseTabs from '@/components/sections/course/course-tabs';
 import CourseOverview from '@/components/sections/course/course-overview';
 import CourseIncluded, { initCourseIncluded } from '@/components/sections/course/course-included';
+import CourseMethod from '@/components/sections/course/course-method';
 import CourseCurriculum, { initCourseCurriculum } from '@/components/sections/course/course-curriculum';
-import CourseBooks from '@/components/sections/course/course-books';
+import YellowBooks from '@/components/sections/course/yellow-books';
+import CourseReader, { initCourseReader } from '@/components/sections/course/course-reader';
 import CourseSchedule, { initCourseTimeline } from '@/components/sections/course/course-schedule';
 import CourseLearn from '@/components/sections/course/course-learn';
 import CourseIncludes from '@/components/sections/course/course-includes';
@@ -17,12 +19,13 @@ import CourseInstructors, { initCourseInstructors } from '@/components/sections/
 import CourseFit from '@/components/sections/course/course-fit';
 import CourseCompare, { initCourseCompare } from '@/components/sections/course/course-compare';
 import CourseVs from '@/components/sections/course/course-vs';
-import CourseJoin from '@/components/sections/course/course-join';
+import CourseJoin, { initCourseFees } from '@/components/sections/course/course-join';
 import CourseReviews, { initReviewForm, initReviewsDialog } from '@/components/sections/course/course-reviews';
 import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
 import CourseMore from '@/components/sections/course/course-more';
 import { initCourseRelated } from '@/components/sections/course/course-related';
-import CourseFaq, { initCourseFaq } from '@/components/sections/course/course-faq';
+import CourseFaq from '@/components/sections/course/course-faq';
+import { initFaqTabs } from '@/components/ui/faq';
 import '@/app/tailwind-sections.css';
 
 export { initCourseBar, initCourseFigs, initCourseIncluded, initCourseCurriculum, initCourseTimeline, initCourseInstructors };
@@ -44,7 +47,7 @@ const CARD_PLACE = [
 export default function CourseDetail({ view: v }) {
   const C = P.chapters;
   const chapters = [
-    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.content.length, 'content', C.content], [v.books ? 1 : 0, 'books', C.books], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
+    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.method ? 1 : 0, 'method', C.method], [v.content.length, 'content', C.content], [v.books ? 1 : 0, 'books', C.books], [v.reader ? 1 : 0, 'reader', C.reader], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
     [v.instructors.length, 'instructors', C.instructors], [v.fit ? 1 : 0, 'fit', C.fit], [v.compare ? 1 : 0, 'compare', C.compare], [v.join ? 1 : 0, 'join', C.join], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [1, 'proof', C.proof], [v.cards ? 0 : v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
   ].filter(([n]) => n > 0);
   return (
@@ -57,8 +60,10 @@ export default function CourseDetail({ view: v }) {
           <CourseTabs chapters={chapters} />
           <CourseOverview v={v} />
           <CourseIncluded v={v} />
+          <CourseMethod v={v} />
           <CourseCurriculum v={v} />
-          <CourseBooks v={v} />
+          <YellowBooks v={v} />
+          <CourseReader v={v} />
           <CourseSchedule v={v} />
           <CourseLearn v={v} />
           <CourseIncludes v={v} />
@@ -91,7 +96,9 @@ export function initCourseContent() {
   initCourseCurriculum();
   initCourseProof();
   initCourseCompare();
-  initCourseFaq();
+  initCourseFees();
+  initCourseReader();
+  initFaqTabs();
   initCourseRelated();
 }
 

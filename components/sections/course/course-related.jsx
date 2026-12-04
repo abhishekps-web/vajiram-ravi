@@ -9,7 +9,7 @@ export default function CourseRelated({ v }) {
   if (!v.cards?.length) return null;
   const R = P.related;
   return (
-    <SectionWrapper id="related" labelledBy="relH" data-related>
+    <SectionWrapper id="related" labelledBy="relH" tight data-related>
       <h2 id="relH" className="h2 h2--sec rv" style={{ '--d': '0.05s' }}>{R.title}</h2>
       <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
       <div className="rv cu:relative cu:mt-(--hd-gap)" style={{ '--d': '0.16s' }}>

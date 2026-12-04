@@ -5,7 +5,7 @@ import SectionLabel from "@/components/ui/section-label";
 import Button from "@/components/ui/button";
 import TeamTabs from "@/components/ui/tabs";
 import Cover from "@/components/sections/CourseFinder/Cover";
-import { FaqItem } from "@/components/sections/home/faq";
+import { FaqItem } from "@/components/ui/faq";
 import { FAQ_SECTION, FAQ_GROUPS, FAQ_ALL } from "@/lib/data/solomon-course-faq";
 import { VIDEOS } from "@/lib/data/videos";
 import { educators } from "@/lib/data/faculty";

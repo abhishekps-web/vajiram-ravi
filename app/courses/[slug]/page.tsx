@@ -36,8 +36,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <main id="top" className="course-page">
         <Stylesheet href="/css/course-finder.css" />
         <CourseDetail view={v} />
-        <TalkToUs p="c-" source="course-page" vertical title={COURSE_PAGE.counsel.title} intro={COURSE_PAGE.counsel.intro} />
         <CourseRelated v={v} />
+        <TalkToUs p="c-" source="course-page" vertical title={COURSE_PAGE.counsel.title} intro={COURSE_PAGE.counsel.intro} />
       </main>
       <Footer />
     </>

@@ -15,6 +15,8 @@ export default function CourseHero({ v }) {
           <li><a className="cu:text-[#FFD48A] cu:no-underline cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:hover:[background-size:100%_1px] cu:focus-visible:[background-size:100%_1px] cu:focus-visible:outline-none" href="/courses">{P.courses}</a></li>
           <li aria-hidden="true">›</li>
           <li><a className="cu:text-[#FFD48A] cu:no-underline cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:hover:[background-size:100%_1px] cu:focus-visible:[background-size:100%_1px] cu:focus-visible:outline-none" href={v.crumb.href}>{v.crumb.label}</a></li>
+          <li aria-hidden="true">›</li>
+          <li className="cu:min-w-0 cu:max-w-[48ch] cu:max-[640px]:max-w-full"><span aria-current="page" lang={v.lang} title={v.title} className="cu:block cu:truncate cu:text-[#FFF8EE]">{v.title}</span></li>
         </ol>
       </nav>
       <h1 id="courseH" lang={v.lang} className="rv cu:mt-4 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>

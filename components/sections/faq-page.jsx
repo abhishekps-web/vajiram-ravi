@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
 import Button from '@/components/ui/button';
-import { FaqItem } from '@/components/sections/home/faq';
+import { FaqList } from '@/components/ui/faq';
 import { FAQ_PAGE as P, FAQ_SECTION as S, FAQ_GROUPS } from '@/lib/data/faq';
 
 const INDEX = FAQ_GROUPS.map(g => ({ id: g.id, label: g.t, count: g.items.length }));
@@ -44,11 +44,7 @@ export default function FaqPage() {
                 <header className="cf-group__head rv" style={{ '--d': n ? '0s' : '.1s' }}>
                   <h2 id={`fqg-${g.id}`} className="cf-group__t">{g.t}</h2>
                 </header>
-                <div className="qas cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!">
-                  {g.items.map((it, i) => (
-                    <FaqItem key={it.q} item={it} className="qa rv cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)] cu:max-[1023px]:scroll-mt-[calc(var(--hdr-h,76px)+90px)]" style={{ '--d': `${Math.min(i, 6) * 0.06 + 0.1}s` }} />
-                  ))}
-                </div>
+                <FaqList items={g.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" itemClassName="cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)] cu:max-[1023px]:scroll-mt-[calc(var(--hdr-h,76px)+90px)]" />
               </section>
             ))}
           </div>

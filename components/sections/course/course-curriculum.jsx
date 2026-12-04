@@ -1,8 +1,6 @@
 import { setOpen, isOpen } from '@/components/ui/accordion';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
-const CHEV = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>;
-
 export default function CourseCurriculum({ v }) {
   if (!v.content.length) return null;
   const topics = v.content.reduce((n, [, t]) => n + t.length, 0);
@@ -13,16 +11,16 @@ export default function CourseCurriculum({ v }) {
         <p className="cu:m-0 cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{P.contentLead}<span className="cu:block cu:mt-1 cu:font-semibold cu:text-(--ink)">{P.contentSummary(v.content.length, topics)}</span></p>
         <button type="button" className="cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:700_14.5px/1.5_var(--f)] cu:text-(--brand) cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:hover:decoration-current cu:focus-visible:decoration-current cu:focus-visible:outline-none" data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>{P.expandAll}</button>
       </div>
-      <div className="cu:mt-3 cu:border-0 cu:border-y cu:border-solid cu:border-[rgba(45,18,4,.12)] cu:[&>details+details]:[border-top:1px_solid_rgba(45,18,4,.12)]">
+      <div className="cu:mt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.12)] cu:[&>details+details]:[border-top:1px_solid_rgba(45,18,4,.12)]">
         {v.content.map(([title, items]) => (
           <details key={title} className="cu:group/sec" data-cc-sec data-acc>
-            <summary className="cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden cu:fine:hover:[&>.cc-t]:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)">
-              <span className="cu:size-4 cu:shrink-0 cu:text-(--ink) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none">{CHEV}</span>
-              <span className="cc-t cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)]">{title}</span>
+            <summary className="cu:group/sum cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-4 cu:shrink-0 cu:text-(--ink) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none"><path d="M6 9l6 6 6-6" /></svg>
+              <span className="cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand)">{title}</span>
               <span className="cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{P.topics(items.length)}</span>
             </summary>
             <ul className="cu:grid cu:grid-cols-3 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-7 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[900px]:grid-cols-2 cu:max-[640px]:grid-cols-1">
-              {items.map((t) => <li key={t} className={'cu:relative cu:pl-5 cu:[font:400_15px/1.5_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-[""]'}>{t}</li>)}
+              {items.map((t) => <li key={t} className="cu:relative cu:pl-5 cu:[font:400_15px/1.5_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-['']">{t}</li>)}
             </ul>
           </details>
         ))}

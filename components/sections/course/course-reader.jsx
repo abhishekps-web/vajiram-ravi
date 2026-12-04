@@ -1,0 +1,174 @@
+import Button, { setButtonLabel, setButtonLoading } from '@/components/ui/button';
+import { COURSE_READER } from '@/lib/data/course-reader';
+
+const ARROW = 'cu:flex-none cu:[--btn-bg:#fff] cu:max-[640px]:absolute cu:max-[640px]:z-2 cu:max-[640px]:top-[calc(50%-22px)] cu:max-[640px]:[--btn-shadow:0_6px_16px_-8px_rgb(40_20_0/.45)]';
+const PAGE = 'cu:block cu:w-full cu:h-auto cu:bg-white cu:[&[hidden]]:block cu:[&[hidden]]:invisible cu:max-[640px]:[&[hidden]]:hidden cu:[:fullscreen_&]:h-full cu:[:fullscreen_&]:w-auto';
+
+export default function CourseReader({ v }) {
+  if (!v.reader) return null;
+  const x = { ...COURSE_READER, ...(typeof v.reader === 'object' ? v.reader : {}) };
+  const n = x.pages.length;
+  const copy = { alt: x.alt, full: x.full, exitFull: x.exitFull, preparing: x.preparing, retry: x.retry, download: x.download, file: x.file };
+  return (
+    <div id="reader" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
+      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
+      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:mx-0 cu:mb-0 cu:mt-7 cu:overflow-hidden cu:rounded-[18px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_24px_50px_-36px_rgb(60_15_0/.5)] cu:[&:fullscreen]:flex cu:[&:fullscreen]:flex-col cu:[&:fullscreen]:rounded-none" style={{ '--d': '0.12s' }}>
+        <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-5 cu:py-4 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[640px]:flex-wrap cu:max-[640px]:gap-y-2.5">
+          <span className="cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink) cu:max-[640px]:basis-full">{x.name}</span>
+          <span className="cu:inline-flex cu:flex-none cu:items-center cu:gap-2.5 cu:[&_.btn[hidden]]:hidden cu:max-[640px]:ml-auto cu:max-[640px]:gap-2">
+            <Button variant="outline" size="sm" label={x.download} ariaLabel={x.downloadLabel} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>} data-rd-dl="" />
+            <Button variant="outline" size="sm" label={x.full} ariaLabel={x.full} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></svg>} data-rd-full="" />
+          </span>
+        </figcaption>
+        <div className="cu:flex cu:items-center cu:justify-center cu:gap-[clamp(14px,2vw,28px)] cu:px-6 cu:py-7 cu:bg-[#E9DFD0] cu:max-[640px]:[&_.btn:disabled]:opacity-0 cu:max-[640px]:[&_.btn:disabled]:pointer-events-none cu:max-[640px]:relative cu:max-[640px]:px-4 cu:max-[640px]:py-5 cu:[:fullscreen>&]:flex-auto cu:[:fullscreen>&]:min-h-0">
+          <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={x.prev} disabled className={`${ARROW} cu:max-[640px]:left-2.5`} data-rd-prev="" />
+          <div data-rd-spread="" className="cu:grid cu:grid-cols-2 cu:min-w-0 cu:grow-0 cu:shrink cu:basis-[min(980px,max(380px,calc((100svh_-_420px)*2000/1415)))] cu:shadow-[0_20px_40px_-24px_rgb(40_20_0/.55)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:basis-[260px] cu:max-[640px]:w-[260px] cu:max-[640px]:max-w-full cu:[:fullscreen_&]:w-auto cu:[:fullscreen_&]:h-full cu:[:fullscreen_&]:max-h-[calc(100vh-160px)] cu:[:fullscreen_&]:aspect-[2000/1415] cu:max-[640px]:[:fullscreen_&]:aspect-[1000/1415]">
+            <img data-rd-l="" className={PAGE} src={x.pages[0]} alt={`${x.alt} 1`} width="1000" height="1415" decoding="async" loading="lazy" />
+            {n > 1 && <img data-rd-r="" className={PAGE} src={x.pages[1]} alt={`${x.alt} 2`} width="1000" height="1415" decoding="async" loading="lazy" />}
+          </div>
+          <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={x.next} disabled={n <= 2} className={`${ARROW} cu:max-[640px]:right-2.5`} data-rd-next="" />
+        </div>
+        <div className="cu:flex cu:items-center cu:justify-center cu:px-4 cu:py-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EFE3D2]">
+          <span className="cu:min-w-24 cu:text-center cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)" aria-live="polite"><b data-rd-label="" className="cu:font-semibold cu:text-(--ink)">{n > 1 ? '1–2' : '1'}</b> {x.of} {n}</span>
+        </div>
+      </figure>
+    </div>
+  );
+}
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+const toJpeg = (img) => new Promise((ok, no) => {
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
+  c.toBlob((b) => (b ? b.arrayBuffer().then((a) => ok({ w: c.width, h: c.height, bytes: new Uint8Array(a) })) : no()), 'image/jpeg', 0.9);
+});
+
+function buildPdf(shots) {
+  const enc = new TextEncoder();
+  const parts = [];
+  const offs = [];
+  let len = 0;
+  const put = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (k, body) => { offs[k] = len; put(`${k} 0 obj\n`); body(); put('\nendobj\n'); };
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const n = shots.length;
+  const kids = shots.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+  obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => put(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
+  shots.forEach((s, i) => {
+    const p = 3 + i * 3;
+    const W = 595.28;
+    const H = +(W * s.h / s.w).toFixed(2);
+    const draw = `q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;
+    obj(p, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${p + 2} 0 R >> >> /Contents ${p + 1} 0 R >>`));
+    obj(p + 1, () => put(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`));
+    obj(p + 2, () => { put(`<< /Type /XObject /Subtype /Image /Width ${s.w} /Height ${s.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${s.bytes.length} >>\nstream\n`); put(s.bytes); put('\nendstream'); });
+  });
+  const total = 3 + n * 3;
+  const xref = len;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  for (let k = 1; k < total; k++) put(`${String(offs[k]).padStart(10, '0')} 00000 n \n`);
+  put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+export function initCourseReader() {
+  document.querySelectorAll('[data-rd]').forEach((rd) => {
+    if (rd.dataset.bound) return;
+    let pages = [];
+    let t = {};
+    try { pages = JSON.parse(rd.dataset.pages || '[]'); t = JSON.parse(rd.dataset.copy || '{}'); } catch { return; }
+    if (!pages.length) return;
+    rd.dataset.bound = '1';
+    const q = (s) => rd.querySelector(s);
+    const L = q('[data-rd-l]');
+    const R = q('[data-rd-r]');
+    const spread = q('[data-rd-spread]');
+    const prev = q('[data-rd-prev]');
+    const next = q('[data-rd-next]');
+    const lab = q('[data-rd-label]');
+    const one = matchMedia('(max-width: 640px)');
+    let at = 0;
+    const step = () => (one.matches ? 1 : 2);
+
+    const show = (dir = 0) => {
+      const n = step();
+      if (n === 2) at -= at % 2;
+      L.src = pages[at];
+      L.alt = `${t.alt} ${at + 1}`;
+      const pair = n === 2 && R && pages[at + 1];
+      if (R) {
+        if (pair) { R.src = pages[at + 1]; R.alt = `${t.alt} ${at + 2}`; R.hidden = false; }
+        else { R.hidden = true; R.alt = ''; }
+      }
+      lab.textContent = pair ? `${at + 1}–${at + 2}` : `${at + 1}`;
+      const focused = document.activeElement;
+      prev.disabled = at === 0;
+      next.disabled = at + n >= pages.length;
+      if (focused === prev && prev.disabled && !next.disabled) next.focus();
+      if (focused === next && next.disabled && !prev.disabled) prev.focus();
+      pages.slice(at + n, at + 2 * n).forEach((u) => { const im = new Image(); im.src = u; });
+      if (dir && !reduced()) {
+        spread.animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      }
+    };
+
+    prev.addEventListener('click', () => { if (at > 0) { at = Math.max(0, at - step()); show(-1); } });
+    next.addEventListener('click', () => { if (at + step() < pages.length) { at += step(); show(1); } });
+    one.addEventListener('change', () => show());
+    rd.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    });
+
+    const full = q('[data-rd-full]');
+    if (full) {
+      if (!rd.requestFullscreen) full.hidden = true;
+      full.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else rd.requestFullscreen().catch(() => {});
+      });
+      document.addEventListener('fullscreenchange', () => {
+        const on = document.fullscreenElement === rd;
+        setButtonLabel(full, on ? t.exitFull : t.full);
+        full.setAttribute('aria-label', on ? t.exitFull : t.full);
+      });
+    }
+
+    const dl = q('[data-rd-dl]');
+    if (dl) {
+      let busy = false;
+      dl.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        setButtonLabel(dl, t.download);
+        setButtonLoading(dl, true, t.preparing);
+        let failed = false;
+        try {
+          const shots = [];
+          for (const src of pages) shots.push(await toJpeg(await loadImg(src)));
+          const url = URL.createObjectURL(buildPdf(shots));
+          const a = Object.assign(document.createElement('a'), { href: url, download: `${t.file || 'sample-pages'}.pdf` });
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        } catch {
+          failed = true;
+        } finally {
+          setButtonLoading(dl, false);
+          if (failed) setButtonLabel(dl, t.retry);
+          busy = false;
+        }
+      });
+    }
+
+    show();
+  });
+}

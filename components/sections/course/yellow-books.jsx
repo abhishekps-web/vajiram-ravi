@@ -5,7 +5,7 @@ const FAN = {
   3: [['translateX(-10%) rotate(-4deg) translateY(3px)', 'translateX(-40%) rotate(-11deg) translateY(12px)', 1], ['none', 'translateY(-8px)', 3], ['translateX(10%) rotate(4deg) translateY(3px)', 'translateX(40%) rotate(11deg) translateY(12px)', 2]],
 };
 
-export default function CourseBooks({ v }) {
+export default function YellowBooks({ v }) {
   if (!v.books) return null;
   const b = v.books;
   return (
