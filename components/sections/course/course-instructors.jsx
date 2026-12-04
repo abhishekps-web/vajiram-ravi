@@ -1,15 +1,14 @@
 import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import { BOX, BOX_H, ANCHOR, svg, d } from './shared';
 
-const PEOPLE = svg(<><circle cx="9" cy="8.5" r="3.2" /><path d="M3 19.5c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7" /><path d="M15.5 5.5a3 3 0 0 1 0 6M17.5 14.9c1.9.6 3.1 2.2 3.5 4.6" /></>);
+const PEOPLE = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.2" /><path d="M3 19.5c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7" /><path d="M15.5 5.5a3 3 0 0 1 0 6M17.5 14.9c1.9.6 3.1 2.2 3.5 4.6" /></svg>;
 
 export default function CourseInstructors({ v }) {
   if (!v.instructors.length) return null;
   return (
-    <div id="instructors" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-inst>
+    <div id="instructors" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-inst>
       <div className="cu:flex cu:items-start cu:justify-between cu:gap-4 cu:flex-wrap">
-        <h2 className={BOX_H}>{P.instructorsTitle(v.instructors.length)}</h2>
+        <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.instructorsTitle(v.instructors.length)}</h2>
         <p className="cu:inline-flex cu:items-center cu:gap-2 cu:mt-2 cu:mb-0 cu:[font:500_15px/1.3_var(--f)] cu:text-(--body) cu:[&_svg]:size-5 cu:[&_svg]:text-[#A98B73] cu:[&_svg]:[stroke-width:1.6]">{PEOPLE}<span>{P.instructorsCount(v.instructors.length)}</span></p>
       </div>
       <p className="cu:mt-3 cu:mb-0 cu:max-w-[68ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{P.instructorsIntro}</p>

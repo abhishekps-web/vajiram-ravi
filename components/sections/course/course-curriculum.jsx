@@ -1,15 +1,14 @@
 import { setOpen, isOpen } from '@/components/ui/accordion';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import { BOX, BOX_H, ANCHOR, svg, d } from './shared';
 
-const CHEV = svg(<path d="M6 9l6 6 6-6" />);
+const CHEV = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>;
 
 export default function CourseCurriculum({ v }) {
   if (!v.content.length) return null;
   const topics = v.content.reduce((n, [, t]) => n + t.length, 0);
   return (
-    <div id="content" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-cc>
-      <h2 className={BOX_H}>{P.contentTitle}</h2>
+    <div id="content" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-cc>
+      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.contentTitle}</h2>
       <div className="cu:flex cu:flex-wrap cu:items-end cu:justify-between cu:gap-x-6 cu:gap-y-2 cu:mt-3">
         <p className="cu:m-0 cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{P.contentLead}<span className="cu:block cu:mt-1 cu:font-semibold cu:text-(--ink)">{P.contentSummary(v.content.length, topics)}</span></p>
         <button type="button" className="cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:700_14.5px/1.5_var(--f)] cu:text-(--brand) cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:hover:decoration-current cu:focus-visible:decoration-current cu:focus-visible:outline-none" data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>{P.expandAll}</button>

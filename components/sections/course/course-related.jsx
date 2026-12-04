@@ -2,7 +2,6 @@ import Button from '@/components/ui/button';
 import CourseCard from '@/components/ui/course-card';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import { d } from './shared';
 
 const BUILT = new Date();
 
@@ -11,9 +10,9 @@ export default function CourseRelated({ v }) {
   const R = P.related;
   return (
     <SectionWrapper id="related" labelledBy="relH" data-related>
-      <h2 id="relH" className="h2 h2--sec rv" style={d(0.05)}>{R.title}</h2>
-      <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={d(0.1)}>{R.lead}</p>
-      <div className="rv cu:relative cu:mt-(--hd-gap)" style={d(0.16)}>
+      <h2 id="relH" className="h2 h2--sec rv" style={{ '--d': '0.05s' }}>{R.title}</h2>
+      <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
+      <div className="rv cu:relative cu:mt-(--hd-gap)" style={{ '--d': '0.16s' }}>
         <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-2 cu:px-2 cu:pt-2 cu:pb-6 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} data-related-track>
           {v.cards.map((it) => <li key={it.id} className="cu:shrink-0 cu:snap-start cu:flex cu:basis-[calc((100%-60px)/4)] cu:max-[1180px]:basis-[calc((100%-40px)/3)] cu:max-[860px]:basis-[calc((100%-20px)/2)] cu:max-[560px]:basis-[82%] cu:[&>*]:w-full"><CourseCard it={it} now={BUILT} /></li>)}
         </ul>

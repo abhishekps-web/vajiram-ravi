@@ -1,14 +1,13 @@
 import Tabs, { initTabs } from '@/components/ui/tabs';
-import { BOX, BOX_H, ANCHOR, INC_LEAD, INC_TABS, CHECK, d } from './shared';
 
 export default function CourseIncluded({ v }) {
   if (!v.included) return null;
   return (
-    <div id="included" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)} data-course-inc>
-      <h2 className={BOX_H} id="includedH">{v.included.title}</h2>
-      <p className={INC_LEAD}>{v.included.lead}</p>
+    <div id="included" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-inc>
+      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)" id="includedH">{v.included.title}</h2>
+      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{v.included.lead}</p>
       <Tabs
-        className={INC_TABS}
+        className="cu:mt-6 cu:max-w-full"
         label={v.included.label}
         items={v.included.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))}
       />
@@ -20,7 +19,7 @@ export default function CourseIncluded({ v }) {
               <div>
                 <h3 className="cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)">{h}</h3>
                 <p className="cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)">{x}</p>
-                {pts && <ul className="cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none">{pts.map((q) => <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:mt-[.2em] cu:[&_svg]:text-(--brand) cu:[&_svg]:[stroke-width:2.2]">{CHECK}<span>{q}</span></li>)}</ul>}
+                {pts && <ul className="cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none">{pts.map((q) => <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:mt-[.2em] cu:[&_svg]:text-(--brand) cu:[&_svg]:[stroke-width:2.2]">{<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5L19.5 7" /></svg>}<span>{q}</span></li>)}</ul>}
               </div>
             </li>
           ))}

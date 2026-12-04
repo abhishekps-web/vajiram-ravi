@@ -3,22 +3,21 @@ import ReviewForm, { initReviewForm } from '@/components/ui/review-form';
 import ReviewsDialog, { initReviewsDialog } from '@/components/ui/reviews-dialog';
 import { REVIEWS_DIALOG } from '@/lib/data/course-reviews';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import { BOX, BOX_H, ANCHOR, FIVE, d } from './shared';
 
 const rvStars = (n, label) => (
   <span className="cu:relative cu:inline-flex cu:w-max cu:text-[#EADBC4] cu:[&_svg]:size-[15px]" role="img" aria-label={label}>
-    {FIVE}
-    <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#E8A317] cu:[&_svg]:size-[15px] cu:[&_svg]:shrink-0" style={{ width: `${(n / 5) * 100}%` }}>{FIVE}</span>
+    {[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}
+    <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#E8A317] cu:[&_svg]:size-[15px] cu:[&_svg]:shrink-0" style={{ width: `${(n / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
   </span>
 );
 
 export default function CourseReviews({ v }) {
   if (!v.reviews || !v.rating) return null;
   return (
-    <div id="reviews" className={`rv ${BOX} ${ANCHOR}`} style={d(0.05)}>
+    <div id="reviews" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <div className="cu:grid cu:gap-7 cu:min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:min-[901px]:gap-10">
-        <div className="rv cu:grid cu:content-start cu:gap-4 cu:min-[901px]:self-start cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))]" style={d(0.1)}>
-          <h2 className={`${BOX_H} cu:mb-3 cu:text-balance`}>{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--brand)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
+        <div className="rv cu:grid cu:content-start cu:gap-4 cu:min-[901px]:self-start cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))]" style={{ '--d': '0.1s' }}>
+          <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:mb-3 cu:text-balance">{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--brand)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
           <p className="cu:grid cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-3 cu:gap-y-0.5 cu:m-0 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.1)]">
             <span className="cu:sr-only">{v.rating.sr}</span>
             <b className="cu:row-span-2 cu:[font:500_52px/.9_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-(--ink)" aria-hidden="true">{v.rating.value}</b>
@@ -37,7 +36,7 @@ export default function CourseReviews({ v }) {
               </li>
             ))}
           </ul>
-          <div className="rv cu:grid cu:justify-items-start cu:gap-3 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]" style={d(0.2)}>
+          <div className="rv cu:grid cu:justify-items-start cu:gap-3 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]" style={{ '--d': '0.2s' }}>
             <p className="cu:m-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)"><b>{P.review.lead}</b> {P.review.prompt}</p>
             <Button size="sm" iconEnd="arrow" shadow={false} data-review-open="">{P.review.open}</Button>
           </div>
@@ -45,7 +44,7 @@ export default function CourseReviews({ v }) {
         <div>
           <ul className="cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none">
             {v.reviews.items.map(([n, t, name, mode, y], i) => (
-              <li key={name} className="rv cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={d(0.14 + i * 0.06)}>
+              <li key={name} className="rv cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
                 <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-(--ink)"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
                 <p className="cu:m-0 cu:flex-1 cu:[font:400_15.5px/1.6_var(--f)] cu:text-[#4A4038] cu:text-pretty"><span className="cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]" aria-hidden="true">“</span>{t}</p>
                 <div className="cu:flex cu:items-center cu:gap-3 cu:m-0 cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]">
@@ -55,7 +54,7 @@ export default function CourseReviews({ v }) {
             ))}
           </ul>
           {v.reviews.all.length > v.reviews.items.length && (
-            <div className="rv cu:flex cu:justify-center cu:mt-6" style={d(0.2)}>
+            <div className="rv cu:flex cu:justify-center cu:mt-6" style={{ '--d': '0.2s' }}>
               <Button variant="outline" size="sm" shadow={false} data-reviews-open="">{REVIEWS_DIALOG.open(v.reviews.all.length)}</Button>
             </div>
           )}

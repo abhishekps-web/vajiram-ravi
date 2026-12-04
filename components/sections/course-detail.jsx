@@ -2,7 +2,6 @@ import CourseFeeCard, { initCourseShare, initCourseCard } from '@/app/courses/co
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { FAQS } from '@/lib/data/faq';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import { d } from '@/components/sections/course/shared';
 import CourseBar, { initCourseBar } from '@/components/sections/course/course-bar';
 import CourseHero from '@/components/sections/course/course-hero';
 import CourseStrip, { initCourseFigs } from '@/components/sections/course/course-strip';
@@ -18,6 +17,7 @@ import CourseInstructors, { initCourseInstructors } from '@/components/sections/
 import CourseFit from '@/components/sections/course/course-fit';
 import CourseCompare, { initCourseCompare } from '@/components/sections/course/course-compare';
 import CourseVs from '@/components/sections/course/course-vs';
+import CourseJoin from '@/components/sections/course/course-join';
 import CourseReviews, { initReviewForm, initReviewsDialog } from '@/components/sections/course/course-reviews';
 import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
 import CourseMore from '@/components/sections/course/course-more';
@@ -45,7 +45,7 @@ export default function CourseDetail({ view: v }) {
   const C = P.chapters;
   const chapters = [
     v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.content.length, 'content', C.content], [v.books ? 1 : 0, 'books', C.books], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
-    [v.instructors.length, 'instructors', C.instructors], [v.fit ? 1 : 0, 'fit', C.fit], [v.compare ? 1 : 0, 'compare', C.compare], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [1, 'proof', C.proof], [v.cards ? 0 : v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
+    [v.instructors.length, 'instructors', C.instructors], [v.fit ? 1 : 0, 'fit', C.fit], [v.compare ? 1 : 0, 'compare', C.compare], [v.join ? 1 : 0, 'join', C.join], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [1, 'proof', C.proof], [v.cards ? 0 : v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
   ].filter(([n]) => n > 0);
   return (
     <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip]">
@@ -65,6 +65,7 @@ export default function CourseDetail({ view: v }) {
           <CourseInstructors v={v} />
           <CourseFit v={v} />
           <CourseCompare v={v} />
+          <CourseJoin v={v} />
           <CourseVs v={v} />
           <CourseReviews v={v} />
           <CourseProof />
@@ -73,7 +74,7 @@ export default function CourseDetail({ view: v }) {
         </div>
 
         <div className={CARD_PLACE}>
-          <CourseFeeCard course={v} style={d(0.2)} />
+          <CourseFeeCard course={v} style={{ '--d': '0.2s' }} />
         </div>
       </div>
     </SectionWrapper>

@@ -1,6 +1,5 @@
 import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import { FIVE } from './shared';
 import CourseTabs from './course-tabs';
 
 export default function CourseBar({ v, chapters }) {
@@ -16,8 +15,8 @@ export default function CourseBar({ v, chapters }) {
                 <span className="cu:sr-only">{v.rating.sr}</span>
                 <b className="cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]" aria-hidden="true">{v.rating.value}</b>
                 <span className="cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]" aria-hidden="true">
-                  {FIVE}
-                  <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{FIVE}</span>
+                  {[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}
+                  <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
                 </span>
                 <span aria-hidden="true">{v.rating.label}</span>
               </a>
