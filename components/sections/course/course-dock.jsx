@@ -21,7 +21,7 @@ const OPT = [
   'cu:aria-[current=page]:bg-(--brand) cu:aria-[current=page]:text-white cu:aria-[current=page]:cursor-default',
   'cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
-const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2';
+const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2 cu:[&:has(>:only-child)]:grid-cols-1';
 const PLAN = [
   'cu:group cu:relative cu:flex cu:flex-col cu:items-start cu:m-0 cu:pt-3 cu:px-3.5 cu:pb-2.5 cu:rounded-xl cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)] cu:bg-white cu:text-left cu:cursor-pointer',
   'cu:[transition:border-color_.2s_ease,background-color_.2s_ease,box-shadow_.2s_ease,scale_.15s_ease] cu:active:scale-[.98] cu:motion-reduce:transition-none',
@@ -40,7 +40,7 @@ const SUM = [
   'cu:aria-expanded:bg-[#F3E8D6] cu:aria-expanded:shadow-[inset_0_0_0_1px_#C9B297] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
 const STATIC = 'cu:min-w-0 cu:grid cu:gap-px cu:pl-3';
-const SEL = 'cu:block cu:truncate cu:[font:600_14px/1.2_var(--f)] cu:text-(--ink)';
+const SEL = 'cu:block cu:truncate cu:[font:600_13.5px/1.2_var(--f)] cu:text-(--ink)';
 const FEE = 'cu:block cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)';
 const CHEV = 'cu:absolute cu:right-3 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]';
 

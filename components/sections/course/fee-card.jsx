@@ -29,7 +29,7 @@ const FEE_P = 'cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:te
 const PRICE = 'cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:m-0';
 const PRICE_FIG = 'cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)';
 const PRICE_NOTE = 'cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)';
-const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2';
+const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2 cu:[&:has(>:only-child)]:grid-cols-1';
 const PLAN = [
   'cu:group/plan cu:relative cu:flex cu:flex-col cu:px-3.5 cu:pt-3 cu:pb-2.5 cu:rounded-xl cu:cursor-pointer cu:bg-white cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)]',
   'cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none',
