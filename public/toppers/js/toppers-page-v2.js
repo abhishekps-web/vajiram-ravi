@@ -256,7 +256,11 @@
   }
 
   cats.innerHTML = Object.entries(CATS).map(([k, c]) => `<button type="button" role="tab" class="tp-cat" id="tpCat-${k}" aria-selected="false" aria-controls="tpYear" data-k="${k}">${esc(c.label)}<span class="tp-cat__from"> from Vajiram</span></button>`).join('');
-  let cur = 'cse', curY = 0;
+  // one kind of toppers per page (user 2026-12-04, "when i switch to ifos rankes it should take me to a new page of ifos rankers"): CSE on
+  // toppers.html, IFoS on ifos-toppers.html (<body data-tp-page="ifos">, made by .tools/toppers-v2/ifos_page.py)
+  const PAGE = document.body.dataset.tpPage === 'ifos' ? 'ifos' : 'cse';
+  const pageHref = k => (k === 'ifos' ? '/toppers/ifos.html' : '/toppers/');   // (staging: /toppers/ and /toppers/ifos.html)
+  let cur = PAGE, curY = 0;
 
   // the homepage's year tabs (user 2026-11-25, "this is how the tab should look like"): a peach tray, the years as plain labels, and an
   // orange highlight that slides to the chosen one (.tp-years__ind); each year's count is said to screen readers only
@@ -309,7 +313,7 @@
   };
   let drawn = false;
   const drawAll = () => {
-    const kinds = Object.keys(CATS).filter(k => !CATS[k].sheets);
+    const kinds = [PAGE];   // (this page's kind only; was CSE then IFoS on one page)
     panel.innerHTML = kinds.map(k => CATS[k].years.map(y => yearBlock(k, y)).join('')).join('');
     // (the testimonials and Topper talks on one band after the CSE 2025 toppers, review 2026-12-01: testimonials first, as on the homepage)
     const vids = $('#videos'), stories = $('#stories'), first = panel.querySelector('.tp-yblock');
@@ -330,7 +334,9 @@
 
   const fromHash = () => {
     const h = location.hash, m = h.match(/^#(cse|ifos)(?:\/(\d{4}))?/), old = h.match(/year=(\d{4})/);
-    return m ? [m[1], +(m[2] || 0)] : old ? ['cse', +old[1]] : ['cse', 0];
+    // (the other kind's address goes to its own page: #ifos/2024 here opens ifos-toppers.html#ifos/2024)
+    if (m && m[1] !== PAGE) { location.replace(pageHref(m[1]) + h); return [PAGE, 0]; }
+    return m ? [m[1], +(m[2] || 0)] : old && PAGE === 'cse' ? ['cse', +old[1]] : [PAGE, 0];
   };
   // switching year from further down the list brings the page back to the top of the new list (user 2026-11-25, "when I switch the
   // tab at the very bottom of the toppers I should be taken to the top of the list"): the ruled line lands just under the stuck year
@@ -357,10 +363,17 @@
   // Choosing a link switches the list (or goes to the AIR 1 row) and closes the panel. The phone drawer lists CSE and IFoS under Toppers
   const all = sel => [...document.querySelectorAll(sel)];
   const megaWrap = $('#toppersNav'), megaBtn = $('#toppersBtn'), megaTp = $('#megaTp');
+  // the dropdown panels as wide as the white bar (user 2026-12-04, "the right end of the nav looks broken"): the base site sizes them from
+  // 100vw, which counts this page's scrollbar, so they ran 15px past the bar; css/toppers-page-v2.css sizes them from the bar's width
+  const navBar = $('#nav');
+  if (navBar) {
+    const navW = () => document.documentElement.style.setProperty('--tp-navw', `${navBar.offsetWidth}px`);
+    navW(); if ('ResizeObserver' in window) new ResizeObserver(navW).observe(navBar); else addEventListener('resize', navW);
+  }
   // (Abhishek's nav, user 2026-12-01: js/abhi-nav.js opens and shuts the panels; this shuts them after a choice)
   const megaClose = () => { if (window.abhiNav) window.abhiNav.close(); };
   // the kind of toppers being viewed is marked, in the panel and in the phone drawer
-  navMark = () => all('[data-tp-k]').forEach(a => {
+  navMark = () => all('[data-tp-k]:not([data-tp-all])').forEach(a => {   // (the section being viewed is marked, in the panel and the drawer)
     const on = a.dataset.tpK === cur;
     if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
@@ -369,23 +382,39 @@
     scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   const goTo = (k, y) => { show(k, y || 0); history.replaceState(null, '', `#${k}${y ? `/${y}` : ''}`); megaClose(); toBlock(cur, curY, true); navMark(); };   // (V2: scroll to it)
+  // the Toppers dropdown (user 2026-12-04, his updated nav "and add a dropdown in the toppers and show both the sections, CSE and IFOS";
+  // then "no need to showcase all the toppers by year in nav show them as just 2 sections"): his wide panel, its classes read from his All
+  // courses panel so the two stay alike: two numbered sections, CSE and IFoS, one row each (the toppers, the exam and its years, a count
+  // chip) that goes to that section of the page (no aside: "remove this"). The phone drawer's Toppers menu (his DrawerMenu) lists the same
+  // two.
+  const C = CATS.cse, I = CATS.ifos;
+  const yrs = c => `${c.years[c.years.length - 1]}⁠–⁠${c.years[0]}`;   // (word joiners keep the year range on one line)
+  const TP_SECS = [['cse', 'CSE toppers', 'CSE Toppers from Vajiram & Ravi', `UPSC Civil Services, ${yrs(C)}`, C.people.length],
+    ['ifos', 'IFoS toppers', 'IFoS Toppers from Vajiram & Ravi', `Indian Forest Service, ${yrs(I)}`, I.people.length]];
   if (megaTp) {
-    // his panel's markup (user 2026-12-01, Abhishek's nav): a numbered column per kind of toppers, one row each with its line and a count
-    // chip, the classes read from his All courses panel so the two look the same
     const cls = sel => { const el = document.querySelector(`#mega ${sel}`); return el ? el.className : ''; };
     const K = cls('[data-mega-col] > p'), D = cls('[data-mega-col] > p > b'), UL = cls('[data-mega-col] > ul'), A = cls('[data-mega-col] li > a'),
-      T = cls('[data-mega-col] li > a > span:nth-child(1)'), DS = cls('[data-mega-col] li > a > span:nth-child(2)'), N = cls('[data-mega-col] li > a > span:nth-child(3)');
-    const span = c => `${c.years[c.years.length - 1]}\u2060–\u2060${c.years[0]}`;   // (word joiners keep the year range on one line)
-    const C = CATS.cse, I = CATS.ifos;
-    const col = (i, k, href, key, title, line, n) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
-        <p class="${K}"><b class="${D}">${String(i + 1).padStart(2, '0')}</b>${esc(k)}</p>
-        <ul class="${UL}"><li><a class="${A}" href="${href}" data-tp-k="${key}" data-mega-close><span class="${T}">${esc(title)}</span><span class="${DS}">${esc(line)}</span><span class="${N}">${esc(n)}</span></a></li></ul></section>`;
-    megaTp.innerHTML = `<div class="tp-megatp__in">${col(0, 'CSE Toppers', '/toppers/#cse', 'cse', 'CSE Toppers from Vajiram', `UPSC Civil Services, ${span(C)}`, `${C.people.length} ranks`)}${col(1, 'IFoS Toppers', '/toppers/#ifos', 'ifos', 'IFoS Toppers from Vajiram', `Indian Forest Service, ${span(I)}`, `${I.people.length} ranks`)}</div>`;
+      T = cls('[data-mega-col] li > a > span:nth-child(1)'), DS = cls('[data-mega-col] li > a > span:nth-child(2)'), N = cls('[data-mega-col] li > a > span:nth-child(3)'),
+      COLS = cls('> div:first-child');
+    const plain = COLS.split(' ').filter(c => !/grid-cols/.test(c)).join(' ');   // (his panel's padding; the columns are the Toppers panel's own: css)
+    const sec = (i, [k, kick, title, line, n]) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
+        <p class="${K}"><b class="${D}">${String(i + 1).padStart(2, '0')}</b>${esc(kick)}</p>
+        <ul class="${UL}"><li><a class="${A}" href="${pageHref(k)}${k === 'cse' ? '#cse' : ''}" data-tp-k="${k}" data-mega-close><span class="${T}">${esc(title)}</span><span class="${DS}">${esc(line)}</span><span class="${N}">${n} ranks</span></a></li></ul></section>`;
+    // (his aside with the totals and "View all toppers" was taken out: user 2026-12-04, "remove this")
+    megaTp.innerHTML = `<div class="${plain} tp-megatp__in">${TP_SECS.map((x, i) => sec(i, x)).join('')}</div>`;
+  }
+  const tpDm = $('[data-tp-dm]');
+  if (tpDm) {
+    const dcls = sel => { const el = document.querySelector(`#dm-courses ${sel}`); return el ? el.className : ''; };
+    const SA = dcls('section a');
+    tpDm.innerHTML = `<ul class="cu:m-0 cu:p-0 cu:list-none tp-dm__list">${TP_SECS.map(([k, kick, , , n]) =>
+      `<li><a class="${SA}" href="${pageHref(k)}${k === 'cse' ? '#cse' : ''}" data-tp-k="${k}">${esc(kick.replace('toppers', 'Toppers'))} <span class="tp-dm__n">· ${n} ranks</span></a></li>`).join('')}</ul>`;
   }
   document.addEventListener('click', e => {
     const go = e.target.closest('[data-tp-go="air1"]');
     if (go) { e.preventDefault(); megaClose(); const s = $('.tp-air1'); if (s) scrollUnderNav(s); return; }
     const a = e.target.closest('[data-tp-k]'); if (!a) return;
+    if (a.dataset.tpK !== PAGE) return;   // (the other kind lives on its own page: the link goes there)
     e.preventDefault(); goTo(a.dataset.tpK, +a.dataset.tpY || 0);
   });
   // (All courses: a mouse click goes to the course finder in js/abhi-nav.js, as in his nav)
@@ -400,9 +429,9 @@
   const jump = $('#tpYearsAll');
   if (jump) {
     // (the CSE years only: the IFoS years out of the tray, user 2026-12-01 "remove this"; the IFoS blocks stay on the page)
-    const kinds = ['cse'];
+    const kinds = [PAGE];   // (this page's years: CSE here, IFoS on its own page)
     jump.innerHTML = '<span class="tp-years__ind" aria-hidden="true"></span>' + kinds.map((k, n) => (n ? '<span class="tp-years__sep" aria-hidden="true"></span>' : '') +
-      CATS[k].years.map(y => `<a class="tp-yr" href="#${k}/${y}" data-k="${k}" data-y="${y}">${k === 'cse' ? '' : `<span class="tp-yr__k">${esc(CATS[k].label.split(' ')[0])}</span>`}${y}<span class="vh">, ${esc(CATS[k].exam)}, ${byYear(CATS[k], y).length} toppers</span></a>`).join('')).join('');
+      CATS[k].years.map(y => `<a class="tp-yr" href="#${k}/${y}" data-k="${k}" data-y="${y}">${k === PAGE ? '' : `<span class="tp-yr__k">${esc(CATS[k].label.split(' ')[0])}</span>`}${y}<span class="vh">, ${esc(CATS[k].exam)}, ${byYear(CATS[k], y).length} toppers</span></a>`).join('')).join('');
     const links = [...jump.querySelectorAll('.tp-yr')], ind = jump.querySelector('.tp-years__ind'), jbar = jump.closest('.tp-bar');
     const blocks = links.map(a => document.getElementById(blockId(a.dataset.k, +a.dataset.y)));
     let on = null, hold = 0;
@@ -455,6 +484,6 @@
   }
 
   // the hero's totals (for screen readers)
-  const tot = $('#tpTotal'); if (tot) tot.textContent = CATS.cse.people.length;
-  const span = $('#tpSpan'); if (span) span.textContent = `${CATS.cse.years[CATS.cse.years.length - 1]}–${CATS.cse.years[0]}`;
+  const tot = $('#tpTotal'); if (tot) tot.textContent = CATS[PAGE].people.length;
+  const span = $('#tpSpan'); if (span) span.textContent = `${CATS[PAGE].years[CATS[PAGE].years.length - 1]}–${CATS[PAGE].years[0]}`;
 })();

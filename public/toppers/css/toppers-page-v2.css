@@ -534,8 +534,9 @@ html.foot-curtain main.tp, main.tp, main.tp::after { box-shadow: none; }
 
 /* batch-colour shields (the homepage's Toppers, Abhishek's 9cefb6e): each shield a Batches card colour with a faint jaali lattice and
    glow, the five cycling along the grid (assets/img/toppers/figma/shield2-<tone>.svg, copied from his repo) */
-.tp-shield--gs .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-gs.svg?v=2); }
-.tp-shield--pre .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-pre.svg?v=2); }
+/* (the shields without their jaali lattice, user 2026-12-04 "remove the bg pattern from the topper": shield2-*-plain.svg, the glow kept; V1 keeps the patterned ones) */
+.tp-shield--gs .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-gs-plain.svg?v=1); }
+.tp-shield--pre .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-pre-plain.svg?v=1); }
 .tp-shield--ca .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-ca.svg?v=2); }
 .tp-shield--mains .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-mains.svg?v=2); }
 .tp-shield--mentor .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-mentor.svg?v=2); }
@@ -908,14 +909,13 @@ html.foot-curtain main.tp, main.tp { padding-top: var(--tp-band);
    update the nav colour in toppers page": his nav is #FFFAF3, this one was white) */
 .rn.is-scrolled::after { background: #FFFAF3; }
 
-/* Abhishek's nav (user 2026-12-01, "use the same nav component as in the course page"; css/abhi-nav.css, js/abhi-nav.js): the Toppers
-   dropdown, kept as one of his panels, opens under its own button, two columns (CSE, IFoS) in his panel's padding; in the phone drawer
-   CSE and IFoS sit indented under Toppers */
-#toppersNav { position: relative; }
-#megaTp { width: min(620px, calc(100vw - 2 * var(--chrome-px, 24px))); grid-template-columns: minmax(0, 1fr); }
-.tp-megatp__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 26px 12px 22px 26px; }
-#drawer .tp-drawer-sub { padding-left: 30px; font-size: 16px; color: var(--tp-body, #4A4038); }
-#drawer .tp-drawer-sub[aria-current="true"] { color: var(--tp-brand, #C2410C); }
+/* the Toppers dropdown in his updated nav (user 2026-12-04, "add a dropdown in the toppers and show both the sections, CSE and IFOS", then
+   "show them as just 2 sections"): his wide panel, the two sections side by side in his panel's padding, his aside with the totals on the right */
+.tp-megatp__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; align-content: start; }
+#megaTp a[data-tp-k][aria-current="true"]:not([data-tp-all]) { background: var(--sand, #FFF2E6); }
+#megaTp { grid-template-columns: minmax(0, 1fr); }   /* (no aside column: its side panel was removed, user 2026-12-04 "remove this") */
+/* the phone drawer's Toppers menu: the count after each year, quieter */
+.tp-dm__n { font-weight: 400; color: var(--muted, #6B6B6B); }
 /* the band behind the nav in the course page's cream, as his course page (body:has(.course-page) .nav-band), without its bottom line
    (review 2026-11-26, "remove the stroke on the hero") */
 body.tpp .nav-band { background: #FFFAF3; isolation: isolate; }
@@ -1044,7 +1044,11 @@ main.tp #videos > .tp-wrap .tp-rule { margin-bottom: 28px; }
 .tp-yblock:first-child { padding-top: 28px; }
 .tp-yblock .tp-rule { margin-bottom: 24px; }
 .tp-yblock .tp-reel.is-wall, .tp-yblock .tp-pod + .tp-reel.is-wall { margin-top: 28px; }
-.tp-yblock .tp-reel.is-wall .tp-ri { padding-bottom: 20px; }
+.tp-yblock .tp-reel.is-wall .tp-ri { padding-bottom: 14px; }   /* (was 20px: user 2026-12-04, "the vertical spacing we can reduce it by a bit") */
+.tp-yblock .tp-reel.is-wall .tp-reel__track { margin-bottom: -28px; }   /* (the last row ends where it did, so the space between years stays) */
+/* the grid's rows closer on desktops too (same request): the shield keeps 12% of its height free above it (was 30%; the photos rise at most
+   8px out of it), as it already does on phones and tablets */
+@media (min-width: 901px) { .tp-yblock .tp-reel.is-wall .tp-shield { margin-top: calc(var(--dh) * .12); } }
 @media (max-width: 600px) {
   .tp-yblock { padding-top: 32px; }
   .tp-yblock .tp-rule { margin-bottom: 18px; }
@@ -1140,3 +1144,41 @@ main.tp #videos > .tp-wrap .tp-rule { margin-bottom: 28px; }
 @media (max-width: 760px) {
   .tp-yblock .btn.tp-plist__more { display: flex; width: fit-content !important; min-width: 0; margin: 16px auto 0; padding-inline: 22px; }   /* (!important: his phone rule makes every plain button 100% wide) */
 }
+
+/* room under the last toppers before the stories band (user 2026-12-04, "add a bit of bottom padding at the end of the last topper it sits
+   too close to the next section"): the year block just before it ends 48px under its last row (was 8px; 70px from the last course line to
+   the band, was 30px). Between years nothing changes. */
+.tp-yblock:has(+ .tp-talks) { padding-bottom: 48px; }
+/* and the year after the band (same request, "same here as well"): its heading 70px under the band (was 40px), as the band sits 70px under
+   the toppers before it; on phones 56px (was 32px) */
+.tp-talks + .tp-yblock { padding-top: 70px; }
+@media (max-width: 600px) { .tp-talks + .tp-yblock { padding-top: 56px; } }
+
+/* the spacing between years balanced (user 2026-12-04, "optimize the spacing between the sections"): a year's heading sat 38px under the
+   toppers above it and 74px over its own podium, so it read as the end of the year before. Now the podium keeps 12% of the shield's
+   height free above it (was 30%; the photos rise 12 to 16px out of the shields), which brings the podium up under its heading, and the
+   space before each year's heading grows from 40px to 66px on screens wider than 600px */
+.tp-yblock .tp-pod .tp-shield { margin-top: calc(var(--dh) * .12); }
+@media (min-width: 601px) { .tp-yblock { padding-top: 66px; } .tp-yblock:first-child { padding-top: 28px; } .tp-talks + .tp-yblock { padding-top: 70px; } }
+
+/* the podium's three AIR lines on one level (user 2026-12-04, "the alignment of the air 1,2,3 should be the same level the both 2, 3 topper
+   can be aligned accordingly"): AIR 2 and AIR 3 start lower by exactly what makes their shields end where AIR 1's does. A shield is 1.24089
+   times its width tall and keeps 12% of its height free above it, so the step is 1.12 x 1.24089 = 1.38980 times the difference in shield
+   widths: 50px on desktops and tablets (176px against 140px), about 22px on a 375px phone. Two-topper podiums keep theirs level (0). */
+.tp-pod > .tp-pod__it--2, .tp-pod > .tp-pod__it--3 { margin-top: calc(1.3898 * (176px - 140px)); }
+@media (max-width: 600px) {
+  .tp-pod > .tp-pod__it--2, .tp-pod > .tp-pod__it--3 { margin-top: calc(1.3898 * (min(96px, 25.6vw) - min(80px, 21.3vw))); }
+}
+
+/* a plain cream page (user 2026-12-04, "use this as bg colour": a flat #FFFAF3 swatch; replaces the white page of 2026-11-26): #FFFAF3
+   everywhere under the hero, no jaali pattern, no side fade */
+html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
+
+/* the testimonials and videos a shade darker (user 2026-12-04, "a bit more darker colour for the bg of this section"): the homepage's beige,
+   #F3E8D6 (--hero-beige, the ground of his Toppers and Life at Vajiram & Ravi sections), flat like the rest of the page, no jaali */
+.tp-talks { background: #F3E8D6; }
+
+/* the header's dropdown panels as wide as the white bar (user 2026-12-04, "the right end of the nav looks broken"): the base site sizes them
+   from 100vw, which there has no scrollbar; here the page's scrollbar made them 15px wider than the bar on the right. They take the bar's
+   width (--tp-navw, measured by js/toppers-page-v2.js) plus the bar's 10px fill on either side (its ::after, inset -8px -10px). */
+#nav #mega, #nav #megaSm, #nav #megaTp { width: calc(var(--tp-navw, calc(100vw - 2 * var(--chrome-cap) - 68px)) + 20px); }

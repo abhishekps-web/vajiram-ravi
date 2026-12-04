@@ -1,17 +1,17 @@
-/* The base site's header behaviour (abhishekps-web/vajiram-ravi staging, components/layout/navigation-bar.jsx: initNavMenus, setDrawer,
-   setMega, initNavCurrent, initNavScrolled, initNavMore, initLangSwitch), as one plain script for the static pages. The markup, with its
-   mega menus already rendered, and css/vr-nav.css come from .claude/scripts/port-nav.js. The current section is data-section on #nav
-   (courses or study). The same file serves every static page that takes this header. */
+/* Abhishek's nav behaviour (his components/layout/navigation-bar.jsx: initNavMenus, initNavScrolled, initNavMore, initLangSwitch), ported
+   to plain script for the Toppers page (user 2026-12-01, "use the same nav component as in the course page"). His markup comes from his
+   course page with its All courses and Study materials panels already filled (toppers.html; .tools/toppers-abhi-nav/swap_nav.py); the
+   Toppers panel, kept as one of his dropdowns ("Keep the dropdown"), is filled by js/toppers-page.js. window.abhiNav.close() shuts the
+   panels; window.abhiNav.setDrawer(open) opens or shuts the phone drawer.
+   2026-12-04: brought up to his updated nav (staging 57393d5; .tools/toppers-abhi-nav/swap_nav_1204.py): More takes Contact us first, the
+   bar turns white while a panel is open (data-mega on #nav), and the phone drawer's menus (his DrawerMenu: All courses, Study materials
+   and, here, Toppers) open one at a time and shut with the drawer. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EASE = 'cubic-bezier(.2, .7, .2, 1)';
-  const MORE_GAP = 40;
-  const MORE_ORDER = ['contact', 'faq', 'batches', 'toppers'];
-  const COURSES = document.getElementById('nav')?.dataset.courses || 'course-finder.html';   // (data-courses: where All courses goes, set by port-nav.js)
-
-  const drawer = $('#drawer'), burger = $('#burger'), scrim = $('#megaScrim'), nav = $('#nav');
-  if (!nav) return;
+  const MORE_GAP = 40, MORE_ORDER = ['contact', 'faq', 'batches', 'toppers'];
+  const drawer = $('#drawer'), burger = $('#burger'), scrim = $('#megaScrim');
   const megas = [];
 
   const rise = (els, dy, step) => {
@@ -21,7 +21,7 @@
   };
 
   const setDrawer = open => {
-    if (!drawer) return;
+    if (!drawer || !burger) return;
     const was = !drawer.hidden;
     drawer.hidden = !open;
     burger.setAttribute('aria-expanded', open);
@@ -31,20 +31,22 @@
       rise([...drawer.children], 6, 25);
     }
   };
-  const setMega = open => megas.forEach(m => m.set(open && m === megas[0]));
 
+  // one dropdown: opens on hover (mouse), click (touch, keyboard) or ArrowDown; a mouse click on a dropdown with a page goes to that page
   const navMega = (wrap, btn, href) => {
-    if (!wrap || !btn) return;
+    if (!wrap || !btn) return null;
     const isOpen = () => wrap.hasAttribute('data-open');
+    const api = { isOpen, set: null };
     const set = open => {
       if (open) megas.forEach(m => m !== api && m.set(false));
       const was = isOpen();
       wrap.toggleAttribute('data-open', open);
       btn.setAttribute('aria-expanded', open);
-      scrim?.toggleAttribute('data-open', megas.some(m => m.isOpen()));
-      nav.toggleAttribute('data-mega', megas.some(m => m.isOpen()));
+      if (scrim) scrim.toggleAttribute('data-open', megas.some(m => m.isOpen()));
+      const bar = $('#nav'); if (bar) bar.toggleAttribute('data-mega', megas.some(m => m.isOpen()));
       if (open && !was) rise($$('[data-mega-col]', wrap), 8, 35);
     };
+    api.set = set;
     let t;
     btn.addEventListener('click', e => {
       if (href && e.detail > 0 && matchMedia('(hover: hover)').matches) { location.assign(href); return; }
@@ -57,42 +59,41 @@
     btn.addEventListener('keydown', e => {
       if (e.key !== 'ArrowDown') return;
       e.preventDefault(); set(true);
-      $('[data-mega-col] a', wrap)?.focus();
+      const a = $('[data-mega-col] a', wrap); if (a) a.focus();
     });
     wrap.addEventListener('click', e => { if (e.target.closest('[data-mega-close]')) set(false); });
-    const api = { set, isOpen };
     megas.push(api);
+    return api;
   };
 
-  // menus and the phone drawer
+  // ---------- initNavMenus
   if (drawer && burger) {
     burger.addEventListener('click', () => setDrawer(drawer.hidden));
+    // (his drawer menus: one open at a time; a tap on an open one shuts it)
     const subs = $$('[data-dm-btn]', drawer);
     subs.forEach(b => b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
-      subs.forEach(o => o.setAttribute('aria-expanded', o === b && open));
+      subs.forEach(o => o.setAttribute('aria-expanded', String(o === b && open)));
       if (open) rise($$('section, a', $('#' + b.getAttribute('aria-controls'))), 6, 18);
     }));
-    $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+    // (links in the drawer shut it; the Toppers menu's links are filled later, so this listens on the drawer)
+    drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
   }
-  navMega($('#explore'), $('#exploreBtn'), COURSES);
+  navMega($('#explore'), $('#exploreBtn'), '/courses');
+  navMega($('#toppersNav'), $('#toppersBtn'));
   navMega($('#studyNav'), $('#studyBtn'));
-  addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setDrawer(false); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { megas.forEach(m => m.set(false)); setDrawer(false); } });
 
-  // the current section (data-section on #nav, set by port-nav.js --current), and the menu items that are this page
-  const section = { courses: '#exploreBtn', study: '#studyBtn' }[nav.dataset.section];
-  if (section) $(section)?.setAttribute('data-current', '');
-  const norm = p => p.replace(/index\.html$/, '').replace(/\/+$/, '') || '/';
-  const here = norm(location.pathname);
-  $$('#nav a[data-own-page]').forEach(a => { if (norm(new URL(a.getAttribute('href'), location.href).pathname) === here) { a.setAttribute('aria-current', 'page'); a.setAttribute('data-current', ''); } });
+  // ---------- initNavScrolled: the bar's panel shows once the page has scrolled (data-top while at the very top)
+  const nav = $('#nav');
+  if (nav) {
+    let tick = false;
+    const update = () => { tick = false; nav.toggleAttribute('data-top', scrollY <= 2); };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
 
-  // the bar is clear at the top of the page and fills once it scrolls
-  let tick = false;
-  const top = () => { tick = false; nav.toggleAttribute('data-top', scrollY <= 2); };
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(top); } }, { passive: true });
-  top();
-
-  // links that would come within 40px of the language switch move into "More"
+  // ---------- initNavMore: links that don't fit move into More, the last ones first
   (() => {
     const wrap = $('#navMore'), btn = $('#moreBtn'), menu = $('#moreMenu'), links = $('#navLinks'), end = $('#navEnd');
     if (!wrap || !btn || !menu || !links || !end) return;
@@ -102,7 +103,7 @@
     const setOpen = open => {
       wrap.toggleAttribute('data-open', open);
       btn.setAttribute('aria-expanded', open);
-      if (open) setMega(false);
+      if (open) megas.forEach(m => m.set(false));
     };
     const free = () => {
       const kids = [...links.children].filter(e => !e.hidden && e.getClientRects().length && getComputedStyle(e).display !== 'none');
@@ -110,12 +111,13 @@
       return end.getBoundingClientRect().left - right;
     };
     const fit = () => {
-      MORE_ORDER.forEach(k => { barLink(k)?.removeAttribute('data-over'); const t = twin(k); if (t) t.hidden = true; });
+      MORE_ORDER.forEach(k => { const b = barLink(k); if (b) b.removeAttribute('data-over'); const t = twin(k); if (t) t.hidden = true; });
       wrap.hidden = true;
       if (getComputedStyle(links).display !== 'none') {
         for (const k of MORE_ORDER) {
           if (free() >= MORE_GAP) break;
-          barLink(k)?.setAttribute('data-over', '');
+          const b = barLink(k); if (!b) continue;   // (Toppers is a dropdown here, not a link: it stays in the bar)
+          b.setAttribute('data-over', '');
           const t = twin(k); if (t) t.hidden = false;
           wrap.hidden = false;
         }
@@ -129,15 +131,17 @@
     document.addEventListener('click', e => { if (isOpen() && !wrap.contains(e.target)) setOpen(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
     wrap.addEventListener('focusout', e => { if (isOpen() && !wrap.contains(e.relatedTarget)) setOpen(false); });
-    ['#exploreBtn', '#studyBtn'].forEach(s => $(s)?.addEventListener('click', () => setOpen(false)));
+    ['#exploreBtn', '#toppersBtn', '#studyBtn'].forEach(s => { const b = $(s); if (b) b.addEventListener('click', () => setOpen(false)); });
     addEventListener('resize', refit);
-    document.fonts?.ready.then(refit);
+    if (document.fonts) document.fonts.ready.then(refit);
     fit();
   })();
 
-  // the EN / हिं switch (a mock, as on the base site: it only moves the thumb)
+  // ---------- initLangSwitch (his bar has none on the course page today; kept for when it comes back)
   $$('[data-lang-sw]').forEach(w => $$('button[data-lang]', w).forEach(b => b.addEventListener('click', () => {
     w.dataset.cur = b.dataset.lang;
     $$('button[data-lang]', w).forEach(x => x.setAttribute('aria-pressed', x === b));
   })));
+
+  window.abhiNav = { close: () => megas.forEach(m => m.set(false)), setDrawer };
 })();
