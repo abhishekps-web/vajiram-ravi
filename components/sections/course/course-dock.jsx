@@ -1,16 +1,15 @@
 import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
-const EASE = 'cubic-bezier(.22,.8,.24,1)';
 const DOCK = [
   'cu:fixed cu:left-2.5 cu:right-2.5 cu:bottom-[calc(10px+env(safe-area-inset-bottom))] cu:z-[61] cu:flex cu:flex-col cu:justify-end cu:p-2 cu:rounded-[30px] cu:bg-white',
-  'cu:shadow-[0_0_0_1px_rgba(45,18,4,.1),0_16px_36px_-14px_rgba(40,15,0,.45)] cu:opacity-0 cu:invisible cu:[transform:translateY(16px)]',
-  `cu:[transition:opacity_.25s_ease,transform_.3s_${EASE},visibility_0s_.3s,border-radius_.3s_${EASE}]`,
-  `cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transform:none] cu:data-[on]:[transition:opacity_.25s_ease,transform_.3s_${EASE},visibility_0s,border-radius_.3s_${EASE}]`,
+  'cu:shadow-[0_0_0_1px_rgba(45,18,4,.1),0_16px_36px_-14px_rgba(40,15,0,.45)] cu:opacity-0 cu:invisible cu:[transform:translateY(calc(100%+24px+env(safe-area-inset-bottom)))] cu:will-change-transform',
+  'cu:[transition:transform_.28s_cubic-bezier(.4,0,1,1),opacity_.2s_ease_.08s,visibility_0s_.28s,border-radius_.3s_cubic-bezier(.22,.8,.24,1)]',
+  'cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transform:none] cu:data-[on]:[transition:transform_.5s_cubic-bezier(.22,.8,.24,1),opacity_.2s_ease,visibility_0s,border-radius_.3s_cubic-bezier(.22,.8,.24,1)]',
   'cu:data-[open]:rounded-[24px] cu:motion-reduce:transition-none! cu:min-[761px]:hidden',
 ].join(' ');
 const SCRIM = 'cu:fixed cu:inset-0 cu:z-[59] cu:bg-[rgba(30,15,5,.38)] cu:opacity-0 cu:invisible cu:[transition:opacity_.25s_ease,visibility_0s_.25s] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transition:opacity_.25s_ease,visibility_0s] cu:motion-reduce:transition-none cu:min-[761px]:hidden';
-const PANEL = `cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s_${EASE}] cu:motion-reduce:transition-none cu:in-data-[open]:grid-rows-[1fr]`;
+const PANEL = 'cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:in-data-[open]:grid-rows-[1fr]';
 const PANEL_IN = 'cu:min-h-0 cu:overflow-hidden cu:px-2 cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:in-data-[open]:opacity-100 cu:in-data-[open]:[transition:opacity_.25s_ease_.08s]';
 const HEAD = 'cu:flex cu:items-center cu:justify-between cu:gap-3 cu:pt-2 cu:pb-1.5 cu:pl-0.5';
 const HEAD_T = 'cu:m-0 cu:[font:600_16px/1.25_var(--f)] cu:text-(--ink)';
@@ -34,16 +33,16 @@ const PLAN = [
 const PLAN_T = 'cu:[font:600_14.5px/1.2_var(--f)] cu:text-(--ink)';
 const PLAN_FEE = 'cu:whitespace-nowrap cu:[font:400_13px/1.3_var(--f)] cu:text-(--body) cu:[&_b]:[font:700_15px/1.2_var(--f)] cu:[&_b]:text-(--brand)';
 const NOTE = 'cu:mt-3 cu:mb-2.5 cu:mx-0.5 cu:[font:400_13px/1.4_var(--f)] cu:text-[#6E5E52]';
-const BAR = 'cu:flex cu:items-center cu:justify-between cu:gap-2.5 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-2 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]';
+const BAR = 'cu:grid cu:grid-cols-2 cu:items-center cu:gap-2 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-2 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]';
 const SUM = [
-  'cu:relative cu:flex-1 cu:min-w-0 cu:grid cu:gap-px cu:min-h-11 cu:m-0 cu:py-[3px] cu:pl-4 cu:pr-[38px] cu:border-0 cu:rounded-full cu:bg-[#FBF5EE] cu:shadow-[inset_0_0_0_1px_#E6D6C4] cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent]',
-  `cu:[transition:background-color_.2s_ease,box-shadow_.2s_ease,transform_.15s_${EASE}] cu:active:bg-[#F3E8D6] cu:active:scale-[.98] cu:motion-reduce:transition-none`,
+  'cu:relative cu:min-w-0 cu:grid cu:content-center cu:gap-px cu:min-h-11 cu:m-0 cu:py-[3px] cu:pl-3.5 cu:pr-8 cu:border-0 cu:rounded-full cu:bg-[#FBF5EE] cu:shadow-[inset_0_0_0_1px_#E6D6C4] cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent]',
+  'cu:[transition:background-color_.2s_ease,box-shadow_.2s_ease,transform_.15s_cubic-bezier(.22,.8,.24,1)] cu:active:bg-[#F3E8D6] cu:active:scale-[.98] cu:motion-reduce:transition-none',
   'cu:aria-expanded:bg-[#F3E8D6] cu:aria-expanded:shadow-[inset_0_0_0_1px_#C9B297] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
-const STATIC = 'cu:flex-1 cu:min-w-0 cu:grid cu:gap-px cu:pl-3';
-const SEL = 'cu:block cu:truncate cu:[font:600_14.5px/1.2_var(--f)] cu:text-(--ink)';
+const STATIC = 'cu:min-w-0 cu:grid cu:gap-px cu:pl-3';
+const SEL = 'cu:block cu:truncate cu:[font:600_14px/1.2_var(--f)] cu:text-(--ink)';
 const FEE = 'cu:block cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)';
-const CHEV = `cu:absolute cu:right-3.5 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_${EASE}] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]`;
+const CHEV = 'cu:absolute cu:right-3 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]';
 
 const svg = (d) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>;
 
@@ -102,7 +101,7 @@ export default function CourseDock({ v }) {
           ) : (
             <p className={`${STATIC} cu:m-0`}><span className={SEL}>{sel}</span><span className={FEE}>{feeLine}</span></p>
           )}
-          <Button href="/#contact" size="sm" shadow={false} className="cu:shrink-0 cu:w-[132px]!" tabIndex={-1} data-talk="">{P.card.primary}</Button>
+          <Button href="/#contact" size="sm" shadow={false} className="cu:min-w-0 cu:w-full!" tabIndex={-1} data-talk="">{P.card.primary}</Button>
         </div>
       </div>
     </>

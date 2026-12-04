@@ -19,8 +19,8 @@ export default function CourseJoin({ v }) {
                 <span className="cu:absolute cu:-top-3 cu:left-5 cu:inline-flex cu:items-center cu:h-6 cu:px-2.5 cu:rounded-full cu:bg-(--brand) cu:text-white cu:[font:700_11px/1_var(--f)] cu:tracking-[.06em] cu:uppercase cu:opacity-0 cu:[transform:translateY(4px)_scale(.92)] cu:[transition:opacity_.25s_var(--ease),transform_.35s_var(--spring,ease)] cu:motion-reduce:transition-none cu:group-data-[on]:opacity-100 cu:group-data-[on]:[transform:none]">{x.selected}</span>
                 <p className="cu:m-0 cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A776A] cu:[transition:color_.25s_var(--ease)] cu:group-data-[on]:text-(--brand)">{c.kind}</p>
                 <p className="cu:flex cu:items-baseline cu:gap-1.5 cu:mt-2 cu:mb-0 cu:[font:400_13px/1.3_var(--f)] cu:text-(--body)"><b className="cu:[font:600_26px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)">{c.fee}</b>{P.card.gst}</p>
-                <p className="cu:flex-1 cu:mt-2.5 cu:mb-0 cu:[font:400_14px/1.55_var(--f)] cu:text-(--body) cu:text-pretty">{c.text}</p>
-                <Button href={c.href} variant="outline" size="sm" iconEnd="arrow" className="cu:mt-4 cu:self-start" {...(c.current ? { 'data-talk': '' } : {})}>{c.cta}</Button>
+                <p className="cu:flex-1 cu:mt-2.5 cu:mb-6 cu:max-[640px]:mb-5 cu:[font:400_14px/1.55_var(--f)] cu:text-(--body) cu:text-pretty">{c.text}</p>
+                <Button href={c.href} variant="outline" size="sm" iconEnd="arrow" className="cu:self-start" {...(c.current ? { 'data-talk': '' } : {})}>{c.cta}</Button>
                 </div>
               </li>
             ))}
