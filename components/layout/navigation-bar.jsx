@@ -133,7 +133,7 @@ export default function NavigationBar() {
             <MegaMenu id="megaSm" wrapId="studyNav" btnId="studyBtn" label="Study materials" />
             <a className={LINK} href="/upcoming-batches" data-more="batches">Upcoming batches</a>
             <a className={LINK} href="/faqs" data-more="faq">FAQs</a>
-            <a className={LINK} href="/contact" data-more="contact">Contact us</a>
+            <a className={LINK} href="/contact-us" data-more="contact">Contact us</a>
             <MoreMenu />
           </nav>
           <button className="cu:group/burger cu:hidden cu:max-[1023.98px]:block cu:relative cu:flex-none cu:order-2 cu:size-11 cu:max-[760px]:size-10 cu:p-0 cu:rounded-xl cu:border-0 cu:bg-transparent cu:cursor-pointer cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(38,38,38,.06)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-current cu:max-[760px]:ml-auto" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
@@ -292,7 +292,7 @@ export function initNavMenus() {
   $('#megaSm').innerHTML = studyMenu();
   $('#megaTp').innerHTML = toppersMenu();
   navMega($('#explore'), $('#exploreBtn'), '/courses');
-  navMega($('#toppersNav'), $('#toppersBtn'), '/toppers/');
+  navMega($('#toppersNav'), $('#toppersBtn'), '/toppers');
   navMega($('#studyNav'), $('#studyBtn'));
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setDrawer(false); } });
 }

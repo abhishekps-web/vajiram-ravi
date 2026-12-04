@@ -1,3 +1,7 @@
 {
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "redirects": [
+    { "source": "/contact", "destination": "/contact-us", "permanent": true },
+    { "source": "/contact/", "destination": "/contact-us", "permanent": true }
+  ]
 }

@@ -259,7 +259,7 @@
   // one kind of toppers per page (user 2026-12-04, "when i switch to ifos rankes it should take me to a new page of ifos rankers"): CSE on
   // toppers.html, IFoS on ifos-toppers.html (<body data-tp-page="ifos">, made by .tools/toppers-v2/ifos_page.py)
   const PAGE = document.body.dataset.tpPage === 'ifos' ? 'ifos' : 'cse';
-  const pageHref = k => (k === 'ifos' ? '/toppers/ifos.html' : '/toppers/');   // (staging: /toppers/ and /toppers/ifos.html)
+  const pageHref = k => (k === 'ifos' ? '/toppers/ifos.html' : '/toppers');   // (staging: /toppers/ and /toppers/ifos.html)
   let cur = PAGE, curY = 0;
 
   // the homepage's year tabs (user 2026-11-25, "this is how the tab should look like"): a peach tray, the years as plain labels, and an

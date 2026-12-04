@@ -33,7 +33,7 @@ export default function NotFound() {
           <p className={`rv ${LEDE}`} style={{ '--d': '.2s' }}>{N.lede}</p>
           <div className={`rv-btn rv ${ACTIONS}`} style={{ '--d': '.28s' }}>
             <Button href="/" iconStart="arrow-left">{N.home}</Button>
-            <Button variant="outline" href="/contact" iconEnd="arrow">{N.contact}</Button>
+            <Button variant="outline" href="/contact-us" iconEnd="arrow">{N.contact}</Button>
           </div>
           </div>
         </SectionWrapper>

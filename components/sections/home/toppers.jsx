@@ -46,7 +46,7 @@ export default function Toppers() {
   <div className="dr" role="region" aria-label="More UPSC CSE 2025 rank holders">
     <ToppersReel />
     <ToppersRecord />
-    <p className="dr__cta"><Button variant="secondary" onDark href="/toppers/" iconEnd="arrow">View all toppers</Button></p>
+    <p className="dr__cta"><Button variant="secondary" onDark href="/toppers" iconEnd="arrow">View all toppers</Button></p>
   </div>
 
 </SectionWrapper>
