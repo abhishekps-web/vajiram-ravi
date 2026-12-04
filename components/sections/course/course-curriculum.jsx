@@ -9,7 +9,10 @@ export default function CourseCurriculum({ v }) {
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.contentTitle}</h2>
       <div className="cu:flex cu:flex-wrap cu:items-end cu:justify-between cu:gap-x-6 cu:gap-y-2 cu:mt-3">
         <p className="cu:m-0 cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{P.contentLead}<span className="cu:block cu:mt-1 cu:font-semibold cu:text-(--ink)">{P.contentSummary(v.content.length, topics)}</span></p>
-        <button type="button" className="cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:700_14.5px/1.5_var(--f)] cu:text-(--brand) cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:hover:decoration-current cu:focus-visible:decoration-current cu:focus-visible:outline-none" data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>{P.expandAll}</button>
+        <button type="button" aria-expanded="false" className="cu:group cu:inline-flex cu:items-center cu:gap-1.5 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/1.5_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>
+          <span className="cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:fine:group-hover:decoration-current" data-cc-all-t>{P.expandAll}</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:shrink-0 cu:[transition:transform_.35s_var(--ease)] cu:motion-reduce:transition-none cu:group-aria-expanded:[transform:rotate(180deg)]"><path d="M4.5 3.5L8 7l3.5-3.5" className="cu:[transition:transform_.35s_var(--spring,ease)] cu:fine:group-hover:[transform:translateY(1.5px)]" /><path d="M4.5 9L8 12.5 11.5 9" /></svg>
+        </button>
       </div>
       <div className="cu:mt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.12)] cu:[&>details+details]:[border-top:1px_solid_rgba(45,18,4,.12)]">
         {v.content.map(([title, items]) => (
@@ -38,7 +41,7 @@ export function initCourseCurriculum() {
   const expanded = () => secs.every(isOpen);
   const sync = () => {
     const on = expanded();
-    toggle.textContent = on ? toggle.dataset.collapse : toggle.dataset.expand;
+    toggle.querySelector('[data-cc-all-t]').textContent = on ? toggle.dataset.collapse : toggle.dataset.expand;
     toggle.setAttribute('aria-expanded', String(on));
   };
   toggle.addEventListener('click', () => {

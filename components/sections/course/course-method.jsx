@@ -1,10 +1,8 @@
-import { ICONS } from '@/components/sections/home/why-choose';
-
 const ICON = {
-  medal: ICONS.medal,
-  notes: ICONS.notes,
-  calendar: <><rect x="5" y="10" width="32" height="31" rx="4" /><path d="M5 19h32M13 6v8M29 6v8" /><path d="M14.5 30l4.5 4.5 8.5-9" /><path d="M40 6l2.5-2.5M43 11l3.5-.5" /></>,
+  flag: <><path d="M3 43 17 22l6 8 5-6 16 19Z" /><path d="M17 22V5" /><path d="M17 5h11l-3 4.5 3 4.5H17" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  clock: <><circle cx="24" cy="24" r="17" /><path d="M24 14v10l7 4" /><path d="M24 9.5v2M24 36.5v2M9.5 24h2M36.5 24h2" /></>,
   clipboard: <><rect x="8" y="8" width="27" height="35" rx="4" /><path d="M17 8V5.5c0-.8.7-1.5 1.5-1.5h6c.8 0 1.5.7 1.5 1.5V8" /><path d="M14 20l2.5 2.5 4.5-4.5M24.5 20.5h5M14 31l2.5 2.5 4.5-4.5M24.5 31.5h5" /><path d="M39 6l2.5-2.5M42 11l3.5-.5" /></>,
+  books: <><rect x="5" y="31" width="38" height="10" rx="2.5" /><rect x="8" y="20.5" width="32" height="9.5" rx="2.5" /><rect x="6" y="10" width="34" height="9.5" rx="2.5" /><path d="M11 36h12M14 25.2h12M12 14.8h12" /><path d="M38 4l2.5-2M43 7.5l3-.5" /></>,
 };
 
 export default function CourseMethod({ v }) {

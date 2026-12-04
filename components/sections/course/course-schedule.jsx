@@ -7,7 +7,7 @@ export default function CourseSchedule({ v }) {
   const alt = v.modes?.find((m) => !m.current);
   const ven = now && alt && s.venue[now.key];
   return (
-    <div id="schedule" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="schedule" className="rv cu:relative cu:isolate cu:py-[clamp(40px,5vw,64px)] cu:[&+*]:border-t-0! cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:pointer-events-none cu:before:border-y cu:before:border-solid cu:before:border-[rgba(194,65,12,.12)] cu:before:[background:linear-gradient(rgba(243,232,214,.9),rgba(243,232,214,.9)),url(/assets/img/patterns/bg-jaali.svg)_0_0/36px_36px_repeat,var(--hero-beige,#F3E8D6)] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{s.title}</h2>
       <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{s.lead}</p>
       <div className="cu:grid cu:gap-7 cu:mt-7">
