@@ -26,6 +26,7 @@ import CourseToppers from '@/components/sections/course/toppers';
 import CourseMore from '@/components/sections/course/course-more';
 import { initCourseRelated } from '@/components/sections/course/course-related';
 import CourseFaq from '@/components/sections/course/course-faq';
+import CourseDock, { initCourseDock } from '@/components/sections/course/course-dock';
 import { initFaqTabs } from '@/components/ui/faq';
 import '@/app/tailwind-sections.css';
 
@@ -42,7 +43,7 @@ const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-8 cu:mt-2 cu:max-[6
 const CARD_PLACE = [
   'cu:[grid-area:card] cu:self-start cu:relative cu:z-30',
   'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))] cu:min-[1101px]:row-[1/-1] cu:min-[1101px]:[transition:top_.35s_var(--ease,ease)]',
-  'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full',
+  'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full cu:max-[760px]:hidden',
 ].join(' ');
 
 export default function CourseDetail({ view: v }) {
@@ -84,6 +85,7 @@ export default function CourseDetail({ view: v }) {
           <CourseFeeCard course={v} style={{ '--d': '0.2s' }} />
         </div>
       </div>
+      <CourseDock v={v} />
     </SectionWrapper>
   );
 }
@@ -102,6 +104,7 @@ export function initCourseContent() {
   initCourseReader();
   initFaqTabs();
   initCourseRelated();
+  initCourseDock();
 }
 
 export function initCourseModes() {

@@ -516,13 +516,15 @@ section#bnr.bnr { padding-top: 0; padding-bottom: 0; }
 .wa { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60; overflow: visible;
   --btn-bg: #25D366; --btn-bg-hover: #1EBE5A; --btn-fg: #fff; --btn-fs: 16px; --btn-ring: 0 0 0 3px #fff, 0 0 0 6px #128C7E;
   --btn-shadow: 0 10px 24px -8px rgba(18, 140, 80, .55); --btn-shadow-hover: 0 16px 30px -10px rgba(18, 140, 80, .6), 0 2px 6px rgba(0, 0, 0, .12);
-  opacity: 0; transform: translateY(24px) scale(.9); transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s; }
+  opacity: 0; transform: translateY(24px) scale(.9); transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .35s var(--ease); }
 .wa.in { opacity: 1; transform: none; }
 html.vrv-lock .wa { opacity: 0; pointer-events: none; }
 /* the pulse ring (on ::after: ::before is the button's hover fill) */
 .wa::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); animation: waPulse 2.6s ease-out infinite 1.2s; pointer-events: none; }
 @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 @media (max-width: 600px) { .wa { right: 16px; bottom: 16px; } }
+/* course pages on phones: above the enrol dock while it shows (course-dock.jsx sets html[data-dock-on]) */
+@media (max-width: 760px) { html[data-dock-on] .wa { translate: 0 -68px; } }
 @media (prefers-reduced-motion: reduce) { .wa { opacity: 1; transform: none; transition: none; } .wa::after { animation: none; } }
 
 /* ---- body text: one size, one line height, one colour for running copy; one smaller size for card detail text.

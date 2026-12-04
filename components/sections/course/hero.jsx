@@ -45,11 +45,11 @@ export default function CourseHero({ v }) {
         </p>
       )}
       {v.strip?.length > 1 && (
-        <ul className="rv cu:mt-9 cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none" style={{ '--d': '0.3s' }}>
+        <ul className="rv cu:mt-9 cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6" style={{ '--d': '0.3s' }}>
           {v.strip.map((f, i) => (
-            <li key={f.label} className="rv cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(255,248,238,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:max-[640px]:basis-full cu:max-[640px]:pr-0 cu:max-[640px]:mr-0 cu:max-[640px]:border-r-0" style={{ '--d': `${0.42 + i * 0.07}s` }}>
-              <span className="cu:block cu:[font:500_13.5px/1.3_var(--f)] cu:text-[rgba(255,248,238,.6)]">{f.label}</span>
-              <b className="cu:block cu:mt-1.5 cu:whitespace-nowrap cu:[font:500_clamp(21px,1.7vw,24px)/1.15_var(--f-title,Georgia),serif] cu:tracking-[-.01em] cu:text-[#FFF8EE]">{f.val}</b>
+            <li key={f.k} className={`rv cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(255,248,238,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:border-r-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
+              <span className="cu:block cu:[font:500_13.5px/1.3_var(--f)] cu:text-[rgba(255,248,238,.6)]" data-hero-fee-k={f.phone ? '' : undefined}>{f.label}</span>
+              <b className="cu:block cu:mt-1.5 cu:whitespace-nowrap cu:[font:500_clamp(21px,1.7vw,24px)/1.15_var(--f-title,Georgia),serif] cu:tracking-[-.01em] cu:text-[#FFF8EE]" data-hero-fee-v={f.phone ? '' : undefined}>{f.val}</b>
               {f.sub && <span className="cu:block cu:mt-1 cu:[font:400_13.5px/1.4_var(--f)] cu:text-[rgba(255,248,238,.6)]">{f.sub}</span>}
             </li>
           ))}
