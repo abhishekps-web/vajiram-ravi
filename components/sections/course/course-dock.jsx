@@ -13,7 +13,7 @@ const PANEL = 'cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s
 const PANEL_IN = 'cu:min-h-0 cu:overflow-hidden cu:px-2 cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:in-data-[open]:opacity-100 cu:in-data-[open]:[transition:opacity_.25s_ease_.08s]';
 const HEAD = 'cu:flex cu:items-center cu:justify-between cu:gap-3 cu:pt-2 cu:pb-1.5 cu:pl-0.5';
 const HEAD_T = 'cu:m-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)';
-const X = 'cu:grid cu:place-items-center cu:size-9 cu:-mr-1 cu:p-0 cu:border-0 cu:rounded-full cu:bg-[#F6EEE4] cu:text-(--ink) cu:cursor-pointer cu:[transition:background-color_.2s_ease,transform_.15s_ease] cu:active:scale-95 cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4';
+const X = 'cu:shrink-0';
 const SEG = 'cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]';
 const OPT = [
   'cu:flex-1 cu:min-w-0 cu:inline-flex cu:items-center cu:justify-center cu:h-10 cu:px-3 cu:rounded-[10px] cu:no-underline cu:whitespace-nowrap',
@@ -64,7 +64,7 @@ export default function CourseDock({ v }) {
             <div className={PANEL_IN}>
               <div className={HEAD}>
                 <p className={HEAD_T} id="courseDockK">{P.card.choose}</p>
-                <button type="button" className={X} aria-label={D.close} data-dock-x>{svg(<path d="M4 4l8 8M12 4l-8 8" />)}</button>
+                <Button variant="outline" size="xs" className={X} iconOnly iconStart="close" label={D.close} shadow={false} data-dock-x="" />
               </div>
               {v.modes && (
                 <nav className={SEG} aria-label={D.mode}>

@@ -10,7 +10,7 @@ export default function CourseCompare({ v }) {
   return (
     <div id="compare" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-compare>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{c.title}</h2>
-      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{c.lead}</p>
+      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{c.lead}</p>
       <Tabs className="cu:mt-6 cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />
       {c.groups.map((g) => (
         <div key={g.key} role="tabpanel" id={`cmp-${g.key}`} aria-labelledby={`cmpT-${g.key}`} hidden={g.key !== c.open || undefined} data-compare-panel={g.key} className="rv cu:mt-7 cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>

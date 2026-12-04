@@ -11,6 +11,8 @@ const R = COURSE_PAGE.review;
 const DIALOG = [
   'cu:w-[min(560px,calc(100vw-32px))] cu:max-w-none cu:max-h-[calc(100dvh-32px)] cu:m-auto cu:p-0 cu:border-0 cu:rounded-[12px] cu:bg-white cu:text-(--ink) cu:overflow-y-auto cu:overscroll-contain cu:outline-none',
   'cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)] cu:backdrop:bg-[rgba(26,10,2,.42)] cu:backdrop:backdrop-blur-[6px]',
+  'cu:[scrollbar-width:thin] cu:[scrollbar-color:rgba(194,65,12,.55)_transparent] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto]',
+  'cu:[&::-webkit-scrollbar]:w-2.5 cu:[&::-webkit-scrollbar-track]:my-3 cu:[&::-webkit-scrollbar-track]:bg-transparent cu:[&::-webkit-scrollbar-thumb]:min-h-10 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:border-[3px] cu:[&::-webkit-scrollbar-thumb]:border-solid cu:[&::-webkit-scrollbar-thumb]:border-transparent cu:[&::-webkit-scrollbar-thumb]:bg-clip-padding cu:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.55)] cu:[&::-webkit-scrollbar-thumb:hover]:bg-[rgba(194,65,12,.8)] cu:[&::-webkit-scrollbar-thumb:active]:bg-(--brand)',
 ].join(' ');
 const HEAD = 'cu:sticky cu:top-0 cu:z-10 cu:bg-white cu:px-7 cu:pt-6 cu:pb-5 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
 const TITLE = 'cu:m-0 cu:min-w-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';

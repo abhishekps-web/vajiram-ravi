@@ -11,7 +11,7 @@ export default function CourseInstructors({ v }) {
         <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.instructorsTitle(v.instructors.length)}</h2>
         <p className="cu:inline-flex cu:items-center cu:gap-2 cu:mt-2 cu:mb-0 cu:[font:500_15px/1.3_var(--f)] cu:text-(--body) cu:[&_svg]:size-5 cu:[&_svg]:text-[#A98B73] cu:[&_svg]:[stroke-width:1.6]">{PEOPLE}<span>{P.instructorsCount(v.instructors.length)}</span></p>
       </div>
-      <p className="cu:mt-3 cu:mb-0 cu:max-w-[68ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{P.instructorsIntro}</p>
+      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[68ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{P.instructorsIntro}</p>
       <div className="cu:relative">
       <ul className="cu:flex cu:[justify-content:safe_center] cu:gap-5 cu:mt-4 cu:mb-0 cu:-mx-2 cu:px-2 cu:pt-4 cu:pb-3 cu:list-none cu:overflow-x-auto cu:snap-x cu:snap-mandatory cu:scroll-px-2 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} aria-label={P.instructorsTitle(v.instructors.length)} data-inst-track>
         {v.instructors.map((t) => (

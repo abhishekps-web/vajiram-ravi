@@ -19,7 +19,7 @@ export default function CourseToppers() {
         </clipPath>
       </svg>
       <h2 id="rankH" className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{T.title}</h2>
-      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{T.lead}</p>
+      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{T.lead}</p>
       <ul aria-label={T.label} className="cu:grid cu:grid-cols-[repeat(5,minmax(0,160px))] cu:gap-x-3 cu:gap-y-7 cu:mt-(--hd-gap,24px) cu:mb-0 cu:p-0 cu:list-none cu:[--dw:clamp(100px,8.4vw,128px)] cu:[--dh:calc(var(--dw)*1.24089)] cu:max-[1023px]:grid-cols-[repeat(3,minmax(0,160px))] cu:max-[1023px]:gap-y-7 cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6">
         {TOP.map((t, i) => (
           <li key={t.rank} className="rv dr__item cu:w-auto! cu:min-w-0 cu:m-0! cu:p-0! cu:flex cu:flex-col cu:items-center cu:text-center cu:after:content-none!" style={{ '--d': `${0.1 + (i % 5) * 0.06}s` }}>

@@ -3,7 +3,7 @@ import SectionWrapper from '@/components/ui/section-wrapper';
 import { FAQS } from '@/lib/data/faq';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import CourseBar, { initCourseBar } from '@/components/sections/course/course-bar';
-import CourseHero from '@/components/sections/course/hero';
+import CourseHero, { initCourseBack } from '@/components/sections/course/hero';
 import CourseStrip, { initCourseFigs } from '@/components/sections/course/course-strip';
 import CourseTabs from '@/components/sections/course/course-tabs';
 import CourseOverview from '@/components/sections/course/course-overview';
@@ -91,6 +91,7 @@ export default function CourseDetail({ view: v }) {
 }
 
 export function initCourseContent() {
+  initCourseBack();
   initCourseFigs();
   initCourseTimeline();
   initReviewForm();
@@ -141,7 +142,7 @@ export function initCourseModes() {
       cur.replaceWith(next);
       if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
       document.title = doc.title;
-      if (push) history.pushState({ course: true }, '', url);
+      if (push) history.pushState({ course: true, back: (history.state?.back || 0) + 1 }, '', url);
       initCourseShare();
       initCourseCard();
       initCourseContent();
