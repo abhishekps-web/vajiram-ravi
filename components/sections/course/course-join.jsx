@@ -27,7 +27,9 @@ export default function CourseJoin({ v }) {
           </ul>
         </>
       )}
-      <div className={`cu:relative cu:isolate cu:overflow-hidden cu:p-[clamp(28px,3.4vw,44px)] cu:rounded-[20px] cu:text-white cu:max-[560px]:px-5 cu:max-[560px]:py-7 cu:bg-[radial-gradient(48%_60%_at_85%_20%,rgba(255,190,130,.3),transparent_70%),radial-gradient(45%_55%_at_8%_100%,rgba(170,70,30,.25),transparent_70%),linear-gradient(135deg,#E8683A_0%,#D45A2A_55%,#C24E22_100%)] cu:before:content-[''] cu:before:absolute cu:before:-inset-11 cu:before:-z-1 cu:before:pointer-events-none cu:before:opacity-[.14] cu:before:bg-[url(/assets/img/patterns/jaali.svg)] cu:before:[mask:radial-gradient(78%_70%_at_50%_55%,transparent_40%,#000_100%)]${fees ? ' rv cu:mt-8' : ''}`} style={fees ? { '--d': '0.12s' } : undefined}>
+      {/* the steps card: flat brand orange, the selected tab's colour (user 2026-12-04, "change the bg colour to the same as the tabs
+          colour the dark orange colour"; was the Talk to us gradient, #E8683A to #C24E22), the jaali pattern kept over it */}
+      <div className={`cu:relative cu:isolate cu:overflow-hidden cu:p-[clamp(28px,3.4vw,44px)] cu:rounded-[20px] cu:text-white cu:max-[560px]:px-5 cu:max-[560px]:py-7 cu:bg-(--brand) cu:before:content-[''] cu:before:absolute cu:before:-inset-11 cu:before:-z-1 cu:before:pointer-events-none cu:before:opacity-[.14] cu:before:bg-[url(/assets/img/patterns/jaali.svg)] cu:before:[mask:radial-gradient(78%_70%_at_50%_55%,transparent_40%,#000_100%)]${fees ? ' rv cu:mt-8' : ''}`} style={fees ? { '--d': '0.12s' } : undefined}>
         <Title className="cu:m-0 cu:[font:500_clamp(26px,2.6vw,34px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-white cu:text-balance">{x.title}</Title>
         {!fees && <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-white/85 cu:text-pretty">{x.lead}</p>}
         <ol className="cu:grid cu:gap-[22px] cu:mt-[26px] cu:mb-0 cu:p-0 cu:list-none">
@@ -35,8 +37,12 @@ export default function CourseJoin({ v }) {
             <li key={t} className="rv cu:group cu:grid cu:grid-cols-[50px_minmax(0,1fr)] cu:items-baseline cu:max-[560px]:grid-cols-[40px_minmax(0,1fr)]" style={{ '--d': `${0.14 + i * 0.07}s` }}>
               <span className="cu:[font:600_14.5px/1_Geist,var(--f),sans-serif] cu:tracking-[.02em] cu:tabular-nums cu:text-white/90 cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(3px)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <h4 className="cu:m-0 cu:[font:500_20px/1.3_var(--f-title,Newsreader,Georgia,serif)] cu:text-white">{t}</h4>
-                <p className="cu:mt-1 cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-white/86 cu:text-pretty">{p}</p>
+                {/* the curriculum's section titles, Mukta (the secondary font) 600 18px (user 2026-12-04, "use the same size as the headings
+                    ... for the Indian Polity & Governance under Curriculum and also use secondary font"; was Newsreader 500 20px) */}
+                <h4 className="cu:m-0 cu:[font:600_18px/1.35_var(--f)] cu:text-white">{t}</h4>
+                {/* the hero facts' label cream (#FFF8EE) at 70% (user 2026-12-04, "keep the colour cream at 70% opacity"; the label is 60%),
+                    in regular weight ("try regular"), at the body size */}
+                <p className="cu:mt-1 cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-[rgba(255,248,238,.7)] cu:text-pretty">{p}</p>
               </div>
             </li>
           ))}
