@@ -34,6 +34,10 @@ main.cd #toppers .intro { max-width: 640px !important; }
 /* Related courses: its intro sits in a reveal wrapper (div.rv > p.intro), so it was read as content (20px) plus the intro's own 10px:
    30px. The wrapper takes the intro's 8px, the intro none of its own, the rail 24px below (user 2026-12-03, "fix it") */
 main.cd #related h2.h2--sec + .rv { margin-top: 6px !important; }
+/* (once its heading went to 60px, user 2026-12-04: 16px under it, as under the 60px "Talk to a counsellor." and on staging's own 60px
+   headings; the 6px stays for the 30px section headings. Its intro in the page's body grey, as every other intro) */
+main.cd #related h2.h2--sec + .rv { margin-top: 16px !important; }
+main.cd #related h2.h2--sec + .rv > .intro { color: var(--body, #4A4A4A) !important; }
 main.cd #related h2.h2--sec + .rv > .intro { margin-top: 0 !important; margin-bottom: 0 !important; }
 main.cd #related h2.h2--sec + .rv { margin-bottom: 0 !important; }
 /* the rail keeps 18px above its cards for their lift on hover, so it sits 6px down: the cards themselves 24px below the intro */

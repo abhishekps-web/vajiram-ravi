@@ -162,7 +162,7 @@ main.cd #proof .pf2__close { position: fixed; top: 16px; right: 16px; }
 /* ---------- Reviews as on staging (user 2026-12-04, "Staging's reviews, as it is"): components/sections/course/course-reviews.jsx,
    components/ui/reviews-dialog.jsx and review-form.jsx. The rating summary on the left (sticky beside the reviews), four review cards on
    the right, "Read all 23 reviews" opens every review with sort and star filters, "Write a review" opens the review form; js/cd-reviews2.js */
-main.cd #stories .rv2__em { font-style: normal; color: var(--brand, #C2410C); }
+main.cd #stories .rv2__em { font-style: normal; color: inherit; }   /* (the heading's own black, no orange: user 2026-12-04, "change the colour to fullblack") */
 main.cd #stories .rv2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; margin-top: 28px; }
 main.cd #stories .rv2__sum { display: grid; align-content: start; gap: 16px; align-self: start; position: sticky; top: calc(var(--hdr-h, 72px) + 76px); }
 main.cd #stories .rv2__score { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 2px; margin: 0; padding-bottom: 16px;
@@ -195,7 +195,7 @@ main.cd #stories .rv2__card { display: flex; flex-direction: column; gap: 12px; 
 main.cd #stories .rv2__card::before { content: none !important; }
 main.cd #stories .rv2__rate { display: flex; align-items: center; gap: 8px; font: 700 14.5px/1 var(--f); font-variant-numeric: tabular-nums; color: var(--ink, #1E1A17); }
 main.cd #stories .rv2__t { margin: 0; flex: 1; font: 400 15.5px/1.6 var(--f); color: #4A4038; text-wrap: pretty; }
-main.cd #stories .rv2__q { display: inline-block; margin-right: 4px; vertical-align: -.42em; font: 400 44px/0 var(--f-title, Newsreader, Georgia, serif); color: rgba(194, 65, 12, .45); }
+main.cd #stories .rv2__q { display: inline-block; margin-right: 4px; vertical-align: -.42em; font: 400 44px/0 var(--f-title, Newsreader, Georgia, serif); color: rgba(194, 65, 12, .72); }   /* (darker, was .45: user 2026-12-04, "make this a bit darker") */
 main.cd #stories .rv2__by { display: flex; align-items: center; gap: 12px; margin: 0; padding-top: 12px; border-top: 1px solid #EADBC4; }
 main.cd #stories .rv2__by p { display: grid; gap: 2px; margin: 0; }
 main.cd #stories .rv2__by b { font: 600 15px/1.35 var(--f); color: var(--ink, #1E1A17); }
@@ -333,24 +333,6 @@ html body .cd-rd:fullscreen .cd-rd__pg { width: 100%; height: auto; }
   html body .cd-rd:fullscreen .cd-rd__stage .cd-rd__spread { aspect-ratio: 1000 / 1415; width: min(calc(100vw - 32px), calc((100vh - 170px) * 1000 / 1415)); }
 }
 
-/* ---------- Enrol card on phones (user 2026-12-04, "this card layout is not fitting inside the mobile view, it does not feel a part of the
-   site"; desktop as it is). Right under the hero it repeated the hero: the cover with the course name (the h1 just above) and Started,
-   Duration and Class time (the hero's facts just above). On a phone it is now only the choice: a "Choose your plan" title in the page's
-   serif, the plan boxes, the mode switch and the two buttons, on a white card with the site's hairline edge and a soft shadow (as the
-   reader and the review cards) in place of the floating stack of shadows ---------- */
-@media (max-width: 640px) {
-  html body main.cd .cd-sk-rail { padding-top: 24px; }
-  html body main.cd .cd-sk-rail > .cd-hx__tk { max-width: none; padding: 20px 18px 18px; border: 1px solid #EADBC4; border-radius: 16px; background: #fff;
-    box-shadow: 0 12px 28px -22px rgb(60 32 12 / .35) !important; }
-  html body main.cd .cd-sk-rail > .cd-hx__tk > .cd-hx__pic,
-  html body main.cd .cd-sk-rail > .cd-hx__tk .cd-hx__facts { display: none !important; }
-  html body main.cd .cd-sk-rail > .cd-hx__tk .cd-hx__body { padding: 0; }
-  html body main.cd .cd-sk-rail > .cd-hx__tk .cd-hx__body::before { content: "Choose your plan"; display: block; margin: 0 0 14px;
-    font: 400 24px/1.15 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
-  html body main.cd .cd-sk-rail > .cd-hx__tk .cd-hx__body > .cd-hx__sel { margin-top: 0 !important; }
-  html body main.cd .cd-sk-rail > .cd-hx__tk .cd-hx__panel .cd-hx__acts { margin-top: 20px; }
-}
-
 /* ---------- Curriculum rows on phones (user 2026-12-04, "not a good layout"): the row's grid kept an empty first column from the removed
    book covers, so the subject name sat indented, and its module count was pushed to the right edge under it. Now the name and, under it,
    the count line up on the left, and the arrow is centred on the right ---------- */
@@ -373,26 +355,194 @@ html body .cd-rd:fullscreen .cd-rd__pg { width: 100%; height: auto; }
   html body main.cd #books .cd-bk__b { width: 54%; }
   html body main.cd #books .cd-bk__shelf { padding-top: 16px; }
 
-  /* the two comparison tables (How we compare, The two foundation programmes): no sideways scroll that hid the second column. Each row's
-     question runs across the top and the two answers sit side by side under it, so both are always in view */
-  html body main.cd :is(#vs, #compare) .sx-cmp { overflow: visible; }
-  html body main.cd :is(#vs, #compare) .sx-cmp > table { display: block; width: 100%; min-width: 0 !important; }
-  html body main.cd :is(#vs, #compare) .sx-cmp > table > :is(thead, tbody) { display: block; }
-  html body main.cd :is(#vs, #compare) .sx-cmp tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html body main.cd :is(#vs, #compare) .sx-cmp thead tr > td:first-child { display: none; }
-  html body main.cd :is(#vs, #compare) .sx-cmp :is(th, td) { display: block; width: auto !important; min-width: 0 !important; max-width: none !important; position: relative; left: auto;
-    padding: 6px 14px 18px !important; }
-  html body main.cd :is(#vs, #compare) .sx-cmp thead th { padding: 20px 14px 18px !important; }
-  html body main.cd :is(#vs, #compare) .sx-cmp tbody th { grid-column: 1 / -1; padding: 18px 14px 8px !important; border-bottom: 0; background: none !important; box-shadow: none !important;
-    font-size: 18px; }
-  html body main.cd :is(#vs, #compare) .sx-cmp .sx-cmp__t { font-size: 19px; line-height: 1.2; }
-  html body main.cd :is(#vs, #compare) .sx-cmp .sx-cmp__fee b { font-size: 22px; }
-  /* (the tick or cross over its answer, not beside it: the half-width column has no room for a 60px indent) */
-  html body main.cd #vs .sx-cmp--vs tbody td { padding-top: 36px !important; }
-  html body main.cd #vs .sx-cmp--vs tbody td::before { left: 14px; top: 8px; }
 }
+
+/* ---------- Laptops (user 2026-12-04, a 1280px-wide laptop at 150%: "the card bottom is cut, the mode and medium all come to the second
+   line") ---------- */
+/* the hero's six facts stay on one line from 1280 to 1419px too: the values and the gaps scale with the width (17px values and 16px gaps
+   at 1280, as at 1440 from 1420), where the line used to break into two rows of three */
+@media (min-width: 1280px) and (max-width: 1419px) {
+  main.cd #top-hero .cd-kf__card { grid-template-columns: repeat(6, max-content) !important; row-gap: 0 !important; }
+  main.cd #top-hero .cd-kf__card > .cd-kf__i,
+  main.cd #top-hero .cd-kf__card > .cd-kf__i:nth-child(3n+1):not(:first-child) { padding: 2px clamp(12px, 1.25vw, 24px); border-left: 1px solid rgb(255 255 255 / .28) !important; }
+  main.cd #top-hero .cd-kf__card > .cd-kf__i:first-child { padding-left: 0; border-left: 0 !important; }
+  main.cd #top-hero .cd-kf__i dd, main.cd #top-hero .cd-kf__i--fee dd { font-size: clamp(17px, 1.33vw, 20px); }
+  main.cd #top-hero .cd-kf__i dt, main.cd #top-hero .cd-kf__i.is-started dt { font-size: 13px; }
+}
+/* the enrol card beside the page on a short screen (a laptop window is often 600 to 720px tall): it is 460px tall in the hero and 533px once
+   folded, under a 144px sticky top, so Enrol now and Enquire fell below the screen and never came into view. Under 720px of height the two
+   buttons sit side by side (60px back) and the cover is a shorter strip (124 to 100px); everything else stays: the course name on the cover,
+   and Started / Duration / Class time once folded (user 2026-12-04, "this is too short, we have more space and some details not shown",
+   after a first pass that hid the cover and those three). About 380px in the hero and 470px folded: it fits a 620px window */
+@media (min-width: 1280px) and (max-height: 720px) {
+  main.cd #cdSkRail > .cd-hx__tk > .cd-hx__pic { height: 100px; }
+  main.cd #cdSkRail > .cd-hx__tk .cd-hx__panel .cd-hx__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  main.cd #cdSkRail > .cd-hx__tk .cd-hx__panel .cd-hx__acts > .btn { width: auto !important; min-width: 0; margin: 0 !important; }
+  /* (folded, a little tighter: the title strip, the facts and their gaps) */
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__mini { padding: 4px 0 8px; margin-bottom: 6px; }
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__body > .cd-hx__sel + .cd-hx__facts { margin-top: 12px; }
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__facts { gap: 6px; }
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__facts ~ .cd-hx__panel .cd-hx__acts { margin-top: 12px; }
+}
+/* (under 600px of height, too little for all of it: the cover and the folded card's three facts go, as the hero shows them) */
+@media (min-width: 1280px) and (max-height: 599px) {
+  main.cd #cdSkRail > .cd-hx__tk > .cd-hx__pic, main.cd #cdSkRail > .cd-hx__tk .cd-hx__facts { display: none !important; }
+}
+
+/* ---------- Detail pass (user 2026-12-04, "what differentiates a good design from a great design is the detailing": spacing, hierarchy,
+   grounds, consistency of headings and subheadings) ---------- */
+/* every tab strip on one track: the beige ground and hairline the enrol card's mode switch, Compare and the toppers' proof already had for
+   contrast (user 2026-12-04, "there is a contrast issue to understand the tab"); What's included and the FAQ still had the pale #F9F0E4 */
+/* (removed: the tab bars use the repo's tabs.css track as it is, user 2026-12-04 "use the latest from abhishek repo") */
+/* section intros: one measure, 640px, for every 30px section heading (some wrapped at 460px, the toppers' proof at 553px) */
+main.cd > section:not(#related):not(#counsel) h2.h2 + .intro { max-width: 640px !important; }
+/* (no one-word last line, user 2026-12-04, "why camera is orphan text": the 640px measure left the proof intro's "camera." alone on its
+   second line. Every intro keeps at least two words on its last line, instead of shortening the measure section by section) */
+main.cd :is(.intro, .cd-intro, .cd-ov3__lead) { text-wrap: pretty; }
+/* (the intros that already balance their lines keep that; these seven wrapped plainly, with rules that outranked the one above) */
+main.cd > section:is(#admission, #compare, #faq, #features, #msp, #proof, #toppers) .intro { text-wrap: pretty !important; }
+
+/* ---------- Mobile detail pass (user 2026-12-04, "we have the mobile version of the course detail page v2"), 375px ---------- */
 @media (max-width: 640px) {
-  /* (the 104px first column of the scrolling table, set at :first-child weight, undone at the same weight) */
-  html body main.cd :is(#vs, #compare) .sx-cmp tr > :is(th, td):first-child { width: auto !important; min-width: 0 !important; max-width: none !important; }
-  html body main.cd :is(#vs, #compare) .sx-cmp tbody tr > th:first-child { background: none !important; box-shadow: none !important; }
+  /* tab strips that scroll sideways: the edge fades where more tabs sit past it (js/course-detail.js marks which side) */
+  main.cd .tabs__list.is-more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  main.cd .tabs__list.is-more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+  main.cd .tabs__list.is-more-l.is-more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+  /* Our rank holders: the name was 10.5px under a 12.5px course line, the hierarchy upside down; the name now leads */
+  main.cd #toppers .dr__name { font-size: 12.5px !important; letter-spacing: .04em !important; }
+  main.cd #toppers .dr__prog { font-size: 12px !important; }
+  /* review rating rows are buttons (they filter the reviews): 19px tall, under the 24px a finger needs; 28px now, the list closer */
+  main.cd #stories .rv2__bars { gap: 0; }
+  main.cd #stories .rv2__bar { min-height: 28px; }
 }
+
+/* ---------- Get the full teaching plan (user 2026-12-04, "is the icon much bigger, text is the one who needs to get importance"): the
+   64px solid orange disc outweighed the heading beside it. A 44px disc in a soft brand tint with the brand icon, as the icon discs in the
+   method cards; the heading keeps the card-title size every card uses (22px, type-sync.css), now the first thing read ---------- */
+main.cd .cd-cur__ic { width: 44px !important; height: 44px !important; background: rgb(194 65 12 / .1) !important; color: var(--brand, #C2410C) !important; }
+main.cd .cd-cur__ic svg { width: 22px !important; height: 22px !important; }
+@media (min-width: 561px) and (max-width: 900px) { main.cd .cd-cur__cta > .btn { margin-left: 64px !important; } main.cd .cd-cur__tx { flex-basis: calc(100% - 64px) !important; } }
+@media (max-width: 560px) { main.cd .cd-cur__cta { gap: 14px !important; } main.cd .cd-cur__cta > .btn { margin-top: 6px; } }
+
+/* ---------- Who teaches the programme (user 2026-12-04, "could be better"): the "6 instructors" line with its people icon sat between the
+   heading and its intro, a one-off on this page, and on phones it pushed the intro down and the intro balanced into a narrow block. The
+   count is now in the intro ("Six subject specialists ..."), the section reads heading then intro as every other, the intro on the full
+   measure ---------- */
+main.cd #faculty .cd-ins__intro { text-wrap: pretty !important; }
+
+
+/* ---------- Phones: no plan chooser under the hero (user 2026-12-04, "the user already picked a course ... now he is expecting the details
+   of that course and we are again asking him to select your plan"; "do what is necessary"; desktop as it is). As the course pages checked
+   (Coursera: one Enroll button, the plan after it; Udemy: price and Add to cart pinned to the bottom from the first screen), the page goes
+   from the hero, which already states the default (Classroom, GS only, its fee), straight into the course. The choice stays where it is
+   asked for: the pinned bar's switcher (from the first screen now, js/course-detail.js) and the Fee and how to join cards. The enrol card
+   is only hidden: its Mode select and Plan radios stay the one source of truth the bar, the fee cards and the form work through.
+   (Its earlier phone redesigns, the white card and then the beige band, were removed with it) ---------- */
+@media (max-width: 640px) {
+  html body main.cd #cdSkRail { display: none !important; }
+}
+
+/* ---------- Phones: both comparison tables with the question column pinned (user 2026-12-04, "I think we need to show this also" of the
+   desktop table's question column, then "pinned questions, swipe"; and of the Compare table, "the text headings are not proper": a question
+   running across both columns straddled our tinted column's edge). The layout is the one tablets have (the questions pinned on the left with
+   the column's hairline, the answers scrolling sideways); the earlier phone versions, the questions as rows across and then stacked blocks,
+   are removed. Here the answer columns are 200px, so ours shows in full beside the pinned questions with the other one peeking, and the
+   desktop's 60px tick indent comes down to fit ---------- */
+@media (max-width: 640px) {
+  html body main.cd :is(#vs, #compare) .sx-cmp tr > :is(th, td):not(:first-child) { width: 200px !important; min-width: 200px !important; max-width: 200px !important; }
+  html body main.cd :is(#vs, #compare) .sx-cmp > table { min-width: 504px !important; width: 504px !important; }
+  html body main.cd :is(#vs, #compare) .sx-cmp thead th:not(:first-child) { padding: 20px 14px 16px !important; }
+  html body main.cd :is(#vs, #compare) .sx-cmp tbody td { padding: 16px 14px !important; }
+  html body main.cd #vs .sx-cmp--vs tbody td { padding-left: 44px !important; }
+  html body main.cd #vs .sx-cmp--vs tbody td::before { left: 14px !important; top: 18px !important; }
+  html body main.cd :is(#vs, #compare) .sx-cmp { overscroll-behavior-x: contain; }
+  /* the 6px kept under the table for a scrollbar showed as a blank strip below the last row, where the pinned column's rule and
+     our tinted column stopped short of the card's edge (user 2026-12-04, "small ui issue in bottom"); phone scrollbars overlay */
+  html body main.cd :is(#vs, #compare) .sx-cmp { padding-bottom: 0 !important; }
+}
+
+/* ---------- Phones: Related courses and Talk to a counsellor (user 2026-12-04, "spacing issue"): on phones their 60px headings come down to
+   28px but kept the 16px gap and the 17px/1.6 intro set for the 60px size, so the heading and intro sat apart and the intro read larger than
+   every other. On phones: 8px under the heading, the intro at the page's intro size (15.5px/1.65) ---------- */
+@media (max-width: 640px) {
+  html body main.cd #related h2.h2--sec + .rv { margin-top: 8px !important; }
+  html body main.cd #related .intro { font-size: 15.5px !important; line-height: 1.65 !important; }
+  html body main.cd #counsel .cd-talk__head .cd-intro { margin-top: 8px !important; font-size: 15.5px !important; line-height: 1.65 !important; }
+}
+
+/* ---------- Phones: the dock's course choice reads as a control (user 2026-12-04, "make it feel like a clickable item"): it was bare text
+   with a small chevron beside the label, so it read as a caption next to Join now. Now a select-style field: a tinted pill with a hairline
+   edge filling the space beside Join now at its 44px height, the chevron at the field's right end where a dropdown keeps it (still the
+   plain chevron, no circle: user 2026-12-03, "just a drop down icon"); hover darkens the edge, a press tints and settles, focus shows a ring */
+@media (max-width: 760px) {
+  html body.cdp .cd-dock .cd-dock__sum { position: relative; flex: 1 1 auto; min-height: 44px; padding: 3px 38px 3px 16px;
+    background: #FBF5EE; box-shadow: inset 0 0 0 1px #E6D6C4; border-radius: 999px;
+    transition: background-color .2s ease, box-shadow .2s ease, transform .15s var(--cd-ease, ease); }
+  html body.cdp .cd-dock .cd-dock__sum:hover { box-shadow: inset 0 0 0 1px #C9B297; }
+  html body.cdp .cd-dock .cd-dock__sum:active { background: #F3E8D6; transform: scale(.98); }
+  html body.cdp .cd-dock .cd-dock__sum:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
+  html body.cdp .cd-dock.is-open .cd-dock__sum { background: #F3E8D6; box-shadow: inset 0 0 0 1px #C9B297; }
+  html body.cdp .cd-dock .cd-dock__sum .cd-dock__chev { position: absolute; right: 14px; top: 50%; margin-top: -9px; color: #C2410C; }
+  html body.cdp .cd-dock .cd-dock__sel { font-size: 14.5px; }
+  html body.cdp .cd-dock .cd-dock__fee { font-size: 12.5px; }
+  html body.cdp .cd-dock .cd-dock__bar > a { flex: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html body.cdp .cd-dock .cd-dock__sum { transition: none; }
+  html body.cdp .cd-dock .cd-dock__sum:active { transform: none; }
+}
+
+/* ---------- Reviews (user 2026-12-04, "make the heading stick with the rating"): the heading now sits at the top of the rating column, so
+   on desktop the heading, score, bars and Write a review stay pinned together while the reviews scroll beside them. The column's 16px gap
+   plus 8px under the heading gives the page's 24px heading-to-content step; the shared "heading + next" margins are cancelled inside it;
+   the pinned column starts at the section's top padding line, under the header and the page tabs */
+main.cd #stories .rv2 { margin-top: 0 !important; }
+main.cd #stories .rv2__sum > h2.h2--sec { margin: 0 0 8px !important; text-align: left; text-wrap: balance; }
+main.cd #stories .rv2__sum > h2.h2--sec + * { margin-top: 0 !important; }
+
+/* ---------- Yellow Books: a volume without a cover yet (user 2026-12-04, "3 volumes then why 2 books only"): Geography has three volumes
+   and Science & Technology two, but only two and one covers exist. The missing volume is a stand-in in the Yellow Book's own layout (the
+   yellow board, the institute's name, "General Studies", the subject and its volume number over a dark picture band), so each stack shows
+   as many books as its label says; the real cover replaces it when the client sends it. Type scales with the book (container units) */
+main.cd #books .cd-bk__b--ph { container-type: inline-size; background: linear-gradient(180deg, #FFE81A 0 58%, #2E3A46 58% 100%); }
+main.cd #books .cd-bk__b--ph::after { background: linear-gradient(120deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 38%),
+  radial-gradient(120% 60% at 70% 100%, rgba(120, 150, 175, .55), rgba(46, 58, 70, 0) 70%) bottom / 100% 42% no-repeat; }
+main.cd #books .cd-bk__ph { position: absolute; inset: 0 0 42% 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2.5cqw; padding: 0 8cqw; text-align: center; color: #1E1A17; }
+main.cd #books .cd-bk__phb { font: 700 6.5cqw/1 var(--f, "Mukta"), sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #B4231C; }
+main.cd #books .cd-bk__phg { margin-top: 5cqw; font: 800 10cqw/1 var(--f, "Mukta"), sans-serif; text-transform: uppercase; }
+main.cd #books .cd-bk__pht { font: 600 7.5cqw/1.15 var(--f, "Mukta"), sans-serif; }
+main.cd #books .cd-bk__phv { margin-top: 2cqw; padding-top: 2.5cqw; border-top: 1px solid rgba(30, 26, 23, .35); font: 500 5.5cqw/1 var(--f, "Mukta"), sans-serif; }
+/* on phones a three-book fan (Geography, The Recitals) swung 40% out and reached the screen's edge from the right-hand column: 28% there */
+@media (max-width: 560px) and (hover: none) {
+  main.cd #books .cd-bk__shelf:has(> .cd-bk__b:nth-child(3)) > .cd-bk__b:nth-child(1) { --t: translateX(-28%) rotate(-9deg) translateY(10px) !important; }
+  main.cd #books .cd-bk__shelf:has(> .cd-bk__b:nth-child(3)) > .cd-bk__b:nth-child(3) { --t: translateX(28%) rotate(9deg) translateY(10px) !important; }
+}
+
+/* ---------- Reviews: a profile disc beside each name (user 2026-12-04, "add a profile image near the names ... use their initials like a
+   placeholder"): the reviewer's initials in a 40px disc (28px in the all-reviews list), the brand's pale tint with its orange letters and a
+   hairline ring, so it reads as a portrait's place without competing with the stars; hidden from screen readers (the name follows it).
+   A real photo can replace the letters later (an <img> inside the disc, object-fit cover) ---------- */
+main.cd #stories .rv2__by .rv2-av, main.cd .rv2-av { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border-radius: 50%;
+  background: #FBE9DD; box-shadow: inset 0 0 0 1px rgb(194 65 12 / .18); color: var(--brand, #C2410C);
+  font: 600 14px/1 var(--f, "Mukta"), sans-serif; letter-spacing: .04em; }
+main.cd .rv2-av img { width: 100%; height: 100%; object-fit: cover; }
+main.cd #stories .rv2-av--sm, main.cd .rv2-av--sm { width: 28px; height: 28px; font-size: 11px; }
+main.cd .rv2d__by { align-items: center; }
+main.cd .rv2d__by .rv2-av { margin-right: 2px; }
+
+/* ---------- Reviews: the rating bars read clearly (user 2026-12-04, "the bars in the graph look dull"): the track was #F1E4D2 on the band's
+   #F3E8D6, the same colour, so the 0% rows looked blank and the bars had no frame; the fill a flat mustard 6px tall. Now an 8px track in a
+   visible warm tint, the fill a bright amber (lighter at its start, deeper at its end) with a hairline top light, and the star key and the
+   percentages in a darker ink with even-width figures so the column lines up */
+main.cd #stories .rv2__track { height: 8px; background: rgb(122 42 10 / .1); box-shadow: inset 0 1px 1px rgb(122 42 10 / .06); }
+main.cd #stories .rv2__fill { background: linear-gradient(90deg, #F7B733, #EC8F0E); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+main.cd #stories .rv2__bar { font: 500 13px/1.5 var(--f); color: #4A3B30; font-variant-numeric: tabular-nums; }
+main.cd #stories .rv2__bar:hover .rv2__fill { filter: saturate(1.15) brightness(1.03); }
+main.cd #stories .rv2__bar:hover { color: var(--brand, #C2410C); }
+
+/* ---------- The two 60px headings and their intros, desktop too (user 2026-12-04, "adjust the spacing between the h1 and sub text"): 16px under
+   a 60px line that has no descenders left about 30px of air above the intro, so the line read as detached. 8px now, as on phones; Talk to a
+   counsellor follows so both big headings keep one step ---------- */
+html body main.cd #related h2.h2--sec + .rv { margin-top: 8px !important; }
+html body main.cd #counsel .cd-talk__head .cd-intro { margin-top: 8px !important; }
