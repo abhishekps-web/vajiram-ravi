@@ -118,6 +118,7 @@ export function initCourseDock() {
   const dock = course?.querySelector('[data-course-dock]');
   const old = [...document.querySelectorAll('body > [data-course-dock]')];
   const wasOpen = old.some((d) => d.hasAttribute('data-open'));
+  const wasOn = old.some((d) => d.hasAttribute('data-on'));
   old.forEach((d) => d.remove());
   document.querySelectorAll('body > [data-dock-scrim]').forEach((s) => s.remove());
   if (!dock) { document.documentElement.removeAttribute('data-dock-on'); return; }
@@ -197,9 +198,15 @@ export function initCourseDock() {
   dockApi.sync = () => show(phone.matches && dock.isConnected && !aside().some(inView));
   dockApi.paint = paint;
   dockApi.close = () => close(true);
+  const still = wasOn ? [dock, panel, panel?.firstElementChild, dock.lastElementChild, scrim].filter(Boolean) : [];
+  still.forEach((el) => { el.style.transition = 'none'; });
   dockApi.sync();
   paint();
   if (wasOpen && dock.hasAttribute('data-on')) open();
+  if (still.length) {
+    void dock.offsetHeight;
+    requestAnimationFrame(() => still.forEach((el) => { el.style.transition = ''; }));
+  }
 
   if (dockBound) return;
   dockBound = true;
