@@ -12,26 +12,26 @@ const SCRIM = 'cu:fixed cu:inset-0 cu:z-[59] cu:bg-[rgba(30,15,5,.38)] cu:opacit
 const PANEL = 'cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:in-data-[open]:grid-rows-[1fr]';
 const PANEL_IN = 'cu:min-h-0 cu:overflow-hidden cu:px-2 cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:in-data-[open]:opacity-100 cu:in-data-[open]:[transition:opacity_.25s_ease_.08s]';
 const HEAD = 'cu:flex cu:items-center cu:justify-between cu:gap-3 cu:pt-2 cu:pb-1.5 cu:pl-0.5';
-const HEAD_T = 'cu:m-0 cu:[font:600_16px/1.25_var(--f)] cu:text-(--ink)';
+const HEAD_T = 'cu:m-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)';
 const X = 'cu:grid cu:place-items-center cu:size-9 cu:-mr-1 cu:p-0 cu:border-0 cu:rounded-full cu:bg-[#F6EEE4] cu:text-(--ink) cu:cursor-pointer cu:[transition:background-color_.2s_ease,transform_.15s_ease] cu:active:scale-95 cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4';
-const FIELD = 'cu:grid cu:gap-2 cu:mt-3';
-const LABEL = 'cu:m-0 cu:[font:500_12px/1.3_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-[#6E5E52]';
-const SEG = 'cu:flex cu:gap-1 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]';
+const SEG = 'cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]';
 const OPT = [
   'cu:flex-1 cu:min-w-0 cu:inline-flex cu:items-center cu:justify-center cu:h-10 cu:px-3 cu:rounded-[10px] cu:no-underline cu:whitespace-nowrap',
   'cu:[font:600_14px/1_var(--f)] cu:text-(--ink) cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease),scale_.15s_ease] cu:active:scale-[.97] cu:motion-reduce:transition-none',
   'cu:aria-[current=page]:bg-(--brand) cu:aria-[current=page]:text-white cu:aria-[current=page]:cursor-default',
   'cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
-const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2';
+const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2';
 const PLAN = [
-  'cu:group cu:relative cu:grid cu:content-start cu:gap-1 cu:min-h-[72px] cu:m-0 cu:pt-3 cu:px-3 cu:pb-2.5 cu:rounded-[14px] cu:border cu:border-solid cu:border-[#E6D6C4] cu:bg-white cu:text-left cu:cursor-pointer',
+  'cu:group cu:relative cu:flex cu:flex-col cu:items-start cu:m-0 cu:pt-3 cu:px-3.5 cu:pb-2.5 cu:rounded-xl cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)] cu:bg-white cu:text-left cu:cursor-pointer',
   'cu:[transition:border-color_.2s_ease,background-color_.2s_ease,box-shadow_.2s_ease,scale_.15s_ease] cu:active:scale-[.98] cu:motion-reduce:transition-none',
-  'cu:aria-checked:border-(--brand) cu:aria-checked:bg-[#FFF7F0] cu:aria-checked:shadow-[inset_0_0_0_1px_var(--brand)]',
+  'cu:aria-checked:border-(--brand) cu:aria-checked:bg-[#FFF4EC]',
   'cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)',
 ].join(' ');
-const PLAN_T = 'cu:[font:600_14.5px/1.2_var(--f)] cu:text-(--ink)';
-const PLAN_FEE = 'cu:whitespace-nowrap cu:[font:400_13px/1.3_var(--f)] cu:text-(--body) cu:[&_b]:[font:700_15px/1.2_var(--f)] cu:[&_b]:text-(--brand)';
+const PLAN_T = 'cu:[font:600_14.5px/1.3_var(--f)] cu:text-(--body) cu:[transition:color_.3s_var(--ease)] cu:group-aria-checked:text-(--ink)';
+const PLAN_FIG = 'cu:mt-1 cu:whitespace-nowrap cu:[font:700_20px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)';
+const PLAN_NOTE = 'cu:mt-0.5 cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)';
+const PLAN_DOT = 'cu:absolute cu:top-3 cu:right-3 cu:size-4 cu:rounded-full cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.25)] cu:bg-white cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:motion-reduce:transition-none cu:group-aria-checked:border-(--brand) cu:group-aria-checked:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_8px_var(--brand)]';
 const NOTE = 'cu:mt-3 cu:mb-2.5 cu:mx-0.5 cu:[font:400_13px/1.4_var(--f)] cu:text-[#6E5E52]';
 const BAR = 'cu:grid cu:grid-cols-2 cu:items-center cu:gap-2 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-2 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]';
 const SUM = [
@@ -60,31 +60,27 @@ export default function CourseDock({ v }) {
       {pick && <div className={SCRIM} aria-hidden="true" data-dock-scrim></div>}
       <div className={DOCK} aria-hidden="true" data-course-dock>
         {pick && (
-          <div className={PANEL} id="courseDockPanel" role="region" aria-label={D.choose} inert data-dock-panel>
+          <div className={PANEL} id="courseDockPanel" role="region" aria-label={P.card.choose} inert data-dock-panel>
             <div className={PANEL_IN}>
               <div className={HEAD}>
-                <p className={HEAD_T}>{D.choose}</p>
+                <p className={HEAD_T} id="courseDockK">{P.card.choose}</p>
                 <button type="button" className={X} aria-label={D.close} data-dock-x>{svg(<path d="M4 4l8 8M12 4l-8 8" />)}</button>
               </div>
               {v.modes && (
-                <div className={FIELD}>
-                  <p className={LABEL} id="courseDockModeK">{D.mode}</p>
-                  <nav className={SEG} aria-labelledby="courseDockModeK">
-                    {v.modes.map((m) => <a key={m.href} className={OPT} href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">{m.label}</a>)}
-                  </nav>
-                </div>
+                <nav className={SEG} aria-label={D.mode}>
+                  {v.modes.map((m) => <a key={m.href} className={OPT} href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">{m.label}</a>)}
+                </nav>
               )}
               {v.addon && (
-                <div className={FIELD}>
-                  <p className={LABEL} id="courseDockPlanK">{D.plan}</p>
-                  <div className={PLANS} role="radiogroup" aria-labelledby="courseDockPlanK">
-                    {v.addon.map((o, i) => (
-                      <button key={o.id} type="button" role="radio" aria-checked={i === 0} tabIndex={i === 0 ? 0 : -1} className={PLAN} data-dock-plan={o.id} data-label={o.label} data-fee={o.fig}>
-                        <span className={PLAN_T}>{o.label}</span>
-                        <span className={PLAN_FEE}><b>{o.fig}</b> {P.card.gst}</span>
-                      </button>
-                    ))}
-                  </div>
+                <div className={PLANS} role="radiogroup" aria-label={D.plan}>
+                  {v.addon.map((o, i) => (
+                    <button key={o.id} type="button" role="radio" aria-checked={i === 0} tabIndex={i === 0 ? 0 : -1} className={PLAN} data-dock-plan={o.id} data-label={o.label} data-fee={o.fig}>
+                      <span className={PLAN_DOT} aria-hidden="true"></span>
+                      <span className={PLAN_T}>{o.label}</span>
+                      <b className={PLAN_FIG}>{o.fig}</b>
+                      <span className={PLAN_NOTE}>{P.card.gst}</span>
+                    </button>
+                  ))}
                 </div>
               )}
               {v.start && <p className={NOTE}>{D.note(v.start.val, dur)}</p>}

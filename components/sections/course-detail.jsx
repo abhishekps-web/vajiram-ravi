@@ -120,13 +120,17 @@ export function initCourseModes() {
   const swap = async (url, push) => {
     let doc;
     try { doc = await load(url); } catch { location.href = url; return; }
-    const next = doc.getElementById('course');
+    const src = doc.getElementById('course');
     const cur = document.getElementById('course');
-    if (!next || !cur) { location.href = url; return; }
+    if (!src || !cur) { location.href = url; return; }
+    const next = document.importNode(src, true);
     next.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
-    await Promise.race([
-      Promise.all([...next.querySelectorAll('img')].map((img) => { const i = new Image(); i.src = img.src; return i.decode().catch(() => {}); })),
-      new Promise((r) => setTimeout(r, 600)),
+    next.querySelectorAll('[data-course-fig-n]').forEach((el) => { el.dataset.rolled = ''; });
+    const have = new Set([...cur.querySelectorAll('img')].map((img) => img.currentSrc || img.src));
+    const fresh = [...next.querySelectorAll('img')].filter((img) => !have.has(img.src) && img.loading !== 'lazy');
+    if (fresh.length) await Promise.race([
+      Promise.all(fresh.map((img) => { const i = new Image(); i.src = img.src; return i.decode().catch(() => {}); })),
+      new Promise((r) => setTimeout(r, 250)),
     ]);
     const keep = (sel, fn) => { const a = cur.querySelector(sel); const b = next.querySelector(sel); if (a && b) fn(a, b); };
     keep('[data-course-card]', (a, b) => b.toggleAttribute('data-scrolled', a.hasAttribute('data-scrolled')));
@@ -142,9 +146,15 @@ export function initCourseModes() {
       initCourseCard();
       initCourseContent();
       dispatchEvent(new Event('course:swap'));
+      prefetch();
     };
     put();
   };
+  const prefetch = () => {
+    const go = () => document.querySelectorAll('a[data-course-mode]:not([aria-current])').forEach((a) => load(a.href));
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 1200);
+  };
+  prefetch();
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[data-course-mode]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

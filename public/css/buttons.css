@@ -284,3 +284,9 @@
 /* shadow off (user 2026-11-21): <Button shadow={false}> / buttonHTML({ shadow: false }) adds .btn--flat, which drops the drop shadow at rest,
    on hover and when pressed; the button's edge, colours and motion are unchanged. Used by the header's "Let's talk". */
 .btn.btn--flat, .btn.btn--flat:hover, .btn.btn--flat:focus-visible, .btn.btn--flat:active { --btn-shadow: 0 0 0 0 transparent; --btn-shadow-hover: 0 0 0 0 transparent; }
+
+/* Tap feedback (user 2026-12-04, "while clicking the cta buttons i can see a blue selection, we not need that"): no browser tap flash on
+   any control, and no text selection on button-like controls (a quick double tap selected their labels in blue); each control keeps its
+   own pressed / hover state, and keyboard focus rings are unchanged */
+a, button, summary, label, select, [role="button"], [role="tab"], [role="radio"], [role="option"] { -webkit-tap-highlight-color: transparent; }
+button, summary, [role="button"], [role="tab"], [role="radio"], a[data-course-mode], [role="radiogroup"] label { -webkit-user-select: none; user-select: none; }
