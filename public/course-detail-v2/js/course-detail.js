@@ -99,6 +99,7 @@
     $$('.cd-enrol').forEach(e => { e.textContent = `Enrol now: ${name}`; });
     syncSel(planSels, name);
   };
+  const feeCalm = matchMedia('(prefers-reduced-motion: reduce)');
   const setMode = mode => {
     syncSel(modeSels, mode);
     const online = mode === 'online';
@@ -106,7 +107,7 @@
     $$('.cd [data-hx-panel]').forEach(p => { p.hidden = p.dataset.hxPanel !== mode; });
     planSels.forEach(s => s.setAttribute('aria-disabled', String(online)));
     planBoxes.forEach(r => { r.disabled = online && r.value !== 'GS only'; });   // (LIVE-Online is GS only: user 2026-12-03, "in the LIVE-Online we will not have the GS + CSAT")
-    planBoxes.forEach(r => { const b = r.parentElement.querySelector('.cd-plans__p b'); if (b) b.textContent = (online && r.dataset.feeOnline) || r.dataset.fee; });   // (GS only shows the LIVE-Online fee in that mode: the price line is gone, user 2026-12-03)
+    planBoxes.forEach(r => { const b = r.parentElement.querySelector('.cd-plans__p b'); const t = (online && r.dataset.feeOnline) || r.dataset.fee; if (b && b.textContent !== t) { b.textContent = t; if (!feeCalm.matches && b.animate) b.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .7, .2, 1)' }); } });   // (the new fee rises in, user 2026-12-04 "make the switching smooth")   // (GS only shows the LIVE-Online fee in that mode: the price line is gone, user 2026-12-03)
     if (online) setPlan('GS only');
   };
   if (window.enhanceSelect) [...modeSels, ...planSels].forEach(s => window.enhanceSelect(s));
@@ -270,17 +271,65 @@
     const one = matchMedia('(max-width: 640px)');
     let at = 0;
     const step = () => (one.matches ? 1 : 2);
+    // (user 2026-12-04, "while changing page it has an animation": the two pages arrived at different moments, so one changed before the
+    // other. Both are now fetched and decoded first, then swapped in the same frame with the count and arrows; a quicker click wins)
+    // (user 2026-12-04, "add a page turning animation": the arrows turn a leaf like a book. Next lifts the right page from the spine and lays
+    // it on the left, showing its back (the new left page) as it lands; the new right page is already underneath. Back turns the left page
+    // the other way. One page on phones lifts off the stack. A quicker click finishes the turn in progress at once; reduced motion swaps.)
+    let turn = 0, dir = 0, busy = null;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const spread = L.parentElement;
+    const face = (u, back) => { const d = document.createElement('span'); d.className = 'cd-rd__face' + (back ? ' cd-rd__face--b' : ''); if (u) d.style.backgroundImage = `url("${u}")`; d.append(document.createElement('i')); return d; };
     const show = () => {
       const n = step();
       if (n === 2) at -= at % 2;
-      L.src = pages[at]; L.alt = `Sample page ${at + 1}`;
-      if (n === 2 && pages[at + 1]) { R.src = pages[at + 1]; R.alt = `Sample page ${at + 2}`; R.hidden = false; } else { R.hidden = true; R.alt = ''; }
-      lab.textContent = n === 2 && pages[at + 1] ? `${at + 1}–${at + 2}` : `${at + 1}`;
-      prev.disabled = at === 0; next.disabled = at + n >= pages.length;
-      pages.slice(at + n, at + 2 * n).forEach(u => { const im = new Image(); im.src = u; });   // (the next page or spread, ready)
+      const mine = ++turn, a = at, two = n === 2 && pages[a + 1], way = dir; dir = 0;
+      const ready = [pages[a], two ? pages[a + 1] : null].map(u => { if (!u) return Promise.resolve(); const im = new Image(); im.src = u; return im.decode().catch(() => {}); });
+      prev.disabled = a === 0; next.disabled = a + n >= pages.length;
+      Promise.all(ready).then(() => {
+        if (mine !== turn) return;
+        if (busy) busy();
+        const setL = () => { L.src = pages[a]; L.alt = `Sample page ${a + 1}`; };
+        const setR = () => { if (two) { R.src = pages[a + 1]; R.alt = `Sample page ${a + 2}`; R.hidden = false; } else { R.hidden = true; R.alt = ''; } };
+        lab.textContent = two ? `${a + 1}–${a + 2}` : `${a + 1}`;
+        pages.slice(a + n, a + 2 * n).concat(pages.slice(Math.max(0, a - n), a)).forEach(u => { const im = new Image(); im.src = u; });   // (the spreads either side, ready)
+        const fwd = way > 0, lift = n === 1 ? L : (fwd ? R : L);
+        if (!way || still.matches || lift.hidden) { setL(); setR(); return; }
+        // the leaf: over the page that turns, its front the page as it was, its back the page it becomes on the other side
+        const sr = spread.getBoundingClientRect(), pr = lift.getBoundingClientRect();
+        const leaf = document.createElement('span');
+        leaf.className = 'cd-rd__leaf';
+        leaf.setAttribute('aria-hidden', 'true');
+        Object.assign(leaf.style, { left: `${pr.left - sr.left}px`, top: `${pr.top - sr.top}px`, width: `${pr.width}px`, height: `${pr.height}px`,
+          transformOrigin: (n === 1 ? fwd : fwd) ? 'left center' : 'right center' });
+        const back = n === 1 ? null : (fwd ? pages[a] : pages[a + 1]);
+        leaf.append(face(lift.currentSrc || lift.src), face(back, true));
+        spread.append(leaf);
+        // underneath: the page the leaf uncovers changes now; the one it lands on changes when it lands
+        let landed;
+        if (n === 1) { setL(); setR(); landed = () => {}; } else if (fwd) { setR(); landed = setL; } else { setL(); landed = setR; }
+        const end = n === 1 ? (fwd ? -100 : 100) : (fwd ? -180 : 180);
+        const t = { duration: n === 1 ? 520 : 760, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'forwards' };
+        const anim = leaf.animate([{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: `rotateY(${end}deg)`, opacity: n === 1 ? 0 : 1 }], t);
+        leaf.querySelectorAll('i').forEach(i => i.animate([{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 0 }], t));
+        // (user 2026-12-04, "after the flip animation the page is switching": the leaf went the moment it landed, before the page under it
+        // had drawn its new picture, so the old page showed for a frame. Now the page under the landing spot takes its new picture first and
+        // the leaf, held at its end, goes only once that picture is decoded, in the next frame)
+        const under = n === 1 ? L : (fwd ? L : R);
+        const done = (now) => {
+          busy = null; landed();
+          const off = () => { anim.cancel(); leaf.remove(); };
+          if (now === true) { off(); return; }   // (a quicker click: the next turn starts at once)
+          const later = () => requestAnimationFrame(off);
+          (under.decode ? under.decode() : Promise.resolve()).then(later, later);
+        };
+        const quick = () => done(true);
+        busy = quick;
+        anim.finished.then(() => { if (busy === quick) done(); }).catch(() => {});
+      });
     };
-    prev.addEventListener('click', () => { if (at > 0) { at = Math.max(0, at - step()); show(); } });
-    next.addEventListener('click', () => { if (at + step() < pages.length) { at += step(); show(); } });
+    prev.addEventListener('click', () => { if (at > 0) { at = Math.max(0, at - step()); dir = -1; show(); } });
+    next.addEventListener('click', () => { if (at + step() < pages.length) { at += step(); dir = 1; show(); } });
     one.addEventListener('change', show);
     rd.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') prev.click(); if (e.key === 'ArrowRight') next.click(); });
     const full = $('[data-rd-full]', rd);
@@ -420,6 +469,7 @@
     const links = Array.from(sn.querySelectorAll('.cd-sn__a'));
     const secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
     let on = false, ticking = false;
+    const ind = document.createElement('span'); ind.className = 'cd-sn__ind'; ind.setAttribute('aria-hidden', 'true'); sn.querySelector('.cd-sn__in').append(ind);
     const line = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cd-nav-b')) + 60;
     const update = () => {
       ticking = false;
@@ -432,8 +482,13 @@
       const y = line() + 24;
       let cur = -1;
       secs.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= y) cur = k; });
-      if (cur >= 0 && secs[cur].getBoundingClientRect().bottom < y) cur = -1;   // (between the listed sections: none is marked)
+      // (user 2026-12-04, "the secondary nav has a blinking animation": between two listed sections none was marked, so the underline went
+      // out and came back at every unlisted section. Now the last section passed stays marked until the next one starts, and one underline
+      // slides from link to link instead of each link's own line shrinking and growing)
       links.forEach((a, k) => { if (k === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      const t = links[cur];
+      if (t) { ind.style.width = `${t.offsetWidth - 32}px`; ind.style.transform = `translateX(${t.offsetLeft + 16}px)`; if (!ind.classList.contains('is-on')) requestAnimationFrame(() => ind.classList.add('is-on')); }
+      else ind.classList.remove('is-on');
       const act = links[cur];
       if (act) { const box = sn.querySelector('.cd-sn__in'); const l = act.offsetLeft, r = l + act.offsetWidth;
         if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l - 16, behavior: smooth() }); }
@@ -538,7 +593,7 @@
     // the drift (his DRIFT, on here: user 2026-11-30, "the carousel should auto pan and animate in a loop"): the row moves on by itself at
     // 26 px a second and runs round; it waits while the pointer is on the row (so the arrows can be used), while it is held or gliding to
     // an arrow's card, out of view, in a hidden tab or with reduced motion
-    const SPEED = 26;
+    const SPEED = 26, DRIFT = false;   // (DRIFT off: user 2026-12-04, "no need of auto scroll"; the row moves only by arrows, keys, drag or wheel)
     const drift = (now) => {
       raf = 0;
       if (!auto || !inView || document.hidden) { prevT = 0; return; }
@@ -553,7 +608,7 @@
       }
       raf = requestAnimationFrame(drift);
     };
-    const schedule = () => { if (!raf && auto && inView && !document.hidden) { prevT = 0; raf = requestAnimationFrame(drift); } };
+    const schedule = () => { if (DRIFT && !raf && auto && inView && !document.hidden) { prevT = 0; raf = requestAnimationFrame(drift); } };
     const rail = gal.querySelector('.lg__rail') || track;
     const snapBack = () => { track.style.scrollSnapType = ''; };
     rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; snapBack(); } });
