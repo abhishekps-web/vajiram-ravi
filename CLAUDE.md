@@ -8,6 +8,8 @@ one file in `components/sections/home/` holding its markup and behaviour (its da
 
 `npm run build` must pass before pushing.
 
+Deploys: Cloudflare Workers Builds (`wrangler.jsonc`, `vajiram-ravi`) and Vercel build on every push to `main` and `staging`. An empty commit (`--allow-empty`) starts no Cloudflare build (it changes no watched files; user 2026-12-04): to redeploy, retry the build in the Cloudflare dashboard or push a real change.
+
 ## Project layout
 
 - `app/page.jsx` only composes the section components, in page order; `app/layout.jsx` holds `<head>`, fonts, the stylesheets (`CSS_LAYERS`), the pre-paint boot script, `<Preloader/>` and `<SiteBehaviour/>`.
