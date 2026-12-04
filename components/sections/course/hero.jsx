@@ -2,6 +2,7 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 const MODES = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M8 20h8M12 16.5V20" /></svg>;
 const HOME = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7" /><path d="M5.5 9v10.5h13V9" /><path d="M10 19.5v-5.5h4v5.5" /></svg>;
+const SEP = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>;
 const CLOCK = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></svg>;
 const ICON = { modes: MODES, globe: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>, clock: CLOCK };
 
@@ -10,15 +11,15 @@ export default function CourseHero({ v }) {
     <header className={`cu:[grid-area:hero] cu:relative cu:pb-9 cu:text-[#FFF8EE] cu:max-[1100px]:pb-7 cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-[-56px] cu:before:top-[calc(var(--sec-y)*-.65_-_var(--hdr-h)_-_var(--hdr-gap))] cu:before:bg-[linear-gradient(115deg,#8A300B_0%,#6A2408_55%,#511B06_100%)] cu:max-[1100px]:before:bottom-0${v.strip?.length > 1 ? ' cu:before:bottom-0!' : ''}`}>
       <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.12),transparent)] cu:max-[1100px]:hidden" aria-hidden="true"></span>
       <nav aria-label="Breadcrumb" className="rv" style={{ '--d': '0.02s' }}>
-        <ol className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/1.4_var(--f)] cu:text-[rgba(255,248,238,.55)]">
-          <li><a className="cu:inline-flex cu:items-center cu:text-[#FFD48A] cu:rounded-sm cu:[&_svg]:size-4 cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:hover:[&_svg]:[transform:translateY(-2px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[#FFD48A]" href="/" aria-label={P.home} title={P.home}>{HOME}</a></li>
-          <li aria-hidden="true">›</li>
+        <ol className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-1 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/20px_var(--f)] cu:[&>li]:flex cu:[&>li]:items-center cu:[&>li]:h-5 cu:text-[rgba(255,248,238,.55)]">
+          <li><a className="cu:flex cu:items-center cu:text-[#FFD48A] cu:rounded-sm cu:[&_svg]:size-4 cu:[&_svg]:-mt-px cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:hover:[&_svg]:[transform:translateY(-2px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[#FFD48A]" href="/" aria-label={P.home} title={P.home}>{HOME}</a></li>
+          <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.45)]">{SEP}</li>
           <li><a className="cu:text-[#FFD48A] cu:no-underline cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:hover:[background-size:100%_1px] cu:focus-visible:[background-size:100%_1px] cu:focus-visible:outline-none" href="/courses">{P.courses}</a></li>
-          <li aria-hidden="true">›</li>
+          <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.45)]">{SEP}</li>
           <li className="cu:min-w-0 cu:max-w-[48ch] cu:max-[640px]:max-w-full"><span aria-current="page" lang={v.lang} title={v.title} className="cu:block cu:truncate cu:text-[rgba(255,248,238,.6)]">{v.title}</span></li>
         </ol>
       </nav>
-      <h1 id="courseH" lang={v.lang} className="rv cu:mt-4 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
+      <h1 id="courseH" lang={v.lang} className="rv cu:mt-10 cu:max-[640px]:mt-8 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
       {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.82)] cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
       {v.badge && (
         <div className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:mt-5" style={{ '--d': '0.24s' }}>

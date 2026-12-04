@@ -10,16 +10,16 @@ export default function CourseMethod({ v }) {
   if (!m) return null;
   return (
     <div id="method" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <h2 lang={v.lang} className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{m.title}</h2>
+      <h2 lang={v.lang} className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance cu:max-w-[620px]">{m.title}</h2>
       <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{m.lead}</p>
-      <ul className="cu:grid cu:grid-cols-2 cu:gap-4 cu:mt-7 cu:mb-0 cu:p-0 cu:list-none cu:max-[640px]:grid-cols-1">
+      <ul className="cu:grid cu:grid-cols-4 cu:gap-3 cu:mt-7 cu:max-[1280px]:grid-cols-2 cu:mb-0 cu:p-0 cu:list-none cu:max-[640px]:grid-cols-1">
         {m.items.map(([icon, t, p], i) => (
           <li key={t} className="rv cu:flex" style={{ '--d': `${0.12 + i * 0.07}s` }}>
-            <div className="cu:group cu:grid cu:w-full cu:grid-cols-[auto_minmax(0,1fr)] cu:content-start cu:items-center cu:gap-x-3.5 cu:p-[26px] cu:rounded-(--r-card,16px) cu:paper-card cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)] cu:max-[640px]:p-5">
-            <span className="cu:grid cu:place-items-center cu:size-14 cu:rounded-full cu:bg-white cu:max-[640px]:size-11" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-[30px] cu:text-(--brand) cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:rotate(-6deg)_scale(1.06)] cu:max-[640px]:size-6">{ICON[icon]}</svg>
+            <div className="cu:group cu:grid cu:w-full cu:grid-cols-[auto_minmax(0,1fr)] cu:content-start cu:items-center cu:gap-x-2 cu:px-4.5 cu:py-5 cu:rounded-(--r-card,16px) cu:paper-card cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)] cu:max-[640px]:p-5">
+            <span className="cu:grid cu:place-items-center cu:size-10 cu:rounded-full cu:bg-white" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-[22px] cu:text-(--brand) cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:rotate(-6deg)_scale(1.06)]">{ICON[icon]}</svg>
             </span>
-            <h3 className="cu:m-0 cu:[font:600_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.015em] cu:text-[#2A2016] cu:text-balance cu:max-[640px]:text-[20px]">{t}</h3>
+            <h3 className="cu:m-0 cu:[font:600_18px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.015em] cu:text-[#2A2016] cu:text-balance">{t}</h3>
             <p className="cu:col-span-2 cu:mt-3 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5a4632] cu:text-pretty">{p}</p>
             </div>
           </li>

@@ -15,14 +15,14 @@ export default function CourseProof() {
       <Tabs className="cu:mt-6 cu:max-w-full" label={R.label} items={R.tabs.map((t) => ({ id: t.id, label: t.label, domId: `prfT-${t.id}` }))} />
       {R.tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`prf-${t.id}`} aria-labelledby={`prfT-${t.id}`} hidden={i > 0 || undefined} data-proof-panel={t.id}>
-          <p className="cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{t.note}</p>
+          {t.note && <p className="cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{t.note}</p>}
           {t.id === 'photos' && (
-            <div className="cu:relative cu:mt-4" data-proof-rail>
+            <div className={`cu:relative ${t.note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
             <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
-              {R.photos.map(([src, name, line, w, h]) => (
+              {R.photos.map(([src, cap, w, h]) => (
                 <li key={src} className="cu:group cu:shrink-0 cu:basis-[calc((100%-48px)/3.5)] cu:max-[900px]:basis-[calc((100%-32px)/2.5)] cu:max-[560px]:basis-[78%] cu:snap-start cu:m-0" data-proof-item>
-                  <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/6]"><img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={`${name}, ${line}`} width={w} height={h} loading="lazy" decoding="async" /></span>
-                  <p className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{name}</b><small>{line}</small></p>
+                  <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/6]"><img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={cap} width={w} height={h} loading="lazy" decoding="async" /></span>
+                  <p className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</p>
                 </li>
               ))}
             </ul>
@@ -33,7 +33,7 @@ export default function CourseProof() {
             </div>
           )}
           {t.id === 'videos' && (
-            <div className="cu:relative cu:mt-4" data-proof-rail>
+            <div className={`cu:relative ${t.note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
             <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
               {R.videos.map((v) => (
                 <li key={v.id} className="cu:group cu:shrink-0 cu:basis-[clamp(240px,32%,300px)] cu:snap-start" data-proof-item>
@@ -42,12 +42,11 @@ export default function CourseProof() {
                       <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
                       <span className="cu:absolute cu:left-3 cu:bottom-3 cu:w-10 cu:h-7 cu:[transition:transform_.3s_var(--ease)] cu:fine:group-hover:[transform:scale(1.1)]">{YT}</span>
                     </span>
-                    <span className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{v.name}</b><small>AIR {v.rank} · {v.kind}</small></span>
                   </button>
                 </li>
               ))}
             </ul>
-            <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-[52px] cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-proof-nav hidden>
+            <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-0 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-proof-nav hidden>
               <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
               <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
             </div>
@@ -55,23 +54,22 @@ export default function CourseProof() {
           )}
           {t.id === 'forms' && (
             <div className="cu:grid cu:grid-cols-3 cu:gap-x-5 cu:gap-y-6 cu:mt-4 cu:max-[640px]:grid-cols-2">
-              {R.forms.map(([src, name, rank, year, w, h]) => (
+              {R.forms.map(([src, cap, w, h]) => (
                 <figure key={src} className="cu:group cu:m-0" data-proof-item>
                   <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]">
-                    <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={R.formAlt(name)} width={w} height={h} loading="lazy" decoding="async" />
-                    <span className="cu:absolute cu:right-2.5 cu:top-2.5 cu:grid cu:justify-items-center cu:px-2.5 cu:py-1.5 cu:rounded-lg cu:bg-(--brand) cu:text-white cu:[&_b]:[font:700_14px/1.1_var(--f)] cu:[&_small]:[font:500_11px/1.2_var(--f)] cu:[&_small]:opacity-85"><b>AIR {rank}</b><small>{year}</small></span>
+                    <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={R.formAlt(cap)} width={w} height={h} loading="lazy" decoding="async" />
                   </span>
-                  <figcaption className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{name}</b><small>{R.formKind}</small></figcaption>
+                  <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
                 </figure>
               ))}
             </div>
           )}
           {t.id === 'notes' && (
             <div className="cu:grid cu:grid-cols-3 cu:gap-5 cu:mt-4 cu:items-start cu:max-[760px]:grid-cols-1">
-              {R.notes.map(([src, name, line, w, h]) => (
+              {R.notes.map(([src, cap, w, h]) => (
                 <figure key={src} className="cu:m-0" data-proof-item>
-                  <span className="cu:group cu:relative cu:block cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto"><img src={src} alt={R.noteAlt(name)} width={w} height={h} loading="lazy" decoding="async" /></span>
-                  <figcaption className="cu:grid cu:gap-0.5 cu:mt-2.5 cu:[&_b]:[font:600_15px/1.3_var(--f)] cu:[&_b]:text-(--ink) cu:[&_small]:[font:400_13.5px/1.35_var(--f)] cu:[&_small]:text-[#7A6A58]"><b>{name}</b><small>{line}</small></figcaption>
+                  <span className="cu:group cu:relative cu:block cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto"><img src={src} alt={R.noteAlt(cap)} width={w} height={h} loading="lazy" decoding="async" /></span>
+                  <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
                 </figure>
               ))}
             </div>

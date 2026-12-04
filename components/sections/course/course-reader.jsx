@@ -2,7 +2,7 @@ import Button, { setButtonLabel, setButtonLoading } from '@/components/ui/button
 import { COURSE_READER } from '@/lib/data/course-reader';
 
 const ARROW = 'cu:flex-none cu:[--btn-bg:#fff] cu:max-[640px]:absolute cu:max-[640px]:z-2 cu:max-[640px]:top-[calc(50%-22px)] cu:max-[640px]:[--btn-shadow:0_6px_16px_-8px_rgb(40_20_0/.45)]';
-const PAGE = 'cu:block cu:w-full cu:h-auto cu:bg-white cu:[&[hidden]]:block cu:[&[hidden]]:invisible cu:max-[640px]:[&[hidden]]:hidden cu:[:fullscreen_&]:h-full cu:[:fullscreen_&]:w-auto';
+const PAGE = 'cu:block cu:w-full cu:h-auto cu:bg-white cu:[&[hidden]]:block cu:[&[hidden]]:invisible cu:max-[640px]:[&[hidden]]:hidden';
 
 export default function CourseReader({ v }) {
   if (!v.reader) return null;
@@ -12,8 +12,7 @@ export default function CourseReader({ v }) {
   return (
     <div id="reader" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
-      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
-      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:mx-0 cu:mb-0 cu:mt-7 cu:overflow-hidden cu:rounded-[18px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:flex cu:[&:fullscreen]:flex-col cu:[&:fullscreen]:rounded-none" style={{ '--d': '0.12s' }}>
+      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:mx-0 cu:mb-0 cu:mt-6 cu:overflow-hidden cu:rounded-[18px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:flex cu:[&:fullscreen]:flex-col cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:flex cu:data-[full]:flex-col cu:data-[full]:rounded-none cu:data-[full]:border-0 cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
         <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-5 cu:py-4 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[640px]:flex-wrap cu:max-[640px]:gap-y-2.5">
           <span className="cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink) cu:max-[640px]:basis-full">{x.name}</span>
           <span className="cu:inline-flex cu:flex-none cu:items-center cu:gap-2.5 cu:[&_.btn[hidden]]:hidden cu:max-[640px]:ml-auto cu:max-[640px]:gap-2">
@@ -21,9 +20,9 @@ export default function CourseReader({ v }) {
             <Button variant="outline" size="sm" label={x.full} ariaLabel={x.full} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></svg>} data-rd-full="" />
           </span>
         </figcaption>
-        <div className="cu:flex cu:items-center cu:justify-center cu:gap-[clamp(14px,2vw,28px)] cu:px-6 cu:py-7 cu:bg-[#E9DFD0] cu:max-[640px]:[&_.btn:disabled]:opacity-0 cu:max-[640px]:[&_.btn:disabled]:pointer-events-none cu:max-[640px]:relative cu:max-[640px]:px-4 cu:max-[640px]:py-5 cu:[:fullscreen>&]:flex-auto cu:[:fullscreen>&]:min-h-0">
+        <div className="cu:flex cu:items-center cu:justify-center cu:gap-[clamp(14px,2vw,28px)] cu:px-6 cu:py-7 cu:bg-[#E9DFD0] cu:max-[640px]:[&_.btn:disabled]:opacity-0 cu:max-[640px]:[&_.btn:disabled]:pointer-events-none cu:max-[640px]:relative cu:max-[640px]:px-4 cu:max-[640px]:py-5 cu:[:is(:fullscreen,[data-full])>&]:flex-auto cu:[:is(:fullscreen,[data-full])>&]:min-h-0">
           <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={x.prev} disabled className={`${ARROW} cu:max-[640px]:left-2.5`} data-rd-prev="" />
-          <div data-rd-spread="" className="cu:grid cu:grid-cols-2 cu:min-w-0 cu:grow-0 cu:shrink cu:basis-[min(980px,max(380px,calc((100svh_-_420px)*2000/1415)))] cu:shadow-[0_20px_40px_-24px_rgb(40_20_0/.55)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:basis-[260px] cu:max-[640px]:w-[260px] cu:max-[640px]:max-w-full cu:[:fullscreen_&]:w-auto cu:[:fullscreen_&]:h-full cu:[:fullscreen_&]:max-h-[calc(100vh-160px)] cu:[:fullscreen_&]:aspect-[2000/1415] cu:max-[640px]:[:fullscreen_&]:aspect-[1000/1415]">
+          <div data-rd-spread="" className="cu:grid cu:grid-cols-2 cu:min-w-0 cu:grow-0 cu:shrink cu:basis-[min(980px,max(380px,calc((100svh_-_420px)*2000/1415)))] cu:shadow-[0_20px_40px_-24px_rgb(40_20_0/.55)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:basis-[260px] cu:max-[640px]:w-[260px] cu:max-[640px]:max-w-full cu:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_200px),calc((100svh_-_190px)*2000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_32px),calc((100svh_-_190px)*1000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:w-auto">
             <img data-rd-l="" className={PAGE} src={x.pages[0]} alt={`${x.alt} 1`} width="1000" height="1415" decoding="async" loading="lazy" />
             {n > 1 && <img data-rd-r="" className={PAGE} src={x.pages[1]} alt={`${x.alt} 2`} width="1000" height="1415" decoding="async" loading="lazy" />}
           </div>
@@ -129,16 +128,23 @@ export function initCourseReader() {
 
     const full = q('[data-rd-full]');
     if (full) {
-      if (!rd.requestFullscreen) full.hidden = true;
+      const label = (on) => { setButtonLabel(full, on ? t.exitFull : t.full); full.setAttribute('aria-label', on ? t.exitFull : t.full); };
+      const spot = document.createComment('');
+      const fake = (on) => {
+        rd.toggleAttribute('data-full', on);
+        if (on) { rd.before(spot); document.body.append(rd); } else if (spot.isConnected) spot.replaceWith(rd);
+        document.documentElement.style.overflow = on ? 'hidden' : '';
+        window.__lenis?.[on ? 'stop' : 'start']?.();
+        label(on);
+      };
       full.addEventListener('click', () => {
-        if (document.fullscreenElement) document.exitFullscreen();
-        else rd.requestFullscreen().catch(() => {});
+        if (rd.hasAttribute('data-full')) return fake(false);
+        if (document.fullscreenElement) return document.exitFullscreen();
+        if (!rd.requestFullscreen) return fake(true);
+        rd.requestFullscreen().catch(() => fake(true));
       });
-      document.addEventListener('fullscreenchange', () => {
-        const on = document.fullscreenElement === rd;
-        setButtonLabel(full, on ? t.exitFull : t.full);
-        full.setAttribute('aria-label', on ? t.exitFull : t.full);
-      });
+      document.addEventListener('fullscreenchange', () => label(document.fullscreenElement === rd));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rd.hasAttribute('data-full')) fake(false); });
     }
 
     const dl = q('[data-rd-dl]');

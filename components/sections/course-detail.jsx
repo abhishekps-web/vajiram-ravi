@@ -1,15 +1,15 @@
-import CourseFeeCard, { initCourseShare, initCourseCard } from '@/app/courses/course-fee-card';
+import CourseFeeCard, { initCourseShare, initCourseCard } from '@/components/sections/course/fee-card';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { FAQS } from '@/lib/data/faq';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import CourseBar, { initCourseBar } from '@/components/sections/course/course-bar';
-import CourseHero from '@/components/sections/course/course-hero';
+import CourseHero from '@/components/sections/course/hero';
 import CourseStrip, { initCourseFigs } from '@/components/sections/course/course-strip';
 import CourseTabs from '@/components/sections/course/course-tabs';
 import CourseOverview from '@/components/sections/course/course-overview';
 import CourseIncluded, { initCourseIncluded } from '@/components/sections/course/course-included';
 import CourseMethod from '@/components/sections/course/course-method';
-import CourseCurriculum, { initCourseCurriculum } from '@/components/sections/course/course-curriculum';
+import CourseCurriculum, { initCourseCurriculum } from '@/components/sections/course/curriculum';
 import YellowBooks from '@/components/sections/course/yellow-books';
 import CourseReader, { initCourseReader } from '@/components/sections/course/course-reader';
 import CourseSchedule, { initCourseTimeline } from '@/components/sections/course/course-schedule';
@@ -22,6 +22,7 @@ import CourseVs from '@/components/sections/course/course-vs';
 import CourseJoin, { initCourseFees } from '@/components/sections/course/course-join';
 import CourseReviews, { initReviewForm, initReviewsDialog } from '@/components/sections/course/course-reviews';
 import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
+import CourseToppers from '@/components/sections/course/toppers';
 import CourseMore from '@/components/sections/course/course-more';
 import { initCourseRelated } from '@/components/sections/course/course-related';
 import CourseFaq from '@/components/sections/course/course-faq';
@@ -59,21 +60,22 @@ export default function CourseDetail({ view: v }) {
         <div className={BODY}>
           <CourseTabs chapters={chapters} />
           <CourseOverview v={v} />
+          <CourseLearn v={v} />
           <CourseIncluded v={v} />
+          <CourseIncludes v={v} />
           <CourseMethod v={v} />
           <CourseCurriculum v={v} />
           <YellowBooks v={v} />
           <CourseReader v={v} />
           <CourseSchedule v={v} />
-          <CourseLearn v={v} />
-          <CourseIncludes v={v} />
-          <CourseInstructors v={v} />
           <CourseFit v={v} />
-          <CourseCompare v={v} />
-          <CourseJoin v={v} />
-          <CourseVs v={v} />
-          <CourseReviews v={v} />
+          <CourseToppers />
           <CourseProof />
+          <CourseReviews v={v} />
+          <CourseJoin v={v} />
+          <CourseCompare v={v} />
+          <CourseVs v={v} />
+          <CourseInstructors v={v} />
           <CourseMore v={v} />
           <CourseFaq v={v} />
         </div>
@@ -138,14 +140,14 @@ export function initCourseModes() {
       initCourseContent();
       dispatchEvent(new Event('course:swap'));
     };
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(put);
-    else put();
+    put();
   };
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[data-course-mode]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (a.getAttribute('aria-current')) return;
+    a.parentElement.querySelectorAll('a[data-course-mode]').forEach((x) => (x === a ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
     swap(a.href, true);
   });
   const warm = (e) => {

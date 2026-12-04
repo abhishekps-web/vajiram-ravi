@@ -18,9 +18,9 @@ export default function CourseCompare({ v }) {
             <caption className="cu:sr-only">{`${c.title}: ${g.label}`}</caption>
             <thead className="cu:max-[860px]:block">
               <tr className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:max-[860px]:hidden" />
+                <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:max-[860px]:hidden" />
                 {g.cols.map((x) => (
-                  <th key={x.href} scope="col" className={`cu:text-left cu:align-top cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:[&:nth-child(n+3)]:border-l-0 cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:max-[860px]:px-4 cu:max-[860px]:text-[14.5px] ${x.current ? 'cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)]' : ''}`}>
+                  <th key={x.href} scope="col" className={`cu:text-left cu:align-top cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:max-[860px]:px-4 cu:max-[860px]:text-[14.5px] ${x.current ? 'cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)]' : ''}`}>
                     <span className={`cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase ${x.current ? 'cu:text-(--brand)' : 'cu:text-[#8A776A]'}`}>{x.kind}</span>
                     <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:max-[860px]:text-[16.5px]">{x.title}</span>
                     <span className="cu:block cu:mt-2 cu:[font:400_13px/1.5_var(--f)] cu:text-(--body)">{x.facts.join(' · ')}</span>
@@ -34,7 +34,7 @@ export default function CourseCompare({ v }) {
                 <tr key={k} className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                   <th scope="row" className="cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[30px] cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[tr:last-child>&]:border-b-0 cu:[font:500_17px/1.35_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink) cu:max-[860px]:w-auto cu:max-[860px]:col-span-full cu:max-[860px]:px-4 cu:max-[860px]:pt-3.5 cu:max-[860px]:pb-2.5 cu:max-[860px]:border-b-0 cu:max-[860px]:bg-[#FCF8F2] cu:max-[860px]:text-[16px]">{label}</th>
                   {g.cols.map((x) => (
-                    <td key={x.href} className={`cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:[&:nth-child(n+3)]:border-l-0 cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:max-[860px]:px-4 cu:max-[860px]:py-3.5 cu:max-[860px]:text-[14.5px] cu:[tr:last-child>&]:border-b-0 ${x.current ? 'cu:bg-[#FFF8F0] cu:border-b-[#F3E2CF]' : ''}`}>
+                    <td key={x.href} className={`cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:max-[860px]:px-4 cu:max-[860px]:py-3.5 cu:max-[860px]:text-[14.5px] cu:[tr:last-child>&]:border-b-0 ${x.current ? 'cu:bg-[#FFF8F0] cu:border-b-[#F3E2CF]' : ''}`}>
                       <span className="cu:sr-only">{x.title}: </span>{rowVal(k, x)}
                     </td>
                   ))}
@@ -43,7 +43,7 @@ export default function CourseCompare({ v }) {
               <tr className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:border-0 cu:max-[860px]:hidden" />
                 {g.cols.map((x) => (
-                  <td key={x.href} className={`cu:text-left cu:align-top cu:px-[26px] cu:py-5 cu:border-0 cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:[&:nth-child(n+3)]:border-l-0 cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:max-[860px]:px-4 ${x.current ? 'cu:bg-[#FFF8F0]' : ''}`}>
+                  <td key={x.href} className={`cu:text-left cu:align-top cu:px-[26px] cu:py-5 cu:border-0 cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:max-[860px]:px-4 ${x.current ? 'cu:bg-[#FFF8F0]' : ''}`}>
                     {x.current
                       ? <Button href="#contact" data-talk size="sm" iconEnd="arrow">{c.enrol}</Button>
                       : <Button href={x.href} variant="outline" size="sm" iconEnd="arrow">{c.view}</Button>}
