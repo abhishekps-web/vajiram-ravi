@@ -3,6 +3,7 @@ import { send } from '@/components/ui/talk-form';
 import { bindModal, delegateOpen } from '@/components/ui/modal';
 import { REVIEW_ENDPOINT } from '@/lib/config';
 import { COURSE_PAGE } from '@/lib/data/course-details';
+import { COUNTRIES, DEFAULT_COUNTRY } from '@/lib/data/countries';
 import '@/app/tailwind-sections.css';
 
 const R = COURSE_PAGE.review;
@@ -11,10 +12,11 @@ const DIALOG = [
   'cu:w-[min(560px,calc(100vw-32px))] cu:max-w-none cu:max-h-[calc(100dvh-32px)] cu:m-auto cu:p-0 cu:border-0 cu:rounded-[12px] cu:bg-white cu:text-(--ink) cu:overflow-y-auto cu:overscroll-contain cu:outline-none',
   'cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)] cu:backdrop:bg-[rgba(26,10,2,.42)] cu:backdrop:backdrop-blur-[6px]',
 ].join(' ');
-const HEAD = 'cu:relative cu:px-7 cu:pt-7 cu:pb-5 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
-const TITLE = 'cu:m-0 cu:pr-12 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';
+const HEAD = 'cu:sticky cu:top-0 cu:z-10 cu:bg-white cu:px-7 cu:pt-6 cu:pb-5 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
+const TITLE = 'cu:m-0 cu:min-w-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';
 const INTRO = 'cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body) cu:text-pretty';
-const X = 'cu:absolute! cu:top-5 cu:right-5';
+const TROW = 'cu:flex cu:items-center cu:justify-between cu:gap-4';
+const X = 'cu:shrink-0';
 const BODY = 'cu:grid cu:gap-4 cu:px-7 cu:pt-5 cu:pb-2 cu:max-[560px]:px-5';
 const ROW = 'cu:grid cu:gap-4 cu:min-[520px]:grid-cols-2';
 const LABEL = 'cu:block cu:mb-1.5 cu:p-0 cu:[font:600_13.5px/1.3_var(--f)] cu:text-(--ink)';
@@ -26,8 +28,17 @@ const CONTROL = [
 ].join(' ');
 const INPUT = `${CONTROL} cu:h-11`;
 const AREA = `${CONTROL} cu:py-3 cu:min-h-[120px] cu:resize-y`;
-const TEL = 'cu:flex cu:items-center cu:gap-2';
-const TEL_CC = 'cu:shrink-0 cu:[font:500_15px/1_var(--f)] cu:text-(--body)';
+const TEL = 'cu:relative cu:block';
+const TEL_CC = [
+  'cu:absolute cu:left-px cu:top-px cu:bottom-px cu:z-1 cu:flex cu:items-center cu:gap-1.5 cu:pl-3.5 cu:pr-2.5 cu:border-0 cu:border-r cu:border-solid cu:border-[#EFE3D2] cu:rounded-l-lg cu:bg-[#FBF5EC] cu:[font:500_15px/1_var(--f)] cu:text-(--ink) cu:cursor-pointer',
+  'cu:[transition:background-color_.2s_var(--ease)] cu:hover:bg-[#F6EADB] cu:has-[:focus-visible]:outline-2 cu:has-[:focus-visible]:outline-solid cu:has-[:focus-visible]:outline-(--brand) cu:has-[:focus-visible]:outline-offset-[-2px]',
+  'cu:[&_svg]:size-3.5 cu:[&_svg]:text-(--brand)',
+].join(' ');
+const TEL_SEL = 'cu:absolute cu:inset-0 cu:w-full cu:h-full cu:opacity-0 cu:cursor-pointer cu:appearance-none cu:border-0 cu:[font:400_15px/1.4_var(--f)]';
+const CHEV_SVG = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
+const GROUP = 'cu:grid cu:gap-4 cu:pt-5 cu:mt-1 cu:border-0 cu:border-t cu:border-solid cu:border-[#EFE3D2]';
+const GROUP_T = 'cu:m-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)';
+const GROUP_P = 'cu:mt-1 cu:mb-0 cu:[font:400_13.5px/1.5_var(--f)] cu:text-(--body) cu:text-pretty';
 const STARS = 'cu:flex cu:gap-1';
 const STAR = [
   'cu:relative cu:grid cu:place-items-center cu:size-10 cu:rounded-lg cu:cursor-pointer cu:text-[#E6D8C4]',
@@ -37,15 +48,18 @@ const STAR = [
 ].join(' ');
 const WORD = 'cu:mt-1.5 cu:mb-0 cu:min-h-[1.3em] cu:[font:400_13.5px/1.3_var(--f)] cu:text-(--body) cu:[&_b]:text-(--brand)';
 const NOTE = 'cu:m-0 cu:px-4 cu:py-3 cu:rounded-lg cu:bg-[#FBF5EC] cu:[font:400_13px/1.55_var(--f)] cu:text-[#6B6158] cu:text-pretty';
+const FERR = 'cu:empty:hidden cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.4_var(--f)] cu:text-[#C0362C]';
 const ERR = 'cu:empty:hidden cu:m-0 cu:[font:600_13.5px/1.45_var(--f)] cu:text-[#C0362C]';
 const FOOT = 'cu:px-7 cu:pt-3 cu:pb-7 cu:max-[560px]:px-5';
-const DONE = 'cu:grid cu:justify-items-center cu:gap-3 cu:px-7 cu:py-12 cu:text-center';
+const DONE = 'cu:[&:not([hidden])]:grid cu:justify-items-center cu:gap-3 cu:px-7 cu:py-12 cu:text-center';
 const DONE_IC = 'cu:grid cu:place-items-center cu:size-14 cu:rounded-full cu:bg-[#FCE9DC] cu:text-(--brand) cu:[&_svg]:size-7';
-const DONE_T = 'cu:m-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink)';
+const DONE_T = 'cu:m-0 cu:text-balance cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink)';
 const DONE_P = 'cu:m-0 cu:max-w-[40ch] cu:[font:400_15px/1.6_var(--f)] cu:text-(--body) cu:text-pretty';
 
 const STAR_SVG = <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>;
 const CHECK_SVG = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>;
+
+const FErr = ({ id }) => <p className={FERR} id={id} data-field-err="" />;
 
 const Req = () => <> <span className={REQ} aria-hidden="true">*</span><span className="cu:sr-only">({R.required})</span></>;
 
@@ -55,9 +69,11 @@ export default function ReviewForm({ course }) {
       <form id="rvf" noValidate data-endpoint={REVIEW_ENDPOINT} data-course={course} data-review-form>
         <div data-review-step="form">
           <div className={HEAD}>
-            <h2 className={TITLE} id="rvfH">{R.title}</h2>
+            <div className={TROW}>
+              <h2 className={TITLE} id="rvfH">{R.title}</h2>
+              <Button variant="outline" size="xs" className={X} iconOnly iconStart="close" label={R.close} shadow={false} data-review-close="" />
+            </div>
             <p className={INTRO}>{R.intro}</p>
-            <Button variant="outline" size="sm" className={X} iconOnly iconStart="close" label={R.close} shadow={false} data-review-close="" />
           </div>
           <div className={BODY}>
             <fieldset className="cu:m-0 cu:p-0 cu:border-0 cu:min-w-0">
@@ -65,39 +81,57 @@ export default function ReviewForm({ course }) {
               <div className={STARS} data-review-stars>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <label key={n} className={STAR} data-review-star={n}>
-                    <input className="cu:sr-only" type="radio" name="rating" value={n} aria-label={R.star(n)} />
+                    <input className="cu:sr-only" type="radio" name="rating" value={n} aria-label={R.star(n)} aria-describedby="rvfRateErr" />
                     {STAR_SVG}
                   </label>
                 ))}
               </div>
               <p className={WORD} data-review-word aria-live="polite">{R.words[0]}</p>
+              <FErr id="rvfRateErr" />
             </fieldset>
             <div>
               <label className={LABEL} htmlFor="rvfExp">{R.experience}<Req /></label>
-              <textarea className={AREA} id="rvfExp" name="experience" rows={5} required placeholder={R.experienceHint} />
+              <textarea className={AREA} id="rvfExp" name="experience" rows={5} required minLength={R.minChars} aria-describedby="rvfExpErr" placeholder={R.experienceHint} />
+              <FErr id="rvfExpErr" />
             </div>
+            <div className={GROUP} role="group" aria-labelledby="rvfDet" aria-describedby="rvfDetHint">
+              <div>
+                <p className={GROUP_T} id="rvfDet">{R.details}</p>
+                <p className={GROUP_P} id="rvfDetHint">{R.detailsHint}</p>
+              </div>
             <div className={ROW}>
               <div>
                 <label className={LABEL} htmlFor="rvfName">{R.name}<Req /></label>
-                <input className={INPUT} id="rvfName" name="name" autoComplete="name" required />
+                <input className={INPUT} id="rvfName" name="name" autoComplete="name" required aria-describedby="rvfNameErr" />
+                <FErr id="rvfNameErr" />
               </div>
               <div>
                 <label className={LABEL} htmlFor="rvfPhone">{R.phone}<Req /></label>
                 <span className={TEL}>
-                  <span className={TEL_CC} aria-hidden="true">+91</span>
-                  <input className={INPUT} id="rvfPhone" name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel-national" required />
+                  <span className={TEL_CC} data-cc-box="">
+                    <span data-cc-code="" aria-hidden="true">+{COUNTRIES.find((c) => c[0] === DEFAULT_COUNTRY)[2]}</span>
+                    {CHEV_SVG}
+                    <select className={TEL_SEL} name="country" defaultValue={DEFAULT_COUNTRY} aria-label={R.country} autoComplete="tel-country-code">
+                      {COUNTRIES.map(([iso, label, dial]) => <option key={iso} value={iso} data-dial={dial}>{label} (+{dial})</option>)}
+                    </select>
+                  </span>
+                  <input className={`${INPUT} cu:pl-[var(--cc-w,88px)]!`} id="rvfPhone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required aria-describedby="rvfPhoneErr" />
                 </span>
+                <FErr id="rvfPhoneErr" />
               </div>
             </div>
             <div className={ROW}>
               <div>
                 <label className={LABEL} htmlFor="rvfEmail">{R.email}<Req /></label>
-                <input className={INPUT} id="rvfEmail" name="email" type="email" autoComplete="email" required />
+                <input className={INPUT} id="rvfEmail" name="email" type="email" autoComplete="email" required aria-describedby="rvfEmailErr" />
+                <FErr id="rvfEmailErr" />
               </div>
               <div>
                 <label className={LABEL} htmlFor="rvfYear">{R.year}<Req /></label>
-                <input className={INPUT} id="rvfYear" name="batch_year" inputMode="numeric" pattern="(19|20)[0-9]{2}" maxLength={4} required placeholder={R.yearHint} />
+                <input className={INPUT} id="rvfYear" name="batch_year" inputMode="numeric" maxLength={4} autoComplete="off" required aria-describedby="rvfYearErr" placeholder={R.yearHint} />
+                <FErr id="rvfYearErr" />
               </div>
+            </div>
             </div>
             <p className={NOTE}>{R.note}</p>
             <p className={ERR} role="alert" data-review-err />
@@ -110,7 +144,7 @@ export default function ReviewForm({ course }) {
           <span className={DONE_IC}>{CHECK_SVG}</span>
           <h2 className={DONE_T}>{R.doneTitle}</h2>
           <p className={DONE_P}>{R.done}</p>
-          <Button variant="outline" size="sm" shadow={false} className="cu:mt-2" data-review-close="">{R.doneBtn}</Button>
+          <Button size="sm" shadow={false} className="cu:mt-3 cu:min-w-[160px]" data-review-close="">{R.doneBtn}</Button>
         </div>
       </form>
     </dialog>
@@ -127,7 +161,7 @@ export function initReviewForm() {
   const word = form.querySelector('[data-review-word]');
   const err = form.querySelector('[data-review-err]');
   const btn = form.querySelector('[data-review-submit]');
-  const { open: show, close, reduce, EASE } = bindModal(dlg);
+  const { open: openDlg, close, reduce, EASE } = bindModal(dlg);
 
   const rating = () => +(form.querySelector('input[name="rating"]:checked')?.value || 0);
   const paint = (n) => {
@@ -136,43 +170,103 @@ export function initReviewForm() {
   };
   stars.forEach((s, i) => s.addEventListener('mouseenter', () => paint(i + 1)));
   form.querySelector('[data-review-stars]').addEventListener('mouseleave', () => paint(rating()));
-  form.addEventListener('change', (e) => { if (e.target.name === 'rating') { paint(rating()); err.textContent = ''; } });
+  const f = form.elements;
+  const radios = [...form.querySelectorAll('input[name="rating"]')];
+  const FROM = 1976;
+  const digits = (v) => v.replace(/\D/g, '');
+  const ccBox = form.querySelector('[data-cc-box]');
+  const ccCode = form.querySelector('[data-cc-code]');
+  const dial = () => f.country.selectedOptions[0]?.dataset.dial || '91';
+  const india = () => f.country.value === 'IN';
+  const syncCountry = () => {
+    ccCode.textContent = '+' + dial();
+    if (ccBox.offsetWidth) f.phone.style.setProperty('--cc-w', ccBox.offsetWidth + 14 + 'px');
+  };
+  const tidyPhone = (v) => {
+    let d = digits(v);
+    if (!india()) return d.slice(0, 14);
+    if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+    if (d.length > 10 && d.startsWith('0')) d = d.slice(1);
+    return d.slice(0, 10);
+  };
+  const E = R.errors;
+  const rules = {
+    rating: () => (rating() ? '' : E.rating),
+    experience: () => { const v = f.experience.value.trim(); return !v ? E.experience : v.length < R.minChars ? E.experienceShort(R.minChars) : ''; },
+    name: () => { const v = f.name.value.trim(); return !v ? E.name : /^[\p{L}\p{M}][\p{L}\p{M} .'-]*[\p{L}\p{M}.]$/u.test(v) ? '' : E.nameBad; },
+    phone: () => { const v = f.phone.value; return !v ? E.phone : india() ? (/^[6-9]\d{9}$/.test(v) ? '' : E.phoneBad) : (/^\d{4,14}$/.test(v) ? '' : E.phoneBadIntl); },
+    email: () => { const v = f.email.value.trim(); return !v ? E.email : /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(v) ? '' : E.emailBad; },
+    batch_year: () => { const v = f.batch_year.value; const to = new Date().getFullYear(); return !v ? E.year : v.length === 4 && +v >= FROM && +v <= to ? '' : E.yearBad(FROM, to); },
+  };
+  const fieldsOf = (k) => (k === 'rating' ? radios : [f[k]]);
+  const show = (k, msg) => {
+    const els = fieldsOf(k);
+    document.getElementById(els[0].getAttribute('aria-describedby')).textContent = msg;
+    els.forEach((el) => (msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid')));
+    return !msg;
+  };
+  const check = (k) => show(k, rules[k]());
+  const invalid = (k) => fieldsOf(k)[0].hasAttribute('aria-invalid');
+
+  const KEEP = {
+    name: [/[^\p{L}\p{M} .'-]/gu, (v) => v, E.nameChars],
+    phone: [/\D/g, tidyPhone, E.phoneChars],
+    batch_year: [/\D/g, (v) => v.slice(0, 4), E.yearChars],
+    email: [/\s/g, (v) => v, E.emailChars],
+  };
+  Object.entries(KEEP).forEach(([k, [bad, fit, msg]]) => {
+    const el = f[k];
+    el.addEventListener('input', (e) => {
+      const raw = el.value;
+      const v = fit(raw.replace(bad, ''));
+      if (v === raw) return;
+      const at = el.selectionStart ?? raw.length;
+      const keep = Math.min(fit(raw.slice(0, at).replace(bad, '')).length, v.length);
+      el.value = v;
+      try { el.setSelectionRange(keep, keep); } catch {}
+      if (e.inputType === 'insertText' && raw.replace(bad, '') !== raw) { e.stopImmediatePropagation(); show(k, msg); }
+    });
+  });
+  form.addEventListener('input', (e) => { const k = e.target.name; if (rules[k] && invalid(k)) check(k); });
+  form.addEventListener('focusout', (e) => { const k = e.target.name; if (k && k !== 'rating' && rules[k] && e.target.value.trim()) check(k); });
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'rating') { paint(rating()); check('rating'); }
+    if (e.target.name === 'country') { syncCountry(); f.phone.value = tidyPhone(f.phone.value); if (f.phone.value) check('phone'); }
+  });
+  syncCountry();
 
   const reset = () => {
     form.reset();
     paint(0);
     err.textContent = '';
-    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    Object.keys(rules).forEach((k) => show(k, ''));
+    syncCountry();
     steps.form.hidden = false;
     steps.done.hidden = true;
   };
 
-  dlg._open = () => { if (!steps.done.hidden) reset(); show(); };
+  dlg._open = () => { if (!steps.done.hidden) reset(); openDlg(); requestAnimationFrame(syncCountry); };
   dlg.querySelectorAll('[data-review-close]').forEach((b) => b.addEventListener('click', () => close()));
   delegateOpen('[data-review-open]', 'reviewDlg');
 
-  const fail = (msg, el) => {
-    err.textContent = msg;
-    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
-  };
+  const fail = (msg) => { err.textContent = msg; };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (btn.disabled) return;
     err.textContent = '';
-    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-    const f = form.elements;
-    ['experience', 'name', 'email', 'batch_year'].forEach((k) => { f[k].value = f[k].value.trim(); });
-    if (!rating()) return fail(R.errors.rating, stars[0].querySelector('input'));
-    if (!f.experience.value) return fail(R.errors.experience, f.experience);
-    if (!f.name.value) return fail(R.errors.name, f.name);
-    if (!f.phone.checkValidity()) return fail(R.errors.phone, f.phone);
-    if (!f.email.checkValidity() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) return fail(R.errors.email, f.email);
-    if (!f.batch_year.checkValidity()) return fail(R.errors.year, f.batch_year);
+    ['experience', 'name', 'email'].forEach((k) => { f[k].value = f[k].value.trim(); });
+    const bad = Object.keys(rules).filter((k) => !check(k));
+    if (bad.length) {
+      const el = bad[0] === 'rating' ? radios[0] : f[bad[0]];
+      el.focus({ preventScroll: true });
+      (bad[0] === 'rating' ? el.closest('fieldset') : el).scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' });
+      return;
+    }
 
     setButtonLoading(btn, true, R.sending);
     const data = {
-      rating: rating(), experience: f.experience.value, name: f.name.value, phone: '+91' + f.phone.value,
+      rating: rating(), experience: f.experience.value, name: f.name.value, phone: '+' + dial() + f.phone.value, country: f.country.value,
       email: f.email.value, batch_year: f.batch_year.value, course: form.dataset.course, page: location.pathname,
     };
     try {
