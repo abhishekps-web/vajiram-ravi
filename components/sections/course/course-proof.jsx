@@ -7,6 +7,24 @@ const YT = (
   <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><rect width="40" height="28" rx="7" fill="#FF0000" /><path d="M16 8.5v11l9.5-5.5z" fill="#fff" /></svg>
 );
 
+// A horizontal rail: the track scrolls sideways with snap, arrows on its edges from 1024px (below that, under it). Topper photos, videos
+// and admission forms (user 2026-12-04, "change the admission forms to horizontal stack": they were a 3-column grid). `navBottom` keeps
+// the arrows level with the pictures, not the captions under them.
+const NAV = 'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]';
+function Rail({ label, note, navBottom, children }) {
+  return (
+    <div className={`cu:relative ${note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
+      <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={label} data-lenis-prevent-horizontal="">
+        {children}
+      </ul>
+      <div className={`${NAV} ${navBottom}`} data-proof-nav hidden>
+        <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
+        <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
+      </div>
+    </div>
+  );
+}
+
 export default function CourseProof() {
   return (
     <div id="proof" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-proof>
@@ -17,24 +35,17 @@ export default function CourseProof() {
         <div key={t.id} role="tabpanel" id={`prf-${t.id}`} aria-labelledby={`prfT-${t.id}`} hidden={i > 0 || undefined} data-proof-panel={t.id}>
           {t.note && <p className="cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{t.note}</p>}
           {t.id === 'photos' && (
-            <div className={`cu:relative ${t.note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
-            <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
+            <Rail label={t.label} note={t.note} navBottom="cu:min-[1024px]:bottom-[52px]">
               {R.photos.map(([src, cap, w, h]) => (
                 <li key={src} className="cu:group cu:shrink-0 cu:basis-[calc((100%-48px)/3.5)] cu:max-[900px]:basis-[calc((100%-32px)/2.5)] cu:max-[560px]:basis-[78%] cu:snap-start cu:m-0" data-proof-item>
                   <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/6]"><img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={cap} width={w} height={h} loading="lazy" decoding="async" /></span>
                   <p className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</p>
                 </li>
               ))}
-            </ul>
-            <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-[52px] cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-proof-nav hidden>
-              <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
-              <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
-            </div>
-            </div>
+            </Rail>
           )}
           {t.id === 'videos' && (
-            <div className={`cu:relative ${t.note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
-            <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={t.label} data-lenis-prevent-horizontal="">
+            <Rail label={t.label} note={t.note} navBottom="cu:min-[1024px]:bottom-0">
               {R.videos.map((v) => (
                 <li key={v.id} className="cu:group cu:shrink-0 cu:basis-[clamp(240px,32%,300px)] cu:snap-start" data-proof-item>
                   <button type="button" className="cu:block cu:w-full cu:p-0 cu:border-0 cu:bg-transparent cu:text-left cu:cursor-pointer cu:rounded-[10px] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" aria-label={R.play(v)} aria-haspopup="dialog" data-proof-vid={v.id}>
@@ -45,34 +56,37 @@ export default function CourseProof() {
                   </button>
                 </li>
               ))}
-            </ul>
-            <div className="cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-0 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-proof-nav hidden>
-              <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
-              <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
-            </div>
-            </div>
+            </Rail>
           )}
           {t.id === 'forms' && (
-            <div className="cu:grid cu:grid-cols-3 cu:gap-x-5 cu:gap-y-6 cu:mt-4 cu:max-[640px]:grid-cols-2">
+            <Rail label={t.label} note={t.note} navBottom="cu:min-[1024px]:bottom-[52px]">
               {R.forms.map(([src, cap, w, h]) => (
-                <figure key={src} className="cu:group cu:m-0" data-proof-item>
-                  <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]">
-                    <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={R.formAlt(cap)} width={w} height={h} loading="lazy" decoding="async" />
-                  </span>
-                  <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
-                </figure>
+                <li key={src} className="cu:shrink-0 cu:basis-[calc((100%-48px)/3.5)] cu:max-[900px]:basis-[calc((100%-32px)/2.5)] cu:max-[560px]:basis-[78%] cu:snap-start cu:m-0" data-proof-item>
+                  <figure className="cu:group cu:m-0">
+                    <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]">
+                      <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={R.formAlt(cap)} width={w} height={h} loading="lazy" decoding="async" />
+                    </span>
+                    <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
+                  </figure>
+                </li>
               ))}
-            </div>
+            </Rail>
           )}
           {t.id === 'notes' && (
-            <div className="cu:grid cu:grid-cols-3 cu:gap-5 cu:mt-4 cu:items-start cu:max-[760px]:grid-cols-1">
+            // the rail, as the admission forms (user 2026-12-04, "in mobile ... change the written testimonials to horizontal scroll just
+            // like admission form"): the three notes fill the row from 761px, so nothing scrolls and no arrows show there; below it they scroll
+            <Rail label={t.label} note={t.note} navBottom="cu:min-[1024px]:bottom-[52px]">
               {R.notes.map(([src, cap, w, h]) => (
-                <figure key={src} className="cu:m-0" data-proof-item>
-                  <span className="cu:group cu:relative cu:block cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto"><img src={src} alt={R.noteAlt(cap)} width={w} height={h} loading="lazy" decoding="async" /></span>
-                  <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
-                </figure>
+                <li key={src} className="cu:shrink-0 cu:basis-[calc((100%-32px)/3)] cu:max-[760px]:basis-[calc((100%-32px)/2.5)] cu:max-[560px]:basis-[78%] cu:snap-start cu:m-0" data-proof-item>
+                  <figure className="cu:m-0">
+                    {/* every card one square frame, the note scaled to fit and centred in it (user 2026-12-04, "make every card the same height
+                        and place the cards aligned to the centre"; the notes are tall, wide and in between) */}
+                    <span className="cu:group cu:relative cu:block cu:aspect-square cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:size-full cu:[&_img]:object-contain"><img src={src} alt={R.noteAlt(cap)} width={w} height={h} loading="lazy" decoding="async" /></span>
+                    <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
+                  </figure>
+                </li>
               ))}
-            </div>
+            </Rail>
           )}
         </div>
       ))}

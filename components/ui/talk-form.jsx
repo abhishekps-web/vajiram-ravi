@@ -63,9 +63,11 @@ function Clause({ say, label, htmlFor, tel, children }) {
   );
 }
 
-export default function TalkForm({ p = '', className = '', style, source = 'homepage', close = null }) {
+// preset: the programme the form starts on (a course page passes its own course; user 2026-12-04, "and I'm preparing for, should be in
+// a filled state depending the course"). The "Let's talk" form on that page starts on it too (bindTalkForm reads it from the page's form).
+export default function TalkForm({ p = '', className = '', style, source = 'homepage', close = null, preset = '' }) {
   return (
-    <form className={`${FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source}>
+    <form className={`${FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source} data-preset={preset || undefined}>
       {close}
       <h3 className={EYEBROW} id={`${p}formH`}>Book your free session today!</h3>
       <p className={SENT}>
@@ -127,6 +129,14 @@ export function bindTalkForm(p = '') {
   const err = $(`#${p}formErr`), btn = $(`#${p}formBtn`);
 
   fProg.insertAdjacentHTML('beforeend', CATS.map(c => optgroup(c.t, c.courses)).join('') + optgroup('Upcoming batches', BATCHES.map(b => b.full)));
+  // start on the page's course (a course page's forms): the list's own entry when it has one, whatever the case ("CSAT course" is
+  // "CSAT Course"), otherwise the course is added first after the placeholder
+  const preset = form.dataset.preset || document.querySelector('form[data-preset]')?.dataset.preset;
+  if (preset) {
+    const same = [...fProg.options].find(o => o.value.toLowerCase() === preset.toLowerCase());
+    if (!same) fProg.options[0].insertAdjacentHTML('afterend', `<option>${esc(preset)}</option>`);
+    fProg.value = same ? same.value : preset;
+  }
   if (window.enhanceSelect) { window.enhanceSelect(fProg); window.enhanceSelect(fTime); }
 
   fPhone.addEventListener('input', () => { fPhone.value = fPhone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10})/, '').slice(0, 10); });

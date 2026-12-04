@@ -15,6 +15,9 @@
 @source "../components/sections/home/faculties.tsx";
 @source "../components/sections/home/faculty-card.tsx";
 @source "../components/sections/home/faq.jsx";
+/* the shared FAQ (FaqItem, FaqList, FaqTabs): without it its own classes were never built, so the course page's FAQ tabs could not
+   hide their other panels and every topic stacked with a wider gap between them (user 2026-12-04, "fix the gap issues in faq") */
+@source "../components/ui/faq.jsx";
 
 @custom-variant stacked (@media (max-width: 860px));
 @custom-variant xs (@media (max-width: 640px));   /* phones and small tablets: the map above the details (beside them only from 641px) */
