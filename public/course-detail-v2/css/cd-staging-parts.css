@@ -396,3 +396,48 @@ html body .cd-rd:fullscreen .cd-rd__pg { width: 100%; height: auto; }
   html body main.cd :is(#vs, #compare) .sx-cmp tr > :is(th, td):first-child { width: auto !important; min-width: 0 !important; max-width: none !important; }
   html body main.cd :is(#vs, #compare) .sx-cmp tbody tr > th:first-child { background: none !important; box-shadow: none !important; }
 }
+
+/* ---------- Laptops (user 2026-12-04, a 1280px-wide laptop at 150%: "the card bottom is cut, the mode and medium all come to the second
+   line") ---------- */
+/* the hero's six facts stay on one line from 1280 to 1419px too: the values and the gaps scale with the width (17px values and 16px gaps
+   at 1280, as at 1440 from 1420), where the line used to break into two rows of three */
+@media (min-width: 1280px) and (max-width: 1419px) {
+  main.cd #top-hero .cd-kf__card { grid-template-columns: repeat(6, max-content) !important; row-gap: 0 !important; }
+  main.cd #top-hero .cd-kf__card > .cd-kf__i,
+  main.cd #top-hero .cd-kf__card > .cd-kf__i:nth-child(3n+1):not(:first-child) { padding: 2px clamp(12px, 1.25vw, 24px); border-left: 1px solid rgb(255 255 255 / .28) !important; }
+  main.cd #top-hero .cd-kf__card > .cd-kf__i:first-child { padding-left: 0; border-left: 0 !important; }
+  main.cd #top-hero .cd-kf__i dd, main.cd #top-hero .cd-kf__i--fee dd { font-size: clamp(17px, 1.33vw, 20px); }
+  main.cd #top-hero .cd-kf__i dt, main.cd #top-hero .cd-kf__i.is-started dt { font-size: 13px; }
+}
+/* the enrol card beside the page on a short screen (a laptop window is often 600 to 720px tall): it is 460px tall in the hero and 533px once
+   folded, under a 144px sticky top, so Enrol now and Enquire fell below the screen and never came into view. Under 720px of height the two
+   buttons sit side by side (60px back) and the cover is a shorter strip (124 to 100px); everything else stays: the course name on the cover,
+   and Started / Duration / Class time once folded (user 2026-12-04, "this is too short, we have more space and some details not shown",
+   after a first pass that hid the cover and those three). About 380px in the hero and 470px folded: it fits a 620px window */
+@media (min-width: 1280px) and (max-height: 720px) {
+  main.cd #cdSkRail > .cd-hx__tk > .cd-hx__pic { height: 100px; }
+  main.cd #cdSkRail > .cd-hx__tk .cd-hx__panel .cd-hx__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  main.cd #cdSkRail > .cd-hx__tk .cd-hx__panel .cd-hx__acts > .btn { width: auto !important; min-width: 0; margin: 0 !important; }
+  /* (folded, a little tighter: the title strip, the facts and their gaps) */
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__mini { padding: 4px 0 8px; margin-bottom: 6px; }
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__body > .cd-hx__sel + .cd-hx__facts { margin-top: 12px; }
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__facts { gap: 6px; }
+  main.cd #cdSkRail > .cd-hx__tk.is-compact .cd-hx__facts ~ .cd-hx__panel .cd-hx__acts { margin-top: 12px; }
+}
+/* (under 600px of height, too little for all of it: the cover and the folded card's three facts go, as the hero shows them) */
+@media (min-width: 1280px) and (max-height: 599px) {
+  main.cd #cdSkRail > .cd-hx__tk > .cd-hx__pic, main.cd #cdSkRail > .cd-hx__tk .cd-hx__facts { display: none !important; }
+}
+
+/* ---------- Detail pass (user 2026-12-04, "what differentiates a good design from a great design is the detailing": spacing, hierarchy,
+   grounds, consistency of headings and subheadings) ---------- */
+/* every tab strip on one track: the beige ground and hairline the enrol card's mode switch, Compare and the toppers' proof already had for
+   contrast (user 2026-12-04, "there is a contrast issue to understand the tab"); What's included and the FAQ still had the pale #F9F0E4 */
+main.cd :is(#features, #faq) .tabs { background: #F3E8D6 !important; box-shadow: inset 0 0 0 1px rgb(122 42 10 / .2) !important; }
+/* section intros: one measure, 640px, for every 30px section heading (some wrapped at 460px, the toppers' proof at 553px) */
+main.cd > section:not(#related):not(#counsel) h2.h2 + .intro { max-width: 640px !important; }
+/* (no one-word last line, user 2026-12-04, "why camera is orphan text": the 640px measure left the proof intro's "camera." alone on its
+   second line. Every intro keeps at least two words on its last line, instead of shortening the measure section by section) */
+main.cd :is(.intro, .cd-intro, .cd-ov3__lead) { text-wrap: pretty; }
+/* (the intros that already balance their lines keep that; these seven wrapped plainly, with rules that outranked the one above) */
+main.cd > section:is(#admission, #compare, #faq, #features, #msp, #proof, #toppers) .intro { text-wrap: pretty !important; }

@@ -310,8 +310,18 @@
         if (n === 1) { setL(); setR(); landed = () => {}; } else if (fwd) { setR(); landed = setL; } else { setL(); landed = setR; }
         const end = n === 1 ? (fwd ? -100 : 100) : (fwd ? -180 : 180);
         const t = { duration: n === 1 ? 520 : 760, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'forwards' };
-        const anim = leaf.animate([{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: `rotateY(${end}deg)`, opacity: n === 1 ? 0 : 1 }], t);
+        const anim = leaf.animate(n === 1 ? [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: `rotateY(${end}deg)`, opacity: 0 }]
+          : [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${end}deg)` }], t);
         leaf.querySelectorAll('i').forEach(i => i.animate([{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 0 }], t));
+        // (user 2026-12-04, "after turning the page the left side page changes": the faces' hidden backs were not honoured, so the page that
+        // lifted showed through mirrored as it landed, and the real left page replaced it a moment later. Each face is now shown for its own
+        // half of the turn only, switching at 90 degrees, on the same timing as the turn; the opacity fade is kept to the single-page lift)
+        const [fr, bk] = leaf.querySelectorAll('.cd-rd__face');
+        if (n === 1) bk.style.display = 'none';
+        else {
+          fr.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0, offset: .5 }, { opacity: 0 }], t);
+          bk.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .5 }, { opacity: 1 }], t);
+        }
         // (user 2026-12-04, "after the flip animation the page is switching": the leaf went the moment it landed, before the page under it
         // had drawn its new picture, so the old page showed for a frame. Now the page under the landing spot takes its new picture first and
         // the leaf, held at its end, goes only once that picture is decoded, in the next frame)
