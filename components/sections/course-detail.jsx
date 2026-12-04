@@ -39,7 +39,7 @@ const GRID = [
 const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-8 cu:mt-2 cu:max-[640px]:gap-7';
 
 const CARD_PLACE = [
-  'cu:[grid-area:card] cu:self-start',
+  'cu:[grid-area:card] cu:self-start cu:relative cu:z-30',
   'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))] cu:min-[1101px]:row-[1/-1] cu:min-[1101px]:[transition:top_.35s_var(--ease,ease)]',
   'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full',
 ].join(' ');
@@ -47,8 +47,8 @@ const CARD_PLACE = [
 export default function CourseDetail({ view: v }) {
   const C = P.chapters;
   const chapters = [
-    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], [v.included ? 1 : 0, 'included', C.included], [v.method ? 1 : 0, 'method', C.method], [v.content.length, 'content', C.content], [v.books ? 1 : 0, 'books', C.books], [v.reader ? 1 : 0, 'reader', C.reader], [v.schedule ? 1 : 0, 'schedule', C.schedule], [v.included ? 0 : v.includes.length, 'includes', C.includes],
-    [v.instructors.length, 'instructors', C.instructors], [v.fit ? 1 : 0, 'fit', C.fit], [v.compare ? 1 : 0, 'compare', C.compare], [v.join ? 1 : 0, 'join', C.join], [v.vs ? 1 : 0, 'vs', C.vs], [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [1, 'proof', C.proof], [v.cards ? 0 : v.list.length, 'more', C.more], [FAQS.length, 'faq', C.faq],
+    v.overview ? [1, 'overview', C.overview] : [v.learn.length, 'learn', C.learn], v.included ? [1, 'included', C.included] : [v.includes.length, 'includes', C.includes], [v.content.length, 'content', C.content],
+    [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [v.join ? 1 : 0, 'join', C.join], [v.compare ? 1 : 0, 'compare', C.compare], [FAQS.length, 'faq', C.faq],
   ].filter(([n]) => n > 0);
   return (
     <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip]">

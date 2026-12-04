@@ -37,7 +37,7 @@ export default function CourseReviews({ v }) {
             ))}
           </ul>
           <div className="rv cu:grid cu:justify-items-start cu:gap-3 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]" style={{ '--d': '0.2s' }}>
-            <p className="cu:m-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)"><b>{P.review.lead}</b> {P.review.prompt}</p>
+            <p className="cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)"><b>{P.review.lead}</b> {P.review.prompt}</p>
             <Button size="sm" iconEnd="arrow" shadow={false} data-review-open="">{P.review.open}</Button>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function CourseReviews({ v }) {
             {v.reviews.items.map(([n, t, name, mode, y], i) => (
               <li key={name} className="rv cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
                 <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-(--ink)"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
-                <p className="cu:m-0 cu:flex-1 cu:[font:400_15.5px/1.6_var(--f)] cu:text-[#4A4038] cu:text-pretty"><span className="cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]" aria-hidden="true">“</span>{t}</p>
+                <p className="cu:m-0 cu:flex-1 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-[#4A4038] cu:text-pretty"><span className="cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]" aria-hidden="true">“</span>{t}</p>
                 <div className="cu:flex cu:items-center cu:gap-3 cu:m-0 cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]">
                   <p className="cu:grid cu:gap-0.5 cu:m-0"><b className="cu:[font:600_15px/1.35_var(--f)] cu:text-(--ink)">{name}</b><span className="cu:[font:400_14px/1.45_var(--f)] cu:text-[#6B6158]">{P.reviewsBatch(mode, y)}</span></p>
                 </div>

@@ -63,9 +63,11 @@ export function initCourseBar() {
     const on = !wide && (pin || h1).getBoundingClientRect().bottom < top;
     const line = top + bar.offsetHeight + 56;
     let cur = null;
+    let best = -Infinity;
     bar.querySelectorAll('[data-chap]').forEach((a) => {
       const el = document.getElementById(a.dataset.chap);
-      if (el && el.getBoundingClientRect().top <= line) cur = a.dataset.chap;
+      const y = el && el.getBoundingClientRect().top;
+      if (el && y <= line && y > best) { best = y; cur = a.dataset.chap; }
     });
     document.querySelectorAll('#course [data-chap]').forEach((a) => {
       const now = a.dataset.chap === cur;
@@ -73,6 +75,13 @@ export function initCourseBar() {
         a.setAttribute('aria-current', String(now));
         if (now) { const row = a.parentElement; row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
       }
+    });
+    document.querySelectorAll('#course [data-chap-ind]').forEach((ind) => {
+      const a = cur && ind.parentElement.querySelector(`[data-chap="${cur}"]`);
+      if (!a) { ind.removeAttribute('data-on'); return; }
+      ind.style.width = `${a.offsetWidth - 32}px`;
+      ind.style.transform = `translateX(${a.offsetLeft + 16}px)`;
+      if (!ind.hasAttribute('data-on')) requestAnimationFrame(() => ind.setAttribute('data-on', ''));
     });
     if (on !== bar.hasAttribute('data-on')) {
       bar.toggleAttribute('data-on', on);

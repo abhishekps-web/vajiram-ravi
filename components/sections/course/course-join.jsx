@@ -11,7 +11,7 @@ export default function CourseJoin({ v }) {
       {fees && (
         <>
           <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.heading}</h2>
-          <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
+          <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
           <ul className="cu:grid cu:grid-cols-[repeat(auto-fit,minmax(210px,1fr))] cu:gap-4 cu:mt-8 cu:mb-0 cu:p-0 cu:list-none" data-fees>
             {fees.map((c, i) => (
               <li key={c.key} className="rv cu:group cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }} data-fee-card data-current={c.current ? '' : undefined} data-plan={c.plan ?? undefined} data-on={c.current && (!c.plan || i === 0) ? '' : undefined}>
@@ -29,14 +29,14 @@ export default function CourseJoin({ v }) {
       )}
       <div className={`cu:relative cu:isolate cu:overflow-hidden cu:p-[clamp(28px,3.4vw,44px)] cu:rounded-[20px] cu:text-white cu:max-[560px]:px-5 cu:max-[560px]:py-7 cu:bg-[radial-gradient(48%_60%_at_85%_20%,rgba(255,190,130,.3),transparent_70%),radial-gradient(45%_55%_at_8%_100%,rgba(170,70,30,.25),transparent_70%),linear-gradient(135deg,#E8683A_0%,#D45A2A_55%,#C24E22_100%)] cu:before:content-[''] cu:before:absolute cu:before:-inset-11 cu:before:-z-1 cu:before:pointer-events-none cu:before:opacity-[.14] cu:before:bg-[url(/assets/img/patterns/jaali.svg)] cu:before:[mask:radial-gradient(78%_70%_at_50%_55%,transparent_40%,#000_100%)]${fees ? ' rv cu:mt-8' : ''}`} style={fees ? { '--d': '0.12s' } : undefined}>
         <Title className="cu:m-0 cu:[font:500_clamp(26px,2.6vw,34px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-white cu:text-balance">{x.title}</Title>
-        {!fees && <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_16px/1.6_var(--f)] cu:text-white/85 cu:text-pretty">{x.lead}</p>}
+        {!fees && <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-white/85 cu:text-pretty">{x.lead}</p>}
         <ol className="cu:grid cu:gap-[22px] cu:mt-[26px] cu:mb-0 cu:p-0 cu:list-none">
           {x.steps.map(([t, p], i) => (
             <li key={t} className="rv cu:group cu:grid cu:grid-cols-[50px_minmax(0,1fr)] cu:items-baseline cu:max-[560px]:grid-cols-[40px_minmax(0,1fr)]" style={{ '--d': `${0.14 + i * 0.07}s` }}>
               <span className="cu:[font:600_14.5px/1_Geist,var(--f),sans-serif] cu:tracking-[.02em] cu:tabular-nums cu:text-white/90 cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(3px)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h4 className="cu:m-0 cu:[font:500_20px/1.3_var(--f-title,Newsreader,Georgia,serif)] cu:text-white">{t}</h4>
-                <p className="cu:mt-1 cu:mb-0 cu:[font:400_15px/1.55_var(--f)] cu:text-white/86 cu:text-pretty">{p}</p>
+                <p className="cu:mt-1 cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-white/86 cu:text-pretty">{p}</p>
               </div>
             </li>
           ))}

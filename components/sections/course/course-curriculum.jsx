@@ -8,7 +8,7 @@ export default function CourseCurriculum({ v }) {
     <div id="content" className="rv cu:pt-8 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.1)] cu:first:pt-0 cu:first:border-t-0 cu:[[data-page-chaps]+&]:pt-0 cu:[[data-page-chaps]+&]:border-t-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-cc>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.contentTitle}</h2>
       <div className="cu:flex cu:flex-wrap cu:items-end cu:justify-between cu:gap-x-6 cu:gap-y-2 cu:mt-3">
-        <p className="cu:m-0 cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{P.contentLead}<span className="cu:block cu:mt-1 cu:font-semibold cu:text-(--ink)">{P.contentSummary(v.content.length, topics)}</span></p>
+        <p className="cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{P.contentLead}<span className="cu:block cu:mt-1 cu:font-semibold cu:text-(--ink)">{P.contentSummary(v.content.length, topics)}</span></p>
         <button type="button" aria-expanded="false" className="cu:group cu:inline-flex cu:items-center cu:gap-1.5 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/1.5_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>
           <span className="cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:fine:group-hover:decoration-current" data-cc-all-t>{P.expandAll}</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:shrink-0 cu:[transition:transform_.35s_var(--ease)] cu:motion-reduce:transition-none cu:group-aria-expanded:[transform:rotate(180deg)]"><path d="M4.5 3.5L8 7l3.5-3.5" className="cu:[transition:transform_.35s_var(--spring,ease)] cu:fine:group-hover:[transform:translateY(1.5px)]" /><path d="M4.5 9L8 12.5 11.5 9" /></svg>
@@ -23,7 +23,7 @@ export default function CourseCurriculum({ v }) {
               <span className="cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{P.topics(items.length)}</span>
             </summary>
             <ul className="cu:grid cu:grid-cols-3 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-7 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[900px]:grid-cols-2 cu:max-[640px]:grid-cols-1">
-              {items.map((t) => <li key={t} className="cu:relative cu:pl-5 cu:[font:400_15px/1.5_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-['']">{t}</li>)}
+              {items.map((t) => <li key={t} className="cu:relative cu:pl-5 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-['']">{t}</li>)}
             </ul>
           </details>
         ))}

@@ -9,7 +9,7 @@ export default function CourseSchedule({ v }) {
   return (
     <div id="schedule" className="rv cu:relative cu:isolate cu:py-[clamp(40px,5vw,64px)] cu:[&+*]:border-t-0! cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:pointer-events-none cu:before:border-y cu:before:border-solid cu:before:border-[rgba(194,65,12,.12)] cu:before:[background:linear-gradient(rgba(243,232,214,.9),rgba(243,232,214,.9)),url(/assets/img/patterns/bg-jaali.svg)_0_0/36px_36px_repeat,var(--hero-beige,#F3E8D6)] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{s.title}</h2>
-      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty">{s.lead}</p>
+      <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{s.lead}</p>
       <div className="cu:grid cu:gap-7 cu:mt-7">
         <div className="cu:relative" data-tl>
         <span className="cu:absolute cu:z-1 cu:left-[10px] cu:top-[9px] cu:w-px cu:h-0 cu:bg-(--brand) cu:[transition:height_.3s_var(--ease)] cu:motion-reduce:transition-none" aria-hidden="true" data-tl-fill />
@@ -18,7 +18,7 @@ export default function CourseSchedule({ v }) {
             <li key={h} className="rv cu:relative cu:pb-8 cu:last:pb-0 cu:after:absolute cu:after:left-[-24px] cu:after:top-[9px] cu:after:-bottom-[9px] cu:after:w-px cu:after:bg-[rgba(45,18,4,.12)] cu:after:content-[''] cu:last:after:hidden cu:before:absolute cu:before:z-2 cu:before:left-[-29px] cu:before:top-[3.5px] cu:before:size-[11px] cu:before:box-border cu:before:rounded-full cu:before:bg-(--cream,#FFFAF3) cu:before:border-[1.5px] cu:before:border-solid cu:before:border-[rgba(45,18,4,.22)] cu:before:content-[''] cu:before:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:data-[on]:before:bg-(--brand) cu:data-[on]:before:border-(--brand) cu:motion-reduce:before:transition-none" style={{ '--d': `${0.1 + i * 0.06}s` }}>
               <p className="cu:m-0 cu:[font:600_12px/1.3_Geist,var(--f),sans-serif] cu:tracking-[.08em] cu:uppercase cu:text-[#326F66]">{w}</p>
               <h3 className="cu:mt-1.5 cu:mb-0 cu:[font:600_20px/1.3_var(--f)] cu:text-(--ink)">{h}</h3>
-              <p className="cu:mt-2 cu:mb-0 cu:[font:400_15.5px/1.6_var(--f)] cu:text-(--body) cu:text-pretty">{x}</p>
+              <p className="cu:mt-2 cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x}</p>
             </li>
           ))}
         </ol>
@@ -28,10 +28,10 @@ export default function CourseSchedule({ v }) {
           <div className="cu:flex cu:flex-wrap cu:items-end cu:justify-between cu:gap-x-6 cu:gap-y-3 cu:mb-6">
             <div>
               <h3 className="cu:mt-1.5 cu:mb-0 cu:[font:500_24px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink) cu:mt-0!">{s.dayTitle}</h3>
-              <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_15.5px/1.65_var(--f)] cu:text-(--body) cu:text-pretty cu:mt-1.5!">{s.daySub}</p>
+              <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty cu:mt-1.5!">{s.daySub}</p>
             </div>
             {ven && (
-              <a className="cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-1.5 cu:[font:400_15.5px/1.6_var(--f)] cu:text-(--body) cu:no-underline cu:rounded-sm cu:min-[641px]:whitespace-nowrap cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" href={alt.href} data-course-mode="">
+              <a className="cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-1.5 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:no-underline cu:rounded-sm cu:min-[641px]:whitespace-nowrap cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" href={alt.href} data-course-mode="">
                 <span>{ven.k}</span>
                 <span className="cu:font-semibold cu:text-(--brand) cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:fine:group-hover:decoration-current cu:group-focus-visible:decoration-current">{ven.link}</span>
                 <span className="cu:inline-flex cu:text-(--brand) cu:[&_svg]:size-4 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(3px)]">{VENUE_ARROW}</span>
@@ -44,7 +44,7 @@ export default function CourseSchedule({ v }) {
                 <h4 className="cu:m-0 cu:mb-1 cu:[font:600_12px/1.3_Geist,var(--f),sans-serif] cu:tracking-[.08em] cu:uppercase cu:text-[#326F66]">{g.k}</h4>
                 <ul className="cu:m-0 cu:p-0 cu:list-none">
                   {g.items.map((t, i) => (
-                    <li key={t} className="rv cu:mt-2 cu:mb-0 cu:[font:400_15.5px/1.6_var(--f)] cu:text-(--body) cu:text-pretty" style={{ '--d': `${0.16 + gi * 0.1 + i * 0.05}s` }}>{t}</li>
+                    <li key={t} className="rv cu:mt-2 cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty" style={{ '--d': `${0.16 + gi * 0.1 + i * 0.05}s` }}>{t}</li>
                   ))}
                 </ul>
               </div>
