@@ -1,0 +1,78 @@
+/* ---------- Grounds (user 2026-12-04, "we are not using the white background as the page colour, check other pages, we are using the
+   cream shades"). Replaces the white page of 2026-11-30 (course-detail.css, "grounds"). As the homepage and the Next course page:
+   the page is the cream ground (#FFFAF3, main on every other page; the body is #FFFBF5), and the highlighted bands (the
+   alternating .cd-band-beige sections and Toppers) are the site's beige ground (#F3E8D6, the homepage's Toppers / Life bands).
+   Still no pattern (user 2026-11-30, "lets remove the pattern from the course detail page"). Loaded last ---------- */
+html.foot-curtain main.cd, main.cd { background: #FFFAF3 !important; }
+main.cd > section.cd-band-beige, main.cd > section.cd-sec--beige, main.cd > #toppers { background: #F3E8D6 !important; }
+
+/* Large panels inside sections (user 2026-12-04, "we are not using white backgrounds, so check all the sections"): the homepage keeps white
+   only for small working surfaces (batch cards, the contact form) and gives its testimonial and story cards a warm cream (#FBF7EC). Here the
+   same: the reviews, the What's included panel, the two comparison tables and the reader frame go warm cream with a hairline; the
+   counsellor form and the enrol card stay white */
+main.cd #stories .cd-rvw__it,
+main.cd #features .sx-inc { background-color: #FBF7EC !important; }
+
+/* Fee cards (user 2026-12-04, "the selected card we can make it proper white, other cards remain an off dull colour that matches the bg"):
+   the chosen plan is the one white surface, with the orange ring and its shadow; the other two sit back on the warm card tone with a hairline
+   and no shadow, full-strength text and their outline Enrol buttons, so they still read as choices, not as disabled */
+main.cd #admission .cd-fc { background: rgb(255 255 255 / .32) !important; box-shadow: none !important; }   /* (no ring, close to the beige band: user 2026-12-04, "remove the border and make it more blend with the bg"; the chosen card stays white with its brand ring) */
+main.cd #admission .cd-fc:not(.is-on):hover { background: rgb(255 255 255 / .6) !important; box-shadow: 0 14px 28px -22px rgb(60 32 12 / .35) !important; }
+main.cd #admission .cd-fc.is-on { background: #fff !important;
+  box-shadow: 0 0 0 2px #C2410C, 0 2px 4px rgb(194 65 12 / .08), 0 22px 40px -22px rgb(194 65 12 / .4) !important; }
+main.cd #admission .cd-fc:not(.is-on) .cd-fc__t { border-top-color: rgb(122 42 10 / .1); }
+
+/* Comparison tables (user 2026-12-04, "making the background colour change has removed the table hierarchy ... white will help"; "after the
+   first column add a line, the same line as the outline"): both tables white again, so the highlighted column (#FFF8F0, orange top) stands
+   out from the rest; a hairline in the outline colour closes the row labels' column, head row included */
+main.cd :is(#vs, #compare) .sx-cmp { background-color: #fff !important; }
+main.cd :is(#vs, #compare) .sx-cmp tr > :first-child { border-right: 1px solid #EADBC4 !important; }
+
+/* Document viewer (user 2026-12-04, "contrast issue, bg and the foreground is missing"): the warm frame on the beige band around a warm stage
+   left three near-equal tones. The frame is a working surface, so white again (as the enrol card): beige band, white frame, the darker stage,
+   the white page. A disabled arrow hides rather than sitting faint on the stage, as the Instructors carousel does */
+main.cd #reader .cd-rd { background-color: #fff !important; }
+main.cd #reader .cd-rd__arr:disabled { opacity: 0 !important; pointer-events: none; }
+/* (turning a spread: the pages swap at once; the back arrow now appears without fading in, so nothing moves but the page) */
+main.cd #reader .cd-rd__arr { transition-property: background-color, color, box-shadow !important; }
+/* the stage (user 2026-12-04, "contrast issues" again): white pages on #E9DFD0 had about 1.3:1 at their edges, so the spread melted into
+   it. A deep warm stage, as document viewers use, puts the pages at about 13:1; the white bars above and below frame it */
+main.cd #reader .cd-rd__stage { background: #F3E8D6 !important; }   /* (the dark stage was too heavy: user 2026-12-04, "too dark and not blending"; the band beige, the white pages lifted by their shadow) */
+main.cd #reader .cd-rd__spread { box-shadow: 0 18px 36px -18px rgb(60 32 12 / .38), 0 0 0 1px rgb(122 42 10 / .08) !important; }
+
+/* Content containers white (user 2026-12-04, "use white colour bg for the container blocks"): the What's included panel, the method and
+   Why cards, the instructors' cards, the review summary and the review cards, each white with its hairline on the cream or beige ground.
+   The page grounds stay cream and beige; the fee cards keep their blended tone (asked for earlier the same day) */
+main.cd #stories .cd-rvw__it, main.cd #features .sx-inc, main.cd #stories .sx-rv .cd-rsum, main.cd #faculty .cd-ins__card,
+/* (#method and #why went back to their old beige card, user 2026-12-04: below) */
+
+/* Mains Support Programme: check marks, as a list of what the fee includes (user 2026-12-04, "use a check mark design"). The one place a
+   check replaces the diamond: these are inclusions, not points. A 16px brand tick drawn with a mask, on the first line */
+main.cd .sx-incsec .sx-ticks--check li { padding-left: 26px !important; }
+main.cd .sx-incsec .sx-ticks--check li::before { left: 0 !important; top: calc(.75em - 8px) !important; width: 16px !important; height: 16px !important;
+  transform: none !important; border-radius: 0 !important; background: var(--brand, #C2410C) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+
+/* The icon discs in the method and Why cards were white on cards that turned white too (the disc vanished and the icon floated): a soft
+   brand tint now, so each icon sits in its disc (user 2026-12-04, "in the card there is a UI issue") */
+/* Why choose (#why) as #method: the cream ground of the Course overview and the old textured beige card with a white icon disc (user 2026-12-04,
+   "use the same style for Why choose ... cards and you can also use the same bg") */
+
+/* How will the programme help you (#method): on the cream ground of the Course overview, and its cards back to the old design, the textured
+   beige card with a white icon disc; the icons and text stay as they are (user 2026-12-04, "use the same bg colour [as the overview] ... and
+   for the card we can use the old version design") */
+
+/* Related courses with more weight (user 2026-12-04, "use the same text size as Related courses [on staging] and add more emphasis to the
+   section and make the text centre aligned and add a slight bg pattern"): staging's heading size (60px Newsreader, -.02em, the --h2 token)
+   and its 17px intro 16px under it, both centred; the full section rhythm top and bottom instead of the shortened one; the beige band
+   carries the homepage's jaali lattice (assets/img/patterns/bg-jaali.svg, drawn at 6% opacity), fading out towards the middle so the
+   heading and cards sit on plain beige */
+main.cd > section#related { padding-top: var(--sec-y, 80px) !important; padding-bottom: var(--sec-y, 80px) !important;
+  background: linear-gradient(90deg, rgb(243 232 214 / 0) 0%, rgb(243 232 214 / .7) 35%, rgb(243 232 214 / .7) 65%, rgb(243 232 214 / 0) 100%),
+    url(/assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, #F3E8D6 !important; }
+html body main.cd > section#related h2.h2 { font: 400 60px/1.02 var(--f-title, Newsreader, Georgia, serif) !important; letter-spacing: -.02em !important;
+  text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+html body main.cd > section#related :has(> .intro) { align-items: center !important; text-align: center !important; }
+html body main.cd > section#related h2 + div { margin-top: 16px !important; }   /* (the intro sits in a wrapper div: the 16px goes on it) */
+html body main.cd > section#related .intro { margin-top: 0 !important; font-size: 17px !important; line-height: 1.6 !important; text-align: center !important; }

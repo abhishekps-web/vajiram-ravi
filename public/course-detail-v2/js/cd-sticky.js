@@ -4,7 +4,9 @@
    the page as it lays out (fonts, images, opened accordions). Below 1280px the rail is plain page flow. */
 (() => {
   const main = document.querySelector('main.cd'), rail = document.getElementById('cdSkRail');
-  const grid = document.querySelector('#top-hero .cd-hx__grid'), end = document.getElementById('cdForm') || document.getElementById('counsel') || (main && [...main.querySelectorAll(':scope > section')].pop());   // (to the end of Talk to a counsellor: user 2026-12-01 "the card can stop at here"; then its bottom level with the free session form's, user 2026-12-01 "the card should stop at the point where it align with the Book your free session today! card"; Contact us runs full width under it)
+  // (to the end of the FAQ since Related courses moved above Talk to a counsellor: user 2026-12-04, "from related courses we no need to show the side gs card")
+  // (now to the end of the FAQ: Related courses moved above Talk to a counsellor and both run full width; user 2026-12-04, "from related courses we no need to show the side gs card")
+  const grid = document.querySelector('#top-hero .cd-hx__grid'), end = document.getElementById('faq') || document.getElementById('cdForm') || (main && [...main.querySelectorAll(':scope > section')].pop());   // (to the end of Talk to a counsellor: user 2026-12-01 "the card can stop at here"; then its bottom level with the free session form's, user 2026-12-01 "the card should stop at the point where it align with the Book your free session today! card"; Contact us runs full width under it)
   if (!main || !rail || !grid || !end) return;
   const wide = matchMedia('(min-width: 1280px)');
   let raf = 0;
@@ -18,7 +20,10 @@
   const place = () => {
     raf = 0;
     if (!wide.matches) { rail.style.top = ''; rail.style.height = ''; return; }
-    const t = yIn(grid), b = yIn(end) + end.getBoundingClientRect().height;
+    // (the card ends level with the base of the last FAQ card, not the section with its bottom padding: user 2026-12-04, "align it with the
+    // last faq card base"; the last one shown, as the FAQ tabs and accordions change it)
+    const qa = end.id === 'faq' && [...end.querySelectorAll('.qas > details')].filter(e => e.offsetParent).pop(), base = qa || end;
+    const t = yIn(grid), b = yIn(base) + base.getBoundingClientRect().height;
     rail.style.top = `${Math.round(t)}px`; rail.style.height = `${Math.max(0, Math.round(b - t))}px`;
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(place); };

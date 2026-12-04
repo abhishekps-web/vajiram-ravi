@@ -1,0 +1,176 @@
+/* ---------- Hero: course and admission details, title kicker, five-star rating; Course overview: the figures (user 2026-12-04 review).
+   Loaded last. Designed for desktop; on narrow screens the details only wrap (mobile is designed later) ---------- */
+
+/* Grouping and hierarchy (user 2026-12-04, "grouping is not visibly shown properly, hierarchy needs work ... spacing and gaps"; the gaps
+   were all 12 to 22px, so nothing read as a group). Four groups, tight inside and wide between:
+     where you are (breadcrumb, receding)  — 40 —
+     what it is (kicker 8 title)           — 20 —
+     proof (the rating, on its own plate)  — 28 —
+     what you get (intro, softer than the title)  — 40 —  the details row */
+main.cd #top-hero .cd-hx__crumb { margin-bottom: 40px; font-size: 13.5px; }
+main.cd #top-hero .cd-hx__crumb a { color: rgb(255 255 255 / .82) !important; }
+main.cd #top-hero .cd-hx__crumb a:hover { color: #fff !important; }
+main.cd #top-hero .cd-hx__crumb span { color: rgb(255 255 255 / .55) !important; }
+main.cd #top-hero .cd-hx__crumb [aria-current] { color: rgb(255 255 255 / .7) !important; }
+/* kicker: a warm tint, not white, so it reads as the title's label and not as more breadcrumb */
+main.cd #top-hero .cd-hx__kick { margin: 0; font: 600 12.5px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  color: #FFDCB8; }
+main.cd #top-hero .cd-hx__kick + .cd-hx__h { margin-top: 8px; }
+main.cd #top-hero .cd-hx__h + .cd-hx__stats { margin-top: 20px; }
+main.cd #top-hero .cd-hx__stats + .cd-hx__lead { margin-top: 28px; }
+/* intro: a step below the title (softer white, shorter line) */
+main.cd #top-hero .cd-hx__lead { max-width: 600px; color: rgb(255 255 255 / .86) !important; }
+main.cd #top-hero > .cd-kf { position: relative; z-index: 1; margin-top: 40px; }
+main.cd > .cd-hx#top-hero { padding-bottom: 48px !important; }
+
+/* Rating: one unit on a quiet plate (the score in the star gold, five stars filled to it, the review count), so it is seen as proof */
+main.cd #top-hero .cd-hx__stats { display: flex; width: fit-content; align-items: center; padding: 9px 18px 9px 14px; font-size: 16px;
+  background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; }
+main.cd #top-hero .cd-hx__stat--rate { gap: 10px; }
+main.cd #top-hero .cd-hx__stat--rate b { font: 700 24px/1 var(--f, "Mukta"), sans-serif; color: #FFD36B; }
+main.cd #top-hero .cd-hx__stat + .cd-hx__stat { margin-left: 16px; padding-left: 16px; border-left-color: rgb(255 255 255 / .3) !important; }
+.cd-stars { position: relative; display: inline-flex; line-height: 0; }
+.cd-stars__bg, .cd-stars__fg { display: inline-flex; gap: 3px; }
+.cd-stars svg { flex: none; width: 20px; height: 20px; }
+.cd-stars__bg { color: rgb(255 255 255 / .3); }
+.cd-stars__fg { position: absolute; inset: 0 auto 0 0; width: calc(var(--r, 5) / 5 * 100%); overflow: hidden; color: #FFD36B; }
+main.cd #top-hero .cd-hx__stat--rvw { font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45);
+  text-underline-offset: 4px; }
+main.cd #top-hero .cd-hx__stat--rvw:hover { text-decoration-color: #fff; }
+
+/* Course and admission details: one quiet row, a label and a value each, hairlines between; no icons, no notes (the 3×2 card with
+   icons and notes was 24 bits of text and felt congested: user 2026-12-04) */
+.cd-kf__card { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 18px 0; max-width: 1244px;
+  background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgb(60 25 5 / .06), 0 14px 32px -22px rgb(60 25 5 / .4); }
+.cd-kf__i { display: grid; gap: 4px; align-content: start; margin: 0; padding: 2px clamp(16px, 1.8vw, 26px); }
+.cd-kf__i + .cd-kf__i { border-left: 1px solid #EFE3D4; }
+.cd-kf__i dt { font: 600 11.5px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8A776A;
+  white-space: nowrap; }
+.cd-kf__i dt [data-kf-plan] { letter-spacing: 0; text-transform: none; font-weight: 500; }
+.cd-kf__i dd { margin: 0; font: 600 17.5px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); white-space: nowrap; }
+.cd-kf__i--fee dd { color: var(--brand, #C2410C); }
+/* once the start date has passed: "Started", with a small green dot */
+.cd-kf__i.is-started dt { color: #2F7A3E; }
+.cd-kf__i.is-started dt::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 6px 1px 0; border-radius: 50%;
+  background: #2F7A3E; vertical-align: middle; }
+
+/* Enrol card: its Started / Duration / Class time list stays in the card at every point (user 2026-12-04, "no need to remove the
+   information from here"); it was hidden until the card turned compact */
+
+/* Mode and fee change with the card: a short fade so the change is noticed */
+.cd-kf [data-kf-mode], .cd-kf [data-kf-fee] { transition: opacity .2s ease; }
+
+/* Course overview: the figures in one quiet row under the lead, ink numbers in the serif, no card */
+main.cd #overview .cd-ov3__figs { display: flex; flex-wrap: wrap; gap: 12px 0; margin: 28px 0 0 !important; padding: 18px 0; list-style: none;
+  border-top: 1px solid #EFE3D4; border-bottom: 1px solid #EFE3D4; }
+main.cd #overview .cd-ov3__figs li { display: grid; gap: 2px; flex: 1 1 0; min-width: 110px; padding: 0 20px; }
+main.cd #overview .cd-ov3__figs li:first-child { padding-left: 0; }
+main.cd #overview .cd-ov3__figs li + li { border-left: 1px solid #EFE3D4; }
+main.cd #overview .cd-ov3__figs b { font: 500 24px/1.1 var(--f-title, "Newsreader"), Georgia, serif; color: var(--ink, #1E1A17); }
+main.cd #overview .cd-ov3__figs span { font-size: 13.5px; line-height: 1.35; color: #6B5A4E; }
+main.cd #overview .cd-ov3__figs + .cd-ov3__body { margin-top: 24px !important; }
+
+@media (max-width: 1000px) {
+  .cd-kf__card { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+  .cd-kf__i:nth-child(3n+1) { border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cd-kf [data-kf-mode], .cd-kf [data-kf-fee] { transition: none; } }
+
+/* Course overview: the brand diamond in place of the orange check discs (user 2026-12-04, "the overview doesn't need the check box, we
+   could use a diamond"), as the Next course page's overview (components/sections/course/course-overview.jsx, OV_PILLAR): a 7px square in
+   --brand turned 45°, 2px in from the edge, the text 20px in; level with each point's heading (18px / 1.4) */
+main.cd #overview .cd-ov3__list { padding-left: 20px !important; }
+main.cd #overview .cd-ov3__list > li::before {
+  content: "" !important; position: absolute !important; left: -18px !important; top: 9px !important; width: 7px !important; height: 7px !important;
+  border-radius: 0 !important; background: var(--brand, #C2410C) !important; box-shadow: none !important; transform: rotate(45deg) !important; }
+
+/* One list marker on the page: the same brand diamond for every bulleted list (user 2026-12-04, "use the single diamond ... we need that
+   diamond instead of this, keep it in mind"): Curriculum's modules (were the four-dot cluster) and the Features cards' lists (were a grey
+   dot). 7px --brand square turned 45°, 2px in, the text 20px in, centred on the first line (14.5px / 1.5: .75em is half the line) */
+main.cd .cd-syl__mods li, main.cd .sx-incsec .sx-ticks li { padding-left: 20px !important; }
+main.cd .cd-syl__mods li::before, main.cd .sx-incsec .sx-ticks li::before {
+  content: "" !important; position: absolute !important; left: 2px !important; top: calc(.75em - 3.5px) !important;
+  width: 7px !important; height: 7px !important; border-radius: 0 !important; background: var(--brand, #C2410C) !important;
+  -webkit-mask: none !important; mask: none !important; box-shadow: none !important; rotate: 0deg !important; transform: rotate(45deg) !important; }
+
+/* Breadcrumb (user 2026-12-04, "check the github repo and make sure this is the approach of the breadcrumbs, more padding at the top"): as
+   staging's course hero (course-hero.jsx): a list, › between, 600 14px, links without an underline until pointed at (one grows from the left),
+   no current-page item. Its links are white, not staging's amber #FFD48A: amber passes on staging's dark brown band but is 3.35:1 on this
+   brighter orange (white 4.69:1). The band's top space is the section rhythm (--sec-y × .65, as staging's hero) */
+main.cd #top-hero { padding-top: calc(var(--sec-y, 90px) * .65) !important; }
+main.cd #top-hero .cd-crumb__l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 0; list-style: none;
+  font: 600 14px/1.4 var(--f, "Mukta"), sans-serif; color: rgb(255 255 255 / .6); }
+main.cd #top-hero .cd-hx__crumb { font-size: 14px; }
+main.cd #top-hero .cd-hx__crumb a { color: #fff !important; text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease, ease); }
+main.cd #top-hero .cd-hx__crumb a:hover, main.cd #top-hero .cd-hx__crumb a:focus-visible { background-size: 100% 1px; }
+main.cd #top-hero .cd-hx__crumb li[aria-hidden] { color: rgb(255 255 255 / .6) !important; }
+
+/* The rating under the summary (user 2026-12-04, "show the rating below"): heading, then the summary, then the proof; the stars a size
+   down (20 to 16px, "reduce the star size a little bit") so the score leads the plate */
+main.cd #top-hero .cd-hx__h + .cd-hx__lead { margin-top: 20px; }
+main.cd #top-hero .cd-hx__lead + .cd-hx__stats { margin-top: 24px; }
+main.cd #top-hero .cd-hx__stats .cd-stars svg { width: 16px !important; height: 16px !important; }
+main.cd #top-hero .cd-hx__stats .cd-stars { height: 16px !important; }
+
+/* Course details as the reference row (user 2026-12-04, "follow this style ... do not use the bg or information, use the layout
+   approach"): straight on the hero ground, no plate; a small plain label over a large serif value, hairlines between the columns.
+   Three to a row: at the large size six would squeeze "2:30 to 5:00 PM" into 150px. All white (the ground's darkest stop gives
+   4.7:1); the size and the typeface, not a paler colour, set the label below the value */
+main.cd #top-hero .cd-kf__card { grid-template-columns: repeat(3, max-content); row-gap: 26px; max-width: none; padding: 0;
+  background: none; border-radius: 0; box-shadow: none; }
+main.cd #top-hero .cd-kf__i { gap: 6px; padding: 2px 44px; }
+main.cd #top-hero .cd-kf__i:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+main.cd #top-hero .cd-kf__i + .cd-kf__i:not(:nth-child(3n+1)) { border-left: 1px solid rgb(255 255 255 / .28); }
+main.cd #top-hero .cd-kf__i dt,
+main.cd #top-hero .cd-kf__i.is-started dt { font: 400 14.5px/1.3 var(--f, "Mukta"), sans-serif; letter-spacing: 0; text-transform: none; color: #fff; }
+main.cd #top-hero .cd-kf__i dt [data-kf-plan] { font-weight: 400; }
+main.cd #top-hero .cd-kf__i.is-started dt::before { background: #9BE3A6; box-shadow: 0 0 0 3px rgb(155 227 166 / .25); }
+main.cd #top-hero .cd-kf__i dd,
+main.cd #top-hero .cd-kf__i--fee dd { font: 500 26px/1.15 var(--f-title, "Newsreader"), Georgia, serif; color: #fff; }
+
+/* ...in one line (user 2026-12-04, "single line would be better"): all six side by side, the values a size down (26 to 20px) so the
+   row fits the 897px column at 1440 with room for "LIVE-Online" and the GS + CSAT fee */
+main.cd #top-hero .cd-kf__card { grid-template-columns: repeat(6, max-content); row-gap: 0; }
+main.cd #top-hero .cd-kf__i { gap: 5px; padding: 2px 24px; }
+main.cd #top-hero .cd-kf__i:nth-child(3n+1):not(:first-child) { padding-left: 24px; }
+main.cd #top-hero .cd-kf__i + .cd-kf__i { border-left: 1px solid rgb(255 255 255 / .28) !important; }
+main.cd #top-hero .cd-kf__i dt, main.cd #top-hero .cd-kf__i.is-started dt { font-size: 13.5px; }
+main.cd #top-hero .cd-kf__i dd, main.cd #top-hero .cd-kf__i--fee dd { font-size: 20px; }
+
+/* Enrol card: Started / Duration / Class time only once the hero has gone (user 2026-12-04, "in this view you can avoid showing the
+   same information ... after the hero section is passed and the side card shrinks you can display this info"). Beside the hero the row
+   above already says it; from 1280px the card folds (.is-compact, js/cd-compact.js) and the list comes back. Narrower, the card stays whole */
+@media (min-width: 1280px) {
+  main.cd .cd-hx__tk:not(.is-compact) .cd-hx__facts { display: none !important; }
+}
+/* where the column beside the card is too narrow for six (1280 to 1419px wide: the line needs about 880px with LIVE-Online), and on
+   narrower screens, three to a row again */
+@media (min-width: 1280px) and (max-width: 1419px), (max-width: 1000px) {
+  main.cd #top-hero .cd-kf__card { grid-template-columns: repeat(3, max-content); row-gap: 22px; }
+  main.cd #top-hero .cd-kf__i:nth-child(3n+1), main.cd #top-hero .cd-kf__i:nth-child(3n+1):not(:first-child) { padding-left: 0; border-left: 0 !important; }
+}
+
+/* Hero rating, read as a review (user 2026-12-04, "something about this design is not giving a feeling this is a review"). After the
+   rating lines on course pages (Udemy, Coursera, Google reviews): no plate (the pill read as a tag or a button), the score in bold beside
+   the stars, the count after them as a plain link, no divider. The stars do the work: gold, and the empty part of a star now darker than
+   the ground (it was pale on orange, so 4.5 looked like five full stars); each star's box takes its own spacing, so the gold stops at
+   exactly half of the fifth star */
+main.cd #top-hero .cd-hx__stats { padding: 0; background: none; border: 0; border-radius: 0; gap: 12px; }
+main.cd #top-hero .cd-hx__stat--rate { gap: 8px; }
+main.cd #top-hero .cd-hx__stat--rate b { font: 700 22px/1 var(--f, "Mukta"), sans-serif; color: #FFD36B; }
+main.cd #top-hero .cd-hx__stat + .cd-hx__stat { margin-left: 0; padding-left: 0; border-left: 0 !important; }
+main.cd #top-hero .cd-hx__stat--rvw { font: 500 15.5px/1 var(--f, "Mukta"), sans-serif; color: #fff !important; text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / .55); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+main.cd #top-hero .cd-hx__stat--rvw:hover, main.cd #top-hero .cd-hx__stat--rvw:focus-visible { text-decoration-color: #fff; }
+.cd-stars__bg, .cd-stars__fg { gap: 0; }
+.cd-stars svg { box-sizing: content-box; padding: 0 1.5px; }
+main.cd #top-hero .cd-stars svg { width: 17px !important; height: 17px !important; }
+main.cd #top-hero .cd-stars { height: 17px !important; }
+main.cd #top-hero .cd-hx__stat--rate .cd-stars__bg svg { color: rgb(80 22 0 / .38) !important; }   /* (an older rule, course-detail.css "#top-hero .cd-hx__stat--rate svg", painted every star gold, the empty ones too) */
+
+/* Hero spacing (user 2026-12-04, "reduce the gap here and increase the gap in top and bottom of the reviews"): the lead sits closer under
+   the heading (20px to 12px: the two read as one block), the rating gets more air above (24px to 32px) and below (40px to 48px) */
+main.cd #top-hero .cd-hx__h + .cd-hx__lead { margin-top: 12px; }
+main.cd #top-hero .cd-hx__lead + .cd-hx__stats { margin-top: 32px; }
+main.cd #top-hero .cd-kf { margin-top: 48px !important; }
