@@ -12,7 +12,7 @@ export default function CourseJoin({ v }) {
         <>
           <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.heading}</h2>
           <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
-          <ul className="cu:grid cu:grid-cols-[repeat(auto-fit,minmax(210px,1fr))] cu:gap-4 cu:mt-8 cu:mb-0 cu:p-0 cu:list-none" data-fees>
+          <ul className="cu:grid cu:grid-cols-[repeat(auto-fit,minmax(210px,1fr))] cu:gap-4 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none" data-fees>
             {fees.map((c, i) => (
               <li key={c.key} className="rv cu:group cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }} data-fee-card data-current={c.current ? '' : undefined} data-plan={c.plan ?? undefined} data-on={c.current && (!c.plan || i === 0) ? '' : undefined}>
                 <div className={`cu:relative cu:flex cu:flex-col cu:w-full cu:pt-6 cu:px-5 cu:pb-5 cu:rounded-[14px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-transparent cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.3s_var(--ease),transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)] cu:fine:hover:shadow-[0_14px_30px_-22px_rgba(60,25,5,.45)] cu:group-data-[on]:border-(--brand) cu:group-data-[on]:bg-white cu:group-data-[on]:shadow-[0_0_0_2px_var(--brand),0_14px_30px_-24px_rgba(194,65,12,.55)]${c.current && c.plan ? ' cu:cursor-pointer' : ''}`}>

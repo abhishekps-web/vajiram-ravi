@@ -7,7 +7,7 @@ export default function CourseOverview({ v }) {
       <h2 className="rv cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{t1}<br className="cu:max-[640px]:hidden" /> {t2}</h2>
       <div className="cu:max-w-[920px]">
         <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{v.overview.lead}</p>
-        <ul className="cu:grid cu:gap-5 cu:mt-6 cu:mb-0 cu:p-0 cu:list-none">
+        <ul className="cu:grid cu:gap-5 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none">
           {v.overview.pillars.map(([b, t], i) => (
             <li key={b} className="rv cu:relative cu:pl-5" style={{ '--d': `${0.06 + i * 0.06}s` }}>
               <span className="cu:absolute cu:left-0.5 cu:top-[8px] cu:size-[7px] cu:bg-(--brand) cu:rotate-45" aria-hidden="true"></span>
