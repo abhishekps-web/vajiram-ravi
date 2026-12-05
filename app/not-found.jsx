@@ -32,8 +32,7 @@ export default function NotFound() {
           <h1 id="notFoundH" className={`rv ${TITLE}`} style={{ '--d': '.12s' }}>{N.heading}</h1>
           <p className={`rv ${LEDE}`} style={{ '--d': '.2s' }}>{N.lede}</p>
           <div className={`rv-btn rv ${ACTIONS}`} style={{ '--d': '.28s' }}>
-            <Button href="/" iconStart="arrow-left">{N.home}</Button>
-            <Button variant="outline" href="/contact-us" iconEnd="arrow">{N.contact}</Button>
+            <Button variant="outline" href="/" iconStart="arrow-left">{N.home}</Button>
           </div>
           </div>
         </SectionWrapper>
