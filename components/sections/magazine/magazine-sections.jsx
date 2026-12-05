@@ -1,0 +1,175 @@
+import { FaqList } from '@/components/ui/faq';
+import Button from '@/components/ui/button';
+import Resources from '@/components/sections/home/resources';
+import { photoSrcSet } from '@/lib/photo';
+import { CHEVRON, BACK_T } from '@/components/sections/magazine/magazine-hero';
+import { BOX, Head, H2 } from '@/components/sections/magazine/magazine-ui';
+import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
+import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
+
+// The body sections after the archive, in the client artifact's IA (9soKXEEPHSmZGgv66aMChA; user 2026-12-05, "follow this exact
+// IA"): How to use (#method), What's inside (#inside), Why monthly (#why), then Read alongside and the FAQs. Each block copies one the
+// delivered pages have: How to use, the course method's paper cards; What's inside, the course page's Who it's for panel; Why monthly,
+// the homepage's "Why Vajiram & Ravi" photograph beside the story with the hero's figures strip; Read alongside, the homepage's Free
+// resources; the FAQs, the homepage FAQ's centred pattern. Nothing that isn't a link has a hover.
+
+// the type roles (components/ui/type.js), each the value the delivered block it copies uses
+const P_BODY = T_BODY;
+
+const CELL_P = `cu:mt-2 cu:mb-0 cu:text-pretty ${T_SMALL}`;
+
+// What's inside: the course page's "Who it's for" (course-fit.jsx), the title and lead over one warm panel, the five sections two to a
+// row, each a brand line icon beside its title and line; an odd last one sits in the left column (user 2026-12-05: spanning the row it read wider than the rest)
+export function MagazineInside({ v }) {
+  const s = v.inside;
+  return (
+    <section id="inside" aria-labelledby="insideH" className={BOX}>
+      <Head id="insideH" title={s.title} lead={s.lead} />
+      <Panel items={s.items} icons={s.icons} />
+    </section>
+  );
+}
+
+export function MagazineUse({ v }) {
+  const s = v.use;
+  return (
+    <section id="use" aria-labelledby="useH" className={BOX}>
+      <Head id="useH" title={s.title} lead={s.lead} />
+      <ol className="cu:grid cu:grid-cols-3 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[1024px]:grid-cols-1 cu:max-[1024px]:max-w-[640px]">
+        {s.items.map(([when, t, p], i) => (
+          <li key={t} className="rv cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }}>
+            <div className="cu:w-full cu:px-5 cu:py-5 cu:rounded-(--r-card,16px) cu:paper-card">
+              <span className={`cu:block ${T_CAPS}`}>{when}</span>
+              <h3 className={`cu:mt-1.5 cu:mb-0 ${T_H3}`}>{t}</h3>
+              <p className={CELL_P}>{p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {s.budget && (
+        <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-[48em] cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
+          <b className="cu:font-semibold cu:text-(--ink)">{s.budget.label}.</b> {s.budget.text}
+        </p>
+      )}
+    </section>
+  );
+}
+
+// line icons in the course page's set (48 grid, 3px stroke, a small spark): How it helps and Who it's for draw the same way
+const ICON = {
+  target: <><circle cx="21" cy="25" r="16" /><circle cx="21" cy="25" r="9.5" /><circle cx="21" cy="25" r="3" /><path d="M21 25 39 43" /><path d="M34 38l1 6.5M34 38l6.5 1" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  clipboard: <><rect x="8" y="8" width="27" height="35" rx="4" /><path d="M17 8V5.5c0-.8.7-1.5 1.5-1.5h6c.8 0 1.5.7 1.5 1.5V8" /><path d="M14 20l2.5 2.5 4.5-4.5M24.5 20.5h5M14 31l2.5 2.5 4.5-4.5M24.5 31.5h5" /><path d="M39 6l2.5-2.5M42 11l3.5-.5" /></>,
+  people: <><circle cx="15" cy="14" r="6.5" /><path d="M3.5 41c0-9.5 5-15 11.5-15s11.5 5.5 11.5 15Z" /><circle cx="34" cy="18" r="5" /><path d="M28.5 29.5c1.5-.9 3.2-1.4 5.5-1.4 5 0 8.5 4 9 12.9" /><path d="M36 5.5l2-3M41 9.5l4-1" /></>,
+  pen: <><path d="M31 8l9 9-22 22-11 2 2-11Z" /><path d="M26 13l9 9" /><path d="M9 44h30" /><path d="M40 4l2.5-2M44 8.5l3-.5" /></>,
+  pillars: <><path d="M4 17 22 7l18 10Z" /><path d="M9 21v14M17 21v14M27 21v14M35 21v14" /><path d="M6 39h32M3 43h38" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  calendar: <><rect x="5" y="10" width="32" height="31" rx="4" /><path d="M5 19h32M13 6v8M29 6v8" /><path d="M14.5 30l4.5 4.5 8.5-9" /><path d="M40 6l2.5-2.5M43 11l3.5-.5" /></>,
+  clock: <><circle cx="24" cy="24" r="17" /><path d="M24 14v10l7 4" /><path d="M24 9.5v2M24 36.5v2M9.5 24h2M36.5 24h2" /></>,
+  books: <><rect x="5" y="31" width="38" height="10" rx="2.5" /><rect x="8" y="20.5" width="32" height="9.5" rx="2.5" /><rect x="6" y="10" width="34" height="9.5" rx="2.5" /><path d="M11 36h12M14 25.2h12M12 14.8h12" /><path d="M38 4l2.5-2M43 7.5l3-.5" /></>,
+  flag: <><path d="M3 43 17 22l6 8 5-6 16 19Z" /><path d="M17 22V5" /><path d="M17 5h11l-3 4.5 3 4.5H17" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  // drawn for the magazine (user 2026-12-05, "make sure the icon is matching the content"), on the same 48 grid and 3px stroke
+  article: <><rect x="5" y="9" width="32" height="33" rx="3" /><rect x="11" y="15" width="10" height="9" rx="1" /><path d="M26 16h6M26 22h6M11 30h20M11 36h14" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  mcq: <><circle cx="11" cy="12" r="4" /><path d="M20 12h18" /><circle cx="11" cy="25" r="4" /><path d="M9 25l1.6 1.6 3-3.2M20 25h18" /><circle cx="11" cy="38" r="4" /><path d="M20 38h12" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  bridge: <><path d="M3 31h40" /><path d="M7 31c0-9 7.5-15 16-15s16 6 16 15" /><path d="M15 21.5V31M23 16v15M31 21.5V31" /><path d="M9 31v10M37 31v10" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  scales: <><path d="M23 8v32M14 42h18M9 14h28" /><circle cx="23" cy="8" r="2.5" /><path d="M9 14 3.5 27M9 14l5.5 13M37 14l-5.5 13M37 14l5.5 13" /><path d="M3 27a6 4 0 0 0 12 0ZM31 27a6 4 0 0 0 12 0Z" /></>,
+  device: <><rect x="12" y="5" width="22" height="38" rx="4" /><path d="M20 37h6" /><path d="M17 14h12M17 20h12M17 26h8" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  layers: <><path d="M23 7 4 16.5 23 26l19-9.5Z" /><path d="M4 24.5 23 34l19-9.5" /><path d="M4 32.5 23 42l19-9.5" /></>,
+  sprout: <><path d="M24 44V23" /><path d="M24 27C14.5 27 9 21.5 9 13c8.5 0 15 4.5 15 14Z" /><path d="M24 23c0-8.5 5.5-14 15-14 0 8.5-5.5 14-15 14Z" /><path d="M13 44h22" /><path d="M40 4l2.5-2M44 8.5l3-.5" /></>,
+};
+const Icon = ({ name, className }) => (
+  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={className}>{ICON[name]}</svg>
+);
+const DISC = 'cu:grid cu:place-items-center cu:size-12 cu:rounded-full cu:bg-[#FFF1E6] cu:text-(--brand) cu:[&>svg]:size-6';
+
+// the beige jaali band of the course page's 11-month structure, full bleed
+const BAND = "cu:relative cu:isolate cu:mt-8 cu:py-16 cu:max-[640px]:mt-7 cu:max-[640px]:py-12 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+24px)] cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:pointer-events-none cu:before:border-y cu:before:border-solid cu:before:border-[rgba(194,65,12,.12)] cu:before:[background:linear-gradient(rgba(243,232,214,.9),rgba(243,232,214,.9)),url(/assets/img/patterns/bg-jaali.svg)_0_0/36px_36px_repeat,var(--hero-beige,#F3E8D6)]";
+
+function Panel({ items, icons }) {
+  return (
+    <ul className="rv cu:grid cu:grid-cols-2 cu:gap-x-10 cu:gap-y-[26px] cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:py-[30px] cu:px-8 cu:list-none cu:rounded-(--r-card,16px) cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgb(194_65_12/.14)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:gap-5 cu:max-[640px]:py-[22px] cu:max-[640px]:px-5" style={{ '--d': '0.12s' }}>
+      {items.map(([b, t], i) => (
+        <li key={b} className="rv cu:flex cu:items-start cu:gap-4" style={{ '--d': `${0.16 + (i % 2) * 0.06 + Math.floor(i / 2) * 0.06}s` }}>
+          <span className="cu:shrink-0 cu:mt-px cu:text-(--brand) cu:[&>svg]:size-7"><Icon name={icons?.[i]} /></span>
+          <div>
+            <h3 className={`cu:m-0 ${T_ITEM}`}>{b}</h3>
+            <p className={`cu:mt-1 cu:mb-0 ${T_BODY}`}>{t}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// the hero's figures strip (magazine-hero.jsx; user 2026-12-05, "use this style"), on the light band: each a label over its serif
+// figure, a hairline between them, all four on one line, each label on one line (user 2026-12-05, "make it single line"; 24px each
+// side of a hairline, so they fit the text column from 1280px and the full width below 901px); two by two where they cannot
+// (901 to 1279px, beside the photo, and phones)
+function FigureRow({ figures, label }) {
+  return (
+    <ul aria-label={label} className="rv cu:mt-9 cu:flex cu:flex-nowrap cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:mt-8 cu:min-[901px]:max-[1279px]:grid cu:min-[901px]:max-[1279px]:grid-cols-2 cu:min-[901px]:max-[1279px]:gap-y-6 cu:min-[901px]:max-[1279px]:max-w-[420px] cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6" style={{ '--d': '0.28s' }}>
+      {figures.map(([n, lines]) => (
+        <li key={n + lines[0]} className="cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
+          <span className={`cu:block cu:min-[641px]:whitespace-nowrap ${T_META}`}>{lines.join(' ')}</span>
+          <b className={`cu:block cu:mt-1 cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{n}</b>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Why monthly (the artifact's #why): on the beige jaali band, the homepage's "Why Vajiram & Ravi" split (why-choose.jsx) at 5fr / 7fr,
+// the photograph stretched to the text column, its top on the title's capitals (4px under its line box) and its foot on the figures
+// (user 2026-12-05, "the alignment issue"), beside the title, the first paragraph (the rest behind Read more), the actions and the figures in the hero's strip style
+export function MagazineWhy({ v }) {
+  const s = v.why;
+  const L = v.latest;
+  const month = L.label.split(' ')[0];
+  return (
+    <section id="why-monthly" aria-labelledby="whyH" className={BAND}>
+      <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
+        <figure data-rm-hold="" className="rv cu:m-0 cu:mt-1 cu:min-h-[320px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
+          <img src={s.photo.src} srcSet={photoSrcSet(s.photo.src, s.photo.w)} sizes="(max-width: 900px) 92vw, 38vw" alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" decoding="async" className="cu:block cu:size-full cu:object-cover" style={{ objectPosition: s.photo.pos }} />
+        </figure>
+        <div>
+          <h2 id="whyH" className={`rv ${H2}`} style={{ '--d': '0.1s' }}>{s.title}</h2>
+          {/* the first paragraph, the rest behind Read more (user 2026-12-05, "use the read more idea … the image on the left feels
+              stretched due to the content overload"), with the hero intro's toggle (initMagazineIntro); the photograph keeps its closed height */}
+          <div id="whyMore" data-mag-intro="" className="rv cu:group/intro" style={{ '--d': '0.14s' }}>
+            {s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${i ? 'cu:hidden cu:mt-4 cu:group-data-[open]/intro:block' : 'cu:mt-(--hd-in)'} ${P_BODY}`}>{p}</p>)}
+            {s.body.length > 1 && (
+              <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="whyMore" className="cu:group cu:mt-2 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:transition-transform cu:[&_svg]:duration-300 cu:group-data-[open]/intro:[&_svg]:rotate-180">
+                <span className={BACK_T}>{P.more}</span>{CHEVRON}
+              </button>
+            )}
+          </div>
+          <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3" style={{ '--d': '0.22s' }}>
+            <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month)}</Button>
+            <Button variant="link" href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
+          </div>
+          <FigureRow figures={s.figures} label={s.figuresLabel} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// the FAQs in the homepage FAQ's centred pattern (user 2026-12-05, "in the faq also we have a centre aligned pattern"): the title and
+// lead centred, the questions under them in a centred 1000px column
+export function MagazineFaq({ v }) {
+  const s = v.faq;
+  return (
+    <section id="faq" aria-labelledby="faqH" className={`${BOX} cu:[background:none]! cu:text-center`}>
+      {/* a page section after Read alongside (the artifact's order), so the homepage FAQ's own title and intro (the .h2 and .intro
+          of faq.jsx), centred, as Resources above it */}
+      <h2 id="faqH" className="h2 h2--sec rv cu:mt-0! cu:mx-auto" style={{ '--d': '0.05s' }}>{s.title}</h2>
+      {s.lead && <p className="intro rv cu:mx-auto cu:max-w-[420px] cu:text-balance" style={{ '--d': '0.1s' }}>{s.lead}</p>}
+      <FaqList items={s.items} reveal className="cu:mt-(--hd-gap)! cu:mx-auto! cu:max-w-[1000px]! cu:w-full cu:text-left" />
+    </section>
+  );
+}
+
+// Read alongside: the homepage's Free resources section itself (home/resources.jsx), with this page's cards and heading and no
+// eyebrow (the course page's Related courses has none); each card opens the official page in a new tab until ours exist
+export function MagazineRelated({ v }) {
+  const s = v.related;
+  return <Resources items={s.items.map((it) => ({ ...it, target: '_blank' }))} label={null} title={s.title} intro={s.lead} />;
+}

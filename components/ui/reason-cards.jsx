@@ -10,10 +10,10 @@ const CARD = [
   'cu:paper-card',
 ].join(' ');
 
-export default function ReasonCards({ id, items, icons, dotsLabel = 'Choose a reason' }) {
+export default function ReasonCards({ id, items, icons, dotsLabel = 'Choose a reason', className = '' }) {
   return (
     <>
-      <ul id={id} className={LIST}>
+      <ul id={id} className={className ? `${LIST} ${className}` : LIST}>
         {items.map((r) => (
           <li key={r.t} className="cu:min-w-0 cu:max-[640px]:flex-[0_0_82%] cu:max-[640px]:snap-start">
             <article className={CARD}>

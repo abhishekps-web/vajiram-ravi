@@ -18,6 +18,7 @@
 /* the shared FAQ (FaqItem, FaqList, FaqTabs): without it its own classes were never built, so the course page's FAQ tabs could not
    hide their other panels and every topic stacked with a wider gap between them (user 2026-12-04, "fix the gap issues in faq") */
 @source "../components/ui/faq.jsx";
+@source "../components/ui/type.js";
 
 @custom-variant stacked (@media (max-width: 860px));
 @custom-variant xs (@media (max-width: 640px));   /* phones and small tablets: the map above the details (beside them only from 641px) */
@@ -41,6 +42,8 @@
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
 @source "../components/sections/course";
+@source "../components/sections/magazine";
+@source "../app/upsc-study-materials";
 @source "../components/sections/answer-sheets-page.jsx";
 @source "../components/sections/answer-sheets-info.jsx";
 @source "../components/ui/reason-cards.jsx";
