@@ -62,9 +62,9 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   const fbtn = useRef(null);
   const sentinel = useRef(null);
   const applied = filters.filter(f => f.value !== 'all').length;
-  const filtering = applied > 0 || query.trim() !== '';
+  const filtering = applied > 0 || (query ?? '').trim() !== '';
   const resetFilters = () => filters.forEach(f => f.onChange('all'));
-  const clearAll = () => { resetFilters(); onQuery(''); };
+  const clearAll = () => { resetFilters(); onQuery?.(''); };
   const closeSheet = () => { setSheet(false); fbtn.current?.focus(); };
 
   useEffect(() => {
@@ -112,10 +112,11 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
       <div ref={sentinel} className="cf-bar-sentinel" aria-hidden="true" />
       <div className="cf-bar">
         <div className="cf-bar__in">
-          <SearchBox value={query} onChange={onQuery} label={searchLabel} />
+          {onQuery && <SearchBox value={query} onChange={onQuery} label={searchLabel} />}
           {filters.map(f => <Dropdown key={f.label} label={f.label} value={f.value} onChange={f.onChange} items={f.items} />)}
           {filtering && <button type="button" className="cf-clear" onClick={clearAll}>Clear filters</button>}
-          <button type="button" ref={fbtn} className="cf-fbtn" aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
+          <button type="button" ref={fbtn} className={onQuery ? 'cf-fbtn' : 'cf-fbtn cf-fbtn--wide'} aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
+            {!onQuery && <span aria-hidden="true">Filters</span>}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
             {applied > 0 && <span className="cf-fbtn__n" aria-hidden="true">{applied}</span>}
           </button>

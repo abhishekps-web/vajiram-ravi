@@ -1,6 +1,7 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
 import MagazineHero, { initMagazineIntro } from '@/components/sections/magazine/magazine-hero';
-import MagazineArchive, { initMagazineArchive } from '@/components/sections/magazine/magazine-archive';
+import MagazineArchive from '@/components/sections/magazine/magazine-archive';
+import { initMagazineActions } from '@/components/sections/magazine/magazine-actions';
 import { MagazineInside, MagazineUse, MagazineWhy, MagazineFaq, MagazineRelated } from '@/components/sections/magazine/magazine-sections';
 import '@/app/tailwind-sections.css';
 
@@ -8,18 +9,16 @@ import '@/app/tailwind-sections.css';
 // own data. The client artifact's IA (9soKXEEPHSmZGgv66aMChA; user 2026-12-05, "follow this exact IA"): the latest issue and the
 // official intro (hero), the archive, how to use it, what's inside, why monthly, what to read alongside, then the FAQs.
 
-export { initMagazineArchive, initMagazineIntro };
+export { initMagazineActions, initMagazineIntro };
 
 export default function MagazinePage({ v }) {
   return (
     <>
-      <SectionWrapper id="magazine" labelledBy="magH" compact noBottom className="cu:isolate cu:[overflow-x:clip]">
-        <MagazineHero v={v} />
-      </SectionWrapper>
+      <MagazineHero v={v} />
       {/* noBottom: the Why monthly band ends the section with its own padding, so the next title sits one section space under the
           band, as after the homepage's beige bands (user 2026-12-05, "is this space … correct, check other pages": it was 167px) */}
       <SectionWrapper id="read" labelledBy="issuesH" noBottom className="cu:[overflow-x:clip] cu:flex cu:flex-col cu:gap-8 cu:max-[640px]:gap-7">
-        <MagazineArchive v={v} />
+        <MagazineArchive issues={v.issues} years={v.years} latestKey={v.latest.key} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} />
         <MagazineUse v={v} />
         <MagazineInside v={v} />
         <MagazineWhy v={v} />

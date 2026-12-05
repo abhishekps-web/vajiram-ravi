@@ -24,6 +24,8 @@
 .cf-search__x { position: absolute; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 20px; line-height: 1; cursor: pointer; }
 .cf-search__x:hover { background: #FDF1E4; color: var(--brand); }
 .cf-fbtn { display: none; position: relative; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16); color: var(--brand); cursor: pointer; }
+.cf-fbtn--wide { width: auto; gap: 10px; padding: 0 18px; border-radius: 999px; font: 600 15px/1 var(--f); color: var(--ink); }   /* a bar without search (the magazine archive, user 2026-12-05): on phones the filters are one labelled pill, not a lone circle */
+.cf-fbtn--wide svg { color: var(--brand); }
 .cf-fbtn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .cf-fbtn__n { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--brand); color: #fff; font: 700 11px/1 var(--f); box-sizing: border-box; }
 

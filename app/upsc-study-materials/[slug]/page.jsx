@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
+import Stylesheet from '@/components/ui/stylesheet';
 import MagazinePage from '@/components/sections/magazine/magazine-page';
 import { magazineView, magazineSlugs } from '@/lib/data/magazines';
 
@@ -22,6 +23,8 @@ export default async function Page({ params }) {
   if (!v) notFound();
   return (
     <>
+      {/* the archive's filter bar (the shared FilterBar) is styled there, as on /courses and /answer-sheets */}
+      <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
       <main id="top" className="course-page">
         <MagazinePage v={v} />

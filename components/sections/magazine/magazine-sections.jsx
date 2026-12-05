@@ -26,16 +26,78 @@ export function MagazineInside({ v }) {
     <section id="inside" aria-labelledby="insideH" className={BOX}>
       <Head id="insideH" title={s.title} lead={s.lead} />
       <Panel items={s.items} icons={s.icons} />
+      <Note note={s.note} />
     </section>
+  );
+}
+
+// a closing line under a block, its bold lead-in first (The Recitals' time budget, the summaries' "Or both" and "The summary")
+function Note({ note }) {
+  if (!note) return null;
+  return (
+    <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-[48em] cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
+      <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.text}
+    </p>
+  );
+}
+
+// three passes (The Recitals) or four reasons (the summaries): four take the course method's four-up grid, two up from 1280px
+const USE_3 = 'cu:grid cu:grid-cols-3 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[1024px]:grid-cols-1 cu:max-[1024px]:max-w-[640px]';
+const USE_4 = 'cu:grid cu:grid-cols-4 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[1280px]:grid-cols-2 cu:max-[640px]:grid-cols-1';
+
+// The Recitals' passes are a sequence over the month, laid out as the course page's 11-month structure (user 2026-12-05, "use this
+// layout", course-schedule.jsx): a vertical track whose brand fill grows with the scroll and turns each dot solid as it is reached
+// (`data-tl` / `data-tl-fill`, run by `initCourseTimeline`, which the site-wide `initCourseContent` already calls), each pass its caps
+// label, a 25px serif title and its line (58ch), the same class strings as that timeline (change both together). The page keeps its
+// cream ground (the course timeline's beige band would sit two sections above Why monthly's). The time budget follows in the
+// homepage Programmes help card (programmes.tsx, "Not sure which programme is right for you?"; user 2026-12-05, "time budget can be
+// shown like the layout I gave"): white, the #EADBC4 border and an inset brand line, the 64px burnt disc (here the clock), the 26px
+// serif title over the body text; no button, there is nothing to do. The summaries' reasons are not a sequence and keep the cards.
+const CLOCK = <svg viewBox="0 0 24 24" width={30} height={30} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3.2 2" /></svg>;
+const HELP_CARD = "rv cu:relative cu:flex cu:w-full cu:max-w-[1040px] cu:items-center cu:gap-7 cu:mt-12 cu:rounded-[8px] cu:border cu:border-solid cu:border-[#eadbc4] cu:bg-white/85 cu:py-7 cu:pr-8 cu:pl-7 cu:shadow-[0_8px_20px_-14px_rgba(77,31,8,.18)] cu:before:pointer-events-none cu:before:absolute cu:before:inset-[6px] cu:before:rounded-[4px] cu:before:border cu:before:border-solid cu:before:border-[rgb(225_120_60/.55)] cu:before:content-[''] cu:max-[900px]:gap-5 cu:max-[900px]:p-6 cu:max-[640px]:flex-col cu:max-[640px]:items-start cu:max-[640px]:mt-10";
+
+function UseSteps({ s }) {
+  return (
+    <div className="cu:mt-(--hd-gap)">
+      <div className="cu:relative" data-tl="">
+        <span className="cu:absolute cu:z-1 cu:left-[10px] cu:top-[9px] cu:w-px cu:h-0 cu:bg-(--brand) cu:[transition:height_.3s_var(--ease)] cu:motion-reduce:transition-none" aria-hidden="true" data-tl-fill="" />
+        <ol className="cu:m-0 cu:pl-[34px] cu:list-none">
+          {s.items.map(([w, h, x], i) => (
+            <li key={h} className="rv cu:relative cu:pb-10 cu:last:pb-0 cu:after:absolute cu:after:left-[-24px] cu:after:top-[9px] cu:after:-bottom-[9px] cu:after:w-px cu:after:bg-[rgba(45,18,4,.12)] cu:after:content-[''] cu:last:after:hidden cu:before:absolute cu:before:z-2 cu:before:left-[-29px] cu:before:top-[3.5px] cu:before:size-[11px] cu:before:box-border cu:before:rounded-full cu:before:bg-(--cream,#FFFAF3) cu:before:border-[1.5px] cu:before:border-solid cu:before:border-[rgba(45,18,4,.22)] cu:before:content-[''] cu:before:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:data-[on]:before:bg-(--brand) cu:data-[on]:before:border-(--brand) cu:motion-reduce:before:transition-none" style={{ '--d': `${0.1 + i * 0.06}s` }}>
+              <p className="cu:m-0 cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]">{w}</p>
+              <h3 className="cu:mt-1 cu:mb-0 cu:[font:400_25px/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-[22px]">{h}</h3>
+              <p className="cu:mt-2 cu:mb-0 cu:max-w-[58ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {s.budget && (
+        <aside className={HELP_CARD} style={{ '--d': '0.3s' }} aria-labelledby="useBudgetH">
+          <span className="cu:flex cu:size-16 cu:shrink-0 cu:items-center cu:justify-center cu:rounded-full cu:bg-burnt cu:text-white">{CLOCK}</span>
+          <div className="cu:flex cu:min-w-0 cu:flex-1 cu:flex-col cu:gap-1">
+            <h3 id="useBudgetH" className="cu:m-0 cu:text-[26px]/[1.2] cu:font-medium cu:tracking-[-.01em] cu:text-ink cu:[font-family:Newsreader,Georgia,serif]">{s.budget.label}</h3>
+            <p className="cu:m-0 cu:max-w-[80ch] cu:font-[var(--f)] cu:text-[16.5px]/[1.55] cu:tracking-[-.01em] cu:text-[var(--body)] cu:text-pretty">{s.budget.text}</p>
+          </div>
+        </aside>
+      )}
+    </div>
   );
 }
 
 export function MagazineUse({ v }) {
   const s = v.use;
+  if (s.steps) {
+    return (
+      <section id="use" aria-labelledby="useH" className={BOX}>
+        <Head id="useH" title={s.title} lead={s.lead} />
+        <UseSteps s={s} />
+      </section>
+    );
+  }
   return (
     <section id="use" aria-labelledby="useH" className={BOX}>
       <Head id="useH" title={s.title} lead={s.lead} />
-      <ol className="cu:grid cu:grid-cols-3 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[1024px]:grid-cols-1 cu:max-[1024px]:max-w-[640px]">
+      <ol className={s.items.length === 4 ? USE_4 : USE_3}>
         {s.items.map(([when, t, p], i) => (
           <li key={t} className="rv cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }}>
             <div className="cu:w-full cu:px-5 cu:py-5 cu:rounded-(--r-card,16px) cu:paper-card">
@@ -46,11 +108,7 @@ export function MagazineUse({ v }) {
           </li>
         ))}
       </ol>
-      {s.budget && (
-        <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-[48em] cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
-          <b className="cu:font-semibold cu:text-(--ink)">{s.budget.label}.</b> {s.budget.text}
-        </p>
-      )}
+      <Note note={s.budget} />
     </section>
   );
 }
@@ -78,7 +136,6 @@ const ICON = {
 const Icon = ({ name, className }) => (
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={className}>{ICON[name]}</svg>
 );
-const DISC = 'cu:grid cu:place-items-center cu:size-12 cu:rounded-full cu:bg-[#FFF1E6] cu:text-(--brand) cu:[&>svg]:size-6';
 
 // the beige jaali band of the course page's 11-month structure, full bleed
 const BAND = "cu:relative cu:isolate cu:mt-8 cu:py-16 cu:max-[640px]:mt-7 cu:max-[640px]:py-12 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+24px)] cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:pointer-events-none cu:before:border-y cu:before:border-solid cu:before:border-[rgba(194,65,12,.12)] cu:before:[background:linear-gradient(rgba(243,232,214,.9),rgba(243,232,214,.9)),url(/assets/img/patterns/bg-jaali.svg)_0_0/36px_36px_repeat,var(--hero-beige,#F3E8D6)]";
@@ -90,7 +147,7 @@ function Panel({ items, icons }) {
         <li key={b} className="rv cu:flex cu:items-start cu:gap-4" style={{ '--d': `${0.16 + (i % 2) * 0.06 + Math.floor(i / 2) * 0.06}s` }}>
           <span className="cu:shrink-0 cu:mt-px cu:text-(--brand) cu:[&>svg]:size-7"><Icon name={icons?.[i]} /></span>
           <div>
-            <h3 className={`cu:m-0 ${T_ITEM}`}>{b}</h3>
+            <h3 className={`cu:m-0 cu:text-balance ${T_ITEM}`}>{b}</h3>
             <p className={`cu:mt-1 cu:mb-0 ${T_BODY}`}>{t}</p>
           </div>
         </li>
@@ -126,7 +183,7 @@ export function MagazineWhy({ v }) {
   return (
     <section id="why-monthly" aria-labelledby="whyH" className={BAND}>
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
-        <figure data-rm-hold="" className="rv cu:m-0 cu:mt-1 cu:min-h-[320px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
+        <figure data-rm-hold="" className="rv cu:m-0 cu:mt-1 cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
           <img src={s.photo.src} srcSet={photoSrcSet(s.photo.src, s.photo.w)} sizes="(max-width: 900px) 92vw, 38vw" alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" decoding="async" className="cu:block cu:size-full cu:object-cover" style={{ objectPosition: s.photo.pos }} />
         </figure>
         <div>
@@ -142,10 +199,10 @@ export function MagazineWhy({ v }) {
             )}
           </div>
           <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
-            <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month)}</Button>
+            <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
             <Button variant="link" href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
           </div>
-          <FigureRow figures={s.figures} label={s.figuresLabel} />
+          {s.figures?.length > 0 && <FigureRow figures={s.figures} label={s.figuresLabel} />}
         </div>
       </div>
     </section>
@@ -171,5 +228,6 @@ export function MagazineFaq({ v }) {
 // eyebrow (the course page's Related courses has none); each card opens the official page in a new tab until ours exist
 export function MagazineRelated({ v }) {
   const s = v.related;
-  return <Resources items={s.items.map((it) => ({ ...it, target: '_blank' }))} label={null} title={s.title} intro={s.lead} />;
+  // our own pages open in place; the official site's in a new tab until ours exist
+  return <Resources items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} />;
 }

@@ -23,17 +23,18 @@ export function HeroArt({ className = '' }) {
   );
 }
 
-export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, children }) {
+// `inner`: classes for the content box (the magazine pages add bottom room for the card hung over the hero's edge)
+export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, inner = '', children }) {
   return (
     <SectionWrapper id={id} labelledBy={`${id}H`} compact className={ROOT}>
       <HeroArt />
-      <div className="cu:w-full cu:text-center">
+      <div className={`cu:w-full cu:text-center ${inner}`}>
         {crumbs?.length > 0 && (
           <nav className={`rv ${CRUMB}`} aria-label="Breadcrumb" style={{ '--d': '.02s' }}>
             {crumbs.map(([href, t], i) => (
               <Fragment key={t}>
                 {i > 0 && <span aria-hidden="true">/</span>}
-                {href ? <a className={CRUMB_A} href={href}>{t}</a> : <span className="cu:text-[rgba(42,26,12,.6)]" aria-current="page">{t}</span>}
+                {href ? <a className={CRUMB_A} href={href}>{t}</a> : <span className="cu:text-[rgba(42,26,12,.6)]" aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{t}</span>}
               </Fragment>
             ))}
           </nav>
