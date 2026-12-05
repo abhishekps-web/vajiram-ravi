@@ -53,7 +53,7 @@ export default function CourseDetail({ view: v }) {
     [v.reviews && v.rating ? 1 : 0, 'reviews', C.reviews], [v.join ? 1 : 0, 'join', C.join], [v.compare ? 1 : 0, 'compare', C.compare], [FAQS.length, 'faq', C.faq],
   ].filter(([n]) => n > 0);
   return (
-    <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip]">
+    <SectionWrapper id="course" labelledBy="courseH" compact className="cu:isolate cu:[overflow-x:clip] cu:min-[0px]:pt-8!">
       <CourseBar v={v} chapters={chapters} />
       <div className={GRID}>
         <CourseHero v={v} />
