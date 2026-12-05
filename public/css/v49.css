@@ -2402,6 +2402,17 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
    area and the gap over the bar), so scrolled content never shows there; at the top of the page the header band is already behind it. */
 .notch-shield { display: none; }
 @media (max-width: 900px) {
-  .notch-shield { display: block; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: var(--hdr-pt, 10px); background: #FFFAF3; pointer-events: none; transition: opacity .25s ease; }
+  .notch-shield { display: block; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: var(--hdr-pt, 10px); background: #FFFAF3; box-shadow: 0 -120px 0 0 #FFFAF3; pointer-events: none; transition: opacity .25s ease; }
   html:has(#nav[data-top]) .notch-shield { opacity: 0; }
+  html:has(.cf-bar) .notch-shield { background: #F9EFDA; box-shadow: 0 -120px 0 0 #F9EFDA; }
+}
+/* Safari on iOS 26 reports a 0 top inset and draws the page under its translucent status bar, above where fixed elements start, so the strip
+   above the header showed scrolled content (user 2026-12-05, screenshot "this notification area should be fixed"): the shield's shadow now
+   paints 120px upward in the same cream, covering that strip too. Not testable in headless Chrome: check on an iPhone. */
+
+/* Course mode switch (Classroom / LIVE-Online) as one cross-fade (user 2026-12-05, "the animation should be seamless"): initCourseModes swaps
+   #course inside document.startViewTransition, so the old page fades into the new one instead of cutting; the header and the dock are the same
+   in both, so they do not visibly change. Browsers without it, and reduced motion, swap at once. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .28s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 }

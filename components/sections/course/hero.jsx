@@ -6,8 +6,8 @@ const ICON = { modes: MODES, globe: <svg viewBox="0 0 24 24" fill="none" stroke=
 
 const HOME = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7" /><path d="M5.5 9v10.5h13V9" /><path d="M10 19.5v-5.5h4v5.5" /></svg>;
 const SEP = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>;
-const BACK_ARROW = <span className="cu:grid cu:place-items-center cu:size-7 cu:shrink-0 cu:rounded-full cu:border cu:border-current cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:group-hover:bg-[#FFD48A] cu:group-hover:text-[#511B06] cu:group-focus-visible:bg-[#FFD48A] cu:group-focus-visible:text-[#511B06] cu:motion-reduce:transition-none" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="m15 18-6-6 6-6" /></svg></span>;
-const BACK = 'rv cu:group cu:inline-flex cu:min-[761px]:hidden! cu:items-center cu:gap-2 cu:h-7 cu:[font:600_14px/20px_var(--f)] cu:text-[#FFD48A] cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A] cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:fine:hover:[&_svg]:[transform:translateX(-2px)] cu:motion-reduce:[&_svg]:transition-none';
+const BACK_ARROW = <span className="cu:grid cu:place-items-center cu:size-6 cu:shrink-0 cu:rounded-full cu:bg-[#FFD48A] cu:text-[#782909] cu:[transition:background-color_.3s_var(--ease)] cu:group-hover:bg-white cu:group-focus-visible:bg-white cu:motion-reduce:transition-none" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="m15 18-6-6 6-6" /></svg></span>;
+const BACK = 'rv cu:group cu:inline-flex cu:min-[761px]:hidden! cu:items-center cu:gap-2 cu:h-6 cu:[font:600_16px/24px_var(--f)] cu:text-[#FFD48A] cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A] cu:[&_svg]:size-3.5 cu:[&_svg]:shrink-0 cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:fine:hover:[&_svg]:[transform:translateX(-2px)] cu:motion-reduce:[&_svg]:transition-none';
 const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]';
 
 export default function CourseHero({ v }) {
@@ -29,7 +29,7 @@ export default function CourseHero({ v }) {
       </nav>
       <div className="cu:flex cu:flex-col">
       <div className="cu:flex cu:flex-col cu:items-start">
-      <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
+      <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:max-[760px]:mt-4 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
       {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.82)] cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
       {v.badge && (
         <div className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:mt-5" style={{ '--d': '0.24s' }}>

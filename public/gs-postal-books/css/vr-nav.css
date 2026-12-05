@@ -2245,6 +2245,6 @@ html .nav-band { background: var(--ground-beige); background-size: 100% 100%, 36
 @media (max-width: 760px) { html .nav-band { background: var(--ground-jaali); background-size: 100% 100%, 36px 36px, auto; background-position: 0 0, 0 0, 0 0; } }
 .notch-shield { display: none; }
 @media (max-width: 900px) {
-  .notch-shield { display: block; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: var(--hdr-pt, 10px); background: #FFFAF3; pointer-events: none; transition: opacity .25s ease; }
+  .notch-shield { display: block; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: var(--hdr-pt, 10px); background: #FFFAF3; box-shadow: 0 -120px 0 0 #FFFAF3; pointer-events: none; transition: opacity .25s ease; }
   html:has(#nav[data-top]) .notch-shield { opacity: 0; }
 }

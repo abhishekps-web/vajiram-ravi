@@ -152,7 +152,8 @@ export function initCourseModes() {
       dispatchEvent(new Event('course:swap'));
       prefetch();
     };
-    put();
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(put);
+    else put();
   };
   const prefetch = () => {
     const go = () => document.querySelectorAll('a[data-course-mode]:not([aria-current])').forEach((a) => load(a.href));

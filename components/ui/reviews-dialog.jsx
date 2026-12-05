@@ -12,7 +12,7 @@ const TOP = 'cu:flex cu:items-start cu:justify-between cu:gap-4';
 const TITLE = 'cu:m-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';
 const SCORE = 'cu:flex cu:items-center cu:gap-2 cu:mt-1.5 cu:mb-0 cu:[font:400_14px/1.3_var(--f)] cu:text-[#6B6158] cu:[&_b]:[font:600_15px/1_var(--f)] cu:[&_b]:text-(--ink)';
 const BARS = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-5 cu:gap-y-2.5 cu:mt-4 cu:max-[560px]:flex-col cu:max-[560px]:items-stretch cu:max-[560px]:gap-y-2';
-const GROUP = 'cu:flex cu:flex-wrap cu:items-center cu:gap-1.5 cu:max-[560px]:flex-nowrap cu:max-[560px]:overflow-x-auto cu:max-[560px]:-mx-5 cu:max-[560px]:px-5 cu:max-[560px]:[scrollbar-width:none] cu:max-[560px]:[&::-webkit-scrollbar]:hidden cu:max-[560px]:[&>*]:shrink-0 cu:max-[560px]:whitespace-nowrap';
+const GROUP = 'cu:flex cu:flex-wrap cu:items-center cu:gap-1.5 cu:max-[560px]:flex-nowrap cu:max-[560px]:overflow-x-auto cu:max-[560px]:overflow-y-hidden cu:max-[560px]:-mx-5 cu:max-[560px]:px-5 cu:max-[560px]:[scrollbar-width:none] cu:max-[560px]:[&::-webkit-scrollbar]:hidden cu:max-[560px]:[&>*]:shrink-0 cu:max-[560px]:whitespace-nowrap';
 const GROUP_K = 'cu:mr-1 cu:[font:700_11.5px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#7A6A58]';
 const CHIP = [
   'cu:inline-flex cu:items-center cu:gap-1 cu:h-8 cu:px-3 cu:rounded-full cu:border cu:border-solid cu:border-[#E3D3BD] cu:bg-white cu:cursor-pointer',

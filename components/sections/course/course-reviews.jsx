@@ -43,7 +43,7 @@ export default function CourseReviews({ v }) {
           </div>
         </div>
         <div className="cu:min-w-0">
-          <ul className="cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:-mr-(--px) cu:max-[640px]:pr-(--px) cu:max-[640px]:overflow-x-auto cu:max-[640px]:overscroll-x-contain cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden" data-reviews-track data-lenis-prevent-horizontal="">
+          <ul className="cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:-mr-(--px) cu:max-[640px]:pr-(--px) cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:overscroll-x-contain cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden" data-reviews-track data-lenis-prevent-horizontal="">
             {v.reviews.items.map(([n, t, name, mode, y], i) => (
               <li key={name} className="rv cu:max-[640px]:shrink-0 cu:max-[640px]:basis-full cu:max-[640px]:snap-start cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
                 <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-(--ink)"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>

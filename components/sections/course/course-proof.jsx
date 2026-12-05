@@ -15,7 +15,7 @@ const NAV = 'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu
 function Rail({ label, note, navBottom, children }) {
   return (
     <div className={`cu:relative ${note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
-      <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:max-[760px]:-mr-(--px) cu:max-[760px]:pr-(--px) cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={label} data-lenis-prevent-horizontal="">
+      <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:max-[760px]:-mr-(--px) cu:max-[760px]:pr-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={label} data-lenis-prevent-horizontal="">
         {children}
       </ul>
       <div className={`${NAV} ${navBottom}`} data-proof-nav hidden>
