@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import FilterBar from '@/components/ui/filter-bar';
 import CardRail from '@/components/ui/card-rail';
 import Dialog from '@/components/ui/dialog';
+import Button from '@/components/ui/button';
 import { SHEET_TOPPERS, SHEET_EXAMS, SHEETS_PAGE as P, PAPERS, EXAM_FILTER, SHEET_PAPERS, SHEET_SINGLE } from '@/lib/data/answer-sheets';
 
 const PORTRAIT = '/assets/img/toppers/portrait/placeholder-topper.webp';
@@ -15,52 +16,31 @@ const PDF = (
   </svg>
 );
 
-const STACK = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <path d="M9 17h9a2 2 0 0 0 2-2V7.4a1 1 0 0 0-.3-.7l-3.4-3.4a1 1 0 0 0-.7-.3H9a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
-    <path d="M4 8v11a2 2 0 0 0 2 2h9" />
-  </svg>
-);
-
-const SLOTS = 4;
-const CARD = 'cf-card cu:gap-3 cu:pb-3!';
-const HEAD = 'cu:flex cu:items-center cu:gap-3.5 cu:px-1 cu:pt-1';
-const FACE = [
-  'cu:shrink-0 cu:relative cu:size-14 cu:overflow-hidden cu:rounded-full cu:bg-(--hero-beige)',
-  'cu:shadow-[0_0_0_3px_#fff,0_0_0_4px_rgba(194,65,12,.16)]',
-].join(' ');
 const FACE_IMG = 'cu:absolute cu:inset-x-0 cu:bottom-0 cu:w-full cu:h-[92%] cu:object-cover cu:object-top cu:[transition:transform_.7s_var(--ease)] cu:fine:group-hover:[transform:scale(1.06)] cu:motion-reduce:transition-none';
-const WHO = 'cu:min-w-0 cu:flex-1 cu:flex cu:flex-col cu:justify-center cu:min-h-[70px] cu:max-[560px]:min-h-[88px]';
-const NAME = 'cu:m-0 cu:line-clamp-2 cu:[font:500_20px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink) cu:text-pretty';
-const META = 'cu:mt-1 cu:mb-0 cu:truncate cu:max-[560px]:whitespace-normal cu:max-[560px]:line-clamp-2 cu:[font:500_13.5px/1.35_var(--f)] cu:text-(--muted)';
-const RANK = 'tab__n cu:shrink-0 cu:self-start cu:whitespace-nowrap cu:px-2.5! cu:py-[5px]! cu:tracking-[.04em]';
-const RANK_TINT = 'cu:bg-[rgba(194,65,12,.1)]! cu:text-(--brand)!';
-const COUNT = 'cu:mt-auto cu:-mb-1 cu:flex cu:justify-between cu:items-baseline cu:gap-3 cu:pt-3 cu:[border-top:1px_solid_rgba(45,18,4,.08)] cu:m-0 cu:px-1 cu:[font:600_11.5px/1.2_var(--f)] cu:uppercase cu:tracking-[.08em] cu:text-[#8A776A]';
 const FILES = 'cu:grid cu:grid-cols-2 cu:gap-1.5 cu:m-0 cu:p-0 cu:list-none';
-const SLOT_ROWS = 'cu:grid-rows-[repeat(2,1fr)]';
 const DLG_FILES = 'cu:p-5! cu:pt-4! cu:max-[560px]:grid-cols-1';
-const MORE_TILE = 'cu:w-full cu:text-left cu:cursor-pointer cu:font-[inherit] cu:bg-[rgba(194,65,12,.08)]! cu:shadow-none! cu:fine:hover:bg-[rgba(194,65,12,.14)]! cu:[&_b]:text-(--brand)! cu:[&>span:first-child]:bg-white! cu:[&>span:first-child]:text-(--brand)!';
+// (VAR audit 2026-12-05) the tile is the image-well ground (§4.2 #F9F0E4; was #FAF5EE, off the palette); on hover the soft-card ring (§7) and the
+// warm hover shadow with the card lift (§7, §9: -3px, 0 14px 30px -22px rgba(60,25,5,.45); was -2px and an unlisted shadow)
+// (user 2026-12-05, "fix the colour") on the paper card the beige tile read muddy, so it is a soft white wash with the paper card's hairline ring
 const FILE = [
   'cu:group/file cu:relative cu:z-[2] cu:grid cu:grid-cols-[32px_minmax(0,1fr)_auto] cu:items-center cu:gap-2.5 cu:h-full cu:p-2 cu:pr-2.5 cu:rounded-lg cu:no-underline cu:border-0 cu:max-[560px]:grid-cols-[28px_minmax(0,1fr)] cu:max-[560px]:gap-1.5 cu:max-[560px]:px-1.5',
-  'cu:bg-[#FAF5EE] cu:[transition:background-color_.25s_var(--ease),box-shadow_.3s_var(--ease),transform_.3s_var(--ease)]',
-  'cu:fine:hover:bg-white cu:fine:hover:shadow-[0_0_0_1px_rgba(194,65,12,.28),0_10px_18px_-12px_rgba(122,42,10,.45)] cu:fine:hover:[transform:translateY(-2px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:motion-reduce:transition-none',
+  'cu:bg-[rgba(255,255,255,.62)] cu:shadow-[0_0_0_1px_rgba(120,95,55,.12)] cu:[transition:background-color_.25s_var(--ease),box-shadow_.3s_var(--ease),transform_.3s_var(--ease)]',
+  'cu:fine:hover:bg-white cu:fine:hover:shadow-[0_0_0_1px_rgba(194,65,12,.14),0_14px_30px_-22px_rgba(60,25,5,.45)] cu:fine:hover:[transform:translateY(-3px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:motion-reduce:transition-none',
 ].join(' ');
-const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 cu:rounded-md cu:bg-white cu:text-[#9A6B4F] cu:shadow-[0_1px_2px_rgba(45,18,4,.06)] cu:[&_svg]:size-4 cu:[transition:background-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:group-hover/file:bg-(--brand) cu:fine:group-hover/file:text-white';
-const FILE_T = 'cu:block cu:[font:600_14px/1.25_var(--f)] cu:text-(--ink) cu:truncate';
-const FILE_S = 'cu:block cu:mt-0.5 cu:[font:500_12.5px/1.25_var(--f)] cu:text-(--muted) cu:truncate cu:max-[560px]:[font-size:11.5px]';
-const FILE_GO = 'cu:size-[14px] cu:text-[#B9A595] cu:[transition:color_.25s_var(--ease),transform_.3s_var(--ease)] cu:fine:group-hover/file:text-(--brand) cu:fine:group-hover/file:[transform:translate(2px,-2px)] cu:max-[560px]:hidden';
+// (VAR audit 2026-12-05) icon and arrow in the warm label colour (§4.1 #8A776A; were #9A6B4F and #B9A595), the icon well ringed with the hairline (§4.3);
+// the copy name is the Meta value (§2: Mukta 600 16px/1.15; was 600 14px/1.25), the line under it Fine print (§2, §4.1: Mukta 400 12.5px/1.4 #6B5A4E
+// on every width; was 500 12.5px muted, 11.5px on phones, under the 12px floor)
+const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 cu:rounded-md cu:bg-white cu:text-[#8A776A] cu:shadow-[0_0_0_1px_rgba(45,18,4,.08)] cu:[&_svg]:size-4 cu:[transition:background-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:group-hover/file:bg-(--brand) cu:fine:group-hover/file:text-white';
+const FILE_T = 'cu:block cu:[font:600_16px/1.15_var(--f)] cu:text-(--ink) cu:truncate';
+const FILE_S = 'cu:block cu:mt-0.5 cu:[font:400_12.5px/1.4_var(--f)] cu:text-[#6B5A4E] cu:truncate';
+const FILE_GO = 'cu:size-[14px] cu:text-[#8A776A] cu:[transition:color_.25s_var(--ease),transform_.3s_var(--ease)] cu:fine:group-hover/file:text-(--brand) cu:fine:group-hover/file:[transform:translate(2px,-2px)] cu:max-[560px]:hidden';
 const GO = <svg className={FILE_GO} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" /></svg>;
-const copyLabel = s => (s.t.includes(' · ') ? s.t.split(' · ').slice(1).join(' · ') : SHEET_SINGLE);const STATUS = 'cf-rise cu:mt-0 cu:mb-6 cu:[font:500_15px/1.4_var(--f)] cu:text-(--body)';
+const copyLabel = s => (s.t.includes(' · ') ? s.t.split(' · ').slice(1).join(' · ') : SHEET_SINGLE);
+// (VAR audit 2026-12-05) the result line is Small (§2: Mukta 400 --small-fs/--small-lh, --body; was 500 15px/1.4, not on the scale)
+const STATUS = 'cf-rise cu:mt-0 cu:mb-6 cu:[font:400_var(--small-fs)/var(--small-lh)_var(--f)] cu:text-(--body)';
 
 const filesOf = (t, paper) => SHEET_PAPERS.filter(([p]) => paper === 'all' || p === paper)
   .flatMap(([p, label]) => t.sheets.filter(s => s.p === p).map(s => ({ ...s, label })));
-
-// the copies a card shows: one per paper first, so the preview covers as many papers as it can
-const preview = (files, n) => {
-  const seen = new Set();
-  const firsts = files.filter(s => !seen.has(s.p) && seen.add(s.p));
-  return [...firsts, ...files.filter(s => !firsts.includes(s))].slice(0, n);
-};
 
 function FileTile({ s, name }) {
   return (
@@ -74,35 +54,96 @@ function FileTile({ s, name }) {
   );
 }
 
-function SheetCard({ t, paper, featured = false, onMore }) {
-  const files = filesOf(t, paper);
-  const over = files.length > SLOTS;
-  const shown = over ? preview(files, SLOTS - 1) : files;
+// (user 2026-12-05, folder references, then "remove the glass effect … the texture and colour can be the same as the card in Your preparation
+// can begin today") each topper is a manila folder in the homepage Free resources card's paper (public/css/resources.css .rf): the back
+// (#ECDABA to #E3CDA6, its tab at the top left) with cream answer sheets standing in it, and the front pocket (#F9EFDA to #EFDFC0, the inset
+// highlights and drop shadows of .rf__front, the 12px foot rule), both with the paper grain (grain.png, 200px, soft-light at .45). On the front
+// the rank (the .rf__tag caps), the name (the .sm__t serif), the exam and paper count (.sm__d), and under the dashed rule the "Open folder"
+// button (the cards' onDark primary with the arrow disc). On hover the front tips forward a little and the sheets rise out; a click anywhere on
+// the folder opens the dialog with every copy to download. Earlier versions: scratchpad answer-sheets-page.v2.jsx (paper card, file tiles),
+// .v3.jsx (folder-tab card), .v4.jsx (glass folder).
+const F_CARD = 'cf-card cu:group cu:relative cu:h-[298px] cu:max-[560px]:h-[312px] cu:p-0! cu:gap-0! cu:border-0! cu:bg-transparent! cu:shadow-none! cu:cursor-pointer cu:[perspective:1100px] cu:fine:hover:[translate:0_-4px]!';
+const F_GRAIN = 'cu:before:absolute cu:before:inset-0 cu:before:rounded-[inherit] cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:bg-[length:200px_auto] cu:before:opacity-45 cu:before:mix-blend-soft-light cu:before:pointer-events-none';
+const F_BACK = [
+  'cu:absolute cu:inset-x-0 cu:top-[22px] cu:bottom-0 cu:rounded-[6px] cu:rounded-tl-none cu:[background:linear-gradient(#ECDABA,#E3CDA6_70%)]',
+  'cu:shadow-[inset_0_1px_0_rgba(255,245,225,.55),inset_0_0_0_1px_rgba(110,66,18,.2),0_1px_2px_rgba(60,30,5,.18)]',
+  F_GRAIN,
+].join(' ');
+const F_BACK_TAB = [
+  'cu:absolute cu:left-0 cu:top-[-22px] cu:w-[38%] cu:h-[30px] cu:rounded-t-[8px] cu:bg-[#ECDABA] cu:shadow-[inset_0_1px_0_rgba(255,245,225,.55),inset_1px_0_0_rgba(110,66,18,.2),inset_0_1px_0_rgba(110,66,18,.12)]',
+  'cu:after:absolute cu:after:top-0 cu:after:right-[-20px] cu:after:w-[70px] cu:after:h-full cu:after:bg-[#ECDABA] cu:after:rounded-tr-[10px] cu:after:origin-top-left cu:after:[transform:skewX(36deg)] cu:after:-z-[1]',
+].join(' ');
+const F_SHEETS = 'cu:absolute cu:z-0 cu:inset-x-[9%] cu:top-[44px] cu:h-[150px]';
+const F_SHEET = [
+  'cu:absolute cu:top-0 cu:h-full cu:rounded-[3px] cu:bg-[#F8F3E8] cu:shadow-[0_0_0_1px_rgba(60,40,10,.08),0_6px_12px_-8px_rgba(60,30,5,.3)] cu:p-[11px] cu:grid cu:content-start cu:overflow-hidden',
+  'cu:[transition:transform_.55s_var(--spring,cubic-bezier(.34,1.56,.64,1))] cu:motion-reduce:transition-none',
+].join(' ');
+const F_SHEET_A = 'cu:z-[3] cu:left-0 cu:w-[58%] cu:[transform:rotate(-2deg)] cu:fine:group-hover:[transform:translate(-6px,-24px)_rotate(-6deg)]';
+const F_SHEET_B = 'cu:z-[2] cu:left-[30%] cu:w-[44%] cu:top-[6px]! cu:[transform:rotate(1.5deg)] cu:[transition-delay:.04s] cu:fine:group-hover:[transform:translateY(-30px)_rotate(1deg)]';
+const F_SHEET_C = 'cu:right-0 cu:w-[36%] cu:top-[14px]! cu:[transform:rotate(4deg)] cu:[transition-delay:.08s] cu:fine:group-hover:[transform:translate(8px,-22px)_rotate(8deg)]';
+// each sheet is a miniature question paper (user 2026-12-05, "for the question paper use a template like this", a printed exam paper): a thin
+// ink frame, the exam and paper as a centred serif title, the time and marks row, a rule, a boxed section heading and numbered answer lines.
+// The sheets name the topper's own papers (up to three; an answer booklet fills the rest). Decorative: the folder's button carries the content.
+const Q_FRAME = 'cu:absolute cu:inset-[5px] cu:rounded-[1px] cu:[border:1px_solid_rgba(42,32,22,.55)] cu:pointer-events-none';
+const Q_T = 'cu:relative cu:block cu:text-center cu:truncate cu:[font:700_8px/1.25_var(--f-title)] cu:uppercase cu:tracking-[.03em] cu:text-[#2A2016]';
+const Q_S = 'cu:relative cu:block cu:mt-[2px] cu:text-center cu:truncate cu:[font:600_7px/1.25_var(--f-title)] cu:text-[#2A2016]';
+const Q_ROW = 'cu:relative cu:flex cu:justify-between cu:gap-1 cu:mt-[5px] cu:pb-[4px] cu:[border-bottom:1px_solid_rgba(42,32,22,.6)] cu:[font:600_5.5px/1.2_var(--f-title)] cu:text-[#2A2016] cu:whitespace-nowrap cu:overflow-hidden';
+const Q_SEC = 'cu:relative cu:justify-self-center cu:mt-[5px] cu:px-[5px] cu:py-[1px] cu:[border:1px_solid_rgba(42,32,22,.55)] cu:[font:700_5.5px/1.3_var(--f-title)] cu:uppercase cu:tracking-[.04em] cu:text-[#2A2016] cu:whitespace-nowrap';
+const Q_Q = 'cu:relative cu:flex cu:items-end cu:gap-[4px] cu:mt-[6px] cu:[font:600_5.5px/1_var(--f-title)] cu:text-[#2A2016]';
+const Q_LINE = 'cu:flex-1 cu:h-0 cu:[border-bottom:1px_solid_rgba(42,32,22,.35)]';
+const F_FRONT = [
+  'cu:absolute cu:inset-x-0 cu:bottom-0 cu:top-[96px] cu:flex cu:flex-col cu:p-[22px] cu:max-[560px]:p-[18px] cu:rounded-[6px] cu:rounded-t-[2px]',
+  'cu:[background:linear-gradient(178deg,#F9EFDA,#F5E8CE_30%,#EFDFC0)]',
+  'cu:shadow-[inset_0_1px_0_rgba(255,250,235,.9),inset_0_2px_0_rgba(110,66,18,.12),inset_0_0_0_1px_rgba(110,66,18,.2),0_-8px_12px_-8px_rgba(60,30,5,.45),0_2px_3px_rgba(60,30,5,.18),0_24px_34px_-22px_rgba(60,30,5,.5)]',
+  F_GRAIN,
+  'cu:after:absolute cu:after:inset-x-px cu:after:bottom-3 cu:after:h-0 cu:after:border-t cu:after:border-[rgba(110,66,18,.2)] cu:after:shadow-[0_1px_0_rgba(255,250,235,.6)]',
+  'cu:origin-bottom cu:[transition:transform_.55s_var(--spring,cubic-bezier(.34,1.56,.64,1))] cu:fine:group-hover:[transform:rotateX(-9deg)] cu:motion-reduce:transition-none',
+].join(' ');
+// the topper's portrait on the front, left of the rank and name, ringed in the pocket's cream and its hairline (user 2026-12-05, "need to add
+// toppers image too"); the placeholder cut-out for everyone for now, as the old card
+const F_HEAD = 'cu:relative cu:flex cu:items-center cu:gap-3.5';
+const F_FACE = 'cu:shrink-0 cu:relative cu:size-16 cu:max-[560px]:size-14 cu:overflow-hidden cu:rounded-full cu:bg-(--hero-beige) cu:shadow-[0_0_0_3px_#FBF3E2,0_0_0_4px_rgba(110,66,18,.22),0_6px_12px_-6px_rgba(60,30,5,.35)]';
+const F_TAG = 'cu:relative cu:block cu:[font:700_12px/1.2_var(--f)] cu:uppercase cu:tracking-[.06em] cu:text-[#E57512]';
+const F_NAME = 'cu:relative cu:mt-1.5 cu:mb-0 cu:line-clamp-2 cu:min-[561px]:line-clamp-1 cu:[font:600_22px/1.2_var(--f-title)] cu:tracking-[-.015em] cu:text-[#2A2016] cu:text-pretty';
+const F_DESC = 'cu:relative cu:mt-1 cu:mb-0 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]';
+const F_STUB = 'cu:relative cu:mt-auto cu:pt-[16px] cu:mb-2 cu:[border-top:1px_dashed_#C9A98C]';
+const Sheet = ({ cls, title, sub }) => (
+  <span className={`${F_SHEET} ${cls}`} aria-hidden="true">
+    <span className={Q_FRAME} />
+    <b className={Q_T}>{title}</b>
+    <span className={Q_S}>{sub}</span>
+    <span className={Q_ROW}><span>{P.sheet.time}</span><span>{P.sheet.marks}</span></span>
+    <span className={Q_SEC}>{P.sheet.section}</span>
+    {[1, 2, 3, 4, 5].map(i => <span key={i} className={Q_Q}>{i}.<span className={Q_LINE} /></span>)}
+  </span>
+);
+
+function SheetCard({ t, featured = false, onMore }) {
   const exam = EXAM[t.x];
+  const n = t.sheets.length;
+  const papers = SHEET_PAPERS.map(([p]) => p).filter(p => t.sheets.some(s => s.p === p));
+  const open = e => onMore(t, 'all', e.currentTarget.closest('article')?.querySelector('button') ?? e.currentTarget);
   return (
-    <article className={`${CARD} cu:group`} data-featured={featured ? '' : undefined}>
-      <header className={HEAD}>
-        <span className={FACE}><img className={FACE_IMG} src={PORTRAIT} alt="" width="112" height="112" loading="lazy" decoding="async" /></span>
-        <div className={WHO}>
-          <h3 className={NAME}>{t.n}</h3>
-          <p className={META} title={`${exam.label} · ${t.prog}`}>{exam.label} · {t.prog}</p>
+    <article className={F_CARD} data-featured={featured ? '' : undefined} onClick={e => { if (!e.target.closest('button')) open(e); }}>
+      <span className={F_BACK} aria-hidden="true"><span className={F_BACK_TAB} /></span>
+      <span className={F_SHEETS} aria-hidden="true">
+        {[F_SHEET_A, F_SHEET_B, F_SHEET_C].map((cls, i) => (
+          <Sheet key={i} cls={cls} title={P.sheet.title(exam.label)} sub={papers[i] ? P.sheet.papers[papers[i]] : P.sheet.booklet} />
+        ))}
+      </span>
+      <div className={F_FRONT}>
+        <div className={F_HEAD}>
+          <span className={F_FACE}><img className={FACE_IMG} src={PORTRAIT} alt="" width="112" height="112" loading="lazy" decoding="async" /></span>
+          <div className="cu:min-w-0 cu:flex-1">
+            <span className={F_TAG}>AIR {t.r}</span>
+            <h3 className={F_NAME}>{t.n}</h3>
+            <p className={F_DESC}>{exam.label} · {plural(n, P.copy)}</p>
+          </div>
         </div>
-        <span className={`${RANK} ${RANK_TINT}`} aria-label={P.rank(t.r)}>AIR {t.r}</span>
-      </header>
-      <p className={COUNT}><span>{P.tray}</span><span>{plural(files.length, P.copy)}</span></p>
-      <ul className={`${FILES} ${SLOT_ROWS}`}>
-        {shown.map(s => <FileTile key={s.href} s={s} name={t.n} />)}
-        {over && (
-          <li>
-            <button type="button" className={`${FILE} ${MORE_TILE}`} aria-label={P.moreLabel(files.length, t.n)} aria-haspopup="dialog"
-              onClick={e => onMore(t, paper, e.currentTarget)}>
-              <span className={FILE_IC} aria-hidden="true">{STACK}</span>
-              <span className="cu:min-w-0"><b className={FILE_T}>{P.more(files.length - shown.length)}</b><span className={FILE_S}>{P.moreSub(files.length)}</span></span>
-              {GO}
-            </button>
-          </li>
-        )}
-      </ul>
+        <div className={F_STUB}>
+          <Button onDark iconEnd="arrow" aria-haspopup="dialog" ariaLabel={`${P.folder}: ${t.n}, AIR ${t.r}, ${plural(n, P.copy)}`} onClick={open}>{P.folder}</Button>
+        </div>
+      </div>
     </article>
   );
 }

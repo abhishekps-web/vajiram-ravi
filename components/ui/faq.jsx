@@ -88,7 +88,7 @@ export default function FaqSection({ id = 'faq', headingId = 'faqH', title = FAQ
     <SectionWrapper id={id} labelledBy={headingId} compact className="sheet sheet--pad sheet--gap faq">
       <div className="faq__l">
         <h2 id={headingId} className="h2 h2--sec rv cu:mt-0!" style={{ '--d': '.12s' }}>{title}</h2>
-        <p className="intro rv" style={{ '--d': '.2s' }}>{intro}</p>
+        {intro && <p className="intro rv" style={{ '--d': '.2s' }}>{intro}</p>}
         {cta && <FaqCta more={more} contact={contact} />}
       </div>
       <FaqList items={items} id="faqList" />

@@ -1,5 +1,4 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
-import SectionLabel from '@/components/ui/section-label';
 import ReasonCards from '@/components/ui/reason-cards';
 import FaqSection from '@/components/ui/faq';
 import { SHEETS_WHY as W, SHEETS_FAQ as F } from '@/lib/data/answer-sheets';
@@ -36,11 +35,15 @@ export const SHEET_ICONS = {
 
 export function SheetsWhy() {
   return (
-    <SectionWrapper id="sheetsWhy" labelledBy="sheetsWhyH" compact className="cu:ground-beige">
-      <SectionLabel align="center">{W.eyebrow}</SectionLabel>
-      <h2 id="sheetsWhyH" className="h2 h2--sec rv cu:text-center! cu:mx-auto! cu:text-balance" style={{ '--d': '.12s' }}>{W.title}</h2>
-      <p className="intro rv cu:max-w-[760px] cu:mx-auto! cu:text-center! cu:text-pretty" style={{ '--d': '.2s' }}>{W.intro}</p>
-      <div className="cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)]">
+    // flat beige, no jaali pattern, and no eyebrow, so the title starts the section (user 2026-12-05, "remove the eyebro and the pattern";
+    // was cu:ground-beige and a "Why it works" SectionLabel)
+    // title at the GS postal books block-title size (500 30px, 24px on phones) and the card titles 18px, as "What's in every book" (user 2026-12-05)
+    // the title on one line from 641px and the intro in two balanced lines, 600px wide (user 2026-12-05, "make the heading a single line and the subhead as 2 lines")
+    // the three cards held to 1000px from 1001px, so each is narrower and taller (user 2026-12-05, "reduce the width of the card a increase the height"; they ran the full 1320px column)
+    <SectionWrapper id="sheetsWhy" labelledBy="sheetsWhyH" compact className="cu:bg-(--hero-beige)">
+      <h2 id="sheetsWhyH" className="h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-none! cu:text-balance cu:min-[641px]:whitespace-nowrap cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!" style={{ '--d': '.12s' }}>{W.title}</h2>
+      <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{W.intro}</p>
+      <div className="cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:[&_h3]:text-[18px]! cu:min-[1001px]:max-w-[1000px] cu:mx-auto">
         <ReasonCards id="sheetsWhyCards" items={W.points} icons={SHEET_ICONS} dotsLabel={W.dots} />
       </div>
     </SectionWrapper>
@@ -48,5 +51,6 @@ export function SheetsWhy() {
 }
 
 export function SheetsFaq() {
-  return <FaqSection title={F.title} intro={F.intro} items={F.items} cta={false} />;
+  // no intro line under the title (user 2026-12-05, "remove this": "Still unsure how to use these? …")
+  return <FaqSection title={F.title} intro={null} items={F.items} cta={false} />;
 }
