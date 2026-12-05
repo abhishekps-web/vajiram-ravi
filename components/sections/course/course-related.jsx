@@ -20,12 +20,12 @@ export default function CourseRelated({ v }) {
           {v.cards.map((it) => <li key={it.id} className="cu:shrink-0 cu:snap-start cu:flex cu:basis-[calc((100%-60px)/4)] cu:max-[1180px]:basis-[calc((100%-40px)/3)] cu:max-[860px]:basis-[calc((100%-20px)/2)] cu:max-[560px]:basis-[82%] cu:[&>*]:w-full"><CourseCard it={it} now={BUILT} /></li>)}
         </ul>
         <div className="cu:flex cu:items-center cu:justify-center cu:gap-3 cu:mt-2 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-6 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-related-nav hidden>
-          <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-related-prev="" />
+          <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} className="cu:max-[640px]:hidden!" data-related-prev="" />
           {/* carousel indicator (user 2026-12-04, "add a carousel indicator here"): between the arrows below 1024px, centred under the cards from 1024px
               where the arrows sit on the rail's edges. One dot per scroll position, at most MAX_DOTS; the behaviour hides the spare ones */}
           <CarouselDots id="relDots" tone="light" label={R.dots} labels={Array.from({ length: Math.min(v.cards.length, MAX_DOTS) }, (_, k) => R.dot(k + 1, Math.min(v.cards.length, MAX_DOTS)))} active={0}
             controls="relTrack" className="cu:min-[1024px]:absolute cu:min-[1024px]:left-1/2 cu:min-[1024px]:top-[calc(100%+12px)] cu:min-[1024px]:-translate-x-1/2" />
-          <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-related-next="" />
+          <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} className="cu:max-[640px]:hidden!" data-related-next="" />
         </div>
       </div>
     </SectionWrapper>

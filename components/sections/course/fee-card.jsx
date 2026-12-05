@@ -3,172 +3,104 @@ import Cover from '@/components/sections/CourseFinder/Cover';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
 
-const CARD = [
-  'cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white',
-  'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)]',
-].join(' ');
-const PHOTO_WRAP = 'cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]';
-const PHOTO = 'cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-2 cu:pt-2 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0';
-const PHOTO_BOX = 'cu:relative cu:block cu:aspect-[820/312] cu:overflow-hidden cu:rounded-xl cu:bg-[#6A2408] cu:[transform:translateZ(0)]';
-const PHOTO_IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';
-const SUM_WRAP = 'cu:hidden cu:min-[1101px]:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:grid-rows-[1fr]';
-const SUM = 'cu:min-h-0 cu:overflow-hidden';
-const SUM_IN = 'cu:flex cu:items-center cu:gap-3 cu:px-5 cu:pt-4 cu:pb-3.5 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:opacity-0 cu:[transform:translateY(-6px)] cu:[transition:opacity_.4s_var(--ease),transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:opacity-100 cu:in-data-[scrolled]:[transform:none]';
-const SUM_SHARE = 'cu:relative cu:shrink-0 cu:self-center';
-const SUM_NOTE = 'cu:absolute cu:right-full cu:top-1/2 cu:mr-2 cu:-translate-y-1/2 cu:whitespace-nowrap cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-8px_rgba(60,25,5,.35)] cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100';
-const SUM_TXT = 'cu:min-w-0 cu:flex-1';
-const SUM_T = 'cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2';
-const SUM_A = 'cu:group/rate cu:inline-flex cu:items-center cu:gap-1.5 cu:text-inherit cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
-const SUM_COUNT = 'cu:underline cu:decoration-[rgba(45,18,4,.25)] cu:underline-offset-[3px] cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:group-hover/rate:text-(--brand) cu:fine:group-hover/rate:decoration-(--brand)';
-const SUM_R = 'cu:flex cu:items-center cu:gap-1.5 cu:whitespace-nowrap cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)';
-const SUM_N = 'cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]';
-const SUM_STARS = 'cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]';
-const SUM_STARS_ON = 'cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0';
-const CARD_IN = 'cu:px-5 cu:pt-5 cu:pb-5';
-const FEE_P = 'cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body)';
-const PRICE = 'cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:m-0';
-const PRICE_FIG = 'cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)';
-const PRICE_NOTE = 'cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)';
-const PLANS = 'cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2 cu:[&:has(>:only-child)]:grid-cols-1';
-const PLAN = [
-  'cu:group/plan cu:relative cu:flex cu:flex-col cu:px-3.5 cu:pt-3 cu:pb-2.5 cu:rounded-xl cu:cursor-pointer cu:bg-white cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)]',
-  'cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none',
-  'cu:fine:hover:border-[rgba(194,65,12,.5)] cu:fine:hover:bg-[#FFFAF6] cu:fine:hover:shadow-[0_8px_18px_-14px_rgba(194,65,12,.4)]',
-  'cu:has-checked:border-(--brand) cu:has-checked:bg-[#FFF4EC] cu:fine:has-checked:hover:shadow-none cu:fine:has-checked:hover:bg-[#FFF4EC] cu:fine:has-checked:hover:border-(--brand)',
-  'cu:has-focus-visible:outline-2 cu:has-focus-visible:outline-offset-2 cu:has-focus-visible:outline-(--brand)',
-].join(' ');
-const PLAN_T = 'cu:[font:600_14.5px/1.3_var(--f)] cu:text-(--body) cu:[transition:color_.3s_var(--ease)] cu:group-has-checked/plan:text-(--ink)';
-const PLAN_FIG = 'cu:mt-1 cu:[font:700_22px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)';
-const PLAN_DOT = 'cu:absolute cu:top-3 cu:right-3 cu:size-4 cu:rounded-full cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.25)] cu:bg-white cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover/plan:border-[rgba(194,65,12,.5)] cu:group-has-checked/plan:border-(--brand) cu:group-has-checked/plan:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_8px_var(--brand)]';
-const PLAN_NOTE = 'cu:mt-0.5 cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)';
-const SUMMARY = 'cu:mt-4 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:mt-0 cu:first:pt-0';
-const START = 'cu:inline-flex cu:items-center cu:gap-2 cu:mt-3 cu:mb-0 cu:px-3 cu:py-1.5 cu:rounded-full cu:bg-[#FDEBDD] cu:text-[#7A2A0A] cu:[font:600_13.5px/1.2_var(--f)] cu:[&_svg]:size-4';
-const FACTS = 'cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:gap-y-2.5 cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.45_var(--f)]';
-const FACT_K = 'cu:text-(--body)';
-const FACT_V = 'cu:m-0 cu:font-semibold cu:text-(--ink) cu:text-right';
-const CHOOSE_K = 'cu:mt-4 cu:first:mt-0 cu:mb-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)';
-const CHOOSE = 'cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]';
-const OPT = [
-  'cu:flex-1 cu:min-w-0 cu:inline-flex cu:items-center cu:justify-center cu:h-10 cu:px-3 cu:rounded-[10px] cu:no-underline cu:whitespace-nowrap',
-  'cu:[font:600_15px/1_var(--f)] cu:text-(--ink) cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:motion-reduce:transition-none',
-  'cu:fine:hover:bg-[rgba(194,65,12,.08)] cu:fine:hover:text-(--brand)',
-  'cu:aria-[current=page]:bg-(--brand) cu:aria-[current=page]:text-white cu:aria-[current=page]:cursor-default cu:fine:aria-[current=page]:hover:bg-(--brand) cu:fine:aria-[current=page]:hover:text-white',
-  'cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)',
-].join(' ');
-const BTNS = 'cu:mt-4 cu:first:mt-0';
-const ENROLLED = 'cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)';
-const CARD_HEAD = 'cu:flex cu:items-center cu:justify-end cu:gap-3 cu:-mt-2 cu:-mr-2';
-const ON_PHOTO = 'cu:absolute cu:top-2.5 cu:right-2.5 cu:z-2 cu:flex cu:items-center cu:gap-2';
-const SHARE_NOTE_ON = 'cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100';
-const SHARE_ON = 'cu:[--btn-h:36px]! cu:[--btn-ic:17px]! cu:[--btn-bg:rgba(43,18,6,.28)]! cu:[--btn-fg:#fff]! cu:[--btn-edge:inset_0_0_0_1px_rgba(255,248,238,.45)]! cu:[--btn-bg-hover:#fff]! cu:[--btn-fg-hover:var(--brand)]! cu:[--btn-edge-hover:inset_0_0_0_1px_#fff]!';
-const SHARE_QUIET = 'cu:[--btn-h:34px]! cu:[--btn-ic:16px]! cu:[--btn-fg:var(--body)]! cu:[--btn-edge:inset_0_0_0_1px_rgba(45,18,4,.14)]!';
-const SHARE_WRAP = 'cu:flex cu:items-center cu:gap-2';
-const SHARE_NOTE = 'cu:[font:600_13px/1_var(--f)] cu:text-(--brand) cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100';
-
-const svg = (d) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>
-);
-const CAL = svg(<><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>);
-const STAR = <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>;
-const FIVE = [0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents">{STAR}</span>);
-const SHARE = svg(<><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></>);
-
 export default function CourseFeeCard({ course, className = '', style }) {
   const [day, mon] = course.start?.label === 'Batch starts' ? course.start.val.split(' ') : [];
   const startsOn = mon && P.card.starts(`${mon} ${day}`);
   return (
-    <aside className={`rv ${CARD} ${className}`} style={style} aria-label={P.card.fee} data-course-card>
+    <aside className={`rv cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
       {course.photo?.src && (
-        <div className={PHOTO_WRAP} data-course-photo>
-          <figure className={PHOTO}>
-            <div className={PHOTO_BOX}>
-              {course.cover ? <Cover it={course.cover} /> : <img className={PHOTO_IMG} src={course.photo.src} alt={course.photo.alt} width={course.photo.width} height={course.photo.height} decoding="async" fetchPriority="high" />}
-              <div className={ON_PHOTO}>
-                <span className={SHARE_NOTE_ON} role="status" data-course-share-note>{''}</span>
-                <Button variant="ghost" onDark size="sm" iconOnly iconStart={SHARE} shadow={false} className={SHARE_ON} ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
+        <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
+          <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
+            <div className="cu:relative cu:block cu:aspect-[820/312] cu:overflow-hidden cu:rounded-xl cu:bg-[#6A2408] cu:[transform:translateZ(0)]">
+              {course.cover ? <Cover it={course.cover} /> : <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]" src={course.photo.src} alt={course.photo.alt} width={course.photo.width} height={course.photo.height} decoding="async" fetchPriority="high" />}
+              <div className="cu:absolute cu:top-2.5 cu:right-2.5 cu:z-2 cu:flex cu:items-center cu:gap-2">
+                <span className="cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100" role="status" data-course-share-note>{''}</span>
+                <Button variant="ghost" onDark size="sm" iconOnly iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></svg>} shadow={false} className="cu:[--btn-h:36px]! cu:[--btn-ic:17px]! cu:[--btn-bg:rgba(43,18,6,.28)]! cu:[--btn-fg:#fff]! cu:[--btn-edge:inset_0_0_0_1px_rgba(255,248,238,.45)]! cu:[--btn-bg-hover:#fff]! cu:[--btn-fg-hover:var(--brand)]! cu:[--btn-edge-hover:inset_0_0_0_1px_#fff]!" ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
               </div>
             </div>
           </figure>
         </div>
       )}
       {course.title && (
-        <div className={SUM_WRAP} data-course-sum inert>
-          <div className={SUM}>
-            <div className={SUM_IN}>
-              <div className={SUM_TXT}>
-                <p className={SUM_T} lang={course.lang} aria-hidden="true">{course.title}</p>
+        <div className="cu:hidden cu:min-[1101px]:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:grid-rows-[1fr]" data-course-sum inert>
+          <div className="cu:min-h-0 cu:overflow-hidden">
+            <div className="cu:flex cu:items-center cu:gap-3 cu:px-3 cu:pt-3 cu:pb-3 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:opacity-0 cu:[transform:translateY(-6px)] cu:[transition:opacity_.4s_var(--ease),transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:opacity-100 cu:in-data-[scrolled]:[transform:none]">
+              <div className="cu:min-w-0 cu:flex-1">
+                <p className="cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2" lang={course.lang} aria-hidden="true">{course.title}</p>
                 {course.rating && (
-                  <p className={SUM_R}>
-                    <a className={SUM_A} href="#reviews" data-local="">
+                  <p className="cu:flex cu:items-center cu:gap-1.5 cu:whitespace-nowrap cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)">
+                    <a className="cu:group/rate cu:inline-flex cu:items-center cu:gap-1.5 cu:text-inherit cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" href="#reviews" data-local="">
                       <span className="cu:sr-only">{course.rating.sr}</span>
-                      <b className={SUM_N} aria-hidden="true">{course.rating.value}</b>
-                      <span className={SUM_STARS} aria-hidden="true">{FIVE}<span className={SUM_STARS_ON} style={{ width: `${(parseFloat(course.rating.value) / 5) * 100}%` }}>{FIVE}</span></span>
-                      <span className={SUM_COUNT} aria-hidden="true">{course.rating.label}</span>
+                      <b className="cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]" aria-hidden="true">{course.rating.value}</b>
+                      <span className="cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}<span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0" style={{ width: `${(parseFloat(course.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span></span>
+                      <span className="cu:underline cu:decoration-[rgba(45,18,4,.25)] cu:underline-offset-[3px] cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:group-hover/rate:text-(--brand) cu:fine:group-hover/rate:decoration-(--brand)" aria-hidden="true">{course.rating.label}</span>
                     </a>
                   </p>
                 )}
               </div>
-              <span className={SUM_SHARE}>
-                <span className={SUM_NOTE} role="status" data-course-share-note>{''}</span>
-                <Button variant="ghost" size="sm" iconOnly iconStart={SHARE} shadow={false} className={SHARE_QUIET} ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
+              <span className="cu:relative cu:shrink-0 cu:self-center">
+                <span className="cu:absolute cu:right-full cu:top-1/2 cu:mr-2 cu:-translate-y-1/2 cu:whitespace-nowrap cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-8px_rgba(60,25,5,.35)] cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100" role="status" data-course-share-note>{''}</span>
+                <Button variant="ghost" size="sm" iconOnly iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></svg>} shadow={false} className="cu:[--btn-h:34px]! cu:[--btn-ic:16px]! cu:[--btn-fg:var(--body)]! cu:[--btn-edge:inset_0_0_0_1px_rgba(45,18,4,.14)]!" ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
               </span>
             </div>
           </div>
         </div>
       )}
-      <div className={CARD_IN}>
+      <div className="cu:px-3 cu:pt-3 cu:pb-3">
         {!course.photo?.src && (
-          <div className={CARD_HEAD}>
-            <div className={SHARE_WRAP}>
-              <span className={SHARE_NOTE} role="status" data-course-share-note>{''}</span>
-              <Button variant="ghost" size="sm" iconOnly iconStart={SHARE} shadow={false} className={SHARE_QUIET} ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
+          <div className="cu:flex cu:items-center cu:justify-end cu:gap-3 cu:-mt-2 cu:-mr-2">
+            <div className="cu:flex cu:items-center cu:gap-2">
+              <span className="cu:[font:600_13px/1_var(--f)] cu:text-(--brand) cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100" role="status" data-course-share-note>{''}</span>
+              <Button variant="ghost" size="sm" iconOnly iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></svg>} shadow={false} className="cu:[--btn-h:34px]! cu:[--btn-ic:16px]! cu:[--btn-fg:var(--body)]! cu:[--btn-edge:inset_0_0_0_1px_rgba(45,18,4,.14)]!" ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
             </div>
           </div>
         )}
         {course.modes && (
           <>
-            <p className={CHOOSE_K} id="courseChooseK">{P.card.choose}</p>
-            <nav className={CHOOSE} aria-labelledby="courseChooseK">
+            <p className="cu:mt-4 cu:first:mt-0 cu:mb-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)" id="courseChooseK">{P.card.choose}</p>
+            <nav className="cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]" aria-labelledby="courseChooseK">
               {course.modes.map((m) => (
-                <a key={m.href} className={OPT} href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">{m.label}</a>
+                <a key={m.href} className="cu:flex-1 cu:min-w-0 cu:inline-flex cu:items-center cu:justify-center cu:h-10 cu:px-3 cu:rounded-[10px] cu:no-underline cu:whitespace-nowrap cu:[font:600_15px/1_var(--f)] cu:text-(--ink) cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:hover:bg-[rgba(194,65,12,.08)] cu:fine:hover:text-(--brand) cu:aria-[current=page]:bg-(--brand) cu:aria-[current=page]:text-white cu:aria-[current=page]:cursor-default cu:fine:aria-[current=page]:hover:bg-(--brand) cu:fine:aria-[current=page]:hover:text-white cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)" href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">{m.label}</a>
               ))}
             </nav>
           </>
         )}
         {course.addon && course.price && (
           <>
-            <div className={PLANS} role="radiogroup" aria-label={P.card.addon.label}>
+            <div className="cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2 cu:[&:has(>:only-child)]:grid-cols-1" role="radiogroup" aria-label={P.card.addon.label}>
               {course.addon.map((o, i) => (
-                <label key={o.id} className={PLAN}>
+                <label key={o.id} className="cu:group/plan cu:relative cu:flex cu:flex-col cu:px-3.5 cu:pt-3 cu:pb-2.5 cu:rounded-xl cu:cursor-pointer cu:bg-white cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)] cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none cu:fine:hover:border-[rgba(194,65,12,.5)] cu:fine:hover:bg-[#FFFAF6] cu:fine:hover:shadow-[0_8px_18px_-14px_rgba(194,65,12,.4)] cu:has-checked:border-(--brand) cu:has-checked:bg-[#FFF4EC] cu:fine:has-checked:hover:shadow-none cu:fine:has-checked:hover:bg-[#FFF4EC] cu:fine:has-checked:hover:border-(--brand) cu:has-focus-visible:outline-2 cu:has-focus-visible:outline-offset-2 cu:has-focus-visible:outline-(--brand)">
                   <input className="cu:sr-only" type="radio" name="coursePlan" value={o.id} defaultChecked={i === 0} />
-                  <span className={PLAN_DOT} aria-hidden="true"></span>
-                  <span className={PLAN_T}>{o.label}</span>
-                  <b className={PLAN_FIG}>{o.fig}</b>
-                  <span className={PLAN_NOTE}>{course.price.note}</span>
+                  <span className="cu:absolute cu:top-3 cu:right-3 cu:size-4 cu:rounded-full cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.25)] cu:bg-white cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover/plan:border-[rgba(194,65,12,.5)] cu:group-has-checked/plan:border-(--brand) cu:group-has-checked/plan:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_8px_var(--brand)]" aria-hidden="true"></span>
+                  <span className="cu:[font:600_14.5px/1.3_var(--f)] cu:text-(--body) cu:[transition:color_.3s_var(--ease)] cu:group-has-checked/plan:text-(--ink)">{o.label}</span>
+                  <span className="cu:flex cu:items-baseline cu:gap-x-1.5 cu:mt-1">
+                    <b className="cu:whitespace-nowrap cu:[font:700_20px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)">{o.fig}</b>
+                    <span className="cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{course.price.note}</span>
+                  </span>
                 </label>
               ))}
             </div>
           </>
         )}
-        <div className={SUMMARY}>
+        <div className="cu:mt-4 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:mt-0 cu:first:pt-0">
           {course.price && !course.addon && (
-            <p className={PRICE}><b className={PRICE_FIG}>{course.price.fig}</b><span className={PRICE_NOTE}>{course.price.note}</span></p>
+            <p className="cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:m-0"><b className="cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)">{course.price.fig}</b><span className="cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)">{course.price.note}</span></p>
           )}
-          {!course.price && <p className={FEE_P}>{P.card.feeNote}</p>}
-          {course.start && !course.modes && <p className={START}>{CAL}<span>{course.start.label}: {course.start.val}</span></p>}
+          {!course.price && <p className="cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body)">{P.card.feeNote}</p>}
+          {course.start && !course.modes && <p className="cu:inline-flex cu:items-center cu:gap-2 cu:mt-3 cu:mb-0 cu:px-3 cu:py-1.5 cu:rounded-full cu:bg-[#FDEBDD] cu:text-[#7A2A0A] cu:[font:600_13.5px/1.2_var(--f)] cu:[&_svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span>{course.start.label}: {course.start.val}</span></p>}
           {course.facts.length > 0 && (
-            <dl className={FACTS}>
+            <dl className="cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:gap-y-2.5 cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.45_var(--f)]">
               {course.facts.map((f) => (
                 <div key={f.label} className="cu:contents">
-                  <dt className={FACT_K}>{f.label}</dt>
-                  <dd className={FACT_V}>{f.val}</dd>
+                  <dt className="cu:text-(--body)">{f.label}</dt>
+                  <dd className="cu:m-0 cu:font-semibold cu:text-(--ink) cu:text-right">{f.val}</dd>
                 </div>
               ))}
             </dl>
           )}
-          <div className={BTNS}>
+          <div className="cu:mt-4 cu:first:mt-0">
             <Button href="/#contact" iconEnd="arrow" fullWidth shadow={false} data-talk="">{P.card.primary}{startsOn && <span className="cu:font-normal cu:opacity-85">{' · '}{startsOn}</span>}</Button>
-            <p className={ENROLLED}><b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>
+            <p className="cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)"><b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>
           </div>
         </div>
       </div>
@@ -215,4 +147,190 @@ export function initCourseCard() {
   cardBound = true;
   addEventListener('scroll', sync, { passive: true });
   wide.addEventListener('change', sync);
+}
+
+export function CourseDock({ v }) {
+  const D = P.dock;
+  const mode = v.modes?.find((m) => m.current);
+  const plan = v.addon?.[0];
+  const fee = plan?.fig ?? v.price?.fig;
+  const pick = Boolean(v.modes || v.addon);
+  const sel = [mode?.label, plan?.label].filter(Boolean).join(' · ') || v.start?.val;
+  const feeLine = fee ? `${fee} ${P.card.gst}` : P.card.noFee;
+  return (
+    <>
+      {pick && <div className="cu:fixed cu:inset-0 cu:z-[59] cu:bg-[rgba(30,15,5,.38)] cu:opacity-0 cu:invisible cu:[transition:opacity_.25s_ease,visibility_0s_.25s] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transition:opacity_.25s_ease,visibility_0s] cu:motion-reduce:transition-none cu:min-[761px]:hidden" aria-hidden="true" data-dock-scrim></div>}
+      <div className="cu:fixed cu:inset-x-0 cu:bottom-0 cu:z-[61] cu:flex cu:flex-col cu:justify-end cu:px-3 cu:pt-2 cu:pb-[calc(8px+env(safe-area-inset-bottom))] cu:rounded-none cu:bg-white cu:shadow-[0_-1px_0_rgba(45,18,4,.1),0_-10px_28px_-16px_rgba(40,15,0,.35)] cu:opacity-0 cu:invisible cu:[transform:translateY(calc(100%+24px+env(safe-area-inset-bottom)))] cu:will-change-transform cu:[transition:transform_.28s_cubic-bezier(.4,0,1,1),opacity_.2s_ease_.08s,visibility_0s_.28s,border-radius_.3s_cubic-bezier(.22,.8,.24,1)] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transform:none] cu:data-[on]:[transition:transform_.5s_cubic-bezier(.22,.8,.24,1),opacity_.2s_ease,visibility_0s,border-radius_.3s_cubic-bezier(.22,.8,.24,1)] cu:data-[open]:rounded-t-[20px] cu:motion-reduce:transition-none! cu:min-[761px]:hidden" aria-hidden="true" data-course-dock>
+        {pick && (
+          <div className="cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:in-data-[open]:grid-rows-[1fr]" id="courseDockPanel" role="region" aria-label={P.card.choose} inert data-dock-panel>
+            <div className="cu:min-h-0 cu:overflow-hidden cu:pb-3 cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:in-data-[open]:opacity-100 cu:in-data-[open]:[transition:opacity_.25s_ease_.08s]">
+              <div className="cu:flex cu:items-start cu:justify-between cu:gap-3 cu:pt-2 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)]">
+                <div className="cu:min-w-0">
+                  <p className="cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2" lang={v.lang}>{v.title}</p>
+                  {v.rating && (
+                    <p className="cu:flex cu:items-center cu:gap-1.5 cu:whitespace-nowrap cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)">
+                      <span className="cu:sr-only">{v.rating.sr}</span>
+                      <b className="cu:[font:700_13.5px/1_var(--f)] cu:text-[#B4690E]" aria-hidden="true">{v.rating.value}</b>
+                      <span className="cu:relative cu:inline-flex cu:text-[rgba(45,18,4,.16)] cu:[&_svg]:size-[13px]" aria-hidden="true">
+                        {[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>)}
+                        <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#B4690E] cu:[&_svg]:size-[13px] cu:[&_svg]:shrink-0" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>)}</span>
+                      </span>
+                      <span className="cu:underline cu:decoration-[rgba(45,18,4,.25)] cu:underline-offset-[3px]" aria-hidden="true">{v.rating.label}</span>
+                    </p>
+                  )}
+                </div>
+                <Button variant="outline" size="xs" className="cu:shrink-0" iconOnly iconStart="close" label={D.close} shadow={false} data-dock-x="" />
+              </div>
+              <p className="cu:mt-4 cu:mb-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)" id="courseDockK">{P.card.choose}</p>
+              {v.modes && (
+                <nav className="cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]" aria-label={D.mode}>
+                  {v.modes.map((m) => <a key={m.href} className="cu:flex-1 cu:min-w-0 cu:inline-flex cu:items-center cu:justify-center cu:h-10 cu:px-3 cu:rounded-[10px] cu:no-underline cu:whitespace-nowrap cu:[font:600_15px/1_var(--f)] cu:text-(--ink) cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:hover:bg-[rgba(194,65,12,.08)] cu:fine:hover:text-(--brand) cu:aria-[current=page]:bg-(--brand) cu:aria-[current=page]:text-white cu:aria-[current=page]:cursor-default cu:fine:aria-[current=page]:hover:bg-(--brand) cu:fine:aria-[current=page]:hover:text-white cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)" href={m.href} aria-current={m.current ? 'page' : undefined} data-course-mode="">{m.label}</a>)}
+                </nav>
+              )}
+              {v.addon && (
+                <div className="cu:grid cu:grid-cols-2 cu:gap-2 cu:mt-2 cu:[&:has(>:only-child)]:grid-cols-1" role="radiogroup" aria-label={D.plan}>
+                  {v.addon.map((o, i) => (
+                    <button key={o.id} type="button" role="radio" aria-checked={i === 0} tabIndex={i === 0 ? 0 : -1} className="cu:group/plan cu:relative cu:flex cu:flex-col cu:px-3.5 cu:pt-3 cu:pb-2.5 cu:rounded-xl cu:cursor-pointer cu:bg-white cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)] cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.35s_var(--ease)] cu:motion-reduce:transition-none cu:fine:hover:border-[rgba(194,65,12,.5)] cu:fine:hover:bg-[#FFFAF6] cu:fine:hover:shadow-[0_8px_18px_-14px_rgba(194,65,12,.4)] cu:aria-checked:border-(--brand) cu:aria-checked:bg-[#FFF4EC] cu:fine:aria-checked:hover:shadow-none cu:fine:aria-checked:hover:bg-[#FFF4EC] cu:fine:aria-checked:hover:border-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:items-start cu:m-0 cu:text-left" data-dock-plan={o.id} data-label={o.label} data-fee={o.fig}>
+                      <span className="cu:absolute cu:top-3 cu:right-3 cu:size-4 cu:rounded-full cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.25)] cu:bg-white cu:[transition:border-color_.3s_var(--ease),box-shadow_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover/plan:border-[rgba(194,65,12,.5)] cu:group-aria-checked/plan:border-(--brand) cu:group-aria-checked/plan:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_8px_var(--brand)]" aria-hidden="true"></span>
+                      <span className="cu:[font:600_14.5px/1.3_var(--f)] cu:text-(--body) cu:[transition:color_.3s_var(--ease)] cu:group-aria-checked/plan:text-(--ink)">{o.label}</span>
+                      <span className="cu:flex cu:items-baseline cu:gap-x-1.5 cu:mt-1">
+                        <b className="cu:whitespace-nowrap cu:[font:700_20px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)">{o.fig}</b>
+                        <span className="cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{P.card.gst}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+        <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_auto] cu:items-center cu:gap-2 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-2 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]">
+          {pick ? (
+            <button type="button" className={`cu:group/sum cu:relative cu:min-w-0 cu:grid cu:content-center cu:gap-px cu:min-h-11 cu:m-0 cu:py-[3px] cu:pl-3.5 cu:pr-8 cu:border-0 cu:rounded-full cu:bg-[#FBF5EE] cu:shadow-[inset_0_0_0_1px_#E6D6C4] cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[transition:background-color_.2s_ease,box-shadow_.2s_ease,transform_.15s_cubic-bezier(.22,.8,.24,1)] cu:active:bg-[#F3E8D6] cu:active:scale-[.98] cu:motion-reduce:transition-none cu:aria-expanded:bg-[#F3E8D6] cu:aria-expanded:shadow-[inset_0_0_0_1px_#C9B297] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)`} aria-expanded="false" aria-controls="courseDockPanel" aria-label={`${sel}, ${feeLine}. ${D.change}`} tabIndex={-1} data-dock-sum data-mode={mode?.label ?? ''} data-gst={P.card.gst} data-change={D.change}>
+              <span className="cu:block cu:truncate cu:[font:600_13.5px/1.2_var(--f)] cu:text-(--ink)" data-dock-sel>{sel}</span>
+              <span className="cu:block cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)" data-dock-fee>{feeLine}</span>
+              <span className="cu:absolute cu:right-3 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" /></svg></span>
+            </button>
+          ) : (
+            <p className={`cu:min-w-0 cu:grid cu:gap-px cu:pl-3 cu:m-0`}><span className="cu:block cu:truncate cu:[font:600_13.5px/1.2_var(--f)] cu:text-(--ink)">{sel}</span><span className="cu:block cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{feeLine}</span></p>
+          )}
+          <Button href="/#contact" size="sm" shadow={false} className="cu:shrink-0 cu:w-auto!" tabIndex={-1} data-talk="">{P.card.primary}</Button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const inView = (el) => {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.top < innerHeight && r.bottom > 0;
+};
+
+let dockBound = false;
+const dockApi = { sync() {}, paint() {}, close() {} };
+
+export function initCourseDock() {
+  const course = document.getElementById('course');
+  const dock = course?.querySelector('[data-course-dock]');
+  const old = [...document.querySelectorAll('body > [data-course-dock]')];
+  const wasOpen = old.some((d) => d.hasAttribute('data-open'));
+  const wasOn = old.some((d) => d.hasAttribute('data-on'));
+  old.forEach((d) => d.remove());
+  document.querySelectorAll('body > [data-dock-scrim]').forEach((s) => s.remove());
+  if (!dock) { document.documentElement.removeAttribute('data-dock-on'); return; }
+  const scrim = course.querySelector('[data-dock-scrim]');
+  if (scrim) document.body.append(scrim);
+  document.body.append(dock);
+
+  const phone = matchMedia('(max-width: 760px)');
+  const sum = dock.querySelector('[data-dock-sum]');
+  const panel = dock.querySelector('[data-dock-panel]');
+  const plans = [...dock.querySelectorAll('[data-dock-plan]')];
+  const focusables = () => dock.querySelectorAll('[data-dock-sum], [data-talk]');
+
+  const paint = () => {
+    const r = document.querySelector('input[name="coursePlan"]:checked');
+    const b = plans.find((x) => x.dataset.dockPlan === r?.value) ?? plans[0];
+    plans.forEach((x) => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+    if (!b || !sum) return;
+    const sel = [sum.dataset.mode, b.dataset.label].filter(Boolean).join(' · ');
+    const fee = `${b.dataset.fee} ${sum.dataset.gst}`;
+    dock.querySelector('[data-dock-sel]').textContent = sel;
+    dock.querySelector('[data-dock-fee]').textContent = fee;
+    sum.setAttribute('aria-label', `${sel}, ${fee}. ${sum.dataset.change}`);
+    const hero = document.querySelector('[data-hero-fee]');
+    if (hero) {
+      const k = hero.querySelector('[data-hero-fee-k]');
+      k.textContent = k.textContent.replace(/·.*$/, `· ${b.dataset.label}`);
+      hero.querySelector('[data-hero-fee-v]').textContent = b.dataset.fee;
+    }
+  };
+
+  const isOpen = () => dock.hasAttribute('data-open');
+  const open = () => {
+    if (!panel) return;
+    paint();
+    dock.toggleAttribute('data-open', true);
+    scrim?.toggleAttribute('data-on', true);
+    sum.setAttribute('aria-expanded', 'true');
+    panel.inert = false;
+  };
+  const close = (focus) => {
+    if (!isOpen()) return;
+    dock.removeAttribute('data-open');
+    scrim?.removeAttribute('data-on');
+    sum.setAttribute('aria-expanded', 'false');
+    panel.inert = true;
+    if (focus) sum.focus({ preventScroll: true });
+  };
+
+  const show = (on) => {
+    if (on === dock.hasAttribute('data-on')) return;
+    dock.toggleAttribute('data-on', on);
+    dock.setAttribute('aria-hidden', String(!on));
+    focusables().forEach((el) => { el.tabIndex = on ? 0 : -1; });
+    document.documentElement.toggleAttribute('data-dock-on', on);
+    if (!on) close(false);
+  };
+  const aside = () => [document.querySelector('[data-fees]'), document.getElementById('contact'), document.getElementById('site-footer')];
+
+  sum?.addEventListener('click', () => (isOpen() ? close(false) : open()));
+  dock.querySelector('[data-dock-x]')?.addEventListener('click', () => close(true));
+  scrim?.addEventListener('click', () => close(false));
+  plans.forEach((b) => {
+    b.addEventListener('click', () => {
+      const r = document.querySelector(`input[name="coursePlan"][value="${b.dataset.dockPlan}"]`);
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      paint();
+    });
+    b.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const n = plans[(plans.indexOf(b) + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + plans.length) % plans.length];
+      n.click();
+      n.focus();
+    });
+  });
+  dockApi.sync = () => show(phone.matches && dock.isConnected && !aside().some(inView));
+  dockApi.paint = paint;
+  dockApi.close = () => close(true);
+  const still = wasOn ? [dock, panel, panel?.firstElementChild, dock.lastElementChild, scrim].filter(Boolean) : [];
+  still.forEach((el) => { el.style.transition = 'none'; });
+  dockApi.sync();
+  paint();
+  if (wasOpen && dock.hasAttribute('data-on')) open();
+  if (still.length) {
+    void dock.offsetHeight;
+    requestAnimationFrame(() => still.forEach((el) => { el.style.transition = ''; }));
+  }
+
+  if (dockBound) return;
+  dockBound = true;
+  let raf = 0;
+  const ask = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; dockApi.sync(); }); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  document.addEventListener('change', (e) => { if (e.target.name === 'coursePlan') dockApi.paint(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dockApi.close(); });
 }

@@ -523,7 +523,7 @@ html.vrv-lock .wa { opacity: 0; pointer-events: none; }
 .wa::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); animation: waPulse 2.6s ease-out infinite 1.2s; pointer-events: none; }
 @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 @media (max-width: 600px) { .wa { right: 16px; bottom: 16px; } }
-/* course pages on phones: above the enrol dock while it shows (course-dock.jsx sets html[data-dock-on]) */
+/* course pages on phones: above the enrol dock while it shows (fee-card.jsx sets html[data-dock-on]) */
 @media (max-width: 760px) { .wa { transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .28s cubic-bezier(.4, 0, 1, 1); } html[data-dock-on] .wa { translate: 0 -68px; transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .5s cubic-bezier(.22, .8, .24, 1); } }
 @media (prefers-reduced-motion: reduce) { .wa { opacity: 1; transform: none; transition: none; } .wa::after { animation: none; } }
 

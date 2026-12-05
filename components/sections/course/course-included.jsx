@@ -10,7 +10,7 @@ export default function CourseIncluded({ v }) {
       {inc.tabs.map((t, ti) => (
         <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:px-7 cu:py-0 cu:list-none cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px]">
           {t.items.map(([n, unit, title, text, points]) => (
-            <li key={title} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-2 cu:py-6 cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
+            <li key={title} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-3.5 cu:py-6 cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
               <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1">
                 <b className="cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)">{n}</b>
                 <span className="cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)">{unit}</span>

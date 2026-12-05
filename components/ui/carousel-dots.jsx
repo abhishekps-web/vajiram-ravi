@@ -42,3 +42,30 @@ export default function CarouselDots({
     </Tag>
   );
 }
+
+export function bindCarouselDots(track, group, dotLabel, max = 7) {
+  const dots = group ? [...group.querySelectorAll(':scope > button')] : [];
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const step = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
+  const stops = () => {
+    const c = track.children;
+    if (c.length < 2) return 1;
+    const s = step(), gap = s - c[0].getBoundingClientRect().width;
+    return Math.max(1, c.length - Math.max(1, Math.floor((track.clientWidth - 16 + gap + 1) / s)) + 1);
+  };
+  dots.forEach((b, k) => b.addEventListener('click', () => {
+    const n = stops(), d = Math.min(n, max);
+    track.scrollTo({ left: (d > 1 ? Math.round(k / (d - 1) * (n - 1)) : 0) * step(), behavior: smooth() });
+  }));
+  return () => {
+    const edge = track.scrollWidth - track.clientWidth;
+    const n = stops(), d = Math.min(n, max);
+    const at = track.scrollLeft >= edge - 2 ? n - 1 : Math.min(n - 1, Math.round(track.scrollLeft / (step() || 1)));
+    const on = n > 1 ? Math.round(at / (n - 1) * (d - 1)) : 0;
+    dots.forEach((b, k) => {
+      b.hidden = k >= d;
+      b.setAttribute('aria-label', dotLabel(k + 1, d));
+      if (k === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  };
+}

@@ -1,4 +1,4 @@
-import CourseFeeCard, { initCourseShare, initCourseCard } from '@/components/sections/course/fee-card';
+import CourseFeeCard, { CourseDock, initCourseShare, initCourseCard, initCourseDock } from '@/components/sections/course/fee-card';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { FAQS } from '@/lib/data/faq';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
@@ -8,7 +8,7 @@ import CourseStrip, { initCourseFigs } from '@/components/sections/course/course
 import CourseTabs from '@/components/sections/course/course-tabs';
 import CourseOverview from '@/components/sections/course/course-overview';
 import CourseIncluded, { initCourseIncluded } from '@/components/sections/course/course-included';
-import CourseMethod from '@/components/sections/course/course-method';
+import CourseMethod, { initCourseMethod } from '@/components/sections/course/course-method';
 import CourseCurriculum, { initCourseCurriculum } from '@/components/sections/course/curriculum';
 import YellowBooks from '@/components/sections/course/yellow-books';
 import CourseReader, { initCourseReader } from '@/components/sections/course/course-reader';
@@ -20,20 +20,20 @@ import CourseFit from '@/components/sections/course/course-fit';
 import CourseCompare, { initCourseCompare } from '@/components/sections/course/course-compare';
 import CourseVs from '@/components/sections/course/course-vs';
 import CourseJoin, { initCourseFees } from '@/components/sections/course/course-join';
-import CourseReviews, { initReviewForm, initReviewsDialog } from '@/components/sections/course/course-reviews';
+import { initDiamondReel } from '@/components/sections/home/toppers-reel';
+import CourseReviews, { initReviewForm, initReviewsDialog, initCourseReviewsRail } from '@/components/sections/course/course-reviews';
 import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
 import CourseToppers from '@/components/sections/course/toppers';
 import CourseMore from '@/components/sections/course/course-more';
 import { initCourseRelated } from '@/components/sections/course/course-related';
 import CourseFaq from '@/components/sections/course/course-faq';
-import CourseDock, { initCourseDock } from '@/components/sections/course/course-dock';
 import { initFaqTabs } from '@/components/ui/faq';
 import '@/app/tailwind-sections.css';
 
 export { initCourseBar, initCourseFigs, initCourseIncluded, initCourseCurriculum, initCourseTimeline, initCourseInstructors };
 
 const GRID = [
-  'cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,360px)] cu:gap-x-12 cu:items-start',
+  'cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,420px)] cu:gap-x-12 cu:items-start',
   'cu:[grid-template-areas:"hero_card""strip_card""chaps_card""body_card"] cu:grid-rows-[auto_auto_auto_1fr]',
   'cu:max-[1100px]:grid-cols-[minmax(0,1fr)] cu:max-[1100px]:[grid-template-areas:"hero""card""strip""chaps""body"] cu:max-[1100px]:grid-rows-none',
 ].join(' ');
@@ -97,6 +97,7 @@ export function initCourseContent() {
   initReviewForm();
   initReviewsDialog();
   initCourseIncluded();
+  initCourseMethod();
   initCourseInstructors();
   initCourseCurriculum();
   initCourseProof();
@@ -105,6 +106,8 @@ export function initCourseContent() {
   initCourseReader();
   initFaqTabs();
   initCourseRelated();
+  initCourseReviewsRail();
+  initDiamondReel(document.querySelector('[data-course-reel]'));
   initCourseDock();
 }
 

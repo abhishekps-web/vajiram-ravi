@@ -1,4 +1,5 @@
 import Button from '@/components/ui/button';
+import CarouselDots, { bindCarouselDots } from '@/components/ui/carousel-dots';
 import Tabs, { initTabs } from '@/components/ui/tabs';
 import { bindModal } from '@/components/ui/modal';
 import { COURSE_PROOF as R } from '@/lib/data/course-proof';
@@ -14,12 +15,13 @@ const NAV = 'cu:flex cu:justify-center cu:gap-3 cu:mt-5 cu:[&[hidden]]:hidden cu
 function Rail({ label, note, navBottom, children }) {
   return (
     <div className={`cu:relative ${note ? 'cu:mt-4' : 'cu:mt-5'}`} data-proof-rail>
-      <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={label} data-lenis-prevent-horizontal="">
+      <ul className="cu:flex cu:gap-4 cu:m-0 cu:p-0 cu:max-[760px]:-mr-(--px) cu:max-[760px]:pr-(--px) cu:list-none cu:overflow-x-auto cu:overscroll-x-contain cu:snap-x cu:snap-mandatory cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)" data-proof-track tabIndex={0} aria-label={label} data-lenis-prevent-horizontal="">
         {children}
       </ul>
       <div className={`${NAV} ${navBottom}`} data-proof-nav hidden>
-        <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} data-proof-prev="" />
-        <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} data-proof-next="" />
+        <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} className="cu:max-[640px]:hidden! cu:max-[1023px]:hidden!" data-proof-prev="" />
+        <CarouselDots tone="light" label={R.dots} labels={[0, 1, 2, 3, 4, 5, 6].map((k) => R.dot(k + 1, 7))} active={0} className="cu:min-[1024px]:hidden" />
+        <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} className="cu:max-[640px]:hidden! cu:max-[1023px]:hidden!" data-proof-next="" />
       </div>
     </div>
   );
@@ -137,6 +139,7 @@ function bindRail(rail) {
   const nav = rail.querySelector('[data-proof-nav]');
   const prev = rail.querySelector('[data-proof-prev]');
   const next = rail.querySelector('[data-proof-next]');
+  const syncDots = bindCarouselDots(track, nav.querySelector('[role="group"]'), R.dot);
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const step = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
   const sync = () => {
@@ -144,6 +147,7 @@ function bindRail(rail) {
     nav.hidden = max <= 2;
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= max - 2;
+    syncDots();
   };
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth() }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth() }));
