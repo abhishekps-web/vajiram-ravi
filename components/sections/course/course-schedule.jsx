@@ -10,7 +10,7 @@ export default function CourseSchedule({ v }) {
     <div id="schedule" className="rv cu:relative cu:isolate cu:py-[clamp(40px,5vw,64px)] cu:[&+*]:border-t-0! cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:pointer-events-none cu:before:border-y cu:before:border-solid cu:before:border-[rgba(194,65,12,.12)] cu:before:[background:linear-gradient(rgba(243,232,214,.9),rgba(243,232,214,.9)),url(/assets/img/patterns/bg-jaali.svg)_0_0/36px_36px_repeat,var(--hero-beige,#F3E8D6)] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{s.title}</h2>
       <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{s.lead}</p>
-      <div className="cu:grid cu:gap-7 cu:mt-7">
+      <div className="cu:grid cu:gap-7 cu:mt-(--hd-gap)">
         <div className="cu:relative" data-tl>
         <span className="cu:absolute cu:z-1 cu:left-[10px] cu:top-[9px] cu:w-px cu:h-0 cu:bg-(--brand) cu:[transition:height_.3s_var(--ease)] cu:motion-reduce:transition-none" aria-hidden="true" data-tl-fill />
         <ol className="cu:m-0 cu:pl-[34px] cu:list-none">

@@ -463,7 +463,7 @@ html #toppers .dr__name { color: var(--ink); }
 html #toppers .dr__prog { color: #6b5d50; text-shadow: none; }
 /* Fewer shadows on the beige (user 2026-11-21, "many unneeded shadows in the toppers section"): the brown glow behind each reel item
    (it lifted light type off the orange) is gone, and the shields keep one light shadow instead of the heavy two-layer one. */
-html #toppers .dr__item::after { content: none; }
+html #toppers .dr__item::after, [data-course-reel] .dr__item::after { content: none; }
 html #toppers .dr__gem { filter: drop-shadow(0 8px 12px rgba(80, 48, 16, .16)); }
 /* No section-level shadow (user 2026-11-21): the upward shadow and rounded top (v49.css, from when Toppers slid over the hero) go now the
    page scrolls plainly and the section shares the hero's beige */

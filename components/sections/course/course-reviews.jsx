@@ -1,4 +1,5 @@
 import Button from '@/components/ui/button';
+import CarouselDots, { bindCarouselDots } from '@/components/ui/carousel-dots';
 import ReviewForm, { initReviewForm } from '@/components/ui/review-form';
 import ReviewsDialog, { initReviewsDialog } from '@/components/ui/reviews-dialog';
 import { REVIEWS_DIALOG } from '@/lib/data/course-reviews';
@@ -15,7 +16,7 @@ export default function CourseReviews({ v }) {
   if (!v.reviews || !v.rating) return null;
   return (
     <div id="reviews" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <div className="cu:grid cu:gap-7 cu:min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:min-[901px]:gap-10">
+      <div className="cu:grid cu:grid-cols-[minmax(0,1fr)] cu:gap-7 cu:min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:min-[901px]:gap-10">
         <div className="rv cu:grid cu:content-start cu:gap-4 cu:min-[901px]:self-start cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))]" style={{ '--d': '0.1s' }}>
           <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:mb-3 cu:text-balance">{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--ink)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
           <p className="cu:grid cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-3 cu:gap-y-0.5 cu:m-0 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.1)]">
@@ -41,10 +42,10 @@ export default function CourseReviews({ v }) {
             <Button size="sm" iconEnd="arrow" shadow={false} data-review-open="">{P.review.open}</Button>
           </div>
         </div>
-        <div>
-          <ul className="cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none">
+        <div className="cu:min-w-0">
+          <ul className="cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:-mr-(--px) cu:max-[640px]:pr-(--px) cu:max-[640px]:overflow-x-auto cu:max-[640px]:overscroll-x-contain cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden" data-reviews-track data-lenis-prevent-horizontal="">
             {v.reviews.items.map(([n, t, name, mode, y], i) => (
-              <li key={name} className="rv cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
+              <li key={name} className="rv cu:max-[640px]:shrink-0 cu:max-[640px]:basis-full cu:max-[640px]:snap-start cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
                 <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-(--ink)"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
                 <p className="cu:m-0 cu:flex-1 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-[#4A4038] cu:text-pretty"><span className="cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]" aria-hidden="true">“</span>{t}</p>
                 <div className="cu:flex cu:items-center cu:gap-3 cu:m-0 cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]">
@@ -53,6 +54,9 @@ export default function CourseReviews({ v }) {
               </li>
             ))}
           </ul>
+          <div className="cu:hidden cu:max-[640px]:flex cu:justify-center cu:mt-4" data-reviews-dots>
+            <CarouselDots tone="light" label={P.reviewsDots} labels={Array.from({ length: Math.min(v.reviews.items.length, 7) }, (_, k) => P.reviewsDot(k + 1, Math.min(v.reviews.items.length, 7)))} active={0} />
+          </div>
           {v.reviews.all.length > v.reviews.items.length && (
             <div className="rv cu:flex cu:justify-center cu:mt-6" style={{ '--d': '0.2s' }}>
               <Button variant="outline" size="sm" shadow={false} data-reviews-open="">{REVIEWS_DIALOG.open(v.reviews.all.length)}</Button>
@@ -67,3 +71,13 @@ export default function CourseReviews({ v }) {
 }
 
 export { initReviewForm, initReviewsDialog };
+
+export function initCourseReviewsRail() {
+  const track = document.querySelector('[data-reviews-track]');
+  if (!track || track.dataset.bound) return;
+  track.dataset.bound = '';
+  const sync = bindCarouselDots(track, document.querySelector('[data-reviews-dots] > [role="group"]'), P.reviewsDot);
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  addEventListener('resize', sync, { passive: true });
+  sync();
+}

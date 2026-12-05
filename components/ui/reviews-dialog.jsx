@@ -11,8 +11,8 @@ const HEAD = 'cu:shrink-0 cu:px-7 cu:pt-6 cu:pb-4 cu:bg-white cu:border-0 cu:bor
 const TOP = 'cu:flex cu:items-start cu:justify-between cu:gap-4';
 const TITLE = 'cu:m-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';
 const SCORE = 'cu:flex cu:items-center cu:gap-2 cu:mt-1.5 cu:mb-0 cu:[font:400_14px/1.3_var(--f)] cu:text-[#6B6158] cu:[&_b]:[font:600_15px/1_var(--f)] cu:[&_b]:text-(--ink)';
-const BARS = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-5 cu:gap-y-2.5 cu:mt-4';
-const GROUP = 'cu:flex cu:flex-wrap cu:items-center cu:gap-1.5';
+const BARS = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-5 cu:gap-y-2.5 cu:mt-4 cu:max-[560px]:flex-col cu:max-[560px]:items-stretch cu:max-[560px]:gap-y-2';
+const GROUP = 'cu:flex cu:flex-wrap cu:items-center cu:gap-1.5 cu:max-[560px]:flex-nowrap cu:max-[560px]:overflow-x-auto cu:max-[560px]:-mx-5 cu:max-[560px]:px-5 cu:max-[560px]:[scrollbar-width:none] cu:max-[560px]:[&::-webkit-scrollbar]:hidden cu:max-[560px]:[&>*]:shrink-0 cu:max-[560px]:whitespace-nowrap';
 const GROUP_K = 'cu:mr-1 cu:[font:700_11.5px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#7A6A58]';
 const CHIP = [
   'cu:inline-flex cu:items-center cu:gap-1 cu:h-8 cu:px-3 cu:rounded-full cu:border cu:border-solid cu:border-[#E3D3BD] cu:bg-white cu:cursor-pointer',
@@ -28,7 +28,7 @@ const TEXT = 'cu:m-0 cu:[font:400_15.5px/1.6_var(--f)] cu:text-[#4A4038] cu:text
 const BY = 'cu:m-0 cu:flex cu:flex-wrap cu:gap-x-2 cu:[font:400_13.5px/1.45_var(--f)] cu:text-[#6B6158] cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)';
 const EMPTY = 'cu:m-0 cu:px-7 cu:py-10 cu:text-center cu:[font:400_15px/1.5_var(--f)] cu:text-(--body)';
 const FOOT = 'cu:shrink-0 cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:py-4 cu:bg-white cu:border-0 cu:border-t cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
-const SHOWN = 'cu:m-0 cu:[font:400_14px/1.3_var(--f)] cu:text-(--body)';
+const SHOWN = 'cu:m-0 cu:whitespace-nowrap cu:[font:400_14px/1.3_var(--f)] cu:text-(--body)';
 
 const STAR = <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>;
 const stars = (n) => [1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= n ? undefined : 'off'}>{STAR}</span>);

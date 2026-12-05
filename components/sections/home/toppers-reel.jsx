@@ -47,10 +47,11 @@ const shuffle = track => {
   });
 };
 
-export function initDiamondReel() {
-  const dr = document.querySelector('#toppers .dr'); if (!dr) return;
+export function initDiamondReel(root) {
+  const dr = root || document.querySelector('#toppers .dr'); if (!dr || dr.dataset.bound) return;
+  dr.dataset.bound = '';
   const track = dr.querySelector('.dr__track'), view = dr.querySelector('.dr__view');
-  shuffle(track);
+  if (!root) shuffle(track);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SPEED = 34;
   const coarse = matchMedia('(hover: none) and (pointer: coarse)').matches;
