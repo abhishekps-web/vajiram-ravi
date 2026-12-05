@@ -204,17 +204,17 @@ export function CourseDock({ v }) {
             </div>
           </div>
         )}
-        <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_auto] cu:items-center cu:gap-2 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-2 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]">
+        <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] cu:items-center cu:gap-3 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-2 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]">
           {pick ? (
-            <button type="button" className={`cu:group/sum cu:relative cu:min-w-0 cu:grid cu:content-center cu:gap-px cu:min-h-11 cu:m-0 cu:py-[3px] cu:pl-3.5 cu:pr-8 cu:border-0 cu:rounded-full cu:bg-[#FBF5EE] cu:shadow-[inset_0_0_0_1px_#E6D6C4] cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[transition:background-color_.2s_ease,box-shadow_.2s_ease,transform_.15s_cubic-bezier(.22,.8,.24,1)] cu:active:bg-[#F3E8D6] cu:active:scale-[.98] cu:motion-reduce:transition-none cu:aria-expanded:bg-[#F3E8D6] cu:aria-expanded:shadow-[inset_0_0_0_1px_#C9B297] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)`} aria-expanded="false" aria-controls="courseDockPanel" aria-label={`${sel}, ${feeLine}. ${D.change}`} tabIndex={-1} data-dock-sum data-mode={mode?.label ?? ''} data-gst={P.card.gst} data-change={D.change}>
-              <span className="cu:block cu:truncate cu:[font:600_13.5px/1.2_var(--f)] cu:text-(--ink)" data-dock-sel>{sel}</span>
-              <span className="cu:block cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)" data-dock-fee>{feeLine}</span>
-              <span className="cu:absolute cu:right-3 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" /></svg></span>
+            <button type="button" className={`cu:group/sum cu:relative cu:min-w-0 cu:grid cu:content-center cu:gap-px cu:min-h-11 cu:m-0 cu:py-0.5 cu:pr-7 cu:border-0 cu:rounded-lg cu:bg-transparent cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[transition:transform_.15s_cubic-bezier(.22,.8,.24,1)] cu:active:scale-[.98] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)`} aria-expanded="false" aria-controls="courseDockPanel" aria-label={`${sel}, ${feeLine}. ${D.change}`} tabIndex={-1} data-dock-sum data-mode={mode?.label ?? ''} data-gst={P.card.gst} data-change={D.change}>
+              <span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_20px/1.1_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)" data-dock-fee>{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{P.card.gst}</span>}</span>
+              <span className="cu:block cu:truncate cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)" data-dock-sel>{sel}</span>
+              <span className="cu:absolute cu:right-0 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M4 10l4-4 4 4" /></svg></span>
             </button>
           ) : (
-            <p className={`cu:min-w-0 cu:grid cu:gap-px cu:pl-3 cu:m-0`}><span className="cu:block cu:truncate cu:[font:600_13.5px/1.2_var(--f)] cu:text-(--ink)">{sel}</span><span className="cu:block cu:whitespace-nowrap cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{feeLine}</span></p>
+            <p className="cu:min-w-0 cu:grid cu:gap-px cu:m-0"><span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_20px/1.1_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)">{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{P.card.gst}</span>}</span><span className="cu:block cu:truncate cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{sel}</span></p>
           )}
-          <Button href="/#contact" size="sm" shadow={false} className="cu:shrink-0 cu:w-auto!" tabIndex={-1} data-talk="">{P.card.primary}</Button>
+          <Button href="/#contact" shadow={false} fullWidth tabIndex={-1} data-talk="">{P.card.primary}</Button>
         </div>
       </div>
     </>
@@ -255,10 +255,9 @@ export function initCourseDock() {
     plans.forEach((x) => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
     if (!b || !sum) return;
     const sel = [sum.dataset.mode, b.dataset.label].filter(Boolean).join(' · ');
-    const fee = `${b.dataset.fee} ${sum.dataset.gst}`;
     dock.querySelector('[data-dock-sel]').textContent = sel;
-    dock.querySelector('[data-dock-fee]').textContent = fee;
-    sum.setAttribute('aria-label', `${sel}, ${fee}. ${sum.dataset.change}`);
+    dock.querySelector('[data-dock-fee]').textContent = b.dataset.fee;
+    sum.setAttribute('aria-label', `${sel}, ${b.dataset.fee} ${sum.dataset.gst}. ${sum.dataset.change}`);
     const hero = document.querySelector('[data-hero-fee]');
     if (hero) {
       const k = hero.querySelector('[data-hero-fee-k]');
