@@ -15,12 +15,23 @@
 
 /* ---------- grounds below the books: his course finder's cream runs down the page (main.course-page), so What's in every book is white
    and GS programmes cream, then the orange counsellor band */
-main.gsb > #inside { background: #fff !important; }
-main.gsb > #programmes { background: #FFFAF3 !important; }
+/* What's in every book on the homepage's cream (#FFFAF3, the colour under --ground-jaali, library §4.2), the ground its paper cards were
+   made for: on white they read beige and flat (user 2026-12-05, "Yes, cream ground"; was #fff), without the jaali pattern ("remove it too") */
+main.gsb > #inside { background: #FFFAF3 !important; }
+/* GS programmes on flat beige (--hero-beige #F3E8D6, library §4.2), set apart from What's in every book's cream above (user 2026-12-05,
+   "add a different bg colour"; was #FFFAF3), without the jaali pattern of --ground-beige ("remove the bg pattern") */
+main.gsb > #programmes { background: var(--hero-beige, #F3E8D6) !important; }
 
-/* ---------- What's in every book: Who it's for's paper cards, without icons (as on V1 now) */
-#inCards article { grid-template-columns: minmax(0, 1fr) !important; }
-#inCards article > .cu\:contents > p { grid-column: 1 !important; }
+/* ---------- What's in every book: the course page's method cards (Desire, Dedication …), icons back (user 2026-12-05, "use the same
+   heading size as the cards and add icons too"): a 40px white disc with a 22px brand line icon (48 grid, 3 stroke) and the title beside it
+   in Newsreader 600 18px/1.2 at every width (their measured style), the text under both. Was: no icons, titles 22/20px */
+main.gsb #inCards article { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+main.gsb #inCards article > .cu\:contents > p { grid-column: 1 / -1; }
+main.gsb #inCards .gsb-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+main.gsb #inCards .gsb-ic svg { display: block; width: 22px; height: 22px; color: var(--brand); transition: transform .45s var(--spring, ease); }
+main.gsb #inCards article h3 { font-size: 18px !important; line-height: 1.2 !important; min-height: 0 !important; }
+@media (hover: hover) and (pointer: fine) { main.gsb #inCards article:hover .gsb-ic svg { transform: rotate(-6deg) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { main.gsb #inCards .gsb-ic svg { transition: none; } }
 
 /* ---------- the full-width disc button (the Talk to us card's "Talk to a counsellor"): his newer rule from buttons.css, which this page's
    older button layer lacks: the label centred, the arrow disc at the right end, 5px in (user 2026-12-01, "fix the Cta") */
@@ -182,8 +193,12 @@ main.gsb > #programmes { background: #FFFAF3 !important; }
 main.gsb { --h2: clamp(40px, 6vw, 60px); --hd-lbl: 16px; --hd-in: 16px; --hd-gap: 24px; }
 main.gsb > section:not(#top-hero):not(#about-vr) { --hd-in: 16px; --hd-gap: 24px; }
 main.gsb .h2.h2--sec { font-size: var(--h2); line-height: 1.02; letter-spacing: -.02em; }
-/* GS programmes: the intro sits in a wrapper, so the 16px heading -> lead rule never reached it (measured 0px) (VAR audit 2026-12-05) */
-main.gsb > #programmes .h2--sec + .rv { margin-top: var(--hd-in); }
+/* GS programmes: title -> intro is the intro's own 16px (--hd-in, §3). The wrapper's extra 16px from the VAR audit doubled it to 32px once
+   the page's --hd-in reached the intro (user 2026-12-05, "fix the spacing") */
+main.gsb > #programmes .h2--sec + .rv { margin-top: 0; }
+/* What's in every book: the course page's block title ("The two foundation programmes, side by side"; library §2 Block title:
+   Newsreader 500 clamp(24px,2.2vw,30px)/1.15, -.01em, ink) in place of the 60/40px section title (user 2026-12-05, "use this text size") */
+main.gsb #inH.h2.h2--sec { font: 500 clamp(24px, 2.2vw, 30px)/1.15 var(--f-title, Newsreader, Georgia, serif); letter-spacing: -.01em; color: var(--ink); }
 
 /* rules lost to css/vr-nav.css: the header port, loaded last, repeats base utilities (.cu:grid, .cu:flex-col, .cu:whitespace-nowrap …)
    after abhi-components.css, so the responsive variants these elements carry stopped applying. Restated here with an extra selector
@@ -212,3 +227,29 @@ main.gsb > #programmes .h2--sec + .rv { margin-top: var(--hd-in); }
 /* GS programmes on phones, without its dots (user 2026-12-05): the cards' bottom edge to See all courses was 60px (the rail's 32px shadow
    room + 28px), the gap the dots used to fill; now the library's 24px (--hd-gap, §3), the shadow room kept */
 @media (max-width: 760px) { main.gsb #programmes .cd-rel__all { margin-top: calc(var(--hd-gap, 24px) - 32px); } }
+
+/* What's in every book, the cards (VAR audit 2026-12-05, What's in every book). Measured: the homepage Why choose us glass card as it is
+   (radius 8px, the 1px rgba(120,95,55,.16) ring and inner white highlight, 26px / 20px padding, Newsreader 600 22/20px titles, 14.5px/1.5
+   body, equal heights), so the card's look stays; what the library asks for and the cards lacked: */
+/* the reveal one card at a time, .07s apart from the title's .28s, instead of the six rising as one block (§9 "stagger about .06-.07s per
+   item"); the wrapper stays the trigger and no longer moves itself (VAR audit 2026-12-05, What's in every book) */
+main.gsb #inside > .cd-cards.rv { opacity: 1; transform: none; }
+main.gsb #inCards > li { opacity: 0; translate: 0 18px;
+  transition: opacity .8s var(--ease, cubic-bezier(.2, .7, .2, 1)) var(--d, .28s), translate .9s var(--ease, cubic-bezier(.2, .7, .2, 1)) var(--d, .28s); }
+main.gsb #inCards > li:nth-child(2) { --d: .35s; }
+main.gsb #inCards > li:nth-child(3) { --d: .42s; }
+main.gsb #inCards > li:nth-child(4) { --d: .49s; }
+main.gsb #inCards > li:nth-child(5) { --d: .56s; }
+main.gsb #inCards > li:nth-child(6) { --d: .63s; }
+main.gsb #inside > .cd-cards.rv.in #inCards > li { opacity: 1; translate: 0 0; }
+/* the hover lift on mouse screens only: translateY(-3px) with the warm low shadow, on --spring, the glass ring and highlight kept (§7 Hover,
+   §9 Shadows); reduced motion: no lift, no reveal movement (VAR audit 2026-12-05, What's in every book) */
+@media (hover: hover) and (pointer: fine) {
+  main.gsb #inCards article { transition: transform .45s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s var(--ease, cubic-bezier(.2, .7, .2, 1)); }
+  main.gsb #inCards article:hover { transform: translateY(-3px);
+    box-shadow: 0 0 0 1px rgba(120, 95, 55, .16), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 14px 30px -22px rgba(60, 25, 5, .45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main.gsb #inCards > li { opacity: 1; translate: none; transition: none; }
+  main.gsb #inCards article, main.gsb #inCards article:hover { transform: none; transition: none; }
+}
