@@ -107,8 +107,8 @@ function FigureRow({ figures, label }) {
   return (
     <ul aria-label={label} className="rv cu:mt-9 cu:flex cu:flex-nowrap cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:mt-8 cu:min-[901px]:max-[1279px]:grid cu:min-[901px]:max-[1279px]:grid-cols-2 cu:min-[901px]:max-[1279px]:gap-y-6 cu:min-[901px]:max-[1279px]:max-w-[420px] cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6" style={{ '--d': '0.28s' }}>
       {figures.map(([n, lines]) => (
-        <li key={n + lines[0]} className="cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
-          <span className={`cu:block cu:min-[641px]:whitespace-nowrap ${T_META}`}>{lines.join(' ')}</span>
+        <li key={n + lines[0]} className="cu:flex cu:flex-col cu:justify-end cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
+          <span className={`cu:block cu:text-balance cu:min-[641px]:whitespace-nowrap ${T_META}`}>{lines.join(' ')}</span>
           <b className={`cu:block cu:mt-1 cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{n}</b>
         </li>
       ))}
@@ -141,7 +141,7 @@ export function MagazineWhy({ v }) {
               </button>
             )}
           </div>
-          <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3" style={{ '--d': '0.22s' }}>
+          <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
             <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month)}</Button>
             <Button variant="link" href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
           </div>

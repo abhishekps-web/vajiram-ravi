@@ -12,8 +12,10 @@ export const CHEVRON =<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const BACK_ARROW = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>;
 const BACK = 'rv cu:group cu:inline-flex cu:min-[761px]:hidden! cu:items-center cu:gap-1.5 cu:min-h-6 cu:[font:600_14px/20px_var(--f)] cu:text-[#FFD48A] cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A] cu:[&_svg]:size-4 cu:[&_svg]:shrink-0';
 export const BACK_T ='cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]';
-const STACK_1 = 'cu:[transform:translateX(8%)_rotate(3deg)] cu:fine:group-hover:[transform:translateX(13%)_rotate(5deg)]';
-const STACK_2 = 'cu:[transform:translateX(16%)_rotate(6deg)] cu:fine:group-hover:[transform:translateX(24%)_rotate(9deg)]';
+// fanned wide enough that each issue's own month and cover art show, not only a red edge like the front one's (user 2026-12-05,
+// "do not use the same copy of recitals", then "fan them wider")
+const STACK_1 = 'cu:[transform:translateX(18%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(22%)_rotate(5deg)]';
+const STACK_2 = 'cu:[transform:translateX(36%)_rotate(8deg)] cu:fine:group-hover:[transform:translateX(42%)_rotate(10deg)]';
 const BAND = [
   'cu:relative cu:pb-10 cu:text-[#FFF8EE] cu:max-[1100px]:pb-8',
   "cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-0",
@@ -24,7 +26,7 @@ export default function MagazineHero({ v }) {
   const L = v.latest;
   const [t1, t2] = v.h1;
   return (
-    <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,380px)] cu:gap-x-12 cu:items-end cu:max-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,260px)] cu:max-[1100px]:gap-x-10 cu:max-[760px]:grid-cols-[minmax(0,1fr)]">
+    <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,420px)] cu:gap-x-12 cu:items-end cu:max-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,260px)] cu:max-[1100px]:gap-x-10 cu:max-[760px]:grid-cols-[minmax(0,1fr)]">
       <header className={BAND}>
         <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.12),transparent)] cu:max-[1100px]:hidden" aria-hidden="true"></span>
         <a href={P.back.href} className={BACK} style={{ '--d': '0.02s' }} data-course-back="">
@@ -75,12 +77,14 @@ export default function MagazineHero({ v }) {
 
       {/* the latest issue as an object on the band (user 2026-12-05, "feels like something is placed … is it blending"): the next two
           issues peek out behind it, as the Yellow Books do on the course page (a new one every month, a series), a warm light and
-          the jaali (the course page's orange How to join box) behind the stack, and the stack hangs 48px over the band's edge */}
-      <a href={L.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" className="rv cu:group cu:relative cu:z-1 cu:block cu:mb-[-48px] cu:pr-[18%] cu:max-[760px]:hidden" style={{ '--d': '0.2s' }}>
+          the jaali (the course page's orange How to join box) behind the stack. Its foot sits on the figures' line, inside the band, so
+          the whole stack is on the first screen wherever the hero's text is (user 2026-12-05, "make the recitals book view also fit the
+          viewport"; it hung 48px over the band's edge before) */}
+      <a href={L.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" className="rv cu:group cu:relative cu:z-1 cu:block cu:mb-10 cu:pr-[28%] cu:max-[1100px]:mb-8 cu:max-[760px]:hidden" style={{ '--d': '0.2s' }}>
         <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:left-[-45%] cu:right-[-40%] cu:top-[-30%] cu:bottom-[-10%] cu:opacity-[.16] cu:bg-[url(/assets/img/patterns/jaali.svg)] cu:[mask:radial-gradient(closest-side,#000_20%,transparent_100%)]" />
         <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:left-[-25%] cu:right-[-15%] cu:top-[-15%] cu:bottom-[5%] cu:bg-[radial-gradient(closest-side,rgba(255,170,90,.28),rgba(255,170,90,0))]" />
         {v.issues.slice(1, 3).reverse().map((it, k) => (
-          <span key={it.key} className={`cu:absolute cu:inset-y-0 cu:left-0 cu:w-[78%] cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_1 : STACK_2}`}>
+          <span key={it.key} className={`cu:absolute cu:inset-y-0 cu:left-0 cu:w-[72%] cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_1 : STACK_2}`}>
             <IssueCover issue={it} name={v.name} back />
           </span>
         ))}

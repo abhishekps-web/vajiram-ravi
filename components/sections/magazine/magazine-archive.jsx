@@ -46,9 +46,14 @@ function IssueCard({ it, name, latest, i, eager }) {
       <a className={CARD} href={it.pdf} target="_blank" rel="noopener">
         <span className="cu:relative cu:block">
           <IssueCover issue={it} name={name} eager={eager} />
-          {latest && <span className="cu:absolute cu:left-2 cu:top-2 cu:inline-flex cu:items-center cu:h-6 cu:px-2 cu:rounded cu:bg-(--brand) cu:text-white cu:[font:700_11px/1_var(--f)] cu:tracking-[.08em] cu:uppercase">{P.latestTag}</span>}
         </span>
-        <span className="cu:block cu:mt-3 cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover:text-(--brand)">{it.label}</span>
+        {/* the cover stays clean (it carries its own logo and art); the latest issue is marked in its caption, a small tag beside
+            the month on the warm panel colour (user 2026-12-05: "latest badge is not properly visible", "need a better latest
+            badge", "think like a professional"; a badge on the cover fought the cover's logo whatever its colour) */}
+        <span className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-2 cu:gap-y-1 cu:mt-3">
+          <span className="cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover:text-(--brand)">{it.label}</span>
+          {latest && <span className="cu:inline-flex cu:items-center cu:h-5 cu:px-1.5 cu:rounded cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgb(194_65_12/.18)] cu:text-(--brand) cu:[font:700_11px/1_var(--f)] cu:tracking-[.08em] cu:uppercase">{P.latestTag}</span>}
+        </span>
         <span className="cu:block cu:mt-0.5 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{P.pdf}, {it.mb} MB<span className="cu:sr-only"> ({P.newTab})</span></span>
       </a>
     </li>
