@@ -26,6 +26,7 @@
 @source "../components/layout/navigation-bar.jsx";
 @source "../components/layout/talk-modal.jsx";
 @source "../components/sections/home/why-choose.jsx";
+@source "../components/current-affairs/WhyChoose.tsx";   /* the Current affairs page's copy of the reasons (app/current-affairs) */
 @source "../components/sections/BestCoaching.jsx";
 @source "../components/sections/Legacy/Legacy.jsx";
 @source "../components/sections/home/batches.jsx";

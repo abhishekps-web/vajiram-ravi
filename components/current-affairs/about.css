@@ -1,0 +1,513 @@
+/*
+ * The About page (/about) in the language of Kevin's homepage (the `kevin` branch, 3e288bc, the reference build's
+ * design): his nav over the orange head (course-finder/ref-nav.css, the course finder's head, .cf-hero), the
+ * cream jaali ground, each section's small cartouche label over a Newsreader heading, Mukta for text, his
+ * burnt-orange band with its grain, white cards with his warm hairline. Scoped under .ab-page (which also
+ * carries .cf-page for the nav, the head and his colours).
+ */
+
+.ab-page {
+  /* his homepage sets text in Mukta (the course finder in IBM Plex Sans) */
+  --f: var(--font-heading-face), "Nirmala UI", "Helvetica Neue", Arial, sans-serif;
+  --f-m: var(--f);
+  --line: #eadbc4;
+  --ab-sand: #fffbf5;
+}
+
+/* the ground: his <main>, the cream jaali fading out at the sides */
+.ab-page main.ab {
+  background: linear-gradient(90deg, rgb(255 250 243 / 0) 0%, rgb(255 250 243 / .94) 30%, rgb(255 250 243 / .94) 70%, rgb(255 250 243 / 0) 100%),
+    url(/images/course-finder/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, #fffaf3;
+  background-size: 100% 100%, 36px 36px, auto;
+  color: var(--ink);
+}
+
+/* ---------- the shared parts ---------- */
+
+/* the section label: his cartouche (assets/img/brand/cartouche-brand.svg), white capitals; dark on the orange */
+.ab-page .ab-lbl {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 11px;
+  border-style: solid; border-width: 0 12.67px; border-image: url(/images/course-finder/brand/cartouche-brand.svg) 0 13 fill / 0 12.67px stretch;
+  font: 500 12px/16px var(--f); letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap;
+}
+.ab-page .ab-lbl--dark { border-image-source: url(/images/course-finder/brand/cartouche.svg); }
+
+/* the section heading: Newsreader 64, as his .h2--sec; the line under it */
+.ab-page .ab-h2 { margin: 26px 0 0; font: 400 64px/1.04 var(--f-title); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.ab-page .ab-intro { margin: 18px 0 0; max-width: 520px; font: 400 17px/1.6 var(--f); letter-spacing: -.01em; color: var(--body); text-wrap: pretty; }
+.ab-page .ab-head--c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ab-page .ab-head--c .ab-intro { margin-inline: auto; }
+
+.ab-page .ab-sec { position: relative; padding: 104px var(--px) 0; }
+
+/* the reveal: a section's parts rise in once as they come into view (AboutReveal); still with reduced motion */
+html.js .ab-page .ab-rv { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease), translate .9s var(--ease); transition-delay: var(--d, 0s); }
+html.js .ab-page .ab-rv.in { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .ab-page .ab-rv { opacity: 1; translate: none; transition: none; }
+}
+
+/* the round arrow buttons and dots of his carousels */
+.ab-page .ab-arrow {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgb(194 65 12 / .35);
+  background: #fff; color: var(--brand); cursor: pointer; transition: background-color .25s, color .25s, scale .2s;
+}
+.ab-page .ab-arrow:hover { background: var(--brand); color: #fff; }
+.ab-page .ab-arrow:active { scale: .96; }
+.ab-page .ab-arrow svg { width: 18px; height: 18px; }
+.ab-page .ab-ctrl__arrows { display: flex; gap: 10px; }
+.ab-page .ab-dots { display: flex; align-items: center; gap: 8px; }
+.ab-page .ab-dot { position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgb(194 65 12 / .25); overflow: hidden; cursor: pointer; transition: width .4s var(--ease), background-color .25s; }
+.ab-page .ab-dot:hover { background: rgb(194 65 12 / .45); }
+.ab-page .ab-dot[aria-current="true"] { width: 32px; background: rgb(194 65 12 / .22); }
+.ab-page .ab-dot i { position: absolute; inset: 0; background: var(--brand); transform-origin: left; transform: scaleX(0); }
+.ab-page .ab-dot__fill { animation: abFill var(--hold, 7s) linear forwards; }
+.ab-page [data-paused] .ab-dot__fill { animation-play-state: paused; }
+@keyframes abFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-dot__fill { animation: none; transform: none; } }
+
+/* ---------- 1. the head: the course finder's orange head, the photograph rising over its foot ---------- */
+.ab-page .ab-hero { padding-bottom: 210px; }
+.ab-page .ab-hero .ab-lbl { margin-bottom: 22px; }
+.ab-page .ab-hero .cf-h { max-width: 980px; }
+.ab-page .ab-hero .cf-lede { max-width: 760px; }
+.ab-page .ab-hero .cf-stats { --sg: 48px; max-width: 1280px; flex-wrap: nowrap; }
+.ab-page .ab-hero .cf-stat__t { width: 116px; }
+/* The head's ground and the values band's (21 Nov 2026, the client's choice): the orange of Kevin's Top Picks ground from his
+   course finder (10eea1b): a near-flat orange, #E87D39 lifting to #F08541 a little below the middle. The head takes the
+   orange alone (it has its own drawing, .cf-hero__bg); the values band adds the jaali lattice, lighter than Kevin's (his
+   white tile at 14%, here at half that: .ab-vals::after). White words on it, gold figures and diamonds. (Since 58f580a
+   Kevin's course finder head is paper with dark words, which these pages do not take; their nav keeps the matching
+   behaviour, CourseFinderNav variant="hiding".) */
+.ab-page .ab-vals { --ab-ground: radial-gradient(75% 65% at 42% 58%, #F08541 0%, #EE833F 38%, #EB803C 68%, #E87D39 100%); }
+/* The head (26 Nov 2026, Abhishek's review: "use the same secondary hero style of course page", in place of the orange): the
+   team site's course page head (abhishekps-web/vajiram-ravi, public/css/course-finder.css .cf-hero): its beige (--hero-beige
+   #F3E8D6) under a soft paper grain, the India Gate drawing faint at both sides (the left one mirrored) fading toward the
+   middle, and dark words: Home dark and underlined in the crumb, the page muted, the title in its dark brown, the lede in its
+   warm brown. The figures under it in the brand orange. */
+.cf-page.ab-page .cf-hero { color: #2A1A0C; background: #F3E8D6; }
+.cf-page.ab-page .cf-hero::after { display: block; background: url(/assets/img/patterns/grain.png); background-size: 220px; mix-blend-mode: soft-light; opacity: .4; }
+.cf-page.ab-page .cf-hero__bg {
+  inset: 0 0 0 auto; width: 34%; background: url(/assets/img/photos/collage.webp) right 0 top -150px / 1040px auto no-repeat;
+  filter: grayscale(1) contrast(1.15) brightness(1.04); mix-blend-mode: multiply; opacity: .11;
+  -webkit-mask: linear-gradient(270deg, #000 62%, transparent), linear-gradient(180deg, transparent, #000 40px); -webkit-mask-composite: source-in;
+  mask: linear-gradient(270deg, #000 62%, transparent), linear-gradient(180deg, transparent, #000 40px); mask-composite: intersect;
+}
+.cf-page.ab-page .cf-hero__bg--l { inset: 0 auto 0 0; background-position: right 0 top -60px; transform: scaleX(-1); }
+@media (max-width: 1100px) { .cf-page.ab-page .cf-hero__bg { display: none; } }
+.cf-page.ab-page .cf-h { color: #2A1A0C; }
+.cf-page.ab-page .cf-lede { color: #3A2410; font-weight: 500; }
+.cf-page.ab-page .cf-crumbs { color: rgb(42 26 12 / .55); }
+.cf-page.ab-page .cf-crumbs a { color: #2A1A0C; text-decoration-color: rgb(42 26 12 / .25); }
+.cf-page.ab-page .cf-crumbs a:hover { text-decoration-color: rgb(42 26 12 / .6); }
+.cf-page.ab-page .cf-crumbs [aria-current] { color: rgb(42 26 12 / .6); text-decoration: none; }
+.cf-page.ab-page .cf-stats::before { background: linear-gradient(90deg, rgb(194 65 12 / 0), rgb(194 65 12 / .3) 30%, rgb(194 65 12 / .3) 70%, rgb(194 65 12 / 0)); }
+.cf-page.ab-page .cf-stat__fig { color: var(--brand); }
+.cf-page.ab-page .cf-stat__t { color: #3A2410; }
+.cf-page.ab-page .cf-stat + .cf-stat::before { background: var(--brand); box-shadow: 0 0 0 3px rgb(194 65 12 / .14); }
+.ab-page .ab-photo {
+  position: relative; z-index: 2; height: 540px; margin: -160px var(--px) 0; padding: 10px; border-radius: 32px; background: #fff;
+  box-shadow: 0 40px 80px -50px rgb(43 18 6 / .65), 0 0 0 1px var(--line);
+}
+.ab-page .ab-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+
+/* ---------- 2. how it started: one fixed card, the slides moving inside it (StoryCarousel) ---------- */
+/* the photograph on the left, smaller; the story's parts as a numbered list on the right (StoryChapters) */
+.ab-page .ab-ch { display: grid; grid-template-columns: 540px minmax(0, 1fr); gap: 88px; align-items: start; margin-top: 48px; }
+.ab-page .ab-ch__ph { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--sand);
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -48px rgb(43 18 6 / .5); }
+.ab-page .ab-ch__img { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s var(--ease); }
+.ab-page .ab-ch__img[data-on] { opacity: 1; }
+.ab-page .ab-ch__img img { width: 100%; height: 100%; object-fit: cover; scale: 1.04; transition: scale 1.6s var(--ease); }
+.ab-page .ab-ch__img[data-on] img { scale: 1; }
+/* the list: each part between fine rules, its number and title; the open one's sentence shown, a fine orange rule at its left */
+.ab-page .ab-ch__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ab-page .ab-ch__item { position: relative; border-bottom: 1px solid var(--line); }
+/* the open part's rule: a faint track, and over it the orange filling downward over --hold (StoryChapters moves on when it is full) */
+.ab-page .ab-ch__item[data-on]::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px; background: rgb(194 65 12 / .18); }
+.ab-page .ab-ch__bar { position: absolute; left: 0; top: -1px; bottom: -1px; z-index: 1; width: 2px; background: var(--brand);
+  transform-origin: top; animation: abChFill var(--hold, 6s) linear forwards; }
+.ab-page [data-paused] .ab-ch__bar { animation-play-state: paused; }
+@keyframes abChFill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-ch__bar { animation: none; } }
+.ab-page .ab-ch__btn { display: flex; align-items: baseline; gap: 20px; width: 100%; padding: 22px 0 22px 24px; border: 0; background: none; text-align: left; cursor: pointer; }
+.ab-page .ab-ch__n { flex: none; width: 28px; font: 400 15px/1 var(--f-title); color: #A3958A; font-variant-numeric: lining-nums; transition: color .3s; }
+.ab-page .ab-ch__t { font: 400 30px/1.15 var(--f-title); letter-spacing: -.015em; color: #8A776A; transition: color .3s; }
+.ab-page .ab-ch__btn:hover .ab-ch__t { color: var(--ink); }
+.ab-page .ab-ch__item[data-on] .ab-ch__n { color: var(--brand); }
+.ab-page .ab-ch__item[data-on] .ab-ch__t { color: var(--ink); }
+.ab-page .ab-ch__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 4px; }
+.ab-page .ab-ch__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.ab-page .ab-ch__item[data-on] .ab-ch__body { grid-template-rows: 1fr; }
+.ab-page .ab-ch__body > div { overflow: hidden; }
+.ab-page .ab-ch__p { margin: 0; padding: 0 24px 26px 72px; max-width: 640px; font: 400 17px/1.65 var(--f); color: var(--body); text-wrap: pretty;
+  opacity: 0; transition: opacity .4s ease; }
+.ab-page .ab-ch__item[data-on] .ab-ch__p { opacity: 1; transition: opacity .6s ease .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .ab-page .ab-ch__img, .ab-page .ab-ch__img img, .ab-page .ab-ch__body, .ab-page .ab-ch__p { transition: none; }
+}
+
+/* ---------- 3. our values: all five on one screen, photograph panels that open under the pointer (ValuesPanels) ---------- */
+.ab-page .ab-vals { position: relative; isolation: isolate; margin-top: 112px; padding: 104px var(--px) 112px; color: #fff; background: var(--ab-ground); }
+.ab-page .ab-vals::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background: url(/images/course-finder/patterns/bg-jaali-white.svg) 0 0 / 36px 36px repeat; }   /* the lattice, at half Kevin's strength */
+.ab-page .ab-vals__hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
+.ab-page .ab-vals__h2 { margin: 22px 0 0; max-width: 640px; font: 400 64px/1.02 var(--f-title); letter-spacing: -.025em; color: #fff; }
+.ab-page .ab-vals__intro { max-width: 460px; margin: 0 0 6px; font: 400 16.5px/1.55 var(--f); color: rgb(255 255 255 / .9); text-wrap: pretty; }
+.ab-page .ab-vals__row { display: flex; gap: 12px; height: 480px; margin: 52px 0 0; padding: 0; list-style: none; }
+/* a panel: narrow, or open (flex-grow); the photograph under a dark wash that deepens to the foot */
+.ab-page .ab-val { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 16px; background: #3a1608;
+  box-shadow: 0 30px 60px -40px rgb(30 9 4 / .7); transition: flex-grow .7s var(--ease); }
+.ab-page .ab-val[data-on] { flex-grow: 3.6; }
+.ab-page .ab-val > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: saturate(.85); transition: scale 1.2s var(--ease), filter .6s; }
+.ab-page .ab-val[data-on] > img { scale: 1; filter: none; }
+.ab-page .ab-val::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(30 10 4 / .35) 0%, rgb(30 10 4 / .2) 35%, rgb(30 10 4 / .88) 100%); transition: background-color .6s; }
+.ab-page .ab-val:not([data-on])::after { background-color: rgb(60 18 6 / .35); }
+/* a closed panel: its number at the top, its title running up the side; the whole panel is its button */
+.ab-page .ab-val__btn { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.ab-page .ab-val[data-on] .ab-val__btn { cursor: default; }
+.ab-page .ab-val__btn:focus-visible { outline: 2px solid #FFD48A; outline-offset: -4px; border-radius: 16px; }
+.ab-page .ab-val__no { position: absolute; top: 22px; left: 24px; font: 400 30px/1 var(--f-title); color: #FFF3E1; transition: opacity .35s; }
+.ab-page .ab-val__side { position: absolute; left: 22px; bottom: 26px; max-height: calc(100% - 96px); overflow: hidden; writing-mode: vertical-rl; rotate: 180deg;
+  font: 400 24px/1.1 var(--f-title); letter-spacing: -.005em; white-space: nowrap; text-overflow: ellipsis; transition: opacity .35s; }
+.ab-page .ab-val[data-on] .ab-val__no, .ab-page .ab-val[data-on] .ab-val__side { opacity: 0; }
+/* the open panel's words, set at a fixed width so they don't reflow as it opens, coming in once it has */
+.ab-page .ab-val__body { position: absolute; left: 34px; bottom: 32px; z-index: 1; width: 470px; pointer-events: none; opacity: 0; translate: 0 16px;
+  transition: opacity .3s, translate .3s; }
+.ab-page .ab-val[data-on] .ab-val__body { opacity: 1; translate: none; transition: opacity .6s var(--ease) .3s, translate .6s var(--ease) .3s; }
+.ab-page .ab-val__big { margin: 0; font: 400 76px/.9 var(--f-title); letter-spacing: -.03em; color: #FFF3E1; font-variant-numeric: lining-nums; }
+.ab-page .ab-val__big small { margin-left: 8px; font: 600 13px/1 var(--f); letter-spacing: .14em; color: #fff; vertical-align: top; position: relative; top: 10px; }
+.ab-page .ab-val__t { margin: 18px 0 0; padding-bottom: 16px; border-bottom: 1px solid rgb(255 255 255 / .5); font: 400 36px/1.08 var(--f-title); letter-spacing: -.01em; color: #fff; }
+.ab-page .ab-val__d { margin: 16px 0 0; max-width: 430px; font: 400 16.5px/1.6 var(--f); color: rgb(255 255 255 / .92); }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-val, .ab-page .ab-val > img, .ab-page .ab-val__body { transition: none; } }
+
+/* ---------- 3b. our values, the alternative layout: everything up front, a still bento grid of one kind of card with icons (ValuesList) ---------- */
+.ab-page .ab-vb__hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
+.ab-page .ab-vb__hd .ab-h2 { max-width: 640px; }
+.ab-page .ab-vb__intro { max-width: 460px; margin: 0 0 6px; font: 400 16.5px/1.55 var(--f); color: var(--body); text-wrap: pretty; }
+/* the five values side by side, one row of five equal cards (all one height); still */
+.ab-page .ab-vb__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 48px 0 0; padding: 0; list-style: none; }
+/* every card alike, on the manila of the homepage's folder cards (the Free Resources folders' front: his cream-to-sand
+   gradient with his paper grain over it, a lit top edge): its icon white on an orange disc, then the title and sentence
+   in their warm dark type */
+.ab-page .ab-vb__tile {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 22px; min-width: 0; overflow: hidden;
+  box-sizing: border-box; padding: 28px 24px 30px; border-radius: 10px;
+  background: linear-gradient(178deg, #F9EFDA, #F5E8CE 30%, #EFDFC0);
+  box-shadow: inset 0 1px 0 rgb(255 250 235 / .9), inset 0 2px 0 rgb(110 66 18 / .12),
+    0 0 0 1px rgb(110 66 18 / .2), 0 2px 3px rgb(60 30 5 / .12), 0 24px 40px -30px rgb(60 30 5 / .45);
+}
+.ab-page .ab-vb__tile::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .45; mix-blend-mode: soft-light;
+  background: url(/assets/img/patterns/grain.png) 0 0 / 200px repeat; }
+.ab-page .ab-vb__ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%); box-shadow: 0 10px 20px -10px rgb(194 65 12 / .8); }
+.ab-page .ab-vb__ic i { display: block; width: 26px; height: 26px; background: #fff;
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.ab-page .ab-vb__t { margin: 0; font: 400 21px/1.2 var(--f-title); letter-spacing: -.01em; color: #2A2016; }
+.ab-page .ab-vb__d { margin: 6px 0 0; font: 400 14.5px/1.5 var(--f); color: #5a4632; text-wrap: pretty; }
+
+/* ---------- 3c. our values, a third layout: the five values as stops on one path (ValuesPath); its head is 3b's ---------- */
+/* three rows: the cards above the line, the line with its stops, the cards below; each value's parts are placed in
+   them by its stop (--c, a share of the width) */
+.ab-page .ab-vp__track { margin-top: 56px; }
+.ab-page .ab-vp__list { --w: 28.125%; --h: 168px; --disc: 60px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 120px auto; margin: 0; padding: 0; list-style: none; }
+.ab-page .ab-vp__item { display: contents; }
+/* the line: orange dots across the width, fading out at both ends */
+.ab-page .ab-vp__list::before { content: ""; grid-row: 2; grid-column: 1; align-self: center; height: 4px;
+  background: radial-gradient(circle, #E1782F 1.6px, transparent 2px) 0 50% / 12px 4px repeat-x;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+/* a stop: the value's icon white on an orange disc, ringed in the page's cream so it sits on the line */
+.ab-page .ab-vp__stop { grid-row: 2; grid-column: 1; align-self: center; justify-self: start; z-index: 1; display: grid; place-items: center;
+  width: var(--disc); height: var(--disc); margin-left: calc(var(--c) - var(--disc) / 2); border-radius: 50%;
+  background: linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%);
+  box-shadow: 0 0 0 6px #FFF8F1, 0 0 0 7px rgb(225 120 60 / .35), 0 12px 22px -10px rgb(194 65 12 / .8); }
+.ab-page .ab-vp__stop i { display: block; width: 28px; height: 28px; background: #fff;
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+/* the stem from the stop towards its card, a fine solid line ending in a small whole dot 8px short of the card */
+.ab-page .ab-vp__stem { position: relative; grid-row: 2; grid-column: 1; justify-self: start; width: 1.5px; height: calc(50% - var(--disc) / 2 - 7px - 8px);
+  margin-left: calc(var(--c) - .75px); background: rgb(194 65 12 / .55); }
+.ab-page .ab-vp__stem::after { content: ""; position: absolute; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #C2410C; }
+.ab-page .ab-vp__item[data-side="above"] .ab-vp__stem { align-self: start; margin-top: 8px; }
+.ab-page .ab-vp__item[data-side="above"] .ab-vp__stem::after { top: -3.5px; }
+.ab-page .ab-vp__item[data-side="below"] .ab-vp__stem { align-self: end; margin-bottom: 8px; }
+.ab-page .ab-vp__item[data-side="below"] .ab-vp__stem::after { bottom: -3.5px; }
+/* a card: all one size (one width, and one height that holds the longest, a two-line title over two lines) on the manila of the homepage's folder cards (his cream-to-sand gradient, his paper grain, a lit
+   top edge), the outer two flush with the edges and the others centred on their stops */
+.ab-page .ab-vp__card {
+  position: relative; isolation: isolate; grid-column: 1; justify-self: start; box-sizing: border-box; width: var(--w); height: var(--h);
+  margin-left: clamp(0%, calc(var(--c) - var(--w) / 2), calc(100% - var(--w))); padding: 24px 28px 26px; border-radius: 10px;
+  background: linear-gradient(178deg, #F9EFDA, #F5E8CE 30%, #EFDFC0);
+  box-shadow: inset 0 1px 0 rgb(255 250 235 / .9), inset 0 2px 0 rgb(110 66 18 / .12),
+    0 0 0 1px rgb(110 66 18 / .2), 0 2px 3px rgb(60 30 5 / .12), 0 24px 40px -30px rgb(60 30 5 / .45);
+}
+.ab-page .ab-vp__card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: .45; mix-blend-mode: soft-light;
+  background: url(/assets/img/patterns/grain.png) 0 0 / 200px repeat; }
+.ab-page .ab-vp__item[data-side="above"] .ab-vp__card { grid-row: 1; align-self: end; }
+.ab-page .ab-vp__item[data-side="below"] .ab-vp__card { grid-row: 3; align-self: start; }
+.ab-page .ab-vp__t { margin: 0; font: 400 22px/1.2 var(--f-title); letter-spacing: -.01em; color: #2A2016; }
+.ab-page .ab-vp__d { margin: 8px 0 0; font: 400 15px/1.55 var(--f); color: #5a4632; text-wrap: pretty; }
+
+/* ---------- 5. the educators: the homepage's carousel under his head ---------- */
+.ab-page .ab-edu { padding-bottom: 8px; }
+.ab-page .ab-edu__flow { margin-top: 44px; }
+
+/* ---------- 6. where we teach: Kevin's homepage "Contact us" card (his #visit, measured on his page) ---------- */
+/* the card: 1180 wide and centred, a translucent white with his warm edge and, 6px in, a fine orange frame */
+.ab-page .ab-cu {
+  position: relative; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; width: 100%; max-width: 1180px; margin: 48px auto 0;
+  padding: 36px; box-sizing: border-box; text-align: left; background: rgb(255 255 255 / .85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #EADBC4; border-radius: 8px;
+}
+.ab-page .ab-cu::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(225 120 60 / .55); border-radius: 4px; pointer-events: none; }
+.ab-page .ab-cu__l { display: flex; flex-direction: column; min-width: 0; }
+/* the live map, its Google bar cropped off the top */
+.ab-page .ab-cu__map { position: relative; flex: none; width: 100%; aspect-ratio: 2 / 1; margin-bottom: 24px; overflow: hidden; border-radius: 4px; background: #EDE6DA; }
+.ab-page .ab-cu__map::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(194 65 12 / .16); }
+.ab-page .ab-cu__map iframe { position: absolute; left: 0; right: 0; top: -64px; width: 100%; height: calc(100% + 64px); border: 0; }
+.ab-page .ab-cu__tag { align-self: flex-start; margin: 0; padding: 2px 9px; border: 1px solid rgb(204 85 0 / .45); border-radius: 999px; color: #9A3412;
+  font: 700 10.5px/1.4 var(--f); letter-spacing: .1em; text-transform: uppercase; }
+.ab-page .ab-cu__addr { margin: 12px 0 0; font: 400 27px/1.22 var(--f-title); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.ab-page .ab-cu__note { margin: 10px 0 0; font: 400 14.5px/1.5 var(--f); color: var(--body); }
+/* the address and the landmark broken where the reference breaks them: each line kept whole (data/about-page, card) */
+.ab-page .ab-cu__addr span, .ab-page .ab-cu__note span { display: block; white-space: nowrap; }
+.ab-page .ab-cu__hours { margin: 6px 0 0; font: 500 14.5px/1.5 var(--f); color: var(--ink); }
+.ab-page .ab-cu__rows { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid #EADBC4; list-style: none; }
+.ab-page .ab-cu__rows a { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 1px; font: 500 14.5px/1.3 var(--f); color: var(--ink); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .2s ease, background-size .3s cubic-bezier(.22, 1, .36, 1); }
+.ab-page .ab-cu__rows a:hover, .ab-page .ab-cu__rows a:focus-visible { color: var(--brand); background-size: 100% 1px; }
+.ab-page .ab-cu__rows svg { flex: none; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the photograph, easing in a little under the pointer */
+.ab-page .ab-cu__ph { position: relative; z-index: 1; min-height: 360px; margin: 0; overflow: hidden; border-radius: 4px; background: #6B2A0C; }
+.ab-page .ab-cu__ph img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 45%; transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) and (pointer: fine) { .ab-page .ab-cu__ph:hover img { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-cu__rows a, .ab-page .ab-cu__ph img { transition: none; } }
+.ab-page .ab-notice {
+  display: flex; align-items: center; gap: 12px; max-width: 1180px; box-sizing: border-box; margin: 24px auto 0; padding: 16px 22px; border-radius: 10px; border: 1px dashed var(--rule);
+  background: rgb(255 255 255 / .6); font: 400 15.5px/1.5 var(--f); color: var(--body);
+}
+.ab-page .ab-notice img { flex: none; width: 16px; height: 16px; }
+.ab-page .ab-end { height: 112px; }
+
+/* the head's crumb centred, as the team site's course page (26 Nov 2026) */
+.cf-page.ab-page .cf-crumbs { justify-content: center; }
+
+/* How it started, with fewer lines (26 Nov 2026, Abhishek's review: "too much usage of lines, reduce it"): no rules between the
+   parts; the open part sits on a soft white card instead, and its orange timer runs as a short rounded bar inside the card's left
+   edge (no faint track under it). The titles a step smaller, as they are now whole headings. */
+.ab-page .ab-ch__list { display: grid; gap: 4px; border-top: 0; }
+.ab-page .ab-ch__item { border-bottom: 0; border-radius: 14px; transition: background-color .4s var(--ease); }
+.ab-page .ab-ch__item[data-on] { background: rgb(255 255 255 / .72); box-shadow: 0 18px 36px -30px rgb(43 18 6 / .45); }
+.ab-page .ab-ch__item[data-on]::before { display: none; }
+.ab-page .ab-ch__bar { left: 10px; top: 20px; bottom: 20px; width: 3px; border-radius: 3px; }
+.ab-page .ab-ch__btn { padding: 18px 20px 18px 30px; }
+.ab-page .ab-ch__t { font-size: 26px; }
+.ab-page .ab-ch__p { padding: 0 28px 24px 78px; }
+
+/* the team site's faculty carousel and "Contact us" card (src/team, 26 Nov 2026) sit on this page's ground; the note on
+   branches follows the card closely */
+.ab-page .ab-sec--note { padding-top: 0; }
+
+/* ---------- 4. the people who lead Vajiram & Ravi, as portraits (Leaders; kept 30 Nov 2026 of the three layouts compared): the
+   story rising over the photograph under the pointer ---------- */
+.ab-page .ab-lp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 0; list-style: none; }
+.ab-page .ab-lp__card { position: relative; display: block; height: 540px; overflow: hidden; border-radius: 16px; background: var(--sand); outline: none;
+  box-shadow: 0 30px 60px -44px rgb(43 18 6 / .6); transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
+.ab-page .ab-lp__card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+/* at rest, as the homepage's faculty cards: the name in white and the role in gold over a dark fade at the photograph's foot */
+.ab-page .ab-lp__card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .8;
+  background: linear-gradient(180deg, transparent 52%, rgb(30 14 6 / .55) 76%, rgb(30 14 6 / .88) 100%); transition: opacity .4s cubic-bezier(.22, 1, .36, 1); }
+.ab-page .ab-lp__plate { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 0 26px 26px;
+  transition: opacity .35s cubic-bezier(.22, 1, .36, 1); }
+.ab-page .ab-lp__n { font: 500 32px/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 12px rgb(20 8 2 / .35); }
+.ab-page .ab-lp__role { font: 600 14px/1.3 var(--f); letter-spacing: .02em; color: #FFD9A8; }
+/* under the pointer, as on those cards: the card lifts, the photograph blurs under a manila wash rising from its foot (a thin white
+   edge inside), and the name, role, a gold rule and the story rise 8px into place on it */
+.ab-page .ab-lp__info { position: absolute; inset: 0; z-index: 3; overflow: hidden; border-radius: inherit; opacity: 0; pointer-events: none;
+  transition: opacity .4s ease; }
+.ab-page .ab-lp__blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: blur(3px) saturate(1.1); scale: 1.04; }
+.ab-page .ab-lp__wash { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), inset 0 1px 0 rgb(255 255 255 / .9);
+  background: linear-gradient(180deg, rgb(243 232 214 / .02) 0%, rgb(243 232 214 / .05) 6%, rgb(243 232 214 / .1) 12%, rgb(243 232 214 / .19) 18%, rgb(243 232 214 / .32) 24%,
+    rgb(243 232 214 / .49) 30%, rgb(243 232 214 / .67) 36%, rgb(243 232 214 / .82) 42%, rgb(243 232 214 / .93) 48%, rgb(243 232 214 / .99) 55%, #F3E8D6 62%, #F3E8D6 100%); }
+.ab-page .ab-lp__body { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 28px; translate: 0 8px;
+  transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
+.ab-page .ab-lp__in { margin: 0; font: 600 28px/1.15 var(--f-title); letter-spacing: -.01em; color: var(--ink); }
+.ab-page .ab-lp__sub { margin-top: 6px; font: 500 14px/1.35 var(--f); color: var(--ink); }
+.ab-page .ab-lp__rule { display: block; height: 1px; margin-top: 16px; background: linear-gradient(90deg, #D9A441, rgb(217 164 65 / 0)); }
+.ab-page .ab-lp__d { margin: 16px 0 0; font: 400 15px/1.55 var(--f); color: var(--ink); text-wrap: pretty; }
+.ab-page .ab-lp__card:is(:hover, :focus-visible) { translate: 0 -10px; }
+.ab-page .ab-lp__card:is(:hover, :focus-visible)::before { opacity: 1; }
+.ab-page .ab-lp__card:is(:hover, :focus-visible) .ab-lp__plate { opacity: 0; }
+.ab-page .ab-lp__card:is(:hover, :focus-visible) .ab-lp__info { opacity: 1; pointer-events: auto; }
+.ab-page .ab-lp__card:is(:hover, :focus-visible) .ab-lp__body { translate: 0 0; }
+.ab-page .ab-lp__card:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-lp__card, .ab-page .ab-lp__plate, .ab-page .ab-lp__info, .ab-page .ab-lp__body { transition: none; } }
+
+/* the head's drawings fill its full height on both sides (26 Nov 2026): the course page's head is short, so its drawing (1536 x 864)
+   at 1040px wide covers it; this head is taller (the figures, and the room under them for the photograph), so here the drawing is
+   sized to the head's height, still set to its right edge (the left one mirrored) */
+.cf-page.ab-page .cf-hero__bg, .cf-page.ab-page .cf-hero__bg--l { background-size: auto 100%; background-position: right 0 center; }
+
+/* How it started: the open part's orange timer runs down the card's own left edge, following its rounded corners */
+.ab-page .ab-ch__item { overflow: hidden; }
+.ab-page .ab-ch__bar { left: 0; top: 0; bottom: 0; width: 3px; border-radius: 0; }
+
+/* ---------- the head, rebuilt from the team site's components (26 Nov 2026) ----------
+   Its course page head's band (public/css/course-finder.css .cf-hero: the beige #F3E8D6, the paper grain, the India Gate
+   drawing faint at both sides, the left one mirrored, here sized to the band's full height) and its crumb (.cf-crumb: centred,
+   Home dark and underlined, the page muted), holding its homepage intro (HeroIntro) on that ground. The band starts under its
+   nav, on its cream band (team-globals.css .nav-band). */
+.ab-page .ab-head { position: relative; isolation: isolate; overflow: hidden; padding-top: calc(var(--hdr-h, 54px) + var(--hdr-gap, 14px) + 40px); background: #F3E8D6; }
+.ab-page .ab-head::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/assets/img/patterns/grain.png); background-size: 220px; mix-blend-mode: soft-light; opacity: .4; }
+.ab-page .ab-head__bg {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 34%; z-index: -1; pointer-events: none;
+  background: url(/assets/img/photos/collage.webp) right 0 center / auto 100% no-repeat;
+  filter: grayscale(1) contrast(1.15) brightness(1.04); mix-blend-mode: multiply; opacity: .11;
+  -webkit-mask: linear-gradient(270deg, #000 62%, transparent), linear-gradient(180deg, transparent, #000 40px); -webkit-mask-composite: source-in;
+  mask: linear-gradient(270deg, #000 62%, transparent), linear-gradient(180deg, transparent, #000 40px); mask-composite: intersect;
+}
+.ab-page .ab-head__bg--l { right: auto; left: 0; transform: scaleX(-1); }
+@media (max-width: 1100px) { .ab-page .ab-head__bg { display: none; } }
+.ab-page .ab-crumb { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font: 500 14px/1 var(--f); color: rgba(42, 26, 12, .55); }
+.ab-page .ab-crumb a { color: #2A1A0C; text-decoration: underline; text-decoration-color: rgba(42, 26, 12, .25); text-underline-offset: 4px; transition: text-decoration-color .25s; }
+.ab-page .ab-crumb a:hover, .ab-page .ab-crumb a:focus-visible { text-decoration-color: rgba(42, 26, 12, .6); }
+.ab-page .ab-crumb [aria-current] { color: rgba(42, 26, 12, .6); }
+.ab-page .ab-head #about-vr { background: transparent; }
+.ab-page .ab-head--c .h2 { margin-inline: auto; text-align: center; }
+
+/* the page over the team site's footer: its curtain (Footer.initFooterCurtain) parks the footer under the page, so the page,
+   as its <main>, sits above it on its own ground */
+main.ab.ab-page {
+  position: relative; z-index: 1;
+  background: linear-gradient(90deg, rgb(255 250 243 / 0) 0%, rgb(255 250 243 / .94) 30%, rgb(255 250 243 / .94) 70%, rgb(255 250 243 / 0) 100%),
+    url(/assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, #fffaf3;
+  background-size: 100% 100%, 36px 36px, auto;
+  color: var(--ink);
+}
+
+/* our five values in its three-column card grid (WhyChoose #whyCards): the last row's two cards centred under the three, so no
+   empty sixth place shows (its two-column and phone layouts are left as they are) */
+@media (min-width: 1001px) {
+  .ab-page #whyCards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ab-page #whyCards > li { grid-column: span 2; }
+  .ab-page #whyCards > li:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+}
+
+/* the institute's photograph under the head (Figma About Us – 1445, "photo – institute": the content's width, 520px high,
+   rounded as its photographs) */
+.ab-page .ab-hero-photo { margin: 0; padding: 0 var(--px); background: linear-gradient(#F3E8D6 50%, transparent 50%); }
+.ab-page .ab-hero-photo img { display: block; width: 100%; height: 520px; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 60px -40px rgb(43 18 6 / .5); }
+/* who we are and our values' head, centred as the homepage's section heads (its heading, then its introduction, a little
+   wider here for the two paragraphs) */
+.ab-page .ab-centred { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ab-page .ab-centred .h2 { margin-inline: auto; }
+.ab-page .ab-centred .intro { max-width: 760px; margin-inline: auto; }
+.ab-page .ab-centred .intro + .intro { margin-top: 12px; }
+/* How it started (Since 1976) on its beige band (--ground-beige: the hero's beige, the jaali faint, fading at the sides; 26 Nov
+   2026, the user: the treatment our values had), with the full --sec-y above and below, as the homepage's coloured bands */
+.ab-page #started { background: var(--ground-beige) !important; background-size: 100% 100%, 36px 36px, auto !important;
+  padding-top: var(--sec-y) !important; padding-bottom: var(--sec-y) !important; }
+/* the head's tag (Figma: "tag – est. 1976"), its dark cartouche, between the crumb and the intro */
+.ab-page .ab-head__tag { display: flex; justify-content: center; margin-top: 22px; }
+.ab-page .ab-head__tag + #about-vr { padding-top: 18px !important; }
+
+/* (26 Nov 2026) the head band now holds the crumb, the tag and the title only, as the team site's course page head (its intro
+   block follows the photograph as "Who we are") */
+.ab-page .ab-head { padding-bottom: 64px; }
+.ab-page .ab-head__h { margin: 18px auto 0; max-width: 15em; text-align: center; font-size: clamp(44px, 5vw, 72px); }
+.ab-page #about-vr { background: transparent; }
+
+/* How it started (26 Nov 2026, the user: the text too wide to read, the section centred): its photograph and story as one
+   centred pair, the story's lines held to about 62 characters, rather than the story running to the page's edge */
+@media (min-width: 901px) {
+  .ab-page #started > .cu\:grid { grid-template-columns: minmax(0, 400px) minmax(0, 600px); justify-content: center; }
+  .ab-page #started header .h2 { max-width: none; }
+}
+
+/* (26 Nov 2026) the photograph in its white frame again, rising over the head's foot so the head's beige and its drawing run
+   on behind its upper part; the four figures over its foot, white on a dark fade */
+.ab-page .ab-head { padding-bottom: 260px; }
+.ab-page .ab-hero-photo { position: relative; z-index: 2; margin: -210px var(--px) 0; padding: 10px; border-radius: 32px; background: #fff;
+  box-shadow: 0 40px 80px -50px rgb(43 18 6 / .65), 0 0 0 1px rgb(110 66 18 / .1); }
+.ab-page .ab-hero-photo__in { position: relative; overflow: hidden; border-radius: 24px; }
+.ab-page .ab-hero-photo img { display: block; width: 100%; height: 560px; object-fit: cover; border-radius: 0; box-shadow: none; }
+.ab-page .ab-hero-photo__stats { position: absolute; inset: auto 0 0; padding: 120px 0 34px;
+  background: linear-gradient(180deg, rgb(20 12 6 / 0) 0%, rgb(20 12 6 / .55) 45%, rgb(20 12 6 / .82) 100%); }
+.ab-page .ab-hero-photo__stats .hx__stats { margin-top: 0 !important; }
+.ab-page .ab-hero-photo__stats .hx__fig { color: #fff; }
+.ab-page .ab-hero-photo__stats .hx__stat > span:last-child { color: rgb(255 255 255 / .86); }
+.ab-page .ab-hero-photo__stats .hx__stats::before { background: linear-gradient(90deg, rgb(255 226 170 / 0), rgb(255 226 170 / .6)); }
+.ab-page .ab-hero-photo__stats .hx__stats::after { background: linear-gradient(90deg, rgb(255 226 170 / .6), rgb(255 226 170 / 0)); }
+.ab-page .ab-hero-photo__stats .hx__stat::before { background: #FFD48A; }
+
+/* Our values' spacing, as the homepage's (26 Nov 2026, measured on its Faculty section: label to heading 16px, heading to
+   introduction 16px, introduction to its content 44px; its coloured bands take the full --sec-y, 90px at 1440, above and
+   below, where a cream section takes .65 of it) */
+
+/* our values (26 Nov 2026): its centred head, then the values as photograph panels that open under the pointer
+   (ValuesPanels, .ab-val above; Abhishek: "keep the hover expand option you did first"), 44px under the introduction as
+   the homepage's heads */
+.ab-page #values .ab-vals__row { margin-top: 44px; }
+
+/* ---------- phones and tablets (30 Nov 2026, the user: "now let's make this about page responsive"; /about is no longer zoomed,
+   lib/canvas FLUID_PAGES). The team's own sections (the nav, who we are, how it started, the educators, Contact us, the footer)
+   bring their own phone layouts; these are ours. ---------- */
+@media (max-width: 760px) {
+  /* the page's sections at the homepage's phone rhythm */
+  .ab-page .ab-sec { padding-top: 64px; }
+}
+
+/* our values on tablets: the panels side by side as on desktop, the open one wider and its words narrower, so they fit it */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ab-page .ab-vals__row { height: 440px; gap: 10px; }
+  .ab-page .ab-val[data-on] { flex-grow: 5; }
+  .ab-page .ab-val__body { left: 24px; bottom: 26px; width: min(320px, calc(100% - 48px)); }
+  .ab-page .ab-val__big { font-size: 58px; }
+  .ab-page .ab-val__t { margin-top: 14px; padding-bottom: 12px; font-size: 28px; }
+  .ab-page .ab-val__d { margin-top: 12px; font-size: 15px; }
+  .ab-page .ab-val__no { left: 50%; translate: -50% 0; font-size: 24px; }
+  .ab-page .ab-val__side { left: 50%; translate: -50% 0; font-size: 21px; }
+}
+/* our values on phones: the panels stacked as an accordion; a closed one a slim bar with its number and its title, the open one
+   tall, its photograph with its number, title and sentence; a tap opens another (ValuesPanels) */
+@media (max-width: 760px) {
+  .ab-page .ab-vals__row { flex-direction: column; height: auto; gap: 10px; }
+  .ab-page #values .ab-vals__row { margin-top: 32px; }
+  .ab-page .ab-val { flex: none; height: 76px; border-radius: 14px; transition: height .6s var(--ease); }
+  .ab-page .ab-val[data-on] { flex-grow: 0; height: 400px; }
+  .ab-page .ab-val:not([data-on]) > img { object-position: 50% 30%; }
+  .ab-page .ab-val:not([data-on])::after { background: linear-gradient(90deg, rgb(30 10 4 / .78), rgb(30 10 4 / .45)); }
+  .ab-page .ab-val__btn:focus-visible { border-radius: 14px; }
+  .ab-page .ab-val__no { top: 50%; left: 20px; translate: 0 -50%; font-size: 24px; }
+  .ab-page .ab-val__side { top: 50%; bottom: auto; left: 62px; right: 20px; max-height: none; translate: 0 -50%; writing-mode: horizontal-tb; rotate: none;
+    font-size: 20px; line-height: 1.15; white-space: normal; text-wrap: balance; }   /* (two lines at most, as "A stimulating learning environment") */
+  .ab-page .ab-val__body { left: 20px; right: 20px; bottom: 22px; width: auto; }
+  .ab-page .ab-val__big { font-size: 52px; }
+  .ab-page .ab-val__t { margin-top: 12px; padding-bottom: 12px; font-size: 26px; }
+  .ab-page .ab-val__d { margin-top: 12px; max-width: none; font-size: 15px; line-height: 1.55; }
+}
+
+/* the leaders on tablets and phones: the portraits as a sideways row that swipes, the next one peeking in (two to a screen on
+   tablets, one on phones), as the course rows; a tap shows the person's story, as the pointer does */
+@media (max-width: 1100px) {
+  .ab-page .ab-lp__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.2); gap: 16px;
+    margin: 40px calc(var(--px) * -1) 0; padding: 12px var(--px) 20px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); scrollbar-width: none; }
+  .ab-page .ab-lp__row::-webkit-scrollbar { display: none; }
+  .ab-page .ab-lp__item { scroll-snap-align: start; }
+  .ab-page .ab-lp__card { height: 500px; }
+  .ab-page .ab-lp__card:focus { translate: 0 -10px; }
+  .ab-page .ab-lp__card:focus::before { opacity: 1; }
+  .ab-page .ab-lp__card:focus .ab-lp__plate { opacity: 0; }
+  .ab-page .ab-lp__card:focus .ab-lp__info { opacity: 1; pointer-events: auto; }
+  .ab-page .ab-lp__card:focus .ab-lp__body { translate: 0 0; }
+}
+@media (max-width: 760px) {
+  .ab-page .ab-lp__row { grid-auto-columns: 82%; margin-top: 32px; }
+  .ab-page .ab-lp__card { height: 440px; }
+  .ab-page .ab-lp__plate { padding: 0 20px 20px; }
+  .ab-page .ab-lp__n { font-size: 27px; }
+  .ab-page .ab-lp__body { padding: 22px; }
+  .ab-page .ab-lp__in { font-size: 24px; }
+  .ab-page .ab-lp__d { font-size: 14.5px; }
+}
