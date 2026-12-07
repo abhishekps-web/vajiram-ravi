@@ -199,8 +199,11 @@ export function MagazineWhy({ v }) {
             )}
           </div>
           <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
-            <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
-            <Button variant="link" href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
+            {/* a yearly booklet has two parts, not one issue to read: the hero's rows carry them, and the band keeps only the link down */}
+            {!v.edition && <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>}
+            {/* beside Read, a text link; alone (a yearly booklet), the band's one action, a secondary outline button (user 2026-12-07,
+                "add a secondary cta", of the bare "Browse all editions" link) */}
+            <Button variant={v.edition ? 'outline' : 'link'} href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
           </div>
           {s.figures?.length > 0 && <FigureRow figures={s.figures} label={s.figuresLabel} />}
         </div>

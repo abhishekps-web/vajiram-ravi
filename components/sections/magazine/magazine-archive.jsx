@@ -19,29 +19,35 @@ import { READ_I, DOWNLOAD_I, SHARE_I, issueHash, fileName } from '@/components/s
 const PAGE = 20;
 const GRID = 'cu:grid cu:grid-cols-5 cu:gap-6 cu:m-0 cu:p-0 cu:list-none cu:max-[1180px]:grid-cols-4 cu:max-[860px]:grid-cols-3 cu:max-[560px]:grid-cols-2 cu:max-[560px]:gap-3';
 // the fee card's paper (white, the #EADBC4 hairline), a soft brand ring while a shared link has just brought you to it
-const CARD = 'cu:relative cu:flex cu:flex-col cu:h-full cu:px-3 cu:pt-5 cu:pb-3 cu:rounded-(--r-card) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_24px_-22px_rgba(45,18,4,.35)] cu:[transition:box-shadow_.6s_var(--ease)] cu:data-[flash]:shadow-[0_0_0_3px_rgb(194_65_12/.35)] cu:max-[560px]:px-2 cu:max-[560px]:pb-2';
+const CARD = 'cu:relative cu:flex cu:flex-col cu:h-full cu:p-3 cu:rounded-(--r-card) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_24px_-22px_rgba(45,18,4,.35)] cu:[transition:box-shadow_.6s_var(--ease)] cu:data-[flash]:shadow-[0_0_0_3px_rgb(194_65_12/.35)] cu:max-[560px]:p-2';
 const STATUS = 'cu:mt-5 cu:mb-5 cu:[font:400_var(--small-fs)/var(--small-lh)_var(--f)] cu:text-(--body)';
 const ICON_BTN = 'cu:[--btn-bg:#fff]';
 // Read keeps its label from 561px; on two-up phone cards it is the eye alone, so the three buttons fit a 150px card
 // (the button sheet's own width, padding and gap beat a plain utility, hence the `!`; String.raw keeps the `\_` escapes in the
 // class name the browser gets, as a JSX attribute string would, so it matches the rule Tailwind builds from this source)
 const READ_BTN = String.raw`cu:max-[560px]:w-(--btn-h)! cu:max-[560px]:px-0! cu:max-[560px]:gap-0! cu:max-[560px]:justify-center cu:max-[560px]:[&_.btn\_\_label]:hidden!`;
-// the latest card: the course page's fee card "Current selection" look, exactly (course-join.jsx; user 2026-12-05, "the latest
-// chip needed to be like this, now it is congested"; it was a 20px tab squeezed against the cover): a 24px brand pill straddling
-// the top edge 20px in, the brand border with a 2px brand ring and a soft warm shadow. Every card has 20px above its cover so the
-// tab clears it and the covers stay level along a row.
-const LATEST_CARD = 'cu:border-(--brand)! cu:shadow-[0_0_0_2px_var(--brand),0_14px_30px_-24px_rgba(194,65,12,.55)]!';
-const LATEST_TAB = 'cu:absolute cu:-top-3 cu:left-5 cu:z-[1] cu:inline-flex cu:items-center cu:h-6 cu:px-2.5 cu:rounded-full cu:bg-(--brand) cu:text-white cu:[font:700_11px/1_var(--f)] cu:tracking-[.06em] cu:uppercase cu:max-[560px]:left-3';
+// the latest: a soft pill laid over the cover's top left corner (user 2026-12-07, "make it overlay the image", after it sat above
+// the cover, which pushed that card's cover down; the earlier "no UI over cover art" rule gives way here) (user 2026-12-07, "I need
+// something like this for the latest tag", a task card's "High" priority pill: a pale tint, an icon and the word in one colour,
+// rounded): brand on #FFF1E6 (5.2:1, AA for 13px 600 text; the pill is opaque, so the art behind never touches the text), a small
+// sparkle for "new". On a pale cover the tint alone hardly parts from the art (about 1.1:1 on white), so the pill takes a brand
+// hairline and a soft dark shadow to hold its edge on any cover (user: "if there is an accessibility issue then make the colour
+// adjustment"). It replaced, the same day, a brand caps label (chosen from three previews), which itself replaced the fee card's
+// "Current selection" pill on the top edge with a brand ring (user 2026-12-05), read as a selected card.
+const LATEST_LBL = 'cu:absolute cu:top-2 cu:left-2 cu:z-1 cu:inline-flex cu:items-center cu:gap-1.5 cu:h-7 cu:px-2.5 cu:rounded-full cu:bg-[#FFF1E6] cu:border cu:border-solid cu:border-[rgb(194_65_12/.28)] cu:shadow-[0_2px_8px_-2px_rgba(45,18,4,.35)] cu:text-(--brand) cu:[font:600_13px/1_var(--f)] cu:[&>svg]:size-3.5 cu:max-[560px]:top-1.5 cu:max-[560px]:left-1.5 cu:max-[560px]:h-6 cu:max-[560px]:px-2 cu:max-[560px]:gap-1 cu:max-[560px]:[font:600_12px/1_var(--f)] cu:max-[560px]:[&>svg]:size-3';
+const SPARK = <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5c.5 4.6 2.4 6.9 7 7.5-4.6.6-6.5 2.9-7 7.5-.5-4.6-2.4-6.9-7-7.5 4.6-.6 6.5-2.9 7-7.5Z" /><path d="M19 15.5c.25 1.9 1 2.75 2.75 3-1.75.25-2.5 1.1-2.75 3-.25-1.9-1-2.75-2.75-3 1.75-.25 2.5-1.1 2.75-3Z" /></svg>;
 
-function IssueCard({ it, name, unit, latest, flash, i }) {
+function IssueCard({ it, name, unit, latest, flash, i, a4 }) {
   const read = `${P.read(it.label, unit)}, ${P.pdf} ${it.mb} MB (${P.newTab})`;
   return (
     <li id={issueHash(it.key)} className="cu:scroll-mt-[calc(var(--cf-top)+var(--cf-bar-h)+24px)]" style={{ '--d': `${0.04 + (i % 5) * 0.05}s` }}>
-      <article className={latest ? `${CARD} ${LATEST_CARD}` : CARD} data-flash={flash ? '' : undefined} aria-labelledby={`${issueHash(it.key)}-h`}>
-        {latest && <span className={LATEST_TAB}>{P.latestTag}</span>}
-        <a className="cu:group cu:block cu:rounded-md cu:no-underline" href={it.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-          <IssueCover issue={it} name={name} eager={i < 5} />
-        </a>
+      <article className={CARD} data-flash={flash ? '' : undefined} aria-labelledby={`${issueHash(it.key)}-h`}>
+        <div className="cu:relative">
+          <a className="cu:group cu:block cu:rounded-md cu:no-underline" href={it.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+            <IssueCover issue={it} name={name} eager={i < 5} a4={a4} />
+          </a>
+          {latest && <span className={LATEST_LBL}>{SPARK}{P.latestTag}</span>}
+        </div>
         {/* the month and, at its right, the size (user 2026-12-05, "PDF, 29.2 MB show this in the right side"); on a narrow card
             the size wraps under the month */}
         <span className="cu:flex cu:flex-wrap cu:items-baseline cu:justify-between cu:gap-x-2 cu:gap-y-0.5 cu:mt-3 cu:mb-3">
@@ -62,7 +68,7 @@ function IssueCard({ it, name, unit, latest, flash, i }) {
   );
 }
 
-export default function MagazineArchive({ issues, years, latestKey, name, unit, title, lead }) {
+export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4 }) {
   const [year, setYear] = useState('all');
   const [month, setMonth] = useState('all');
   const [sort, setSort] = useState('all');
@@ -76,10 +82,10 @@ export default function MagazineArchive({ issues, years, latestKey, name, unit, 
   }, [issues, year, month, sort]);
   useEffect(() => setShown(PAGE), [year, month, sort]);
 
-  // a shared link (#issue-YYYY-MM) opens that issue's year and brings its card into view, ringed for a moment
+  // a shared link (#issue-YYYY-MM, or a booklet's #issue-YYYY-P) opens that issue's year and brings its card into view, ringed for a moment
   useEffect(() => {
     const go = () => {
-      const key = (location.hash.match(/^#issue-(\d{4}-\d{2})$/) || [])[1];
+      const key = (location.hash.match(/^#issue-([\w-]+)$/) || [])[1];
       const it = key && issues.find((x) => x.key === key);
       if (!it) return;
       setMonth('all');
@@ -103,8 +109,18 @@ export default function MagazineArchive({ issues, years, latestKey, name, unit, 
   return (
     <section id="issues" aria-labelledby="issuesH" className={BOX} data-mag-years>
       <Head id="issuesH" title={title} lead={lead} />
-      {/* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
-          grid scrolls past */}
+      {/* a yearly booklet (GS Mains Probable, 11 of them): the cards alone in the same grid (six across, to pair a year's parts,
+          left Read no room), no filter bar, count or Show more; the hero's lede
+          already gives the count */}
+      {edition ? (
+        <ul className={`${GRID} cu:mt-(--hd-gap)`}>
+          {issues.map((it, i) => (
+            <IssueCard key={it.key} it={it} name={name} unit={unit} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
+          ))}
+        </ul>
+      ) : (
+      /* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
+          grid scrolls past */
       <div className="cu:mt-(--hd-gap) cu:mx-[calc(var(--px)*-1)]">
         <FilterBar filters={filters} count={list.length} noun={noun} />
         <div className="cu:px-(--px)">
@@ -112,7 +128,7 @@ export default function MagazineArchive({ issues, years, latestKey, name, unit, 
           {list.length > 0 ? (
             <ul className={GRID}>
               {list.slice(0, shown).map((it, i) => (
-                <IssueCard key={it.key} it={it} name={name} unit={unit} latest={it.key === latestKey} flash={flash === it.key} i={i} />
+                <IssueCard key={it.key} it={it} name={name} unit={unit} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
               ))}
             </ul>
           ) : (
@@ -125,6 +141,7 @@ export default function MagazineArchive({ issues, years, latestKey, name, unit, 
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }

@@ -36,6 +36,42 @@ const FIG = [
   'cu:max-[640px]:pl-0 cu:max-[640px]:pr-4 cu:max-[640px]:border-l-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:border-l',
 ].join(' ');
 
+// A yearly booklet in parts (GS Mains Probable, user 2026-12-07): the latest edition is two files, so in place of the one Read button
+// each part is a card, side by side once the column has room for both (container queries: 560px and wider; from 440 to 559px, as
+// at 1101 to 1365px wide, each a compact row, its text left and its buttons right; stacked below 440px, phones): the course fee
+// card's plan cards (fee-card.jsx: 12px corners, the 1.5px warm border; on the paler warm tint, not white, so they stand off the
+// white hero card; no radio and no hover, they are not choices), each the part and its size, what it holds (as its cover prints
+// it, `partNotes`) and, at its foot, Read and the archive card's download and share icon buttons (magazine-actions.jsx). Read is
+// primary in both, the parts being equal (user 2026-12-07, "this part 1 and part 2 designs can be better": they were two hairline
+// rows of a name and a size, two identical buttons stacked, with nothing to tell the parts apart).
+function PartRows({ v }) {
+  return (
+    <div className="cu:@container cu:mt-5">
+      <ul className="cu:grid cu:grid-cols-1 cu:gap-3 cu:m-0 cu:p-0 cu:list-none cu:@min-[560px]:grid-cols-2">
+        {v.parts.map((it) => (
+          <li key={it.key} className="cu:flex cu:flex-col cu:min-w-0 cu:px-4 cu:py-3.5 cu:@min-[440px]:@max-[559px]:flex-row cu:@min-[440px]:@max-[559px]:items-center cu:@min-[440px]:@max-[559px]:gap-5 cu:rounded-xl cu:bg-[#FFFAF6] cu:border-[1.5px] cu:border-solid cu:border-[rgba(45,18,4,.14)]">
+            <span className="cu:block cu:min-w-0 cu:flex-1">
+              <span className="cu:flex cu:items-baseline cu:justify-between cu:gap-3">
+                <b className="cu:[font:600_17px/1.3_var(--f)] cu:text-(--ink)">{it.part ? P.part(it.part) : it.label}</b>
+                <span className="cu:whitespace-nowrap cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{P.pdf}, {it.mb} MB</span>
+              </span>
+              {it.note && <span className={`cu:block cu:mt-1 cu:text-pretty ${T_BODY}`}>{it.note}</span>}
+            </span>
+            {/* on phones the button sheet makes an arrow CTA full width; the row spans the card so Read fills what the icons leave */}
+            <span className="cu:flex cu:shrink-0 cu:items-center cu:gap-2 cu:mt-auto cu:pt-3 cu:@min-[440px]:@max-[559px]:mt-0 cu:@min-[440px]:@max-[559px]:pt-0">
+              <Button href={it.pdf} target="_blank" size="sm" iconEnd="arrow" ariaLabel={`${P.readPart(it.label)}, ${P.pdf} ${it.mb} MB (${P.newTab})`}>{P.readShort}</Button>
+              <Button variant="outline" size="sm" shadow={false} iconOnly iconStart={DOWNLOAD_I} ariaLabel={P.downloadLabel(it.label, it.mb)} title={P.download}
+                className="cu:[--btn-bg:#fff]" data-mag-dl={it.pdf} data-mag-file={fileName(v.coverName, it.label)} />
+              <Button variant="outline" size="sm" shadow={false} iconOnly iconStart={SHARE_I} ariaLabel={P.share(it.label)} title={P.share(it.label)}
+                className="cu:[--btn-bg:#fff]" data-mag-share={it.key} data-mag-title={`${v.coverName}, ${it.label}`} data-mag-copied={P.copied} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function MagazineHero({ v }) {
   const L = v.latest;
   const month = L.label.split(' ')[0];
@@ -54,18 +90,18 @@ export default function MagazineHero({ v }) {
             <span className="cu:relative cu:block cu:w-[62%] cu:mx-auto">
               {v.issues.slice(1, 3).map((it, k) => (
                 <span key={it.key} className={`cu:absolute cu:inset-0 cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_L : STACK_R}`}>
-                  <IssueCover issue={it} name={v.coverName} back />
+                  <IssueCover issue={it} name={v.coverName} back a4={v.a4} />
                 </span>
               ))}
               <span className="cu:relative cu:block">
-                <IssueCover issue={L} name={v.coverName} eager big />
+                <IssueCover issue={L} name={v.coverName} eager big a4={v.a4} />
               </span>
             </span>
           </a>
 
           <div className="cu:min-w-0">
-            <p className={`cu:m-0 ${T_CAPS}`}>{P.latestTag} {v.unit}</p>
-            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{L.label}</h2>
+            <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
+            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{v.edition || L.label}</h2>
             {/* the official intro (verbatim), the first two lines shown and the rest behind Read more (the team's Figma hero;
                 user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
             {v.intro?.length > 0 && (
@@ -80,11 +116,13 @@ export default function MagazineHero({ v }) {
             )}
             {/* Read (the primary action), Download and Share, as each archive card has them (user 2026-12-05, after the team's
                 Figma); the size stays in Read's accessible name; magazine-actions.jsx runs the two buttons */}
+            {v.edition ? <PartRows v={v} /> : (
             <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
               <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               <Button variant="outline" shadow={false} iconStart={DOWNLOAD_I} ariaLabel={P.downloadLabel(L.label, L.mb)} data-mag-dl={L.pdf} data-mag-file={fileName(v.coverName, L.label)}>{P.download}</Button>
               <Button variant="outline" shadow={false} iconOnly iconStart={SHARE_I} ariaLabel={P.share(L.label)} title={P.share(L.label)} data-mag-share={L.key} data-mag-title={`${v.coverName}, ${L.label}`} data-mag-copied={P.copied} />
             </div>
+            )}
           </div>
 
           <ul className={FIGS}>

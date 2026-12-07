@@ -18,15 +18,18 @@ export default function MagazinePage({ v }) {
       {/* noBottom: the Why monthly band ends the section with its own padding, so the next title sits one section space under the
           band, as after the homepage's beige bands (user 2026-12-05, "is this space … correct, check other pages": it was 167px) */}
       <SectionWrapper id="read" labelledBy="issuesH" noBottom className="cu:[overflow-x:clip] cu:flex cu:flex-col cu:gap-8 cu:max-[640px]:gap-7">
-        <MagazineArchive issues={v.issues} years={v.years} latestKey={v.latest.key} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} />
-        <MagazineUse v={v} />
+        <MagazineArchive issues={v.issues} years={v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} />
+        {/* How to use and the FAQs only where the magazine has copy for them (GS Mains Probable has none, user 2026-12-07) */}
+        {v.use && <MagazineUse v={v} />}
         <MagazineInside v={v} />
         <MagazineWhy v={v} />
       </SectionWrapper>
       <MagazineRelated v={v} />
-      <SectionWrapper id="questions" labelledBy="faqH" compact>
-        <MagazineFaq v={v} />
-      </SectionWrapper>
+      {v.faq && (
+        <SectionWrapper id="questions" labelledBy="faqH" compact>
+          <MagazineFaq v={v} />
+        </SectionWrapper>
+      )}
     </>
   );
 }
