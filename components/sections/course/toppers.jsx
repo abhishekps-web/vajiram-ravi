@@ -27,15 +27,15 @@ export default function CourseToppers() {
       </svg>
       <h2 id="rankH" className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{T.title}</h2>
       <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{T.lead}</p>
-      <div className="dr cu:!mx-0 cu:!mt-(--hd-gap) cu:[--dw:clamp(100px,8.4vw,128px)] cu:[--dh:calc(var(--dw)*1.24089)] cu:max-[640px]:[--dw:112px]">
-        <ul className="cu:grid cu:grid-cols-[repeat(5,minmax(0,160px))] cu:gap-x-3 cu:gap-y-7 cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.3)] cu:list-none cu:max-[1023px]:grid-cols-[repeat(3,minmax(0,160px))] cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-x-2" aria-label={T.label}>
+      <div className="dr cu:!mx-0 cu:!mt-(--hd-gap)">
+        <ul className="cu:grid cu:grid-cols-[repeat(5,max-content)] cu:justify-center cu:gap-y-7 cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.3)] cu:list-none cu:max-[1023px]:grid-cols-[repeat(3,max-content)] cu:max-[640px]:grid-cols-2" aria-label={T.label}>
           {TOP.map((t, i) => (
-            <li key={t.rank} className="dr__item rv cu:w-auto! cu:p-0! cu:text-center" style={{ '--d': `${0.05 + (i % 5) * 0.05}s` }}>
-              <div className={`dr__fig cu:mx-auto ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
-                <span className="dr__gem cu:[filter:none]!" aria-hidden="true"><i></i></span>
+            <li key={t.rank} className="dr__item rv" style={{ '--d': `${0.05 + (i % 5) * 0.05}s` }}>
+              <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
+                <span className="dr__gem" aria-hidden="true"><i></i></span>
                 <span className="dr__pic"><img src={t.photo.replace(/\.webp$/, '-460.webp')} alt="" width="460" height="621" loading="lazy" decoding="async" /></span>
               </div>
-              <p className="dr__n cu:mt-0.5!" aria-hidden="true"><small>AIR</small> {t.rank}</p>
+              <p className="dr__n" aria-hidden="true"><small>AIR</small> {t.rank}</p>
               <h3 className="dr__name">{t.name}<span className="cu:sr-only">, {T.sr(t.rank, 2025)}</span></h3>
               <p className="dr__prog">UPSC CSE 2025{t.programmes.length ? ` · ${t.programmes.slice(0, 2).join(' · ')}${t.programmes.length > 2 ? ` ${T.more(t.programmes.length - 2)}` : ''}` : ''}</p>
             </li>
