@@ -1,4 +1,16 @@
+import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
+
+// The hero band's ground (user 2026-12-07, "we already have a different orange bg which we are using", with a screenshot of the
+// Talk to us section): the site's own orange, the exact ground of home/talk-to-us.jsx (and the /courses featured box, .cf-feat) —
+// the two radial warms over the 135deg #E8683A → #D45A2A → #C24E22 ramp, with the jaali lattice at .14 over it. It replaces the
+// dark maroon band, and the cream → orange gradient tried before it, which was a colour of our own and not on the site.
+const GROUND = 'cu:before:[background:radial-gradient(48%_60%_at_85%_20%,rgba(255,190,130,.3),transparent_70%),radial-gradient(45%_55%_at_8%_100%,rgba(170,70,30,.25),transparent_70%),linear-gradient(135deg,#E8683A_0%,#D45A2A_55%,#C24E22_100%)]';
+// The lattice runs the whole band, not the content column, or its box clips as a rectangle on the ground. Talk to us masks it clear of
+// its copy with a radial in per cent of its own box; over a band that is the column plus 200vw that mask would hide it everywhere, so
+// the radius is in vw here: clear to 28vw each side of the middle, fading in to the edges of the screen (user 2026-12-07, "the
+// baground pattern is iverpowering and makes it hard to read", then "fix the background pattern clipping issues").
+const LATTICE = "cu:after:content-[''] cu:after:absolute cu:after:-z-1 cu:after:left-[-100vw] cu:after:right-[-100vw] cu:after:bottom-[-56px] cu:after:top-[calc(-32px_-_var(--hdr-h)_-_var(--hdr-gap))] cu:max-[1100px]:after:bottom-0 cu:after:pointer-events-none cu:after:opacity-[.14] cu:after:[background:url(/assets/img/patterns/jaali.svg)_0_0/44px_44px_repeat] cu:max-[640px]:after:[background-size:32px_32px] cu:after:[mask:radial-gradient(70vw_72%_at_50%_55%,transparent_40%,#000_100%)]";
 
 const MODES = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M8 20h8M12 16.5V20" /></svg>;
 const CLOCK = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></svg>;
@@ -12,7 +24,7 @@ const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)_0_100%
 
 export default function CourseHero({ v }) {
   return (
-    <header className={`cu:[grid-area:hero] cu:relative cu:text-[#FFF8EE] cu:pb-[32px] cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-[-56px] cu:before:top-[calc(-32px_-_var(--hdr-h)_-_var(--hdr-gap))] cu:before:bg-[linear-gradient(115deg,#8A300B_0%,#6A2408_55%,#511B06_100%)] cu:max-[1100px]:before:bottom-0${v.strip?.length > 1 ? ' cu:before:bottom-0!' : ''}`}>
+    <header className={`cu:[grid-area:hero] cu:relative cu:text-[#FFF8EE] cu:pb-[32px] cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-[-56px] cu:before:top-[calc(-32px_-_var(--hdr-h)_-_var(--hdr-gap))] ${GROUND} ${LATTICE} cu:max-[1100px]:before:bottom-0${v.strip?.length > 1 ? ' cu:before:bottom-0! cu:after:bottom-0!' : ''}`}>
       <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.12),transparent)] cu:max-[1100px]:hidden" aria-hidden="true"></span>
       <a href={P.back.href} className={BACK} style={{ '--d': '0.02s' }} data-course-back="">
         {BACK_ARROW}
@@ -52,6 +64,11 @@ export default function CourseHero({ v }) {
             </span>
             <span className="cu:underline cu:decoration-[rgba(255,248,238,.35)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:group-hover:text-[#FFD48A] cu:group-hover:decoration-[#FFD48A] cu:group-focus-visible:text-[#FFD48A]" aria-hidden="true">{v.rating.label}</span>
           </a>
+        </p>
+      )}
+      {P.hero.call && (
+        <p className="rv cu:mt-5 cu:mb-0" style={{ '--d': '0.32s' }}>
+          <Button variant="link" size="sm" onDark href="/#contact" data-talk="">{P.hero.call}</Button>
         </p>
       )}
       </div>

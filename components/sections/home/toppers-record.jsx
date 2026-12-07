@@ -18,16 +18,20 @@ const isCutout = src => src.includes('/portrait/2025/') || src.includes('/portra
 const RANKS = y => y === 2025
   ? TOPPERS_2025.map(p => ({ rank: p.rank, name: p.name, programmes: p.programmes, photo: p.photo }))
   : NP_ARCHIVE.ARCHIVE[y];
-const RECORD = NP_ARCHIVE.ARCHIVE_YEARS.map(y => ({
+// `photos` (the course page, user 2026-12-07): each topper's own photo (2025 the cut-outs, earlier years the archive photos, boxed in
+// the shield); the homepage keeps the placeholder portrait
+const PHOTO = new Map(TOPPERS.filter(p => p.src).map(p => [`${p.y}-${p.r}`, `/${p.src}`]));
+const photoOf = (y, p) => (y === 2025 && p.photo) || PHOTO.get(`${y}-${p.rank}`) || PLACEHOLDER;
+const record = photos => NP_ARCHIVE.ARCHIVE_YEARS.map(y => ({
   y,
   total: RANKS(y).length,
   people: [...RANKS(y)].sort((a, b) => a.rank - b.rank).slice(0, SHOW).map(p => ({
     r: p.rank, n: p.name,
     c: prog(p.programmes || PROG.get(`${y}-${p.rank}`)),
-    src: PLACEHOLDER,
+    src: photos ? photoOf(y, p) : PLACEHOLDER,
   })),
 }));
-const FIRST = RECORD[0].people[0];
+const RECORD_HOME = record(false), RECORD_PHOTOS = record(true), RECORD = RECORD_HOME;
 const isPlaceholder = src => src.includes('placeholder-man');
 
 const RECORD_BOX = [
@@ -49,16 +53,19 @@ const LUCIDE_X = (
   </svg>
 );
 
-export default function ToppersRecord() {
+// `inPage` (the course page, user 2026-12-07): no side padding of its own and the tabs and frame at the column's left, as the
+// course body's other sections
+export default function ToppersRecord({ photos = false, inPage = false }) {
+  const RECORD = photos ? RECORD_PHOTOS : RECORD_HOME, FIRST = RECORD[0].people[0];
   return (
-    <div className="tp-record rv cu:mt-[24px] cu:mb-0 cu:px-(--px) cu:text-left cu:text-(--ink)">
-      <div className={RECORD_BOX}>
-        <div className="cu:flex cu:flex-col cu:items-center cu:text-center cu:gap-(--hd-in)">
-          <Tabs className="tp-yrs cu:self-center" label="Year of the examination" controls="tpList" items={RECORD.map(g => ({ id: String(g.y), label: g.y }))} />
+    <div className={inPage ? 'tp-record rv cu:mt-0 cu:mb-0 cu:text-left cu:text-(--ink)' : 'tp-record rv cu:mt-[24px] cu:mb-0 cu:px-(--px) cu:text-left cu:text-(--ink)'}>
+      <div className={inPage ? 'cu:relative cu:text-(--ink)' : RECORD_BOX}>
+        <div className={inPage ? 'cu:flex cu:flex-col cu:items-start cu:gap-(--hd-in)' : 'cu:flex cu:flex-col cu:items-center cu:text-center cu:gap-(--hd-in)'}>
+          <Tabs className={inPage ? 'tp-yrs cu:self-start cu:max-w-full' : 'tp-yrs cu:self-center'} label="Year of the examination" controls="tpList" items={RECORD.map(g => ({ id: String(g.y), label: g.y }))} />
         </div>
-        <div className="tp-frame cu:relative cu:mt-[8px] cu:px-0 cu:min-[901px]:w-fit cu:min-[901px]:mx-auto cu:min-[901px]:px-[clamp(24px,2.6vw,40px)] cu:pb-[clamp(20px,2.4vw,32px)] cu:pt-[clamp(14px,1.6vw,22px)] cu:rounded-(--r-form) cu:before:absolute cu:before:inset-x-0 cu:before:bottom-[12px] cu:before:top-[calc(clamp(14px,1.6vw,22px)+46px)] cu:before:pointer-events-none cu:before:border-2 cu:before:border-t-0 cu:before:border-solid cu:before:border-[rgba(194,65,12,.55)] cu:before:[mask-image:linear-gradient(180deg,transparent,#000_45%)]">
+        <div className={`tp-frame ${inPage ? 'cu:min-[901px]:mx-0 cu:min-[901px]:px-6' : 'cu:min-[901px]:mx-auto cu:min-[901px]:px-[clamp(24px,2.6vw,40px)]'} cu:relative cu:mt-[8px] cu:px-0 cu:min-[901px]:w-fit cu:pb-[clamp(20px,2.4vw,32px)] cu:pt-[clamp(14px,1.6vw,22px)] cu:rounded-(--r-form) cu:before:absolute cu:before:inset-x-0 cu:before:bottom-[12px] cu:before:top-[calc(clamp(14px,1.6vw,22px)+46px)] cu:before:pointer-events-none cu:before:border-2 cu:before:border-t-0 cu:before:border-solid cu:before:border-[rgba(194,65,12,.55)] cu:before:[mask-image:linear-gradient(180deg,transparent,#000_45%)]`}>
           <p className="dr__h"><span data-year-head>{`${RECORD[0].total} Ranks, UPSC CSE ${RECORD[0].y}`}</span></p>
-          <div className="cu:grid cu:grid-cols-[auto_minmax(0,300px)] cu:max-[1100px]:grid-cols-[auto_minmax(250px,270px)] cu:max-[900px]:grid-cols-1 cu:justify-center cu:gap-[clamp(28px,3.4vw,56px)] cu:items-start cu:mt-[16px] cu:[--col:316px] cu:max-[900px]:mt-[10px]">
+          <div className={`${inPage ? 'cu:grid-cols-[auto_minmax(260px,300px)] cu:gap-8' : 'cu:grid-cols-[auto_minmax(0,300px)] cu:max-[1100px]:grid-cols-[auto_minmax(250px,270px)]'} cu:grid cu:max-[900px]:grid-cols-1 cu:justify-center ${inPage ? '' : 'cu:gap-[clamp(28px,3.4vw,56px)]'} cu:items-start cu:mt-[16px] cu:[--col:316px] cu:max-[900px]:mt-[10px]`}>
             <div id="tpList" data-lenis-prevent className="tp-list cu:-ml-[6px] cu:pl-[6px] cu:pr-[10px]">
               {RECORD.map((g, gi) => (
                 <ul key={g.y} data-y={g.y} hidden={gi !== 0} className="cu:m-0 cu:p-0 cu:list-none cu:grid cu:gap-0">
@@ -75,7 +82,7 @@ export default function ToppersRecord() {
               ))}
             </div>
             <div className="tp-more-wrap"><Button variant="link" iconEnd="chevron" data-more aria-expanded="false" hidden>Show all names</Button></div>
-            <div className="tp-pane cu:order-first cu:[--shield:184px] cu:max-[1100px]:[--shield:164px] cu:sticky cu:top-[calc(var(--hdr-h)+16px)] cu:h-(--col) cu:flex cu:items-center cu:justify-center cu:gap-[clamp(16px,2vw,36px)] cu:text-left cu:text-(--ink) cu:max-[900px]:hidden" aria-live="polite">
+            <div className={`tp-pane ${inPage ? 'cu:[--shield:164px]' : 'cu:[--shield:184px] cu:max-[1100px]:[--shield:164px]'} cu:order-first cu:sticky cu:top-[calc(var(--hdr-h)+16px)] cu:h-(--col) cu:flex cu:items-center cu:justify-center cu:gap-[clamp(16px,2vw,36px)] cu:text-left cu:text-(--ink) cu:max-[900px]:hidden`} aria-live="polite">
               <div className="dr__fig dr__fig--gs cu:-mt-[10px]" style={{ '--dw': 'var(--shield)', '--dh': 'calc(var(--shield) * 1.24089)' }}>
                 <span className="dr__gem" aria-hidden="true" />
                 <span className="dr__pic">
@@ -83,7 +90,7 @@ export default function ToppersRecord() {
                   <img data-shot-back src={FIRST.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="tp-shot is-back" />
                 </span>
               </div>
-              <div data-meta className="tp-meta cu:flex cu:flex-col cu:items-start cu:flex-none cu:w-[250px] cu:max-[1100px]:w-[210px] cu:min-h-[190px] cu:justify-start">
+              <div data-meta className={`tp-meta ${inPage ? 'cu:w-[190px]' : 'cu:w-[250px] cu:max-[1100px]:w-[210px]'} cu:flex cu:flex-col cu:items-start cu:flex-none cu:min-h-[190px] cu:justify-start`}>
                 <p className="dr__n" aria-hidden="true"><small>AIR</small> <span data-rank>{FIRST.r}</span></p>
                 <h4 data-name className="dr__name">{FIRST.n}</h4>
                 <p data-cap className="dr__prog">{FIRST.c || `UPSC CSE ${RECORD[0].y}`}</p>
@@ -113,8 +120,7 @@ export default function ToppersRecord() {
   );
 }
 
-export function initToppersRecord() {
-  const rec = $('#toppers .tp-record');
+export function initToppersRecord(rec = $('#toppers .tp-record')) {
   if (!rec) return;
   const list = $('.tp-list', rec), pane = $('.tp-pane', rec);
   const name = $('[data-name]', pane), cap = $('[data-cap]', pane), rank = $('[data-rank]', pane), meta = $('[data-meta]', pane);

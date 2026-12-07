@@ -1,4 +1,4 @@
-const ICONS = {
+export const ICONS = {
   cap: (
     <>
       <path d="M3 18 24 8l21 10-21 10Z" />

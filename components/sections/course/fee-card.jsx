@@ -99,8 +99,14 @@ export default function CourseFeeCard({ course, className = '', style }) {
             </dl>
           )}
           <div className="cu:mt-4 cu:first:mt-0">
-            <Button href="/#contact" iconEnd="arrow" fullWidth shadow={false} data-talk="">{P.card.primary}{startsOn && <span className="cu:font-normal cu:opacity-85">{' · '}{startsOn}</span>}</Button>
-            <p className="cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)"><b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>
+            {/* Enrol now and, beside it, Enquire now (client fixes 2026-12-07, point 6, "Add a second button, Enquire now or Talk to
+                a counsellor, next to Enrol now", as on the approved page); the next start moved from Enrol now's label to the line under
+                them, which two buttons side by side leave no room for */}
+            <div className="cu:grid cu:grid-cols-2 cu:gap-2.5">
+              <Button href="/#contact" iconEnd="arrow" fullWidth shadow={false} data-talk="">{P.card.primary}</Button>
+              <Button href="/#contact" variant="outline" fullWidth shadow={false} data-talk="">{P.card.secondary}</Button>
+            </div>
+            <p className="cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)">{startsOn && <>{startsOn}{' · '}</>}<b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>
           </div>
         </div>
       </div>

@@ -19,11 +19,11 @@ import CourseInstructors, { initCourseInstructors } from '@/components/sections/
 import CourseFit from '@/components/sections/course/course-fit';
 import CourseCompare, { initCourseCompare } from '@/components/sections/course/course-compare';
 import CourseVs from '@/components/sections/course/course-vs';
+import CourseWhy, { initCourseWhy } from '@/components/sections/course/course-why';
 import CourseJoin, { initCourseFees } from '@/components/sections/course/course-join';
-import { initDiamondReel } from '@/components/sections/home/toppers-reel';
 import CourseReviews, { initReviewForm, initReviewsDialog, initCourseReviewsRail } from '@/components/sections/course/course-reviews';
 import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
-import CourseToppers from '@/components/sections/course/toppers';
+import CourseToppers, { initCourseToppers } from '@/components/sections/course/toppers';
 import CourseMore from '@/components/sections/course/course-more';
 import { initCourseRelated } from '@/components/sections/course/course-related';
 import CourseFaq from '@/components/sections/course/course-faq';
@@ -60,23 +60,26 @@ export default function CourseDetail({ view: v }) {
         <CourseStrip v={v} />
         <div className={BODY}>
           <CourseTabs chapters={chapters} />
+          {/* the order (client fixes 2026-12-07, point 3): the 11-month structure right after the Curriculum, Who it's for just
+              before the fee, Why choose after How we compare, the sample pages just before the FAQs */}
           <CourseOverview v={v} />
           <CourseLearn v={v} />
+          <CourseMethod v={v} />
           <CourseIncluded v={v} />
           <CourseIncludes v={v} />
-          <CourseMethod v={v} />
           <CourseCurriculum v={v} />
-          <YellowBooks v={v} />
-          <CourseReader v={v} />
           <CourseSchedule v={v} />
+          <YellowBooks v={v} />
           <CourseInstructors v={v} />
-          <CourseFit v={v} />
           <CourseToppers />
           <CourseProof />
           <CourseReviews v={v} />
+          <CourseFit v={v} />
           <CourseJoin v={v} />
           <CourseCompare v={v} />
           <CourseVs v={v} />
+          <CourseWhy v={v} />
+          <CourseReader v={v} />
           <CourseMore v={v} />
           <CourseFaq v={v} />
         </div>
@@ -107,7 +110,8 @@ export function initCourseContent() {
   initFaqTabs();
   initCourseRelated();
   initCourseReviewsRail();
-  initDiamondReel(document.querySelector('[data-course-reel]'));
+  initCourseToppers();
+  initCourseWhy();
   initCourseDock();
 }
 
