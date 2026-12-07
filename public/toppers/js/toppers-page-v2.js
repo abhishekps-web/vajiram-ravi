@@ -315,9 +315,10 @@
   const drawAll = () => {
     const kinds = [PAGE];   // (this page's kind only; was CSE then IFoS on one page)
     panel.innerHTML = kinds.map(k => CATS[k].years.map(y => yearBlock(k, y)).join('')).join('');
-    // (the testimonials and Topper talks on one band after the CSE 2025 toppers, review 2026-12-01: testimonials first, as on the homepage)
+    // (the testimonials and Topper talks on one band, testimonials first, as on the homepage, review 2026-12-01; at the end of the
+    // page, after the last year's toppers and just before the footer, user 2026-12-07 "move this section to the bottom before the footer")
     const vids = $('#videos'), stories = $('#stories'), first = panel.querySelector('.tp-yblock');
-    if (first && (vids || stories)) { const band = document.createElement('div'); band.className = 'tp-talks'; if (stories) band.append(stories); if (vids) band.append(vids); first.after(band); }
+    if (first && (vids || stories)) { const band = document.createElement('div'); band.className = 'tp-talks'; if (stories) band.append(stories); if (vids) band.append(vids); panel.append(band); }
     drawn = true; balance();
   };
   // a year's block brought under the nav

@@ -15,6 +15,12 @@
   addEventListener('resize', park); addEventListener('load', park);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(park);
 
+  // "Back to top" (the site's initBackToTop, components/layout/footer.jsx; added 2026-12-07 with the latest footer)
+  foot.querySelectorAll('[data-to-top]').forEach(b => b.addEventListener('click', () => {
+    if (window.__lenis) window.__lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  }));
+
   const items = foot.querySelectorAll('.rv');
   const show = () => items.forEach(e => e.classList.add('in'));
   if (still || !io) show();

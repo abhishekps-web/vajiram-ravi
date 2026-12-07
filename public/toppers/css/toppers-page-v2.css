@@ -1182,3 +1182,33 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
    from 100vw, which there has no scrollbar; here the page's scrollbar made them 15px wider than the bar on the right. They take the bar's
    width (--tp-navw, measured by js/toppers-page-v2.js) plus the bar's 10px fill on either side (its ::after, inset -8px -10px). */
 #nav #mega, #nav #megaSm, #nav #megaTp { width: calc(var(--tp-navw, calc(100vw - 2 * var(--chrome-cap) - 68px)) + 20px); }
+
+/* The heading's light sweep, made safe (user 2026-12-07: on another device "Toppers from" showed as a dark box with the band across
+   it). The sweep was the gradient painted through the letters (background-clip: text over transparent letters); a browser that drops
+   that clip, as that one did, paints the whole box and loses the words. Now the words are ordinary solid text, and the light band is a
+   copy of them on top (::after, from data-shine), shown only through a moving gradient mask: where the mask is not supported the copy
+   simply shows in the light colour, and the words never disappear. Same 3.6s beat, the brand line .5s behind; still under reduced motion. */
+.tp-h .tp-shine, .tp-h em.tp-shine { position: relative; background: none; -webkit-background-clip: border-box; background-clip: border-box; animation: none; }
+.tp-h .tp-shine--ink { color: #2A1A0C; -webkit-text-fill-color: #2A1A0C; }
+.tp-h .tp-shine--brand { color: #C2410C; -webkit-text-fill-color: #C2410C; }
+.tp-h .tp-shine[data-shine]::after { content: attr(data-shine); content: attr(data-shine) / ""; position: absolute; inset: 0; pointer-events: none; white-space: inherit;
+  -webkit-mask: linear-gradient(120deg, transparent 0%, transparent 43.3%, rgb(0 0 0 / .45) 46.7%, #000 50%, rgb(0 0 0 / .45) 53.3%, transparent 56.7%, transparent 100%) 100% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(120deg, transparent 0%, transparent 43.3%, rgb(0 0 0 / .45) 46.7%, #000 50%, rgb(0 0 0 / .45) 53.3%, transparent 56.7%, transparent 100%) 100% 0 / 300% 100% no-repeat;
+  animation: tp-sheen 3.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.tp-h .tp-shine--ink[data-shine]::after { color: #B89A7A; -webkit-text-fill-color: #B89A7A; }
+.tp-h .tp-shine--brand[data-shine]::after { color: #FFD9A8; -webkit-text-fill-color: #FFD9A8; animation-delay: .5s; }
+@keyframes tp-sheen { 0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 67%, 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .tp-h .tp-shine[data-shine]::after { content: none; } }
+
+/* the heading on one line (user 2026-12-07, "the h1 text in the hero can be a single line"): "Vajiram & Ravi" beside "Toppers from"
+   instead of under it; on phones, where the line doesn't fit, "Vajiram & Ravi" still goes to a second line as one piece */
+.tp-h { max-width: none; }
+.tp-h em.tp-shine { display: inline-block; }
+/* the subheading under it (user 2026-12-07, "add a sub heading under it like the prevoius one 10 of 10", then "merge both of and
+   produce a single, line of sub heading under the h1 text"): one line in Mukta, its claim in bold; it rises in after the
+   heading (not under reduced motion). On phones it wraps, balanced */
+.tp-sub { margin: 18px auto 0; max-width: 760px; font: 400 20px/1.4 Mukta, "Nirmala UI", sans-serif; color: #6B5443; text-align: center; text-wrap: balance; }
+.tp-sub strong { font-weight: 700; color: #2A1A0C; }   /* (in the heading's dark ink, user 2026-12-07 "Top 10 out of 10 can be black"; was the brand orange) */
+@media (max-width: 760px) { .tp-sub { margin-top: 12px; padding: 0 8px; font-size: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .tp-sub { animation: tp-sub-in .7s cubic-bezier(.2, .7, .2, 1) .2s both; } }
+@keyframes tp-sub-in { from { opacity: 0; translate: 0 14px; } }
