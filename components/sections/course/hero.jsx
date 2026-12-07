@@ -31,54 +31,54 @@ export default function CourseHero({ v }) {
         <span className={BACK_T}>{P.back.label}</span>
       </a>
       <nav aria-label="Breadcrumb" className="rv cu:max-[760px]:hidden" style={{ '--d': '0.02s' }}>
-        <ol className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-1 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/20px_var(--f)] cu:[&>li]:flex cu:[&>li]:items-center cu:[&>li]:h-5 cu:text-[rgba(255,248,238,.55)]">
+        <ol className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-1 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/20px_var(--f)] cu:[&>li]:flex cu:[&>li]:items-center cu:[&>li]:h-5 cu:text-[rgba(255,248,238,.62)]">
           <li><a className="cu:flex cu:items-center cu:text-[#FFD48A] cu:rounded-sm cu:[&_svg]:size-4 cu:[&_svg]:-mt-px cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:hover:[&_svg]:[transform:translateY(-2px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[#FFD48A]" href="/" aria-label={P.home} title={P.home}>{HOME}</a></li>
-          <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.45)]">{SEP}</li>
+          <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.5)]">{SEP}</li>
           <li><a className="cu:text-[#FFD48A] cu:no-underline cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:hover:[background-size:100%_1px] cu:focus-visible:[background-size:100%_1px] cu:focus-visible:outline-none" href="/courses">{P.courses}</a></li>
-          <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.45)]">{SEP}</li>
-          <li className="cu:min-w-0 cu:max-w-[48ch] cu:max-[640px]:max-w-full"><span aria-current="page" lang={v.lang} title={v.title} className="cu:block cu:truncate cu:text-[rgba(255,248,238,.6)]">{v.title}</span></li>
+          <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.5)]">{SEP}</li>
+          <li className="cu:min-w-0 cu:max-w-[48ch] cu:max-[640px]:max-w-full"><span aria-current="page" lang={v.lang} title={v.title} className="cu:block cu:truncate cu:text-[rgba(255,248,238,.72)]">{v.title}</span></li>
         </ol>
       </nav>
       <div className="cu:flex cu:flex-col">
       <div className="cu:flex cu:flex-col cu:items-start">
       <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:max-[760px]:mt-4 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
-      {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.82)] cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
+      {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.94)] cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
       {v.badge && (
         <div className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:mt-5" style={{ '--d': '0.24s' }}>
           <span className="cu:inline-flex cu:items-center cu:h-7 cu:px-3 cu:rounded-md cu:bg-[#FFD48A] cu:text-[#2B1206] cu:[font:700_12px/1_var(--f)] cu:tracking-[.08em] cu:uppercase">{v.badge}</span>
         </div>
       )}
-      {v.meta.length > 0 && <ul className="rv cu:flex cu:flex-wrap cu:gap-x-6 cu:gap-y-2 cu:mt-4 cu:mb-0 cu:p-0 cu:list-none cu:[font:500_14px/1.4_var(--f)] cu:text-[rgba(255,248,238,.78)]" style={{ '--d': '0.3s' }}>
+      {v.meta.length > 0 && <ul className="rv cu:flex cu:flex-wrap cu:gap-x-6 cu:gap-y-2 cu:mt-4 cu:mb-0 cu:p-0 cu:list-none cu:[font:500_14px/1.4_var(--f)] cu:text-[rgba(255,248,238,.88)]" style={{ '--d': '0.3s' }}>
         {v.meta.map((m) => (
-          <li key={m.icon} className="cu:inline-flex cu:items-center cu:gap-2 cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-[#FFD48A]">{ICON[m.icon]}<span>{m.sr && <span className="cu:sr-only">{m.sr}: </span>}{m.text}</span></li>
+          <li key={m.icon} className="cu:inline-flex cu:items-center cu:gap-2 cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-[rgba(255,248,238,.72)]">{ICON[m.icon]}<span>{m.sr && <span className="cu:sr-only">{m.sr}: </span>}{m.text}</span></li>
         ))}
       </ul>}
       {v.rating && (
         <p className="rv cu:mt-4 cu:mb-0" style={{ '--d': '0.26s' }}>
-          <a className="cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:no-underline cu:[font:500_15px/1.3_var(--f)] cu:text-[rgba(255,248,238,.78)] cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A]" href="#reviews" data-local="">
+          <a className="cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:no-underline cu:[font:500_15px/1.3_var(--f)] cu:text-[rgba(255,248,238,.88)] cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A]" href="#reviews" data-local="">
             <span className="cu:sr-only">{v.rating.sr}</span>
-            <b className="cu:[font:700_17px/1_var(--f)] cu:text-[#FFC25C]" aria-hidden="true">{v.rating.value}</b>
-            <span className="cu:relative cu:inline-flex cu:text-[rgba(255,248,238,.22)] cu:[&_svg]:size-[17px]" aria-hidden="true">
+            <b className="cu:[font:700_17px/1_var(--f)] cu:text-[#FFF8EE]" aria-hidden="true">{v.rating.value}</b>
+            <span className="cu:relative cu:inline-flex cu:text-[rgba(255,248,238,.3)] cu:[&_svg]:size-[17px]" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}
-              <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#FFC25C] cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
+              <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#FFF8EE] cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
             </span>
-            <span className="cu:underline cu:decoration-[rgba(255,248,238,.35)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:group-hover:text-[#FFD48A] cu:group-hover:decoration-[#FFD48A] cu:group-focus-visible:text-[#FFD48A]" aria-hidden="true">{v.rating.label}</span>
+            <span className="cu:underline cu:decoration-[rgba(255,248,238,.5)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:group-hover:text-[#FFD48A] cu:group-hover:decoration-[#FFD48A] cu:group-focus-visible:text-[#FFD48A]" aria-hidden="true">{v.rating.label}</span>
           </a>
         </p>
       )}
       {P.hero.call && (
-        <p className="rv cu:mt-5 cu:mb-0" style={{ '--d': '0.32s' }}>
-          <Button variant="link" size="sm" onDark href="/#contact" data-talk="">{P.hero.call}</Button>
+        <p className="rv cu:mt-6 cu:mb-0" style={{ '--d': '0.32s' }}>
+          <Button variant="link" size="sm" onDark iconEnd="arrow" href="/#contact" data-talk="" className="cu:[--btn-fg:#FFF8EE]! cu:[--btn-fg-hover:#fff]!">{P.hero.call}</Button>
         </p>
       )}
       </div>
       {v.strip?.length > 1 && (
-        <ul className="rv cu:mt-8 cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6" style={{ '--d': '0.3s' }}>
+        <ul className="rv cu:mt-10 cu:pt-7 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(255,248,238,.18)] cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6" style={{ '--d': '0.3s' }}>
           {v.strip.map((f, i) => (
-            <li key={f.k} className={`rv cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(255,248,238,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:border-r-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
-              <span className="cu:block cu:[font:500_13.5px/1.3_var(--f)] cu:text-[rgba(255,248,238,.6)]" data-hero-fee-k={f.phone ? '' : undefined}>{f.label}</span>
+            <li key={f.k} className={`rv cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(255,248,238,.24)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:border-r-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
+              <span className="cu:block cu:[font:500_13.5px/1.3_var(--f)] cu:text-[rgba(255,248,238,.75)]" data-hero-fee-k={f.phone ? '' : undefined}>{f.label}</span>
               <b className="cu:block cu:mt-1.5 cu:whitespace-nowrap cu:[font:500_clamp(21px,1.7vw,24px)/1.15_var(--f-title,Georgia),serif] cu:tracking-[-.01em] cu:text-[#FFF8EE]" data-hero-fee-v={f.phone ? '' : undefined}>{f.val}</b>
-              {f.sub && <span className="cu:block cu:mt-1 cu:[font:400_13.5px/1.4_var(--f)] cu:text-[rgba(255,248,238,.6)]">{f.sub}</span>}
+              {f.sub && <span className="cu:block cu:mt-1 cu:[font:400_13.5px/1.4_var(--f)] cu:text-[rgba(255,248,238,.75)]">{f.sub}</span>}
             </li>
           ))}
         </ul>
