@@ -42,7 +42,7 @@ export default function CourseToppers() {
           ))}
         </ul>
       </div>
-      <h3 className="cu:mt-10 cu:mb-0 cu:[font:600_18px/1.3_var(--f)] cu:text-(--ink)">{T.record}</h3>
+      <h3 className="cu:mt-10 cu:mb-0 cu:[font:600_18px/1.3_var(--f)] cu:text-(--ink) cu:text-center">{T.record}</h3>
       <div className="cu:mt-4">
         <ToppersRecord photos inPage />
       </div>
