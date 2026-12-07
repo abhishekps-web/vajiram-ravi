@@ -54,7 +54,12 @@ const LUCIDE_X = (
 );
 
 // `inPage` (the course page, user 2026-12-07): no side padding of its own and the tabs and frame at the column's left, as the
-// course body's other sections
+// course body's other sections. There the frame is sized from the body column in `cqw` (the course section is the `@container`;
+// user 2026-12-07, a 1200px screenshot of the frame running under the fee card): the frame is `w-fit`, so at a fixed shield, meta
+// width, gap and side padding it was 780px wide whatever the column was, and from 1101 to 1440 the fee card leaves only 529-853px.
+// The shield, the caption column, the gap and the padding now shrink with the column and the list column may give way
+// (`minmax(0,300px)`, not `minmax(260px,300px)`), so the frame never passes the column's right edge. The homepage branch is
+// unchanged: there the record has the page's full width and keeps its viewport-based sizes.
 export default function ToppersRecord({ photos = false, inPage = false }) {
   const RECORD = photos ? RECORD_PHOTOS : RECORD_HOME, FIRST = RECORD[0].people[0];
   return (
@@ -63,9 +68,9 @@ export default function ToppersRecord({ photos = false, inPage = false }) {
         <div className={inPage ? 'cu:flex cu:flex-col cu:items-start cu:gap-(--hd-in)' : 'cu:flex cu:flex-col cu:items-center cu:text-center cu:gap-(--hd-in)'}>
           <Tabs className={inPage ? 'tp-yrs cu:self-center cu:max-w-full' : 'tp-yrs cu:self-center'} label="Year of the examination" controls="tpList" items={RECORD.map(g => ({ id: String(g.y), label: g.y }))} />
         </div>
-        <div className={`tp-frame ${inPage ? 'cu:min-[901px]:mx-0 cu:min-[901px]:px-6' : 'cu:min-[901px]:mx-auto cu:min-[901px]:px-[clamp(24px,2.6vw,40px)]'} cu:relative cu:mt-[8px] cu:px-0 cu:min-[901px]:w-fit cu:pb-[clamp(20px,2.4vw,32px)] cu:pt-[clamp(14px,1.6vw,22px)] cu:rounded-(--r-form) cu:before:absolute cu:before:inset-x-0 cu:before:bottom-[12px] cu:before:top-[calc(clamp(14px,1.6vw,22px)+46px)] cu:before:pointer-events-none cu:before:border-2 cu:before:border-t-0 cu:before:border-solid cu:before:border-[rgba(194,65,12,.55)] cu:before:[mask-image:linear-gradient(180deg,transparent,#000_45%)]`}>
+        <div className={`tp-frame ${inPage ? 'cu:min-[901px]:mx-0 cu:min-[901px]:px-[clamp(12px,2.4cqw,24px)] cu:max-w-full' : 'cu:min-[901px]:mx-auto cu:min-[901px]:px-[clamp(24px,2.6vw,40px)]'} cu:relative cu:mt-[8px] cu:px-0 cu:min-[901px]:w-fit cu:pb-[clamp(20px,2.4vw,32px)] cu:pt-[clamp(14px,1.6vw,22px)] cu:rounded-(--r-form) cu:before:absolute cu:before:inset-x-0 cu:before:bottom-[12px] cu:before:top-[calc(clamp(14px,1.6vw,22px)+46px)] cu:before:pointer-events-none cu:before:border-2 cu:before:border-t-0 cu:before:border-solid cu:before:border-[rgba(194,65,12,.55)] cu:before:[mask-image:linear-gradient(180deg,transparent,#000_45%)]`}>
           <p className="dr__h"><span data-year-head>{`${RECORD[0].total} Ranks, UPSC CSE ${RECORD[0].y}`}</span></p>
-          <div className={`${inPage ? 'cu:grid-cols-[auto_minmax(260px,300px)] cu:gap-8' : 'cu:grid-cols-[auto_minmax(0,300px)] cu:max-[1100px]:grid-cols-[auto_minmax(250px,270px)]'} cu:grid cu:max-[900px]:grid-cols-1 cu:justify-center ${inPage ? '' : 'cu:gap-[clamp(28px,3.4vw,56px)]'} cu:items-start cu:mt-[16px] cu:[--col:316px] cu:max-[900px]:mt-[10px]`}>
+          <div className={`${inPage ? 'cu:grid-cols-[auto_minmax(0,300px)] cu:gap-[clamp(16px,3cqw,32px)]' : 'cu:grid-cols-[auto_minmax(0,300px)] cu:max-[1100px]:grid-cols-[auto_minmax(250px,270px)]'} cu:grid cu:max-[900px]:grid-cols-1 cu:justify-center ${inPage ? '' : 'cu:gap-[clamp(28px,3.4vw,56px)]'} cu:items-start cu:mt-[16px] cu:[--col:316px] cu:max-[900px]:mt-[10px]`}>
             <div id="tpList" data-lenis-prevent className="tp-list cu:-ml-[6px] cu:pl-[6px] cu:pr-[10px]">
               {RECORD.map((g, gi) => (
                 <ul key={g.y} data-y={g.y} hidden={gi !== 0} className="cu:m-0 cu:p-0 cu:list-none cu:grid cu:gap-0">
@@ -82,7 +87,7 @@ export default function ToppersRecord({ photos = false, inPage = false }) {
               ))}
             </div>
             <div className="tp-more-wrap"><Button variant="link" iconEnd="chevron" data-more aria-expanded="false" hidden>Show all names</Button></div>
-            <div className={`tp-pane ${inPage ? 'cu:[--shield:164px]' : 'cu:[--shield:184px] cu:max-[1100px]:[--shield:164px]'} cu:order-first cu:sticky cu:top-[calc(var(--hdr-h)+16px)] cu:h-(--col) cu:flex cu:items-center cu:justify-center cu:gap-[clamp(16px,2vw,36px)] cu:text-left cu:text-(--ink) cu:max-[900px]:hidden`} aria-live="polite">
+            <div className={`tp-pane ${inPage ? 'cu:[--shield:clamp(118px,20cqw,164px)]' : 'cu:[--shield:184px] cu:max-[1100px]:[--shield:164px]'} cu:order-first cu:sticky cu:top-[calc(var(--hdr-h)+16px)] cu:h-(--col) cu:flex cu:items-center cu:justify-center cu:gap-[clamp(16px,2vw,36px)] cu:text-left cu:text-(--ink) cu:max-[900px]:hidden`} aria-live="polite">
               <div className="dr__fig dr__fig--gs cu:-mt-[10px]" style={{ '--dw': 'var(--shield)', '--dh': 'calc(var(--shield) * 1.24089)' }}>
                 <span className="dr__gem" aria-hidden="true" />
                 <span className="dr__pic">
@@ -90,7 +95,7 @@ export default function ToppersRecord({ photos = false, inPage = false }) {
                   <img data-shot-back src={FIRST.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="tp-shot is-back" />
                 </span>
               </div>
-              <div data-meta className={`tp-meta ${inPage ? 'cu:w-[190px]' : 'cu:w-[250px] cu:max-[1100px]:w-[210px]'} cu:flex cu:flex-col cu:items-start cu:flex-none cu:min-h-[190px] cu:justify-start`}>
+              <div data-meta className={`tp-meta ${inPage ? 'cu:w-[clamp(140px,23cqw,190px)]' : 'cu:w-[250px] cu:max-[1100px]:w-[210px]'} cu:flex cu:flex-col cu:items-start cu:flex-none cu:min-h-[190px] cu:justify-start`}>
                 <p className="dr__n" aria-hidden="true"><small>AIR</small> <span data-rank>{FIRST.r}</span></p>
                 <h4 data-name className="dr__name">{FIRST.n}</h4>
                 <p data-cap className="dr__prog">{FIRST.c || `UPSC CSE ${RECORD[0].y}`}</p>

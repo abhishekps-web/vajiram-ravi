@@ -10,12 +10,18 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 // still grid (5 / 3 / 2 across; the drifting reel cut the first card), then the homepage's year record itself (`ToppersRecord`: the
 // year tabs, the framed list of names with the shield beside it; `photos` gives each topper's own photo, `inPage` left-aligns it).
 // `data-tp-host` lets podium.css's #toppers record rules apply here.
+// Both parts are sized from the body column, not the screen (`@container` on this section; user 2026-12-07, a 1200px screenshot of
+// the record running under the fee card): podium.css sizes a shield from the viewport (`--dw: clamp(100px, 7.6vw, 120px)`), which is
+// right on the homepage, where the reel has the whole page, and wrong here, where a fixed 420px fee card leaves the column only
+// 529-853px from 1101 to 1440. `--dw` is re-read in `cqw` at the same size it had at 1440 (12.8cqw of an 853px column = 109px,
+// against 7.6vw = 109px), so the five shields fit at every width, and the grid drops to three below 600px of column.
+// The record's own frame follows in toppers-record.jsx (`inPage`).
 const TOP = TOPPERS_2025.filter((t) => t.rank <= 10).sort((a, b) => a.rank - b.rank);
 
 export default function CourseToppers() {
   const T = P.toppers;
   return (
-    <div id="rank-holders" data-tp-host="" className="rv cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH" data-course-ranks>
+    <div id="rank-holders" data-tp-host="" className="rv cu:@container cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH" data-course-ranks>
       <Stylesheet href="/css/podium.css" />
       <svg width="0" height="0" aria-hidden="true" focusable="false" className="cu:absolute">
         <clipPath id="pdPhoto" clipPathUnits="objectBoundingBox">
@@ -27,8 +33,8 @@ export default function CourseToppers() {
       </svg>
       <h2 id="rankH" className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{T.title}</h2>
       <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{T.lead}</p>
-      <div className="dr cu:!mx-0 cu:!mt-(--hd-gap)">
-        <ul className="cu:grid cu:grid-cols-[repeat(5,max-content)] cu:justify-center cu:gap-y-7 cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.3)] cu:list-none cu:max-[1023px]:grid-cols-[repeat(3,max-content)] cu:max-[640px]:grid-cols-2" aria-label={T.label}>
+      <div className="dr cu:!mx-0 cu:!mt-(--hd-gap) cu:[--dw:clamp(84px,12.8cqw,120px)]! cu:max-[640px]:[--dw:92px]!">
+        <ul className="cu:grid cu:grid-cols-[repeat(5,max-content)] cu:justify-center cu:gap-y-7 cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.3)] cu:list-none cu:@max-[600px]:grid-cols-[repeat(3,max-content)] cu:max-[1023px]:grid-cols-[repeat(3,max-content)]! cu:max-[640px]:grid-cols-2!" aria-label={T.label}>
           {TOP.map((t, i) => (
             <li key={t.rank} className="dr__item rv" style={{ '--d': `${0.05 + (i % 5) * 0.05}s` }}>
               <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
