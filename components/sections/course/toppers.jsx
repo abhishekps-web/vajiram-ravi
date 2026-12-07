@@ -46,7 +46,7 @@ export default function CourseToppers() {
       <div className="cu:mt-4">
         <ToppersRecord photos inPage />
       </div>
-      <p className="rv cu:mt-8 cu:mb-0" style={{ '--d': '0.2s' }}><Button href={T.allHref} variant="outline" iconEnd="arrow">{T.all}</Button></p>
+      <p className="rv cu:mt-8 cu:mb-0 cu:text-center" style={{ '--d': '0.2s' }}><Button href={T.allHref} variant="outline" iconEnd="arrow">{T.all}</Button></p>
     </div>
   );
 }

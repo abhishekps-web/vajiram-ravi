@@ -96,7 +96,41 @@ export function initCourseReader() {
     let at = 0;
     const step = () => (one.matches ? 1 : 2);
 
+    // The page turn (user 2026-12-07, "the page turing animation is missing add that"; it was a 18px slide of the whole spread):
+    // a leaf pinned at the spine carries the page that leaves on its front and the page that arrives on its back, so a spread turns
+    // as a book's does. The half the leaf uncovers is held on its old page until the leaf has passed over it, or the new page would
+    // show before the turn reached it. One page at a time (phones) and reduced motion keep the slide.
+    const slide = (dir) => spread.animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    const TURN = 620;
+    const flip = (dir, was) => {
+      if (step() !== 2 || !R || R.hidden || !was.r) return slide(dir);
+      spread.querySelectorAll('[data-rd-leaf]').forEach((el) => el.remove());
+      spread.style.position = 'relative';
+      spread.style.perspective = '2200px';
+      const sheet = (src, css) => {
+        const d = document.createElement('div');
+        d.dataset.rdLeaf = '';
+        d.setAttribute('aria-hidden', 'true');
+        d.style.cssText = `position:absolute;top:0;bottom:0;pointer-events:none;background:#fff url("${src}") center/100% 100% no-repeat;${css}`;
+        return d;
+      };
+      const hold = sheet(dir > 0 ? was.l : was.r, `z-index:2;${dir > 0 ? 'left:0;right:50%;' : 'left:50%;right:0;'}`);
+      const leaf = document.createElement('div');
+      leaf.dataset.rdLeaf = '';
+      leaf.setAttribute('aria-hidden', 'true');
+      leaf.style.cssText = 'position:absolute;z-index:3;top:0;bottom:0;left:50%;right:0;transform-style:preserve-3d;transform-origin:left center;pointer-events:none;will-change:transform;box-shadow:0 0 44px rgb(40 20 0 / .3);';
+      const front = sheet(dir > 0 ? was.r : R.src, 'left:0;right:0;backface-visibility:hidden;');
+      const back = sheet(dir > 0 ? L.src : was.l, 'left:0;right:0;backface-visibility:hidden;transform:rotateY(180deg);');
+      leaf.append(front, back);
+      spread.append(hold, leaf);
+      const turn = leaf.animate([{ transform: `rotateY(${dir > 0 ? 0 : -180}deg)` }, { transform: `rotateY(${dir > 0 ? -180 : 0}deg)` }], { duration: TURN, easing: 'cubic-bezier(.42,.03,.26,1)' });
+      setTimeout(() => hold.remove(), TURN * 0.52);
+      const clear = () => { leaf.remove(); hold.remove(); };
+      turn.finished.then(clear, clear);
+    };
+
     const show = (dir = 0) => {
+      const was = { l: L.src, r: R && !R.hidden ? R.src : '' };
       const n = step();
       if (n === 2) at -= at % 2;
       L.src = pages[at];
@@ -113,9 +147,7 @@ export function initCourseReader() {
       if (focused === prev && prev.disabled && !next.disabled) next.focus();
       if (focused === next && next.disabled && !prev.disabled) prev.focus();
       pages.slice(at + n, at + 2 * n).forEach((u) => { const im = new Image(); im.src = u; });
-      if (dir && !reduced()) {
-        spread.animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      }
+      if (dir && !reduced()) flip(dir, was);
     };
 
     prev.addEventListener('click', () => { if (at > 0) { at = Math.max(0, at - step()); show(-1); } });

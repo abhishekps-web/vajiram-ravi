@@ -61,7 +61,7 @@ export default function ToppersRecord({ photos = false, inPage = false }) {
     <div className={inPage ? 'tp-record rv cu:mt-0 cu:mb-0 cu:text-left cu:text-(--ink)' : 'tp-record rv cu:mt-[24px] cu:mb-0 cu:px-(--px) cu:text-left cu:text-(--ink)'}>
       <div className={inPage ? 'cu:relative cu:text-(--ink)' : RECORD_BOX}>
         <div className={inPage ? 'cu:flex cu:flex-col cu:items-start cu:gap-(--hd-in)' : 'cu:flex cu:flex-col cu:items-center cu:text-center cu:gap-(--hd-in)'}>
-          <Tabs className={inPage ? 'tp-yrs cu:self-start cu:max-w-full' : 'tp-yrs cu:self-center'} label="Year of the examination" controls="tpList" items={RECORD.map(g => ({ id: String(g.y), label: g.y }))} />
+          <Tabs className={inPage ? 'tp-yrs cu:self-center cu:max-w-full' : 'tp-yrs cu:self-center'} label="Year of the examination" controls="tpList" items={RECORD.map(g => ({ id: String(g.y), label: g.y }))} />
         </div>
         <div className={`tp-frame ${inPage ? 'cu:min-[901px]:mx-0 cu:min-[901px]:px-6' : 'cu:min-[901px]:mx-auto cu:min-[901px]:px-[clamp(24px,2.6vw,40px)]'} cu:relative cu:mt-[8px] cu:px-0 cu:min-[901px]:w-fit cu:pb-[clamp(20px,2.4vw,32px)] cu:pt-[clamp(14px,1.6vw,22px)] cu:rounded-(--r-form) cu:before:absolute cu:before:inset-x-0 cu:before:bottom-[12px] cu:before:top-[calc(clamp(14px,1.6vw,22px)+46px)] cu:before:pointer-events-none cu:before:border-2 cu:before:border-t-0 cu:before:border-solid cu:before:border-[rgba(194,65,12,.55)] cu:before:[mask-image:linear-gradient(180deg,transparent,#000_45%)]`}>
           <p className="dr__h"><span data-year-head>{`${RECORD[0].total} Ranks, UPSC CSE ${RECORD[0].y}`}</span></p>
