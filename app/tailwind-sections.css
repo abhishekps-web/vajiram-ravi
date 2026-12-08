@@ -41,6 +41,7 @@
 @source "../components/sections/author-page.jsx";
 @source "../components/sections/article-page.jsx";
 @source "../components/ui/page-hero.jsx";
+@source "../components/sections/text-page.jsx";   /* the plain text pages (app/disclaimer) */
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
 @source "../components/sections/course";

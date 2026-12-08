@@ -1,0 +1,126 @@
+import SectionWrapper from '@/components/ui/section-wrapper';
+import PageHero from '@/components/ui/page-hero';
+import SideIndex from '@/components/ui/side-index';
+import Button from '@/components/ui/button';
+import { T_META, T_BODY, T_CAPS } from '@/components/ui/type';
+import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
+import '@/app/tailwind-sections.css';
+
+// the side card is the /faqs one, word for word ("Talk to us" / "Still have a question?", user 2026-12-08 screenshot)
+const HELP = FAQ_PAGE.help;
+const HELP_CTA = FAQ_SECTION.cta;
+
+// The site's plain text pages, after the official pages they replace (user 2026-12-08: /disclaimer, "just text"; then
+// /accomodation-pg-near-vajiram, "just like the disclaimer page"). `page` (lib/data): crumbs, heading, by, updated / updatedText,
+// docTitle (optional, leads the hero line), label (optional caps line over the text), paragraphs (a string, or an array of
+// strings and { b } for bold runs), contact (optional [label, value, href?, sub?] rows in the beige facts panel).
+// The hero is the /courses one: the title over a one-line lede (user 2026-12-08, "use the same hero as all courses").
+const COL = 'cu:max-w-[760px] cu:mx-auto';
+const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none`;
+const LINK = 'cu:text-(--brand) cu:underline cu:underline-offset-4 cu:decoration-[rgba(194,65,12,.35)] cu:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
+const PANEL = 'cu:mt-8 cu:mb-0 cu:grid cu:grid-cols-[1.1fr_1fr_1.1fr] cu:[background:var(--paper-grain),#F6EDE0] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,16px) cu:max-[760px]:grid-cols-1';
+const CELL = 'cu:px-6 cu:py-5 cu:border-0 cu:border-solid cu:border-l cu:border-[#EADBC4] cu:first:border-l-0 cu:max-[760px]:border-l-0 cu:max-[760px]:border-t cu:max-[760px]:first:border-t-0 cu:max-[760px]:px-5 cu:max-[760px]:py-4';
+const VAL = 'cu:m-0 cu:mt-1.5 cu:[font:600_16px/1.45_var(--f)] cu:text-(--ink) cu:text-pretty cu:break-words';
+
+const d = (s) => ({ '--d': `${s}s` });
+const runs = (p) => (typeof p === 'string' ? p : p.map((r, i) => (typeof r === 'string' ? r : <strong key={i} className="cu:font-semibold cu:text-(--ink)">{r.b}</strong>)));
+const key = (p) => (typeof p === 'string' ? p : p.map((r) => (typeof r === 'string' ? r : r.b)).join('')).slice(0, 32);
+
+// a page's optional subheading, a line under its title inside the h1 (the PYQ page, user 2026-12-08), set as the shared hero's lede
+// (page-hero.jsx LEDE, the magazine pages' hero body: Mukta 500 18px/1.55 #3A2410, 16px under the title; user 2026-12-08, "check the
+// size of the body in the hero"; was a 30px serif line)
+const SUB = 'cu:block cu:mt-4 cu:mx-auto cu:max-w-[620px] cu:[font:500_18px/1.55_var(--f)] cu:tracking-normal cu:text-[#3A2410] cu:text-pretty';
+
+// the hero line's separator: a small brand diamond (user 2026-12-08, "use a diamond like this for the date in the hero")
+// The line's type and diamonds are the staging accommodation page's (user 2026-12-08, "check the text size … use the same as the
+// accommodation page"): Mukta 500 15.5px/1.5 in #5A4434, the author semibold ink, 4px brand diamonds 10px each side
+const META = 'cu:[font:500_15.5px/1.5_var(--f)] cu:text-[#5A4434]';
+const DIAMOND = <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand)" aria-hidden="true"></span>;
+const BY_LINK = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:decoration-(--brand) cu:focus-visible:text-(--brand)';
+
+export function TextPageHero({ id, page: P }) {
+  return (
+    <PageHero id={`${id}Hero`} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
+      {/* the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
+          their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time */}
+      {P.by && (
+        <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META}`}>
+          <span>By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
+          {DIAMOND}<time dateTime={P.updated}>{P.updatedText}</time>
+          {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
+        </span>
+      )}
+    </PageHero>
+  );
+}
+
+export default function TextPage({ id, page: P }) {
+  const S = P.sections;
+  const text = (
+    <div className="rv cu:[&>p:first-child]:mt-0" style={d(0.04)}>
+      {P.label && <p className={`cu:mb-0 ${T_CAPS}`}>{P.label}</p>}
+      {P.paragraphs.map((p) => <p key={key(p)} className={P_TXT}>{runs(p)}</p>)}
+    </div>
+  );
+  // with `sections` (the disclaimer, user 2026-12-08, "add a table of content and talk to us banner in the left"): the /faqs layout,
+  // the shared SideIndex on the left (its contents, then the FAQ page's Talk to us card) beside the text, each part a /courses group
+  // heading; the route loads course-finder.css
+  if (S) {
+    return (
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+        <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
+          <div className="cf-main">
+            <div className="cu:max-w-[820px]">
+              <section id={`${id}-text`} className="cf-group cu:mt-0!" aria-labelledby={`${id}h-text`}>
+                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t">{S.text}</h2></header>
+                <div className="cu:mt-(--hd-gap)">{text}</div>
+              </section>
+              {P.contact?.length > 0 && (
+                // no visible heading (user 2026-12-08, "remove the Who to contact headline"): the panel follows the text, the label
+                // stays its name for screen readers; not in the contents either (user 2026-12-08, "remove this as well")
+                <section id={`${id}-contact`} className="cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)]" aria-label={S.contact}>
+                  <Facts rows={P.contact} />
+                </section>
+              )}
+            </div>
+          </div>
+          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
+            <div className="cf-help">
+              <p className="cf-help__k">{HELP.k}</p>
+              <p className="cf-help__t">{HELP.t}</p>
+              <p className="cf-help__p">{HELP.p}</p>
+              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{HELP_CTA}</Button>
+            </div>
+          </SideIndex>
+        </div>
+      </SectionWrapper>
+    );
+  }
+  return (
+    <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight>
+      <article className={COL}>
+        {text}
+        {P.contact?.length > 0 && <Facts rows={P.contact} />}
+      </article>
+    </SectionWrapper>
+  );
+}
+
+// the contact lines as a facts strip (user 2026-12-08, "modernize this section"; its ground and lines the course page's What's
+// included box, the paper grain on #F6EDE0 with #EADBC4 lines, user 2026-12-08): a label over its value,
+// in one beige panel, three across with hairlines between, stacked on phones
+function Facts({ rows, first }) {
+  return (
+          <dl className={`rv ${PANEL} ${first ? 'cu:mt-(--hd-gap)!' : ''}`} style={d(0.18)}>
+            {rows.map(([k, v, href, sub]) => (
+              <div key={k} className={CELL}>
+                <dt className={T_META}>{k}</dt>
+                <dd className={VAL}>
+                  {href ? <a className={LINK} href={href}>{v}</a> : v}
+                  {sub && <span className="cu:block cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{sub}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+  );
+}
