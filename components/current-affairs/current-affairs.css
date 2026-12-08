@@ -82,7 +82,7 @@
 .fr-page .kv .fr-band { position: relative; isolation: isolate; margin-top: 0; padding: calc(var(--sec-y) * .65) var(--px); color: var(--ink);
   background: var(--hero-beige, #F3E8D6); }
 /* the words in a reading column on the left, the four sources two by two on the right */
-.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: start; }
+.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: center; }   /* the carousel centred on the copy (user 2026-12-08; was top-aligned) */
 .fr-page .kv .fr-band__copy { padding-top: 4px; }
 .fr-page .kv .fr-band .h2 { color: var(--ink); }
 .fr-page .kv .fr-band__lede { margin: 12px 0 0; font: 400 17px/1.6 var(--f); color: #4A3F35; text-wrap: pretty; }   /* the course page's intro */
@@ -98,7 +98,7 @@
 /* the track runs 24px out to each side and 72px below (user 2026-12-08, "there is a clip for the shadow"): room for the hover
    shadow, which reaches about 52px below a card; the sides stay under the 28px card gap so the next card never peeks in; those 24px fade to
    transparent (mask), so the shadow dies away there instead of stopping at a hard line */
-.fr-page .kv .fr-car { position: relative; min-width: 0; margin-top: -26px; }
+.fr-page .kv .fr-car { position: relative; min-width: 0; }   /* no pull-up now it is centred (was -26px, the folder tabs level with the heading) */
 .fr-page .kv .fr-srcs.sm__grid--res { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--card-gap)) / 2);
   margin: -10px -24px -72px; padding: 10px 24px 72px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
   scroll-padding-inline: 24px; scrollbar-width: none;
