@@ -187,7 +187,7 @@ function coursesMenu() {
   return `<div class="cu:grid cu:grid-cols-5 cu:pt-[26px] cu:pr-3 cu:pb-[22px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
     <aside class="${ASIDE} cu:gap-3 cu:py-[26px] cu:px-6" data-mega-col>
       <p class="${KICKER} cu:tracking-[.1em]">Not sure where to start?</p>
-      <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enrol.</p>
+      <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enroll.</p>
       ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', 'data-talk': '' } })}
       <a class="${ALL_LINK} cu:mt-auto" href="/courses" data-mega-close>View all ${total} courses${ARROW_SVG}</a>
     </aside>`;

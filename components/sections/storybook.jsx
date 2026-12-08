@@ -369,7 +369,7 @@ function Components() {
         <div className="sb-btns sb-btns--sizes">
           {B.sizes.map(s => (
             <div key={s} className="sb-btn">
-              <Button size={s} iconEnd="arrow">Enrol</Button>
+              <Button size={s} iconEnd="arrow">Enroll</Button>
               <code>{s}</code>
             </div>
           ))}
@@ -389,7 +389,7 @@ function Components() {
           ))}
         </div>
         <div className="sb-btns sb-btns--dark">
-          <div className="sb-btn"><Button onDark iconEnd="arrow">Enrol now</Button><code>onDark</code></div>
+          <div className="sb-btn"><Button onDark iconEnd="arrow">Enroll now</Button><code>onDark</code></div>
           <div className="sb-btn"><Button variant="secondary" onDark iconEnd="arrow">View course</Button><code>secondary onDark</code></div>
           <div className="sb-btn"><Button variant="white" size="sm" iconEnd="arrow">Download</Button><code>white</code></div>
         </div>

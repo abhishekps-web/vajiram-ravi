@@ -41,7 +41,7 @@ export default function CourseProof() {
               {R.photos.map(([src, cap, w, h]) => (
                 <li key={src} className="cu:group cu:shrink-0 cu:basis-[calc((100%-48px)/3.5)] cu:max-[900px]:basis-[calc((100%-32px)/2.5)] cu:max-[560px]:basis-[78%] cu:snap-start cu:m-0" data-proof-item>
                   <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/6]"><img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={cap} width={w} height={h} loading="lazy" decoding="async" /></span>
-                  <p className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</p>
+                  <p className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{cap}</p>
                 </li>
               ))}
             </Rail>
@@ -68,7 +68,7 @@ export default function CourseProof() {
                     <span className="cu:relative cu:block cu:overflow-hidden cu:rounded-[10px] cu:bg-[#F4EEE6] cu:aspect-[5/7] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_28px_-22px_rgba(60,25,5,.35)]">
                       <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.04)]" src={src} alt={R.formAlt(cap)} width={w} height={h} loading="lazy" decoding="async" />
                     </span>
-                    <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
+                    <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{cap}</figcaption>
                   </figure>
                 </li>
               ))}
@@ -84,7 +84,7 @@ export default function CourseProof() {
                     {/* every card one square frame, the note scaled to fit and centred in it (user 2026-12-04, "make every card the same height
                         and place the cards aligned to the centre"; the notes are tall, wide and in between) */}
                     <span className="cu:group cu:relative cu:block cu:aspect-square cu:p-3 cu:rounded-[10px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[&_img]:block cu:[&_img]:size-full cu:[&_img]:object-contain"><img src={src} alt={R.noteAlt(cap)} width={w} height={h} loading="lazy" decoding="async" /></span>
-                    <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-(--ink)">{cap}</figcaption>
+                    <figcaption className="cu:mt-2.5 cu:mb-0 cu:[font:500_14.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{cap}</figcaption>
                   </figure>
                 </li>
               ))}

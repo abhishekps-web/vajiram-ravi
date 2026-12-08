@@ -1,22 +1,29 @@
 import Stylesheet from '@/components/ui/stylesheet';
 import Button from '@/components/ui/button';
-import ToppersRecord, { initToppersRecord } from '@/components/sections/home/toppers-record';
-import { TOPPERS_2025 } from '@/lib/data/toppers';
+import Tabs, { initTabs } from '@/components/ui/tabs';
+import { recordWithPhotos, isCutout } from '@/components/sections/home/toppers-record';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
-// Rank holders (client fixes 2026-12-07, point 5, "Add year tabs (2025, 2024 and so on) so the record for every year can be seen, and
-// fix the cut card"; user 2026-12-07, "layout need to be improved and not following the ui style"): the homepage Toppers section's
-// two parts in the course body: the CSE 2025 top ten as its shields (cut-out portraits rising over the shield, #pdPhotoTall), in a
-// still grid (5 / 3 / 2 across; the drifting reel cut the first card), then the homepage's year record itself (`ToppersRecord`: the
-// year tabs, the framed list of names with the shield beside it; `photos` gives each topper's own photo, `inPage` left-aligns it).
-// `data-tp-host` lets podium.css's #toppers record rules apply here.
-// Both parts are sized from the body column, not the screen (`@container` on this section; user 2026-12-07, a 1200px screenshot of
-// the record running under the fee card): podium.css sizes a shield from the viewport (`--dw: clamp(100px, 7.6vw, 120px)`), which is
-// right on the homepage, where the reel has the whole page, and wrong here, where a fixed 420px fee card leaves the column only
-// 529-853px from 1101 to 1440. `--dw` is re-read in `cqw` at the same size it had at 1440 (12.8cqw of an 853px column = 109px,
-// against 7.6vw = 109px), so the five shields fit at every width, and the grid drops to three below 600px of column.
-// The record's own frame follows in toppers-record.jsx (`inPage`).
-const TOP = TOPPERS_2025.filter((t) => t.rank <= 10).sort((a, b) => a.rank - b.rank);
+// Rank holders (client fixes 2026-12-07, point 5, "Only CSE 2025 is shown and the first card is cut off at the left. Add year tabs
+// (2025, 2024 and so on) so the record for every year can be seen, and fix the cut card"; user 2026-12-08, a screenshot of the
+// earlier shield row, "use this same design and add a year tab switcher from our component", then "remove the control arrow and make
+// the toppers running but make sure the running only starts after the user reaches this section and hold and start running"):
+// the shared `Tabs` (as What's included) over one row of the homepage's shields per year, AIR 1 to 10. The row runs on its own
+// as the old reel did, but it waits: it stands still on AIR 1 at the column's left edge (so the first card is whole, the client's
+// "cut card") until the row is on screen, holds there (HOLD), and only then starts to move, looping through a second, hidden copy
+// of the year's shields. It stops while the pointer is over it, while it has focus, while a finger is on it (and a moment after),
+// off screen, and under reduced motion; a year whose shields all fit does not run. Picking a year starts that year from AIR 1 with
+// the same hold. A soft fade sits on a side only while there is more on it. It replaces the 2026-12-07 grid of the 2025 top ten
+// plus the homepage's year record. 2025 shows the cut-out portraits rising over the shield; earlier years their archive photos,
+// boxed in the shield's panel (the record's `.is-boxed`), and a missing photo the placeholder cut-out. Years whose names are only
+// placeholders ("Rank holder 1", 2015 in the data) are left out: no dummy content. Shields are sized from the body column
+// (`@container`, `--dw` in cqw): the fee card leaves the column only 513-852px from 1101 to 1440.
+const SHOW = 10;
+const YEARS = recordWithPhotos(SHOW).filter((y) => !y.people.every((p) => /^Rank holder \d+$/.test(p.n)));
+
+const BOXED = 'cu:top-[calc(var(--dh)*.43)]! cu:w-[calc(var(--dw)*.911)]! cu:h-[calc(var(--dh)*.92)]! cu:object-cover cu:object-[50%_12%]';
+// the row fades out on a side only while there is more on that side (`data-back` / `data-more`, set by the behaviour)
+const ROW = 'cu:[&:not([hidden])]:flex cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.45)] cu:pb-2 cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:overscroll-x-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:[--fl:0px] cu:[--fr:0px] cu:data-back:[--fl:48px] cu:data-more:[--fr:72px] cu:[mask-image:linear-gradient(90deg,transparent_0,#000_var(--fl),#000_calc(100%_-_var(--fr)),transparent_100%)] cu:focus-visible:[outline:2px_solid_var(--brand)] cu:focus-visible:outline-offset-4 cu:rounded-sm';
 
 export default function CourseToppers() {
   const T = P.toppers;
@@ -33,34 +40,96 @@ export default function CourseToppers() {
       </svg>
       <h2 id="rankH" className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{T.title}</h2>
       <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{T.lead}</p>
-      <div className="dr cu:!mx-0 cu:!mt-(--hd-gap) cu:[--dw:clamp(84px,12.8cqw,120px)]! cu:max-[640px]:[--dw:92px]!">
-        <ul className="cu:grid cu:grid-cols-[repeat(5,max-content)] cu:justify-center cu:gap-y-7 cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.3)] cu:list-none cu:@max-[600px]:grid-cols-[repeat(3,max-content)] cu:max-[1023px]:grid-cols-[repeat(3,max-content)]! cu:max-[640px]:grid-cols-2!" aria-label={T.label}>
-          {TOP.map((t, i) => (
-            <li key={t.rank} className="dr__item rv" style={{ '--d': `${0.05 + (i % 5) * 0.05}s` }}>
-              <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
-                <span className="dr__gem" aria-hidden="true"><i></i></span>
-                <span className="dr__pic"><img src={t.photo.replace(/\.webp$/, '-460.webp')} alt="" width="460" height="621" loading="lazy" decoding="async" /></span>
-              </div>
-              <p className="dr__n" aria-hidden="true"><small>AIR</small> {t.rank}</p>
-              <h3 className="dr__name">{t.name}<span className="cu:sr-only">, {T.sr(t.rank, 2025)}</span></h3>
-              <p className="dr__prog">UPSC CSE 2025{t.programmes.length ? ` · ${t.programmes.slice(0, 2).join(' · ')}${t.programmes.length > 2 ? ` ${T.more(t.programmes.length - 2)}` : ''}` : ''}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <h3 className="cu:mt-10 cu:mb-0 cu:[font:600_18px/1.3_var(--f)] cu:text-(--ink) cu:text-center">{T.record}</h3>
-      <div className="cu:mt-4">
-        <ToppersRecord photos inPage />
+      <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={T.years} items={YEARS.map((y) => ({ id: String(y.y), label: String(y.y), domId: `rankT-${y.y}` }))} />
+      <div className="dr cu:!mx-0 cu:!mt-2 cu:[--dw:clamp(84px,12.8cqw,120px)]! cu:max-[640px]:[--dw:92px]!">
+        {YEARS.map((y, yi) => (
+          <ul key={y.y} id={`rank-${y.y}`} role="tabpanel" aria-labelledby={`rankT-${y.y}`} aria-label={T.label(y.y)} hidden={yi > 0 || undefined} tabIndex={0} className={ROW} data-rank-row={y.y}>
+            {[0, 1].map((copy) => y.people.map((t, i) => (
+              <li key={`${copy}-${t.r}`} className="dr__item cu:[&[hidden]]:hidden!" hidden={copy ? true : undefined} aria-hidden={copy ? true : undefined} inert={copy ? true : undefined} data-copy={copy ? '' : undefined}>
+                <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
+                  <span className="dr__gem" aria-hidden="true"><i></i></span>
+                  <span className="dr__pic"><img src={t.src.includes('/portrait/2025/') ? t.src.replace(/\.webp$/, '-460.webp') : t.src} alt="" loading="lazy" decoding="async" className={isCutout(t.src) ? undefined : BOXED} /></span>
+                </div>
+                <p className="dr__n" aria-hidden="true"><small>AIR</small> {t.r}</p>
+                <h3 className="dr__name">{t.n}<span className="cu:sr-only">, {T.sr(t.r, y.y)}</span></h3>
+                <p className="dr__prog">UPSC CSE {y.y}{t.c ? ` · ${t.c}` : ''}</p>
+              </li>
+            )))}
+          </ul>
+        ))}
       </div>
       <p className="rv cu:mt-8 cu:mb-0 cu:text-center" style={{ '--d': '0.2s' }}><Button href={T.allHref} variant="outline" iconEnd="arrow">{T.all}</Button></p>
     </div>
   );
 }
 
+const HOLD = 1600; // ms the row stands on AIR 1 once it is on screen, before it starts to run
+const SPEED = 32; // px a second
+
 export function initCourseToppers() {
   const box = document.querySelector('[data-course-ranks]');
   if (!box || box.dataset.bound) return;
   box.dataset.bound = '';
-  document.querySelectorAll('body > .tp-sheet').forEach((s) => s.remove());
-  initToppersRecord(box.querySelector('.tp-record'));
+  const rows = [...box.querySelectorAll('[data-rank-row]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const row = () => rows.find((r) => !r.hidden);
+  const copies = (r) => [...r.querySelectorAll('[data-copy]')];
+  // the width of one set: from the first shield to the first of the copy
+  const setW = (r) => { const c = copies(r)[0]; return c && !c.hidden ? c.offsetLeft - r.children[0].offsetLeft : 0; };
+  let seen = false, held = 0, hover = false, touch = 0, pos = 0, last = 0, raf = 0, holdT = 0;
+  const fits = (r) => { copies(r).forEach((c) => { c.hidden = true; }); const fit = r.scrollWidth - r.clientWidth <= 2; copies(r).forEach((c) => { c.hidden = fit; }); return fit; };
+  const fade = (r) => {
+    const max = r.scrollWidth - r.clientWidth;
+    r.toggleAttribute('data-back', r.scrollLeft > 2);
+    r.toggleAttribute('data-more', r.scrollLeft < max - 2);
+    r.tabIndex = max > 2 ? 0 : -1;
+  };
+  const paused = (r) => !seen || !held || hover || touch || still.matches || r.matches(':focus-within');
+  const frame = (now) => {
+    raf = requestAnimationFrame(frame);
+    const r = row(), dt = Math.min(64, now - (last || now));
+    last = now;
+    if (!r || r.dataset.fit || paused(r)) return;
+    if (Math.abs(r.scrollLeft - pos) > 2) pos = r.scrollLeft; // the reader moved it: carry on from there
+    pos += (SPEED * dt) / 1000;
+    const w = setW(r);
+    if (w && pos >= w) pos -= w;
+    r.scrollLeft = pos;
+    fade(r);
+  };
+  // a year starts on AIR 1 and holds there before it runs
+  const start = () => {
+    const r = row();
+    if (!r) return;
+    clearTimeout(holdT);
+    held = 0;
+    pos = 0;
+    r.scrollLeft = 0;
+    if (fits(r)) r.dataset.fit = ''; else delete r.dataset.fit;
+    fade(r);
+    if (seen) holdT = setTimeout(() => { held = 1; }, HOLD);
+  };
+  initTabs(box.querySelector('.tabs'), {
+    onSelect: (id) => {
+      rows.forEach((r) => { r.hidden = r.dataset.rankRow !== id; });
+      start();
+      const r = row();
+      if (!r || still.matches) return;
+      [...r.children].slice(0, 7).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+    },
+  });
+  rows.forEach((r) => {
+    r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    r.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+    r.addEventListener('touchstart', () => { clearTimeout(touch); touch = setTimeout(() => { touch = 0; }, 4000); }, { passive: true });
+    r.addEventListener('scroll', () => { if (r.dataset.fit !== undefined || touch || hover) fade(r); }, { passive: true });
+  });
+  // the hold starts only when the row is on screen; off screen it stops, and coming back it holds again
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !seen) { seen = true; clearTimeout(holdT); held = 0; holdT = setTimeout(() => { held = 1; }, HOLD); }
+    else if (!e.isIntersecting && seen) { seen = false; held = 0; clearTimeout(holdT); }
+  }, { threshold: 0.6 }).observe(box.querySelector('.dr'));
+  addEventListener('resize', () => { const r = row(); if (r) { if (fits(r)) r.dataset.fit = ''; else delete r.dataset.fit; fade(r); } }, { passive: true });
+  start();
+  raf = requestAnimationFrame(frame);
 }

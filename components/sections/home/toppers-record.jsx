@@ -22,16 +22,19 @@ const RANKS = y => y === 2025
 // the shield); the homepage keeps the placeholder portrait
 const PHOTO = new Map(TOPPERS.filter(p => p.src).map(p => [`${p.y}-${p.r}`, `/${p.src}`]));
 const photoOf = (y, p) => (y === 2025 && p.photo) || PHOTO.get(`${y}-${p.rank}`) || PLACEHOLDER;
-const record = photos => NP_ARCHIVE.ARCHIVE_YEARS.map(y => ({
+const record = (photos, show = SHOW) => NP_ARCHIVE.ARCHIVE_YEARS.map(y => ({
   y,
   total: RANKS(y).length,
-  people: [...RANKS(y)].sort((a, b) => a.rank - b.rank).slice(0, SHOW).map(p => ({
+  people: [...RANKS(y)].sort((a, b) => a.rank - b.rank).slice(0, show).map(p => ({
     r: p.rank, n: p.name,
     c: prog(p.programmes || PROG.get(`${y}-${p.rank}`)),
     src: photos ? photoOf(y, p) : PLACEHOLDER,
   })),
 }));
 const RECORD_HOME = record(false), RECORD_PHOTOS = record(true), RECORD = RECORD_HOME;
+// the course page's year tabs (components/sections/course/toppers.jsx): every year's top ranks with their own photos, `show` deep
+export const recordWithPhotos = (show) => record(true, show);
+export { isCutout };
 const isPlaceholder = src => src.includes('placeholder-man');
 
 const RECORD_BOX = [

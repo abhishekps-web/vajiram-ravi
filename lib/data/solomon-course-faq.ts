@@ -6,7 +6,7 @@
 
 export const FAQ_SECTION = {
   title: 'Frequently asked questions',
-  intro: 'Still unsure? A counsellor can help, with no pressure to enrol.',
+  intro: 'Still unsure? A counsellor can help, with no pressure to enroll.',
   cta: 'Talk to a counsellor',
   all: 'See all FAQs',
 };
@@ -30,10 +30,10 @@ export const FAQ_GROUPS = [
     { q: "How many tests do I get?", a: "30 Prelims tests on General Studies and current affairs. The Mains Support Programme adds 12 sectional tests and 4 full-length tests, with evaluation, feedback and explanation videos. Qualifying Prelims unlocks 4 more full-length Main Exam tests." },
     { q: "Is current affairs covered separately?", a: "It runs inside the programme: taught through the course, delivered monthly in The Recitals, and continued as online classes until Main Exam 2027." },
   ] },
-  { id: "fee", tab: "Fee & admission", t: "Fee & admission", sub: "The fee, CSAT and how to enrol.", items: [
+  { id: "fee", tab: "Fee & admission", t: "Fee & admission", sub: "The fee, CSAT and how to enroll.", items: [
     { q: "What is the UPSC GS Course 2027 fee?", a: "₹1,80,000 inclusive of GST for General Studies only, and ₹1,95,000 inclusive of GST with CSAT. Both cover every component on this page, including the Mains Support and Interview Guidance programmes." },
     { q: "Is CSAT included?", a: "Only in the GS + CSAT plan. CSAT is a qualifying paper, but it ends more Prelims attempts than most aspirants expect; if your background is not quantitative, take the plan that includes it." },
-    { q: "What documents do I need to enrol?", a: "Complete the online admission form and upload a passport-size photograph, a government ID proof and your PAN card. The fee is paid online through the same portal." },
+    { q: "What documents do I need to enroll?", a: "Complete the online admission form and upload a passport-size photograph, a government ID proof and your PAN card. The fee is paid online through the same portal." },
   ] },
 ];
 

@@ -7,6 +7,9 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 const BUILT = new Date();
 // most dots the indicator shows; with more positions than this each dot stands for a stretch of the rail (as CardRail does)
 const MAX_DOTS = 7;
+// The row reaches 20px past the column on each side (room for a card's hover lift), the same as the gap between cards, so the
+// next card starts exactly where the row is cut off. It was 24px, which left a 4px sliver of the next card at the right edge
+// (and of the previous one at the left once scrolled); user 2026-12-08, "fix the last card cut seeing issue".
 
 export default function CourseRelated({ v }) {
   if (!v.cards?.length) return null;
@@ -16,7 +19,7 @@ export default function CourseRelated({ v }) {
       <h2 id="relH" className="h2 h2--sec rv cu:text-center cu:mx-auto cu:text-balance" style={{ '--d': '0.05s' }}>{R.title}</h2>
       <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:mx-auto cu:max-w-[62ch] cu:text-center cu:text-balance cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
       <div className="rv cu:relative cu:mt-(--hd-gap) cu:min-[1024px]:has-[[data-related-nav]:not([hidden])]:mb-6" style={{ '--d': '0.16s' }}>
-        <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-6 cu:px-6 cu:pt-4 cu:pb-8 cu:max-[1023px]:-mx-(--px) cu:max-[1023px]:px-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:snap-x cu:snap-mandatory cu:scroll-px-6 cu:max-[1023px]:scroll-px-(--px) cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>
+        <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-5 cu:px-5 cu:pt-4 cu:pb-8 cu:max-[1023px]:-mx-(--px) cu:max-[1023px]:px-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:snap-x cu:snap-mandatory cu:scroll-px-5 cu:max-[1023px]:scroll-px-(--px) cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>
           {v.cards.map((it) => <li key={it.id} className="cu:shrink-0 cu:snap-start cu:flex cu:basis-[calc((100%-60px)/4)] cu:max-[1180px]:basis-[calc((100%-40px)/3)] cu:max-[860px]:basis-[calc((100%-20px)/2)] cu:max-[560px]:basis-[82%] cu:[&>*]:w-full"><CourseCard it={it} now={BUILT} /></li>)}
         </ul>
         <div className="cu:flex cu:items-center cu:justify-center cu:gap-3 cu:mt-2 cu:[&[hidden]]:hidden cu:min-[1024px]:absolute cu:min-[1024px]:inset-x-[-22px] cu:min-[1024px]:top-0 cu:min-[1024px]:bottom-8 cu:min-[1024px]:z-2 cu:min-[1024px]:m-0 cu:min-[1024px]:items-center cu:min-[1024px]:justify-between cu:min-[1024px]:pointer-events-none cu:min-[1024px]:[&>*]:pointer-events-auto cu:min-[1024px]:[&_.btn]:[--btn-bg:#fff] cu:min-[1024px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[1024px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-related-nav hidden>

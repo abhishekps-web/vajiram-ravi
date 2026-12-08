@@ -15,12 +15,12 @@ export default function CourseJoin({ v }) {
           <ul className="cu:grid cu:grid-cols-[repeat(auto-fit,minmax(210px,1fr))] cu:gap-4 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none" data-fees>
             {fees.map((c, i) => (
               <li key={c.key} className="rv cu:group cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }} data-fee-card data-current={c.current ? '' : undefined} data-plan={c.plan ?? undefined} data-on={c.current && (!c.plan || i === 0) ? '' : undefined}>
-                <div className={`cu:relative cu:flex cu:flex-col cu:w-full cu:pt-6 cu:px-5 cu:pb-5 cu:rounded-[14px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-transparent cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.3s_var(--ease),transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)] cu:fine:hover:shadow-[0_14px_30px_-22px_rgba(60,25,5,.45)] cu:group-data-[on]:border-(--brand) cu:group-data-[on]:bg-white cu:group-data-[on]:border-2 cu:group-data-[on]:pt-[23px] cu:group-data-[on]:px-[19px] cu:group-data-[on]:pb-[19px] cu:group-data-[on]:shadow-[0_14px_30px_-24px_rgba(194,65,12,.55)]${c.current && c.plan ? ' cu:cursor-pointer' : ''}`}>
+                <div className={`cu:relative cu:flex cu:flex-col cu:w-full cu:pt-6 cu:px-5 cu:pb-5 cu:rounded-[14px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-transparent cu:[transition:border-color_.3s_var(--ease),background-color_.3s_var(--ease),box-shadow_.3s_var(--ease),transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)] cu:fine:hover:shadow-[0_14px_30px_-22px_rgba(60,25,5,.45)] cu:group-data-[on]:border-(--brand) cu:group-data-[on]:bg-white cu:group-data-[on]:border-2 cu:group-data-[on]:pt-[23px] cu:group-data-[on]:px-[19px] cu:group-data-[on]:pb-[19px] cu:group-data-[on]:shadow-[0_14px_30px_-24px_rgba(194,65,12,.55)]${!c.current || c.plan ? ' cu:cursor-pointer' : ''}`}>
                 <span className="cu:absolute cu:-top-[13px] cu:left-[19px] cu:inline-flex cu:items-center cu:h-6 cu:px-2.5 cu:rounded-full cu:bg-(--brand) cu:text-white cu:[font:700_11px/1_var(--f)] cu:tracking-[.06em] cu:uppercase cu:opacity-0 cu:[transform:translateY(4px)_scale(.92)] cu:[transition:opacity_.25s_var(--ease),transform_.35s_var(--spring,ease)] cu:motion-reduce:transition-none cu:group-data-[on]:opacity-100 cu:group-data-[on]:[transform:none]">{x.selected}</span>
                 <p className="cu:m-0 cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A776A] cu:[transition:color_.25s_var(--ease)] cu:group-data-[on]:text-(--brand)">{c.kind}</p>
                 <p className="cu:flex cu:items-baseline cu:gap-1.5 cu:mt-2 cu:mb-0 cu:[font:400_13px/1.3_var(--f)] cu:text-(--body)"><b className="cu:[font:600_26px/1.15_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)">{c.fee}</b>{P.card.gst}</p>
                 <p className="cu:flex-1 cu:mt-2.5 cu:mb-6 cu:max-[640px]:mb-5 cu:[font:400_14px/1.55_var(--f)] cu:text-(--body) cu:text-pretty">{c.text}</p>
-                <Button href={c.href} variant="outline" size="sm" iconEnd="arrow" className="cu:self-start" {...(c.current ? { 'data-talk': '' } : {})}>{c.cta}</Button>
+                <Button href={c.href} variant="outline" size="sm" iconEnd="arrow" className="cu:self-start" {...(c.current ? { 'data-talk': '' } : { 'data-course-mode': '' })}>{c.cta}</Button>
                 </div>
               </li>
             ))}
@@ -52,6 +52,9 @@ export default function CourseJoin({ v }) {
   );
 }
 
+// the plan of the other mode's card that was clicked (Classroom · GS + CSAT on the LIVE-Online page): chosen once that mode's page is in
+let pendingPlan = null;
+
 export function initCourseFees() {
   const list = document.querySelector('[data-fees]');
   if (!list || list.dataset.bound) return;
@@ -65,12 +68,20 @@ export function initCourseFees() {
   document.addEventListener('change', onChange);
   list.addEventListener('click', (e) => {
     if (e.target.closest('a, button')) return;
+    // the other mode's card (LIVE-Online on the classroom page; user 2026-12-08, "LIVE-Online · GS only make it selectable"): a click
+    // anywhere on it selects that mode, through its own link, which carries `data-course-mode`, so the page swaps in place as from the
+    // fee card's mode tabs (no reload) and that card comes back as the current selection
+    const other = e.target.closest('[data-fee-card]:not([data-current])');
+    if (other) { pendingPlan = other.dataset.plan || null; other.querySelector('a[data-course-mode]')?.click(); return; }
     const c = e.target.closest('[data-fee-card][data-current][data-plan]');
     const radio = c && document.querySelector(`input[name="coursePlan"][value="${c.dataset.plan}"]`);
     if (!radio || radio.checked) return;
     radio.checked = true;
     radio.dispatchEvent(new Event('change', { bubbles: true }));
   });
+  const want = pendingPlan && document.querySelector(`input[name="coursePlan"][value="${pendingPlan}"]`);
+  pendingPlan = null;
+  if (want && !want.checked) { want.checked = true; want.dispatchEvent(new Event('change', { bubbles: true })); }
   const checked = document.querySelector('input[name="coursePlan"]:checked');
   if (checked) mark(checked.value);
 }

@@ -1,11 +1,14 @@
 import Tabs, { initTabs } from '@/components/ui/tabs';
 
-// What's included (client fixes 2026-12-07, the PDF's general ask: "content is placed inside plain boxes ... design each section
-// individually, the way the homepage sections have been done"; user 2026-12-07, "you coud make changes refereing to homepage",
-// which overrides the 2026-12-04 "same as v2" bordered container): each item is a paper card, the homepage's own card ground
-// (`paper-card`, as course-method's four cards and the Why Vajiram & Ravi reasons), two to a row in the 920px column. The figure
-// and its unit sit on one line as the homepage Free resources tag (.rf__tag in resources.css: 700 12px caps, .06em, #E57512),
-// then the 22px serif title, the 14.5px line and the brand diamond sub-points. It replaces one #EADBC4 box of 150px-column rows.
+// What's included (user 2026-12-08, a screenshot of the 2026-12-04 layout, "use this same approch for whats included and add a
+// slight bg colour"; it undoes the paper cards of 2026-12-07): one box per tab of rows, the figure in a 150px column (serif number,
+// caps unit under it), the title, the line and the sub-points beside it, #EADBC4 hairlines, as /course-detail-v2/. The box is filled
+// #F6EDE0 (user 2026-12-08, "add a bit more to the bg colour to get a separation"; was #FBF6EE), the warm ground of the course
+// image viewer, a step under the page's #FFFBF5 so the box reads as a panel without a new colour.
+// Over it the How it helps cards' paper stock without their colour (`--paper-grain`, app/tailwind-sections.css: a soft white sheen and a
+// fine fibre grain; user 2026-12-08, "use the texture of How will the ... help you? cards but not the same colour"; it replaced the jaali
+// lattice tried first). The schedule's box (course-schedule.jsx) has no texture: it takes the toggle sand #F9F0E4.
+// Sub-points take the brand diamond (the one list marker), not v2's checks.
 export default function CourseIncluded({ v }) {
   const inc = v.included;
   if (!inc) return null;
@@ -14,24 +17,27 @@ export default function CourseIncluded({ v }) {
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{inc.title}</h2>
       <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
       {inc.tabs.map((t, ti) => (
-        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:p-0 cu:list-none cu:grid-cols-2 cu:gap-(--card-gap) cu:[&:not([hidden])]:grid cu:max-[640px]:grid-cols-1">
+        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:px-7 cu:py-0 cu:list-none cu:[background:var(--paper-grain),#F6EDE0] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px]">
           {t.items.map(([n, unit, title, text, points]) => (
-            <li key={title} className="cu:min-w-0">
-              <article className="cu:paper-card cu:grid cu:content-start cu:h-full cu:p-[26px] cu:rounded-(--r-card) cu:max-[640px]:p-[20px]">
-                <p className="cu:m-0 cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]">{n} {unit}</p>
-                <h3 className="cu:mt-2.5 cu:mb-0 cu:[font:600_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.015em] cu:text-balance cu:text-[#2A2016] cu:max-[640px]:text-[20px]">{title}</h3>
-                <p className="cu:mt-3 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5a4632] cu:text-pretty">{text}</p>
+            <li key={title} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-3.5 cu:py-6 cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
+              <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1">
+                <b className="cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)">{n}</b>
+                <span className="cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)">{unit}</span>
+              </p>
+              <div>
+                <h3 className="cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)">{title}</h3>
+                <p className="cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)">{text}</p>
                 {points && (
-                  <ul className="cu:grid cu:gap-1.5 cu:mt-3.5 cu:mb-0 cu:p-0 cu:list-none">
+                  <ul className="cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none">
                     {points.map((q) => (
-                      <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5a4632]">
+                      <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">
                         <span aria-hidden="true" className="cu:shrink-0 cu:mt-[.5em] cu:size-[7px] cu:rotate-45 cu:bg-(--brand)" />
                         <span>{q}</span>
                       </li>
                     ))}
                   </ul>
                 )}
-              </article>
+              </div>
             </li>
           ))}
         </ul>

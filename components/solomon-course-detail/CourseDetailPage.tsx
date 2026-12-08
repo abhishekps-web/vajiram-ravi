@@ -191,7 +191,7 @@ export default function CourseDetailPage() {
                 </div>
                 <p className="cd-buy__fee"><b data-fee-out>{COURSE.plans[0].fee}</b><span>{COURSE.feeNote}</span></p>
                 <div className="cd-buy__go">
-                  <Button href={COURSE.batches[0].href} target="_blank" rel="noopener" iconEnd="arrow" fullWidth data-enrol>Enrol now</Button>
+                  <Button href={COURSE.batches[0].href} target="_blank" rel="noopener" iconEnd="arrow" fullWidth data-enrol>Enroll now</Button>
                 </div>
                 <div className="cd-buy__more">
                   <Button variant="link" size="xs" iconEnd="arrow" data-open="dlgCall">Book a counselling call</Button>
@@ -221,7 +221,7 @@ export default function CourseDetailPage() {
                   </div>
                   <div className="cd-toc__act">
                     <p className="cd-toc__fee"><b data-fee-out>{COURSE.plans[0].fee}</b><span>{COURSE.feeNote}</span></p>
-                    <Button href={COURSE.batches[0].href} target="_blank" rel="noopener" size="sm" iconEnd="arrow" data-enrol>Enrol now</Button>
+                    <Button href={COURSE.batches[0].href} target="_blank" rel="noopener" size="sm" iconEnd="arrow" data-enrol>Enroll now</Button>
                   </div>
                 </div>
               </nav>
@@ -588,7 +588,7 @@ export default function CourseDetailPage() {
                     <p className="cd-plan__k">Classroom · {p.label}</p>
                     <p className="cd-plan__fee"><b>{p.fee}</b><span>{COURSE.feeNote}</span></p>
                     <p className="cd-plan__t">{p.id === "gs" ? "General Studies for Prelims and Mains, with the Mains Support and Interview Guidance programmes." : "Everything in GS only, with CSAT (Prelims Paper II) taught alongside it."}</p>
-                    <Button href={COURSE.enrolHref} target="_blank" rel="noopener" variant="outline" size="sm" iconEnd="arrow">Enrol in {p.label}</Button>
+                    <Button href={COURSE.enrolHref} target="_blank" rel="noopener" variant="outline" size="sm" iconEnd="arrow">Enroll in {p.label}</Button>
                   </li>
                 ))}
                 <li className="cd-plan">
@@ -658,7 +658,7 @@ export default function CourseDetailPage() {
                         {m.courses.map((c) => (
                           <td key={c.name} className={c.here ? "is-here" : undefined}>
                             {c.here
-                              ? <Button href={COURSE.enrolHref} target="_blank" rel="noopener" size="sm" iconEnd="arrow">Enrol now</Button>
+                              ? <Button href={COURSE.enrolHref} target="_blank" rel="noopener" size="sm" iconEnd="arrow">Enroll now</Button>
                               : <Button href={c.href} target="_blank" rel="noopener" variant="outline" size="sm" iconEnd="arrow">View course</Button>}
                           </td>
                         ))}
@@ -686,7 +686,7 @@ export default function CourseDetailPage() {
                   the fee card beside it already carries the number */}
               <div className="cd-talkwrap">
                 <div className="cd-talkwrap__side">
-                  <Head id="counH" label="Talk to us" title="Talk to a counsellor" em="counsellor" intro="Schedule a free call with a counsellor to answer your questions, with no pressure to enrol." center={false} />
+                  <Head id="counH" label="Talk to us" title="Talk to a counsellor" em="counsellor" intro="Schedule a free call with a counsellor to answer your questions, with no pressure to enroll." center={false} />
                 </div>
                 <TalkForm className="rv cd-talk" style={undefined} />
               </div>
@@ -716,7 +716,7 @@ export default function CourseDetailPage() {
 
       </main>
 
-      {/* the bar held at the foot of the screen once the enrol panel has scrolled away */}
+      {/* the bar held at the foot of the screen once the enroll panel has scrolled away */}
       <div className="cd-bar" data-bar aria-hidden="true">
         <div className="cd-bar__in">
           <p className="cd-bar__c"><span>{COURSE.name}</span><b>Batch {started ? "started" : "starts"} {COURSE.starts.full}</b></p>
@@ -724,7 +724,7 @@ export default function CourseDetailPage() {
           <p className="cd-bar__fee"><span>Fee</span><b data-fee-out>{COURSE.plans[0].fee}</b></p>
           <div className="cd-bar__btns">
             <Button variant="outline" size="sm" tabIndex={-1} data-open="dlgCall">Book a call</Button>
-            <Button href={COURSE.enrolHref} target="_blank" rel="noopener" size="sm" iconEnd="arrow" tabIndex={-1}>Enrol now</Button>
+            <Button href={COURSE.enrolHref} target="_blank" rel="noopener" size="sm" iconEnd="arrow" tabIndex={-1}>Enroll now</Button>
           </div>
         </div>
       </div>
@@ -815,7 +815,7 @@ export default function CourseDetailPage() {
           <label className="cd-field">Phone<input name="phone" type="tel" required autoComplete="tel" inputMode="tel" /></label>
           <p className="cd-dlg__note">{REVIEWS.write.note}</p>
           <Button type="submit" iconEnd="arrow" fullWidth>Send my review</Button>
-          <p className="cd-dlg__done" data-done hidden>Thank you. Our team will read your review and publish it once your enrolment is confirmed.</p>
+          <p className="cd-dlg__done" data-done hidden>Thank you. Our team will read your review and publish it once your enrollment is confirmed.</p>
         </form>
       </Dialog>
       <AboutReveal />

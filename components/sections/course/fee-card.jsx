@@ -99,7 +99,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
             </dl>
           )}
           <div className="cu:mt-4 cu:first:mt-0">
-            {/* Enrol now and, beside it, Enquire now (client fixes 2026-12-07, point 6, "Add a second button, Enquire now or Talk to
+            {/* Enrol now and, beside it, Talk to a counsellor (user 2026-12-08, "change the enquire now cta to Talk to a counsellor"; client fixes 2026-12-07, point 6, "Add a second button, Enquire now or Talk to
                 a counsellor, next to Enrol now", as on the approved page); the next start moved from Enrol now's label to the line under
                 them, which two buttons side by side leave no room for */}
             <div className="cu:grid cu:grid-cols-2 cu:gap-2.5">
