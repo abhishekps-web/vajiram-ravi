@@ -230,9 +230,9 @@ export default function ArticlePage({ a }) {
             )}
           </article>
         </div>
-        {/* on phones and tablets the contents are a row of underline tabs flush under the hero (.cf-side--tabs, course-finder.css;
-            user 2026-12-08, "fix the tab", after the disclaimer), not pills */}
-        <SideIndex title={P.indexTitle} items={index} prefix="s-" hashKey="s" className="cf-side--tabs" style={{ '--d': '.2s' }}>
+        {/* on phones and tablets the contents are the course finder's sticky chip row under the hero (user 2026-12-08, "update the
+            tab in this"; underline tabs, .cf-side--tabs, before) */}
+        <SideIndex title={P.indexTitle} items={index} prefix="s-" hashKey="s" style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">{P.help.k}</p>
             <p className="cf-help__t">{P.help.t}</p>

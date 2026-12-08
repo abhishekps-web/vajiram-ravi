@@ -84,13 +84,13 @@ export default function TextPage({ id, page: P }) {
                   <Facts rows={P.contact} />
                 </section>
               )}
-              {/* phones and tablets (user 2026-12-08, "optimize the disclaimer for mobile"): the side column is a sticky row of underline
-                  tabs there (.cf-side--tabs, user 2026-12-08, "instead of chip use a tab"), which hides its card, so the Talk to us card
-                  closes the text instead */}
+              {/* phones and tablets (user 2026-12-08, "optimize the disclaimer for mobile"): the side column is the course finder's sticky
+                  chip row there (user 2026-12-08, "update this tab to chip"; underline tabs, .cf-side--tabs, before), which hides its card,
+                  so the Talk to us card closes the text instead */}
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
-          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" className="cf-side--tabs" style={d(0.2)}>
+          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>
       </SectionWrapper>

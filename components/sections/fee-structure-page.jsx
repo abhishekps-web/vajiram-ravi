@@ -203,8 +203,8 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <FaqList items={faq.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
           </section>
           {/* phones and tablets, as the disclaimer (user 2026-12-08, "optimize accommodation and fees structure page for mobile"): the
-              contents are a row of underline tabs flush under the search bar (.cf-side--tabs), which hides the side card, so the Talk to
-              us card closes the page instead */}
+              contents are the course finder's chip row under the search bar (user 2026-12-08, "update this tab to chip"; underline tabs,
+              .cf-side--tabs, before), which hides the side card, so the Talk to us card closes the page instead */}
           <div className="cf-help cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!">
             <p className="cf-help__k">{FAQ_PAGE.help.k}</p>
             <p className="cf-help__t">{FAQ_PAGE.help.t}</p>
@@ -212,7 +212,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{FAQ_SECTION.cta}</Button>
           </div>
         </div>
-        <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" className="cf-side--tabs" style={{ '--d': '.2s' }}>
+        <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" style={{ '--d': '.2s' }}>
           {/* the /faqs Talk to us card under the contents, word for word (user 2026-12-08, "add a banner under the table of contents";
               brings back the card removed earlier the same day) */}
           <div className="cf-help">
