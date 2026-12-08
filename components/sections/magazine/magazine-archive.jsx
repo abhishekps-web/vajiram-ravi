@@ -1,99 +1,168 @@
-import Tabs, { initTabs } from '@/components/ui/tabs';
+'use client';
+import { useEffect, useMemo, useState } from 'react';
+import FilterBar from '@/components/ui/filter-bar';
+import Button from '@/components/ui/button';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { BOX, Head } from '@/components/sections/magazine/magazine-ui';
+import { IssueCover } from '@/components/sections/magazine/magazine-cover';
+import { DL_DISC, DL_ROLL, issueHash, fileName } from '@/components/sections/magazine/magazine-actions';
+import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE, IMG as G_IMG } from '@/components/ui/download-grid';
 
-// The archive (user 2026-12-05): every issue, by year. The shared Tabs (sand track, sliding pill) pick the year, opening on the
-// latest; each year is a grid of issue cards. A card is one link (cover, month, size) that opens the PDF in a new tab, the only
-// action the file host allows (see MAGAZINE_PAGE.read). Search, sort and a grid/list switch were dropped: a year tab over at most
-// twelve covers finds any month in one click.
+// The archive (user 2026-12-05, "I am still not seeing download, share and view options, and I am not able to see the filtering
+// and sorting options"; replaces the year tabs and one-link cards): after the team's Figma archive, built from the site's own
+// pieces. The shared FilterBar of /courses and /answer-sheets (sticky dropdowns, the phone filter sheet), without its search box
+// (user 2026-12-05, "we don't need a typed search, maybe a month dropdown": every issue is a month, so two pickers find any one in
+// two taps and nothing can be mistyped): Year (All years or one), Month (All months or one; with All years it lists that month in
+// every year) and Sort (newest or oldest first; its default is the bar's "all", so Clear filters puts it back). A status line counts what shows; 20 cards at a time, then Show more. Each card is the GS Mains Probable cover card (EditionCard, below). The Figma's grid / list switch is left out.
 
-const GRID = 'cu:grid cu:grid-cols-6 cu:gap-x-6 cu:gap-y-9 cu:mt-6 cu:mb-0 cu:p-0 cu:list-none cu:max-[1180px]:grid-cols-4 cu:max-[860px]:grid-cols-3 cu:max-[560px]:grid-cols-2 cu:max-[560px]:gap-x-4 cu:max-[560px]:gap-y-7 cu:[&[hidden]]:hidden!';
-const CARD = 'cu:group cu:block cu:no-underline cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)';
-const FRAME = [
-  'cu:relative cu:block cu:overflow-hidden cu:aspect-[480/621] cu:rounded-md cu:bg-[#EADBC4]',
-  'cu:shadow-[0_0_0_1px_rgba(45,18,4,.08),0_14px_28px_-22px_rgba(45,18,4,.6)]',
-  'cu:[transition:transform_.4s_var(--ease),box-shadow_.4s_var(--ease)] cu:motion-reduce:transition-none',
-  'cu:fine:group-hover:[transform:translateY(-4px)] cu:fine:group-hover:shadow-[0_0_0_1px_rgba(45,18,4,.08),0_22px_34px_-22px_rgba(45,18,4,.6)]',
-].join(' ');
-const BIG = 'cu:shadow-[0_0_0_1px_rgba(255,248,238,.12),0_14px_28px_-18px_rgba(20,6,0,.4)]! cu:fine:group-hover:[transform:translateY(-4px)]';
-const BACK = 'cu:shadow-[0_0_0_1px_rgba(255,248,238,.1),0_10px_24px_-16px_rgba(20,6,0,.35)]! cu:[filter:brightness(.82)_saturate(.9)]';
+const PAGE = 20;
+const GRID = 'cu:grid cu:grid-cols-5 cu:gap-6 cu:m-0 cu:p-0 cu:list-none cu:max-[1180px]:grid-cols-4 cu:max-[860px]:grid-cols-3 cu:max-[560px]:grid-cols-2 cu:max-[560px]:gap-3';
+// the count ("Showing 20 of 90 issues", "11 booklets") is read out but not shown (user 2026-12-08, "11 booklets not needed", then
+// "Showing 20 of 90 issues no need to show"); it was a visible line 40px under the bar, as on /answer-sheets
+const STATUS_QUIET = 'cu:sr-only';
+const AFTER_BAR = 'cu:mt-10 cu:max-[1023px]:mt-4'; // under 1024px 16px plus the bar's own 8px foot: the cards 24px under the pill (--hd-gap)
+// the edition card's Download PDF: the download disc rolling down (DL_ROLL); on a card under 180px (two across on a 320-360px phone,
+// where the button was the card's own width and its label ran under the disc; page-pass 2026-12-08) the disc alone, the accessible
+// name keeping the words; w-auto: the system makes every disc button full width up to 640px, this one sits on a cover
+const DL_BTN = String.raw`cu:@max-[180px]:[&_.btn\_\_label]:hidden! cu:@max-[180px]:flex! cu:@max-[180px]:p-1! cu:w-auto!`;
+// the latest: a soft pill laid over the cover's top left corner (user 2026-12-07, "make it overlay the image", after it sat above
+// the cover, which pushed that card's cover down; the earlier "no UI over cover art" rule gives way here) (user 2026-12-07, "I need
+// something like this for the latest tag", a task card's "High" priority pill: a pale tint, an icon and the word in one colour,
+// rounded): brand on #FFF1E6 (5.2:1, AA for 13px 600 text; the pill is opaque, so the art behind never touches the text), a small
+// sparkle for "new". On a pale cover the tint alone hardly parts from the art (about 1.1:1 on white), so the pill takes a brand
+// hairline and a soft dark shadow to hold its edge on any cover (user: "if there is an accessibility issue then make the colour
+// adjustment"). It replaced, the same day, a brand caps label (chosen from three previews), which itself replaced the fee card's
+// "Current selection" pill on the top edge with a brand ring (user 2026-12-05), read as a selected card.
+// Since user 2026-12-08 ("make it our cta orange and white text"): the primary button's fill, `--btn-brand-grad` (#F06A2C to
+// #C2410C), white text with the button's soft text shadow, no hairline (the orange holds its own edge on any cover). White on the
+// gradient runs from about 3:1 at its light end to 5.2:1 at its dark end, the same as every primary button on the site.
+// Since user 2026-12-08 ("remove the icon of the latest and keep the text and maybe increase the fontsize and keep the text centre
+// aligned"): no sparkle, the word alone at 600 15px (13px on two-up phone cards) in a 32px (28px) pill, centred; 2px of top padding
+// puts the ink in the middle (Mukta sits high in a 1 line box: 8.5px above and 10.5px below it before).
+// Since user 2026-12-08 (a teammate's note, relayed: "Latest is not clear, move offset it"): the pill sits off the cover's top left corner,
+// half on the page cream, half on the cover (out of the frame, which clips), so it no longer competes with the cover art (it sat beside
+// the V&R logo); a 3px page-cream ring parts it from the cover, and it lifts with the cover on hover (the frame's -6px, same timing).
+const LATEST_LBL = 'cu:absolute cu:-top-3 cu:-left-2.5 cu:z-2 cu:pointer-events-none cu:inline-flex cu:items-center cu:justify-center cu:h-8 cu:px-3.5 cu:pt-[2px] cu:rounded-full cu:bg-(--brand) cu:shadow-[0_0_0_3px_#FFFAF3,0_4px_10px_-3px_rgba(45,18,4,.4)] cu:text-white cu:text-center cu:[font:600_15px/1_var(--f)] cu:[transition:transform_.4s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateY(-6px)] cu:max-[560px]:-top-2 cu:max-[560px]:-left-1.5 cu:max-[560px]:h-7 cu:max-[560px]:px-2.5 cu:max-[560px]:[font:600_13px/1_var(--f)]';
 
-// the drawn cover for an issue whose cover is not in yet: the band's brown, the magazine's name and the month, so the grid keeps its rhythm
-function DrawnCover({ issue, name }) {
-  const [month, year] = issue.label.split(' ');
+// Every issue's card (all the magazine pages since user 2026-12-08, "we have to make changes we done in this gs mains probable to this
+// pages also", "use the same template"; the monthly magazines had the Figma's white card with Read, Download and Share, now the
+// GS Mains Probable one). First built for a yearly booklet's edition (GS Mains Probable; Hrishikesh, relayed by the user 2026-12-08: "use the same card style as the
+// infographics page, while retaining the month as the title. The card's action should allow users to view the PDF"): the
+// infographics card itself (download-grid.jsx's pieces: the cover alone, lifting and zooming on hover, the dark shade rising from
+// its foot with a white "View PDF" button over it, the button also shown on keyboard focus; on touch a tap on the cover opens the
+// PDF), with the Latest pill on the cover and the edition ("2026 Part 1") as the title under it. One action: the size is in the
+// button's name; Download and Share are not on these cards.
+function EditionCard({ it, name, latest, flash, i, a4 }) {
+  // the action is Download PDF, the infographics card's (user 2026-12-08, "instead of view pdf while hovering lets make it download"; was View
+  // PDF): the magazines' download (data-mag-dl, magazine-actions.jsx) saves the file where the host allows it, else opens it in a new tab
+  // the disc holds the download glyph in place of the arrow (user 2026-12-08, "use download icon inside the cta icon instead of arrow")
+  const dl = P.downloadLabel(it.label, it.mb);
+  const file = fileName(name, it.label);
   return (
-    <span className="cu:absolute cu:inset-0 cu:flex cu:flex-col cu:justify-between cu:p-[9%] cu:bg-[linear-gradient(160deg,#8A300B_0%,#6A2408_60%,#511B06_100%)] cu:text-[#FFF8EE]">
-      <span className="cu:[font:700_clamp(9px,.75vw,11px)/1.2_var(--f)] cu:tracking-[.14em] cu:uppercase cu:text-[#FFD48A]">{name}</span>
-      <span className="cu:size-2 cu:rotate-45 cu:bg-[#FFD48A]/80" />
-      <span className="cu:[font:500_clamp(18px,1.6vw,24px)/1.05_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em]">{month}<br />{year}</span>
-    </span>
-  );
-}
-
-export function IssueCover({ issue, name, eager = false, big = false, back = false }) {
-  return (
-    <span className={`${FRAME}${big ? ` ${BIG}` : ''}${back ? ` ${BACK}` : ''}`}>
-      {issue.cover
-        ? <img className="cu:block cu:size-full cu:object-cover cu:object-top" src={issue.cover} alt="" width="480" height="621" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={big ? 'high' : undefined} />
-        : <DrawnCover issue={issue} name={name} />}
-    </span>
-  );
-}
-
-function IssueCard({ it, name, latest, i, eager }) {
-  return (
-    <li className="rv" style={{ '--d': `${0.04 + (i % 6) * 0.05}s` }}>
-      <a className={CARD} href={it.pdf} target="_blank" rel="noopener">
-        <span className="cu:relative cu:block">
-          <IssueCover issue={it} name={name} eager={eager} />
+    <li id={issueHash(it.key)} className="cu:group cu:@container cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)]" aria-labelledby={`${issueHash(it.key)}-h`}>
+      <div className="cu:relative">
+        <a className={G_CARD} href={it.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" data-mag-dl={it.pdf} data-mag-file={file}>
+          <span className={`${G_FRAME} cu:[transition:transform_.4s_var(--ease),box-shadow_.6s_var(--ease)] cu:data-[flash]:shadow-[0_0_0_3px_rgb(194_65_12/.35)]`} data-flash={flash ? '' : undefined} style={{ aspectRatio: a4 ? '480 / 679' : '480 / 621' }}>
+            {it.cover
+              ? <img className={`${G_IMG} cu:object-top`} src={it.cover} alt="" width="480" height={a4 ? 679 : 621} loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+              : <IssueCover issue={it} name={name} a4={a4} />}
+            <span className={G_SHADE} />
+          </span>
+        </a>
+        {latest && <span className={LATEST_LBL}>{P.latestTag}</span>}
+        <span className={G_GO}>
+          <Button variant="white" size="xs" discIcons={DL_DISC} className={`${DL_ROLL} ${DL_BTN}`} href={it.pdf} target="_blank" ariaLabel={dl} data-mag-dl={it.pdf} data-mag-file={file}>{P.downloadPdf}</Button>
         </span>
-        {/* the cover stays clean (it carries its own logo and art); the latest issue is marked in its caption, a small tag beside
-            the month on the warm panel colour (user 2026-12-05: "latest badge is not properly visible", "need a better latest
-            badge", "think like a professional"; a badge on the cover fought the cover's logo whatever its colour) */}
-        <span className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-2 cu:gap-y-1 cu:mt-3">
-          <span className="cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover:text-(--brand)">{it.label}</span>
-          {latest && <span className="cu:inline-flex cu:items-center cu:h-5 cu:px-1.5 cu:rounded cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgb(194_65_12/.18)] cu:text-(--brand) cu:[font:700_11px/1_var(--f)] cu:tracking-[.08em] cu:uppercase">{P.latestTag}</span>}
-        </span>
-        <span className="cu:block cu:mt-0.5 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{P.pdf}, {it.mb} MB<span className="cu:sr-only"> ({P.newTab})</span></span>
-      </a>
+      </div>
+      <h3 id={`${issueHash(it.key)}-h`} className="cu:mt-3.5 cu:mb-0 cu:[font:600_16px/1.3_var(--f)] cu:text-(--body) cu:max-[560px]:mt-2.5 cu:max-[560px]:text-[15px]">{it.label}</h3>
     </li>
   );
 }
 
-export default function MagazineArchive({ v }) {
-  const latest = v.latest.key;
+export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty }) {
+  const [year, setYear] = useState('all');
+  const [month, setMonth] = useState('all');
+  // a yearly booklet filters by part in place of month (user 2026-12-08, "we could add a filter to filter the year and part")
+  const [part, setPart] = useState('all');
+  const [sort, setSort] = useState('all');
+  const [shown, setShown] = useState(PAGE);
+  const [flash, setFlash] = useState(null);
+  const noun = P.units[unit] || P.units.issue;
+
+  const list = useMemo(() => {
+    const hit = issues.filter((it) => (year === 'all' || it.year === year) && (month === 'all' || it.key.slice(5, 7) === month) && (part === 'all' || it.part === part));
+    return sort === 'old' ? [...hit].reverse() : hit;
+  }, [issues, year, month, part, sort]);
+  useEffect(() => setShown(PAGE), [year, month, part, sort]);
+
+  // a shared link (#issue-YYYY-MM, or a booklet's #issue-YYYY-P) opens that issue's year and brings its card into view, ringed for a moment
+  useEffect(() => {
+    const go = () => {
+      const key = (location.hash.match(/^#issue-([\w-]+)$/) || [])[1];
+      const it = key && issues.find((x) => x.key === key);
+      if (!it) return;
+      setMonth('all');
+      setPart('all');
+      setYear(it.year);
+      setFlash(key);
+      setTimeout(() => document.getElementById(issueHash(key))?.scrollIntoView({ block: 'center' }), 60);
+      setTimeout(() => setFlash(null), 2400);
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [issues]);
+
+  const clearAll = () => { setYear('all'); setMonth('all'); setPart('all'); setSort('all'); };
+  // a yearly booklet: Year and Part (its parts, read from the data: Part 1, Part 2; the one-part 2021 booklet shows under All parts)
+  const partIds = [...new Set(issues.map((it) => it.part).filter(Boolean))].sort();
+  const filters = edition ? [
+    { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
+    { label: P.partLabel, value: part, onChange: setPart, items: [{ id: 'all', label: P.allParts }, ...partIds.map((n) => ({ id: n, label: P.part(n) }))] },
+  ] : [
+    { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
+    { label: P.month, value: month, onChange: setMonth, items: [{ id: 'all', label: P.allMonths }, ...P.months.map((m, i) => ({ id: String(i + 1).padStart(2, '0'), label: m }))] },
+    { label: P.sort, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+  ];
+
   return (
     <section id="issues" aria-labelledby="issuesH" className={BOX} data-mag-years>
-      <Head id="issuesH" title={v.archive.title} lead={v.archive.lead} />
-      <Tabs className="rv cu:mt-6 cu:max-w-full" style={{ '--d': '0.12s' }} label={P.years} items={v.years.map((y) => ({ id: y, label: y, domId: `magT-${y}` }))} />
-      {v.years.map((y, n) => (
-        <ul key={y} className={GRID} role="tabpanel" id={`magP-${y}`} aria-labelledby={`magT-${y}`} hidden={n > 0 || undefined} data-mag-panel={y}>
-          {v.issues.filter((it) => it.year === y).map((it, i) => (
-            <IssueCard key={it.key} it={it} name={v.name} latest={it.key === latest} i={i} eager={n === 0 && i < 6} />
-          ))}
+      <Head id="issuesH" title={title} lead={lead} />
+      {/* a short list (`plain`: Economic Survey's three PDFs) is the cards alone, no filter bar or count */}
+      {plain ? (
+        <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6 cu:mt-(--hd-gap)`}>
+          {issues.map((it, i) => <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />)}
         </ul>
-      ))}
+      ) : (<>
+      {/* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
+          grid scrolls past; a yearly booklet's bar has Year and Part */}
+      <div className="cu:mt-(--hd-gap) cu:mx-[calc(var(--px)*-1)]">
+        <FilterBar filters={filters} count={list.length} noun={noun} />
+        <div className="cu:px-(--px)">
+          {/* the count is read out, never shown (user 2026-12-08, "Showing 20 of 90 issues no need to show"; the booklets' was hidden
+              earlier the same day, "11 booklets not needed"): the cards sit under the bar; Show more and the empty line say the rest */}
+          <p className={STATUS_QUIET} role="status">{P.showing(Math.min(shown, list.length), list.length, list.length === 1 ? noun[0] : noun[1])}</p>
+          {list.length > 0 ? (
+            /* every magazine: the infographics-style cards (EditionCard), more room between rows for their titles */
+            <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6 ${AFTER_BAR}`}>
+              {list.slice(0, shown).map((it, i) => (
+                <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
+              ))}
+            </ul>
+          ) : (
+            /* nothing published yet (The Analyst's handouts: the official CMS returned none, 8 Dec 2026): one plain line, no Clear */
+            !issues.length && empty
+              ? <p className="cf-none">{empty}</p>
+              : <p className="cf-none">{edition ? P.noneEdition : P.none} <button type="button" className="cf-clear" onClick={clearAll}>{P.clear}</button></p>
+          )}
+          {list.length > shown && (
+            <div className="cu:flex cu:justify-center cu:mt-8">
+              <Button variant="outline" size="sm" shadow={false} iconEnd="chevron" onClick={() => setShown((n) => n + PAGE)}>{P.showMore}</Button>
+            </div>
+          )}
+        </div>
+      </div>
+      </>)}
     </section>
   );
-}
-
-export function initMagazineArchive() {
-  const box = document.querySelector('[data-mag-years]');
-  const bar = box && box.querySelector('.tabs');
-  if (!bar || bar.dataset.bound) return;
-  bar.dataset.bound = '1';
-  const panels = [...box.querySelectorAll('[data-mag-panel]')];
-  initTabs(bar, {
-    onSelect: (id) => {
-      const panel = panels.find((p) => p.dataset.magPanel === id);
-      panels.forEach((p) => { p.hidden = p !== panel; });
-      if (!panel) return;
-      // the cards of a hidden year never met the reveal observer: show them, then let them rise in (not under reduced motion)
-      panel.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      [...panel.children].forEach((li, i) => {
-        li.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(i, 6) * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-      });
-    },
-  });
 }

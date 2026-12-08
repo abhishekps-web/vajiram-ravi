@@ -1,99 +1,188 @@
 import Button from '@/components/ui/button';
+import PageHero from '@/components/ui/page-hero';
+import { T_H2, T_CAPS, T_BODY } from '@/components/ui/type';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
-import { IssueCover } from '@/components/sections/magazine/magazine-archive';
+import { IssueCover } from '@/components/sections/magazine/magazine-cover';
+import { SHARE_I, DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';
 
-// The hero is the course page's dark brand band (user 2026-12-05, "course-page band"): breadcrumb (Back on phones), title, lede,
-// then the latest issue (its line and one button) and the three figures. The latest cover stands where the course page has its
-// fee card and hangs 48px below the band, an object on the page rather than a picture in it.
+// The hero is the study-material pages' own (user 2026-12-05, "we followed the same course detail pattern in the magazine pages, it
+// is not good for this, we need a separate feel in the hero"): the shared PageHero that /answer-sheets, /upsc-study-materials/infographics and
+// /gs-postal-books open with (the beige ground, the monuments at the sides, breadcrumb, title and lede centred), so the magazines
+// read as study materials, not as a course. The latest issue follows as a publisher's "current issue" card hung over the hero's
+// edge: the cover with the next two issues fanned behind it, the official intro, the one action, and the three figures.
 
-const HOME = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7" /><path d="M5.5 9v10.5h13V9" /><path d="M10 19.5v-5.5h4v5.5" /></svg>;
-const SEP = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>;
-export const CHEVRON =<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>;
-const BACK_ARROW = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>;
-const BACK = 'rv cu:group cu:inline-flex cu:min-[761px]:hidden! cu:items-center cu:gap-1.5 cu:min-h-6 cu:[font:600_14px/20px_var(--f)] cu:text-[#FFD48A] cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A] cu:[&_svg]:size-4 cu:[&_svg]:shrink-0';
-export const BACK_T ='cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]';
-// fanned wide enough that each issue's own month and cover art show, not only a red edge like the front one's (user 2026-12-05,
-// "do not use the same copy of recitals", then "fan them wider")
-const STACK_1 = 'cu:[transform:translateX(18%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(22%)_rotate(5deg)]';
-const STACK_2 = 'cu:[transform:translateX(36%)_rotate(8deg)] cu:fine:group-hover:[transform:translateX(42%)_rotate(10deg)]';
-const BAND = [
-  'cu:relative cu:pb-10 cu:text-[#FFF8EE] cu:max-[1100px]:pb-8',
-  "cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-0",
-  'cu:before:top-[calc(var(--sec-y)*-.65_-_var(--hdr-h)_-_var(--hdr-gap))] cu:before:bg-[linear-gradient(115deg,#8A300B_0%,#6A2408_55%,#511B06_100%)]',
+export const CHEVRON = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>;
+export const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]';
+// the latest cover centred, the previous issue peeking out on its right and the one before on its left (user 2026-12-05, "align
+// it in the middle, instead of showing the back books at the right, show one at the right and one at the left"); they spread a
+// little on hover
+// the YouTube mark, as on the course page's topper videos (course-proof.jsx)
+const YT = <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><rect width="40" height="28" rx="7" fill="#FF0000" /><path d="M16 8.5v11l9.5-5.5z" fill="#fff" /></svg>;
+const STACK_R ='cu:[transform:translateX(25%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(29%)_rotate(5deg)]';
+const STACK_L = 'cu:[transform:translateX(-25%)_rotate(-4deg)] cu:fine:group-hover:[transform:translateX(-29%)_rotate(-5deg)]';
+// the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures
+const CARD = [
+  'cu:grid cu:grid-cols-[300px_minmax(0,1fr)_220px] cu:gap-x-12 cu:items-center cu:p-8 cu:pr-10 cu:rounded-(--r-card) cu:bg-white',
+  'cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_32px_-22px_rgba(45,18,4,.22)]',
+  'cu:max-[1100px]:grid-cols-[200px_minmax(0,1fr)] cu:max-[1100px]:gap-x-8 cu:max-[760px]:grid-cols-[minmax(0,1fr)] cu:max-[760px]:p-6 cu:max-[640px]:px-5',
+].join(' ');
+const FIGS = [
+  'cu:m-0 cu:p-0 cu:list-none cu:self-stretch cu:flex cu:flex-col cu:justify-center cu:pl-10 cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4]',
+  // below 1101px a row of three across the card's foot; on phones one row per figure, label left and value right, hairlines
+  // between (user 2026-12-08, "this part needs fix": two by two left the third figure alone on its own row)
+  'cu:max-[1100px]:col-span-2 cu:max-[1100px]:grid cu:max-[1100px]:grid-cols-3 cu:max-[1100px]:mt-7 cu:max-[1100px]:pt-6 cu:max-[1100px]:pl-0 cu:max-[1100px]:border-l-0 cu:max-[1100px]:border-t',
+  'cu:max-[760px]:col-span-1 cu:max-[640px]:grid-cols-1 cu:max-[640px]:mt-6 cu:max-[640px]:pt-1',
+].join(' ');
+const FIG = [
+  'cu:min-w-0 cu:py-4 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:first:pt-0 cu:last:pb-0',
+  'cu:max-[1100px]:py-0 cu:max-[1100px]:border-t-0 cu:max-[1100px]:px-6 cu:max-[1100px]:border-l cu:max-[1100px]:first:pl-0 cu:max-[1100px]:first:border-l-0',
+  'cu:max-[640px]:flex cu:max-[640px]:items-baseline cu:max-[640px]:justify-between cu:max-[640px]:gap-4 cu:max-[640px]:px-0 cu:max-[640px]:first:pl-0 cu:max-[640px]:py-3 cu:max-[640px]:first:pt-3 cu:max-[640px]:last:pb-0 cu:max-[640px]:border-l-0 cu:max-[640px]:border-t cu:max-[640px]:first:border-t-0',
 ].join(' ');
 
 export default function MagazineHero({ v }) {
   const L = v.latest;
-  const [t1, t2] = v.h1;
+  const W = v.watch;
+  // the cover column: the latest issue (a link to its PDF), a yearly booklet's (no link), or a PDF-less series' drawn cover (The
+  // Analyst: a link to its playlist)
+  const Stack = v.edition ? 'div' : 'a';
+  const stackLink = W ? W.href : L?.pdf;
+  const month = L?.label.split(' ')[0];
+  // h1: [before, accent] reads "before: accent" (The Recitals); [before, accent, after] reads as written ("Yojana Magazine Summary
+  // PDF for UPSC"); the accent in the brand colour, as on the beige grounds elsewhere
+  const [t1, t2, t3] = v.h1;
+  const title = <>{t3 === undefined ? <>{t1}: </> : t1}<span className="cu:text-(--brand)">{t2}</span>{t3}</>;
   return (
-    <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,420px)] cu:gap-x-12 cu:items-end cu:max-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,260px)] cu:max-[1100px]:gap-x-10 cu:max-[760px]:grid-cols-[minmax(0,1fr)]">
-      <header className={BAND}>
-        <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:right-[-30vw] cu:top-[-120px] cu:size-[620px] cu:rounded-full cu:bg-[radial-gradient(closest-side,rgba(194,65,12,.12),transparent)] cu:max-[1100px]:hidden" aria-hidden="true"></span>
-        <a href={P.back.href} className={BACK} style={{ '--d': '0.02s' }} data-course-back="">
-          {BACK_ARROW}
-          <span className={BACK_T}>{P.back.label}</span>
-        </a>
-        <nav aria-label="Breadcrumb" className="rv cu:max-[760px]:hidden" style={{ '--d': '0.02s' }}>
-          <ol className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-1 cu:gap-y-1 cu:m-0 cu:p-0 cu:list-none cu:[font:600_14px/20px_var(--f)] cu:[&>li]:flex cu:[&>li]:items-center cu:[&>li]:h-5 cu:text-[rgba(255,248,238,.6)]">
-            <li><a className="cu:flex cu:items-center cu:text-[#FFD48A] cu:rounded-sm cu:[&_svg]:size-4 cu:[&_svg]:-mt-px cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[#FFD48A]" href="/" aria-label={P.home} title={P.home}>{HOME}</a></li>
-            <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.45)]">{SEP}</li>
-            <li>{P.crumb}</li>
-            <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(255,248,238,.45)]">{SEP}</li>
-            <li><span aria-current="page">{v.name}</span></li>
-          </ol>
-        </nav>
-        <h1 id="magH" className="rv cu:mt-10 cu:max-[640px]:mt-8 cu:mb-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px)/1.08_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-balance" style={{ '--d': '0.1s' }}>
-          {t1}: <span className="cu:text-[#FFD48A]">{t2}</span>
-        </h1>
-        <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[640px] cu:[font:400_19px/1.55_var(--f)] cu:text-[rgba(255,248,238,.82)] cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.lede}</p>
-        {/* the official intro (verbatim), as the client artifact's hero has it: the first two lines, the rest behind Read more (the
-            team's Figma hero; user 2026-12-05, "follow this exact IA"). `initMagazineIntro` toggles `data-open`. */}
-        {v.intro?.length > 0 && (
-          <div id="magIntro" data-mag-intro="" className="rv cu:group/intro cu:mt-4 cu:max-w-[640px]" style={{ '--d': '0.22s' }}>
-            {v.intro.map((p, i) => (
-              <p key={i} className={i ? 'cu:hidden cu:mt-3 cu:mb-0 cu:group-data-[open]/intro:block cu:[font:400_14.5px/1.5_var(--f)] cu:text-[rgba(255,248,238,.72)] cu:text-pretty' : 'cu:m-0 cu:line-clamp-2 cu:group-data-[open]/intro:line-clamp-none cu:[font:400_14.5px/1.5_var(--f)] cu:text-[rgba(255,248,238,.72)] cu:text-pretty'}>{p}</p>
-            ))}
-            <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="magIntro" className="cu:group cu:mt-1 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-[#FFD48A] cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[#FFD48A] cu:[&_svg]:size-4 cu:[&_svg]:transition-transform cu:[&_svg]:duration-300 cu:group-data-[open]/intro:[&_svg]:rotate-180">
-              <span className={BACK_T}>{P.more}</span>{CHEVRON}
-            </button>
+    <>
+      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [null, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
+
+      <div className="cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10">
+        <article className={`rv ${CARD}${v.strip ? '' : W?.video ? ' cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] cu:max-[1100px]:grid-cols-[minmax(0,1fr)]' : ' cu:min-[1101px]:grid-cols-[300px_minmax(0,1fr)]'}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
+          {/* the latest cover, the next two issues fanned behind it (a new one every month, a series); decorative, the button is the link.
+              A yearly booklet's hero has no Read (its parts are the archive's first cards, just below; user 2026-12-08), so its stack is
+              no link and does not spread on hover: it would be a mouse-only way in that the keyboard cannot reach */}
+          {/* a video series (The Analyst): the official page's embedded video in the cover's place (user 2026-12-08, "use an embedded yt
+              video instead of the daily video"); its thumbnail and the YouTube mark until played, then the player in place
+              (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos */}
+          {W?.video && (
+            <div className="cu:self-start cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
+              <div data-mag-video={W.video} data-mag-video-title={W.videoTitle} className="cu:relative cu:aspect-video cu:overflow-hidden cu:rounded-[12px] cu:bg-[#1A0A02] cu:shadow-[0_14px_28px_-20px_rgba(45,18,4,.5)]">
+                <button type="button" aria-label={`${P.play}: ${W.videoTitle}`} className="cu:group cu:absolute cu:inset-0 cu:block cu:size-full cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:focus-visible:outline-3 cu:focus-visible:outline-offset-[-3px] cu:focus-visible:outline-(--brand)">
+                  <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.03)]" src={`https://i.ytimg.com/vi/${W.video}/maxresdefault.jpg`} alt="" width="1280" height="720" decoding="async" fetchPriority="high" />
+                  <span className="cu:absolute cu:left-1/2 cu:top-1/2 cu:w-[68px] cu:h-12 cu:-translate-x-1/2 cu:-translate-y-1/2 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translate(-50%,-50%)_scale(1.1)] cu:[&>svg]:block cu:[&>svg]:size-full">{YT}</span>
+                </button>
+              </div>
+            </div>
+          )}
+          {!W?.video && (
+          <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:self-start cu:max-[760px]:hidden`}>
+            <span className="cu:relative cu:block cu:w-[62%] cu:mx-auto">
+              {v.issues.slice(1, 3).map((it, k) => (
+                <span key={it.key} className={`cu:absolute cu:inset-0 cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_L : STACK_R}`}>
+                  <IssueCover issue={it} name={v.coverName} back a4={v.a4} />
+                </span>
+              ))}
+              <span className="cu:relative cu:block">
+                <IssueCover issue={v.poster || L} name={v.coverName} eager big a4={v.a4} />
+              </span>
+            </span>
+          </Stack>
+          )}
+
+          <div className="cu:min-w-0">
+            <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
+            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{v.heading || v.edition || L.label}</h2>
+            {/* the official intro (verbatim), the first two lines shown and the rest behind Read more (the team's Figma hero;
+                user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
+            {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have
+                enough space") */}
+            {v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>)}
+            {!v.introOpen && v.intro?.length > 0 && (
+              <div id="magIntro" data-mag-intro="" className="cu:group/intro cu:mt-(--hd-in)">
+                {v.intro.map((p, i) => (
+                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : 'cu:m-0 cu:line-clamp-2 cu:group-data-[open]/intro:line-clamp-none'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
+                ))}
+                <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="magIntro" className="cu:group cu:mt-1 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:transition-transform cu:[&_svg]:duration-300 cu:group-data-[open]/intro:[&_svg]:rotate-180">
+                  <span className={BACK_T}>{P.more}</span>{CHEVRON}
+                </button>
+              </div>
+            )}
+            {/* Read (the primary action), Download and Share, as each archive card has them (user 2026-12-05, after the team's
+                Figma); the size stays in Read's accessible name; magazine-actions.jsx runs the two buttons. A yearly booklet (GS Mains
+                Probable) has none here: its parts were cards in this card (2026-12-07), removed by the user 2026-12-08 ("remove the
+                part 1 and part 2 columns from there, we can see it just below"): the archive's first two cards, with the Latest pill */}
+            {/* a yearly booklet: one specific download per part of the latest edition, under the intro and its Read more (user
+                2026-12-08, "add a download option just above the read more to download the latest version, so the CTA must be
+                specific"; Read more opens the paragraph above it, so it stays right under its text, and the buttons come next, as on
+                the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name */}
+            {/* one named download in place of the parts (Economic Survey: the official "ECONOMIC SURVEY 2023-24 PDF" link) */}
+            {v.download && (
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+                <Button discIcons={DL_DISC} className={DL_ROLL} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
+              </div>
+            )}
+            {v.edition && !v.download && (
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+                {v.parts.map((pt, i) => (
+                  <Button key={pt.key} variant={i ? 'outline' : 'primary'} shadow={!i}
+                    discIcons={DL_DISC} className={DL_ROLL}
+                    href={pt.pdf} target="_blank" ariaLabel={P.downloadLabel(pt.label, pt.mb)} data-mag-dl={pt.pdf} data-mag-file={fileName(v.coverName, pt.label)}>
+                    {pt.part ? P.downloadPart(pt.part) : P.download}
+                  </Button>
+                ))}
+              </div>
+            )}
+            {/* a PDF-less series: its one action, the official playlist (The Analyst) */}
+            {W && (
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+                <Button href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
+              </div>
+            )}
+            {L && !v.edition && (
+            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+              <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
+              <Button variant="outline" shadow={false} discIcons={DL_DISC} className={DL_ROLL} ariaLabel={P.downloadLabel(L.label, L.mb)} data-mag-dl={L.pdf} data-mag-file={fileName(v.coverName, L.label)}>{P.download}</Button>
+              <Button variant="outline" shadow={false} iconOnly iconStart={SHARE_I} ariaLabel={P.share(L.label)} title={P.share(L.label)} data-mag-share={L.key} data-mag-title={`${v.coverName}, ${L.label}`} data-mag-copied={P.copied} />
+            </div>
+            )}
           </div>
-        )}
 
-        <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-5 cu:gap-y-3" style={{ '--d': '0.26s' }}>
-          {/* no date or size line beside the button (user 2026-12-05: "do we need this", then "remove the PDF 29.2 MB"); the size
-              stays in the button's accessible name and on each archive card */}
-          <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(L.label.split(' ')[0])}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(L.label.split(' ')[0])}</Button>
-        </div>
-
-        <ul className="rv cu:mt-9 cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:mt-8 cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6" style={{ '--d': '0.32s' }}>
-          {v.strip.map(([k, val]) => (
-            <li key={k} className="cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(255,248,238,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
-              <span className="cu:block cu:[font:500_13px/1.35_var(--f)] cu:text-[rgba(255,248,238,.6)]">{k}</span>
-              <b className="cu:block cu:mt-1.5 cu:whitespace-nowrap cu:[font:500_24px/1.2_var(--f-title,Georgia),serif] cu:tracking-[-.01em] cu:text-[#FFF8EE]">{val}</b>
-            </li>
-          ))}
-        </ul>
-      </header>
-
-      {/* the latest issue as an object on the band (user 2026-12-05, "feels like something is placed … is it blending"): the next two
-          issues peek out behind it, as the Yellow Books do on the course page (a new one every month, a series), a warm light and
-          the jaali (the course page's orange How to join box) behind the stack. Its foot sits on the figures' line, inside the band, so
-          the whole stack is on the first screen wherever the hero's text is (user 2026-12-05, "make the recitals book view also fit the
-          viewport"; it hung 48px over the band's edge before) */}
-      <a href={L.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" className="rv cu:group cu:relative cu:z-1 cu:block cu:mb-10 cu:pr-[28%] cu:max-[1100px]:mb-8 cu:max-[760px]:hidden" style={{ '--d': '0.2s' }}>
-        <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:left-[-45%] cu:right-[-40%] cu:top-[-30%] cu:bottom-[-10%] cu:opacity-[.16] cu:bg-[url(/assets/img/patterns/jaali.svg)] cu:[mask:radial-gradient(closest-side,#000_20%,transparent_100%)]" />
-        <span className="cu:pointer-events-none cu:absolute cu:-z-1 cu:left-[-25%] cu:right-[-15%] cu:top-[-15%] cu:bottom-[5%] cu:bg-[radial-gradient(closest-side,rgba(255,170,90,.28),rgba(255,170,90,0))]" />
-        {v.issues.slice(1, 3).reverse().map((it, k) => (
-          <span key={it.key} className={`cu:absolute cu:inset-y-0 cu:left-0 cu:w-[72%] cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_1 : STACK_2}`}>
-            <IssueCover issue={it} name={v.name} back />
-          </span>
-        ))}
-        <span className="cu:relative cu:block">
-          <IssueCover issue={L} name={v.name} eager big />
-        </span>
-      </a>
-    </div>
+          {v.strip && (
+          <ul className={FIGS}>
+            {v.strip.map(([k, val]) => (
+              <li key={k} className={FIG}>
+                {/* the course overview figures' pair (30px serif over a 14.5px warm-grey label; 24px on phones), larger than the
+                    Why monthly strip's 24px (user 2026-12-05, "increase the size") */}
+                <span className="cu:block cu:[font:500_14.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{k}</span>
+                <b className="cu:block cu:mt-1.5 cu:max-[640px]:mt-0 cu:shrink-0 cu:whitespace-nowrap cu:[font:500_30px/1.1_var(--f-title,Georgia),serif] cu:tracking-[-.02em] cu:text-(--ink) cu:max-[640px]:text-[24px]">{val}</b>
+              </li>
+            ))}
+          </ul>
+          )}
+        </article>
+      </div>
+    </>
   );
+}
+
+// the hero's video (The Analyst): a click swaps the thumbnail for the youtube-nocookie player, playing; binds once
+let videoBound = false;
+export function initMagazineVideo() {
+  if (videoBound) return;
+  videoBound = true;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mag-video] > button');
+    if (!btn) return;
+    const box = btn.parentElement;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.magVideo}?autoplay=1&rel=0`;
+    f.title = box.dataset.magVideoTitle || 'YouTube video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.className = 'cu:absolute cu:inset-0 cu:size-full cu:border-0';
+    Object.assign(f.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0' });
+    btn.replaceWith(f);
+    f.focus();
+  });
 }
 
 // Read more / Show less on the hero intro; binds once per box

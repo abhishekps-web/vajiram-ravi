@@ -2,6 +2,10 @@
   "framework": "nextjs",
   "redirects": [
     { "source": "/contact", "destination": "/contact-us", "permanent": true },
-    { "source": "/contact/", "destination": "/contact-us", "permanent": true }
+    { "source": "/contact/", "destination": "/contact-us", "permanent": true },
+    { "source": "/current-affairs", "destination": "/study-materials", "permanent": true },
+    { "source": "/current-affairs/", "destination": "/study-materials", "permanent": true },
+    { "source": "/infographics", "destination": "/upsc-study-materials/infographics", "permanent": true },
+    { "source": "/infographics/", "destination": "/upsc-study-materials/infographics", "permanent": true }
   ]
 }

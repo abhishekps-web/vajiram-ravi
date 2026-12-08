@@ -32,7 +32,7 @@ export default function Closing() {
             <img src="/assets/img/toppers/cta/ranker-5.png" alt="" width="32" height="32" loading="lazy" />
           </span>36/50 CSE 2025 rankers from V&R</p>
           <h2 id="clH" className="h2 cl__h rv" style={{ "--d": ".12s" }}>Ready to start your UPSC preparation?</h2>
-          <p className="cl__p rv" style={{ "--d": ".2s" }}>Find the programme that fits your stage, or talk to a counsellor who will help you choose. No pressure to enrol.</p>
+          <p className="cl__p rv" style={{ "--d": ".2s" }}>Find the programme that fits your stage, or talk to a counsellor who will help you choose. No pressure to enroll.</p>
           <p className="cl__btns rv" style={{ "--d": ".28s" }}>
             <Button variant="secondary" href="#courses" iconEnd="arrow">Find your course</Button>
             <Button onDark href="#contact" data-talk="">Talk to a counsellor</Button>

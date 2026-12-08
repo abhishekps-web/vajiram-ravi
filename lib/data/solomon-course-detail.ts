@@ -153,7 +153,7 @@ export const INCLUDED = {
       label: "Access & mentoring",
       cards: [
         { fig: "1:1", unit: "doubts", title: "Mentoring sessions", text: "Mentoring through the course to clear doubts, so a misunderstanding is fixed the week it happens, not at revision time." },
-        { fig: "Day 1", unit: "portal", title: "Student portal", text: "Recordings, tests, results and material in one place, from the day you enrol." },
+        { fig: "Day 1", unit: "portal", title: "Student portal", text: "Recordings, tests, results and material in one place, from the day you enroll." },
       ],
     },
   ],
@@ -271,7 +271,7 @@ export const RESULTS = {
 export const REVIEWS = {
   label: "What students say",
   title: "From students on this course",
-  intro: "Verified enrolments only.",
+  intro: "Verified enrollments only.",
   // the share of reviews at each rating (the reference page's breakdown)
   bars: [
     [5, 61],
@@ -289,7 +289,7 @@ export const REVIEWS = {
   write: {
     title: "Write a review",
     intro: "For students who have taken this course. Your review is checked by our team before it appears on the site.",
-    note: "Reviews are not published automatically: a member of the team reads every one and publishes or holds it, usually within a couple of working days. We may call the number you give to confirm your enrolment.",
+    note: "Reviews are not published automatically: a member of the team reads every one and publishes or holds it, usually within a couple of working days. We may call the number you give to confirm your enrollment.",
   },
   items: [
     {
@@ -538,8 +538,8 @@ export const ADMISSION = {
 
 export const COURSE_FAQ = {
   label: "Questions",
-  title: "Before you enrol",
-  intro: "Still unsure? A counsellor can help, with no pressure to enrol.",
+  title: "Before you enroll",
+  intro: "Still unsure? A counsellor can help, with no pressure to enroll.",
   groups: [
     ["course", "The course"],
     ["material", "Material & tests"],
@@ -557,7 +557,7 @@ export const COURSE_FAQ = {
     { g: "material", q: "Is current affairs covered separately?", a: "It runs inside the programme: taught through the course, delivered monthly in The Recitals, and continued as online classes until Main Exam 2027." },
     { g: "fee", q: "What is the UPSC GS Course 2027 fee?", a: "₹1,80,000 inclusive of GST for General Studies only, and ₹1,95,000 inclusive of GST with CSAT. Both cover every component on this page, including the Mains Support and Interview Guidance programmes." },
     { g: "fee", q: "Is CSAT included?", a: "Only in the GS + CSAT plan. CSAT is a qualifying paper, but it ends more Prelims attempts than most aspirants expect; if your background is not quantitative, take the plan that includes it." },
-    { g: "fee", q: "What documents do I need to enrol?", a: "Complete the online admission form and upload a passport-size photograph, a government ID proof and your PAN card. The fee is paid online through the same portal." },
+    { g: "fee", q: "What documents do I need to enroll?", a: "Complete the online admission form and upload a passport-size photograph, a government ID proof and your PAN card. The fee is paid online through the same portal." },
   ],
 };
 

@@ -145,7 +145,7 @@ export default function NavigationBar() {
           <LangSwitch bar />
           <Button className="talk" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="">Let's talk</Button>
         </div>
-        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
+        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
         {DRAWER_LINKS.map(([href, t, menu]) => menu
           ? <DrawerMenu key={href} id={menu} label={t} href={href} />
           : <a key={href} className={DRAWER_LINK} href={href}>{t}</a>)}
@@ -187,7 +187,7 @@ function coursesMenu() {
   return `<div class="cu:grid cu:grid-cols-5 cu:pt-[26px] cu:pr-3 cu:pb-[22px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
     <aside class="${ASIDE} cu:gap-3 cu:py-[26px] cu:px-6" data-mega-col>
       <p class="${KICKER} cu:tracking-[.1em]">Not sure where to start?</p>
-      <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enrol.</p>
+      <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enroll.</p>
       ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', 'data-talk': '' } })}
       <a class="${ALL_LINK} cu:mt-auto" href="/courses" data-mega-close>View all ${total} courses${ARROW_SVG}</a>
     </aside>`;

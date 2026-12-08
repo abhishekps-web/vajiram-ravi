@@ -1,0 +1,206 @@
+/* The fonts its stylesheets name (base.css, about.css, kevin-parts.css: Solomon's next/font variables), set to the families this
+   site already loads (app/layout.jsx FONTS): Mukta for the text, Newsreader for the titles */
+.fr-page { --font-plex: "Mukta", "Nirmala UI", "Helvetica Neue", Arial, sans-serif; --font-heading-face: "Mukta", "Nirmala UI", "Helvetica Neue", Arial, sans-serif;
+  --font-news: "Newsreader", Georgia, serif; }
+
+/*
+ * The Free Resources page (/free-resources, FreeResourcesPage). Its head is the About page's (about.css); below it,
+ * everything sits in .kv, which carries Kevin's homepage parts (kevin-parts.css, from his stylesheet) and the values
+ * his stylesheet takes from its :root, fixed at the 1440 canvas (his clamp()s and vw sizes at 1440 wide), with his
+ * fonts as this site's (Mukta for text, Newsreader for titles). The sources, the benefits and the role are drawn
+ * here in his tokens: his warm hairline (--line), 8px corners (--r-card), his ink and body colours, his buttons.
+ */
+
+/* ---------- 1. the head: the team site's PageHero (src/team-staging/components/ui/page-hero), as on the course index; its
+   type, spacing and collage are his utilities, nothing of it is restyled here (7 Dec 2026) ---------- */
+
+/* the homepage's side margin (his --px): 80px at 1440 and below the canvas, and on a wider screen the content stays
+   1280px wide in the middle, the extra width going to both sides equally (the plain vw, not --vw: under the
+   canvas zoom the window is narrower than 1440 and this part is 0) */
+/* (VAR, 7 Dec 2026: his staging --px, so the sections share one column with his hero and FAQ at every width; was 80/40/20px) */
+.fr-page .kv, .fr-page #benefits { --px: max(clamp(16px, 5.5vw, 80px), calc((100vw - 1440px) / 2)); }
+
+/* no eyebrow labels on this page (7 Dec 2026, the user): a section heading starts its section, with no label's gap over it */
+/* (Kevin's ".kv section .h2.h2--sec" gives the label's 16px, so this is said at his weight and more) */
+.fr-page .h2.h2--sec, .fr-page .kv section .h2.h2--sec { margin-top: 0; }
+/* the library's Section title line height, as his FAQ's (Kevin's .kv .h2 is 1.04) */
+
+/* ---------- Kevin's values, at 1440 ---------- */
+.fr-page .kv {
+  --f: var(--font-heading-face), "Nirmala UI", "Helvetica Neue", Arial, sans-serif;
+  --f-m: var(--f);
+  --f-d: var(--font-news), Georgia, serif;
+  --f-title: var(--f-d);
+  --f-hi: "Tiro Devanagari Hindi", "Nirmala UI", serif;
+  --ink: #1E1A17; --body: #4A4A4A; --muted: #6B6B6B; --brand: #C2410C; --brand-d: #A8380A;
+  --sand: #FFF2E6; --rule: #F3C9AE; --line: #F7DCC5; --line-2: #F3CDB1; --off: #F4C3A0;
+  --marigold: #FEAA1C; --teal: #244F69;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ground: linear-gradient(180deg, #fff7ee, #fffbf5);
+  /* the library's heading tokens (VAR pass, 5 Dec 2026; were --h2 64px, --hd-gap 48px, --hd-lbl 24px) */
+  /* 7 Dec 2026: the section title and section space are his globals' fluid tokens (public/team-staging/css/globals.css), as his
+     header, page head and FAQ on this page take them: 60px titles and 90px sections at 1440, 40px and 64px on phones */
+  --card-gap: 28px; --h2: clamp(32px, 3vw, 42px); --hd-gap: 24px; --hd-in: 12px; --hd-lbl: 16px;
+  --pb: 90px; --sec-y: clamp(64px, 6.25vw, 90px); --sec-gap: 0px; --r-card: 8px;
+  color: var(--ink); font-family: var(--f);
+}
+.fr-page .kv h2, .fr-page .kv h3, .fr-page .kv p { margin: 0; }
+.fr-page .kv ul, .fr-page .kv ol { margin: 0; padding: 0; list-style: none; }
+/* a section's introduction sits 18px under its heading, as on the About page (the reset above had taken it to 0; the
+   materials' head and the FAQ have their own gaps, 18px and 24px, from his stylesheet) */
+
+/* a section on the page's ground; its head, left or centred */
+.fr-page .kv .fr-sec { padding: calc(var(--sec-y) * .65) var(--px) 0; }   /* compact, as his sections (VAR, 7 Dec 2026) */
+.fr-page .kv .fr-head--c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.fr-page .kv .fr-head--c .h2 { max-width: 900px; }
+.fr-page .kv .fr-head--c .intro { margin-inline: auto; }
+
+/* ---------- 2. the materials: Kevin's folders; a material with no photograph of his stands as a sheet of paper ---------- */
+/* the section space above and below (VAR pass; were 104px and 45px, with the orange band's 112px margin after) */
+.fr-page .kv .fr-mats .sm__grid { margin-top: calc(var(--hd-gap) - 30px); }   /* (VAR, 7 Dec 2026: the folder's own 30px top counted in) */
+.fr-page .kv .kv-res.fr-mats { padding-top: calc(var(--sec-y) * .65); padding-bottom: calc(var(--sec-y) * .65); }
+.fr-page .kv .fr-doc {
+  position: relative; display: flex; flex-direction: column; gap: 9px; width: 150px; height: 172px; box-sizing: border-box; padding: 18px 18px 0;
+  border-radius: 3px; background: linear-gradient(180deg, #fff, #FFFCF7); rotate: -3deg;
+  box-shadow: 0 0 0 1px rgb(120 70 30 / .1), 0 10px 14px rgb(60 30 5 / .22);
+}
+.fr-page .kv .fr-doc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 3px 3px 0 0; background: var(--brand); opacity: .85; }
+.fr-page .kv .fr-doc__ic { width: 46px; height: 46px; margin-bottom: 6px; background: center / contain no-repeat; }
+.fr-page .kv .fr-doc i { display: block; height: 6px; border-radius: 3px; background: #EFE3D3; }
+.fr-page .kv .fr-doc i:nth-of-type(2) { width: 82%; }
+.fr-page .kv .fr-doc i:nth-of-type(3) { width: 90%; }
+.fr-page .kv .fr-doc i:nth-of-type(4) { width: 64%; }
+/* the folders' own easing, as on the homepage: there his "#resources .rf" outranks the rising grid's rule by its id; here,
+   scoped by classes, it would lose to ".sm__grid.rise > .sm__card" (whose lift eases in .4s), so it is given again */
+.fr-page .kv .kv-res .sm__grid.rise > .rf { transition: opacity .7s var(--ease), translate .9s var(--ease), scale .9s var(--ease),
+  transform .6s cubic-bezier(.33, 0, .2, 1), box-shadow .6s cubic-bezier(.33, 0, .2, 1), rotate .6s cubic-bezier(.33, 0, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+@media (prefers-reduced-motion: reduce) { .fr-page .kv .kv-res .sm__grid.rise > .rf { transition: none; } }
+
+/* ---------- 3. the sources: on the course detail page's darker beige (its head's ground, his --hero-beige), plain, with no pattern
+   (7 Dec 2026, the user; was the orange band, --hx-grad, with the large jaali at .14), its words in ink ---------- */
+.fr-page .kv .fr-band { position: relative; isolation: isolate; margin-top: 0; padding: calc(var(--sec-y) * .65) var(--px); color: var(--ink);
+  background: var(--hero-beige, #F3E8D6); }
+/* the words in a reading column on the left, the four sources two by two on the right */
+.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: start; }
+.fr-page .kv .fr-band__copy { padding-top: 4px; }
+.fr-page .kv .fr-band .h2 { color: var(--ink); }
+.fr-page .kv .fr-band__lede { margin: 12px 0 0; font: 400 17px/1.6 var(--f); color: #4A3F35; text-wrap: pretty; }   /* the course page's intro */
+/* the rest under the lead as plain paragraphs, the same 10px apart as each other (7 Dec 2026, the user: no rule over them) */
+.fr-page .kv .fr-band__more { margin-top: 10px; }
+/* the page's body text on the beige (was the library's Body on brand, cream at .7, on the orange) */
+.fr-page .kv .fr-band__more p { margin: 0 0 10px; font: 400 var(--body-fs, 16.5px)/var(--body-lh, 1.55) var(--f); color: var(--body); text-wrap: pretty; }
+.fr-page .kv .fr-band__more p:last-child { margin-bottom: 0; }
+/* the sources: the materials' folder cards (7 Dec 2026, the user; were white cards with photographs) in a carousel beside the words,
+   two at a time: the course detail page's rail (.cd-rail: a track that snaps card by card, room around it for the folders' tilt,
+   lift and shadow, no scroll bar), its round white arrows at the track's sides (.cd-arrow), his dots under it. The folders' tabs
+   sit level with the heading (each folder has 30px of room on top for its tab) */
+.fr-page .kv .fr-car { position: relative; min-width: 0; margin-top: -26px; }
+.fr-page .kv .fr-srcs.sm__grid--res { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--card-gap)) / 2);
+  margin: -10px -12px -40px; padding: 10px 12px 40px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px; scrollbar-width: none; }
+.fr-page .kv .fr-srcs.sm__grid--res::-webkit-scrollbar { display: none; }
+/* snap only at each page's first card: two cards a page here, one on phones (below) */
+.fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: none; }
+.fr-page .kv .fr-srcs.sm__grid--res > .rf:nth-child(odd) { scroll-snap-align: start; }
+.fr-page .kv .fr-srcs.sm__grid--res:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 8px; }
+.fr-page .kv .fr-car__arrows { position: absolute; z-index: 5; inset: 30px -22px 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.fr-page .kv .fr-car.is-static .fr-car__arrows, .fr-page .kv .fr-car.is-static .fr-car__dots { display: none; }
+.fr-page .kv .fr-car__arrow { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: #fff; color: var(--brand); cursor: pointer; box-shadow: 0 0 0 1px rgba(122, 42, 10, .14), 0 10px 20px -10px rgba(60, 25, 5, .45);
+  transition: opacity .3s, scale .3s cubic-bezier(.34, 1.4, .5, 1), background-color .25s, color .25s; }
+.fr-page .kv .fr-car__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fr-page .kv .fr-car__arrow:hover { background: var(--brand); color: #fff; scale: 1.06; }
+.fr-page .kv .fr-car__arrow:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.fr-page .kv .fr-car__arrow:disabled { opacity: 0; pointer-events: none; }
+.fr-page .kv .fr-car__dots { display: flex; justify-content: center; margin-top: var(--hd-gap); }
+@media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-car__arrow { transition: none; } }
+
+/* ---------- 4. why it matters: the homepage contact card's frame (a warm edge, a fine orange frame 6px inside), an orange
+   disc with each icon in white; under the pointer it tilts toward it with a soft glare, as the About page's leadership
+   cards (AboutTilt sets --tx, --ty, --gx, --gy): no colour change, as it is not a link ---------- */
+.fr-page .kv .fr-whys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: var(--hd-gap); }
+.fr-page .kv .fr-why {
+  position: relative; min-height: 262px; padding: 36px 34px 34px; border: 1px solid #EADBC4; border-radius: 8px;
+  background: rgb(255 255 255 / .85); box-shadow: 0 24px 40px -34px rgb(120 50 10 / .45);
+  transform-style: preserve-3d; will-change: translate; transition: translate .45s var(--ease), transform .5s var(--ease), box-shadow .4s;
+}
+.fr-page .kv .fr-why::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(225 120 60 / .55); border-radius: 4px; pointer-events: none; }
+.fr-page .kv .fr-why::before { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / .6), rgb(255 255 255 / .14) 34%, transparent 62%); mix-blend-mode: soft-light; }
+.fr-page .kv .fr-why__ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%); box-shadow: 0 10px 20px -10px rgb(194 65 12 / .8); }
+.fr-page .kv .fr-why__ic i { display: block; width: 26px; height: 26px; background: #fff;
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.fr-page .kv .fr-why__t { margin-top: 26px; font: 500 25px/1.2 var(--f-d); letter-spacing: -.01em; color: var(--ink); }
+.fr-page .kv .fr-why__d { margin-top: 12px; font: 400 16px/1.6 var(--f); color: var(--body); }
+@media (hover: hover) and (pointer: fine) {
+  .fr-page .kv .fr-why:hover {
+    transform: perspective(1000px) rotateX(calc(var(--ty, 0) * -7deg)) rotateY(calc(var(--tx, 0) * 9deg)); translate: 0 -8px;
+    box-shadow: calc(var(--tx, 0) * -14px) calc(34px - var(--ty, 0) * 10px) 46px -22px rgb(102 38 13 / .42);
+    transition: translate .45s var(--ease), transform .14s linear, box-shadow .2s;
+  }
+  .fr-page .kv .fr-why:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-why { transition: none; } .fr-page .kv .fr-why:hover { transform: none; } }
+
+/* ---------- 5. the role of study material: the course detail page's numbered points beside a photograph (7 Dec 2026) under
+   the heading, the button at the right ---------- */
+/* its foot: compact, as every section (VAR, 7 Dec 2026) */
+.fr-page .kv .fr-role2 { padding-bottom: calc(var(--sec-y) * .65); }
+
+/* ---------- 6. FAQs: the team site's FAQ section (src/team-staging/components/ui/faq), his sheets' look as it is (7 Dec 2026;
+   was Kevin's FAQ restyled here) ---------- */
+
+/* 4. why it matters, as the team homepage's "Why Vajiram & Ravi" cards (WhyChoose, 26 Nov 2026): the section's full padding, and the
+   library's heading-to-content gap (VAR pass; was 44px) */
+.fr-page #benefits-reasons { margin-top: 24px; }
+/* no pattern behind it: the page's plain ground, as the sections around it (7 Dec 2026, the user; WhyChoose draws the faded jaali) */
+.fr-page #benefits { background: transparent !important; }
+
+
+/* 5. the role of study material, as the course page's "Enrol in five steps" card (course/course-join.jsx, user 2026-12-08): flat
+   brand orange, 20px corners, the jaali at 14% fading in from the edges; the title Newsreader 500 in white; each point a 50px number
+   column (the body size, cream at 70%), a Mukta 600 18px title and its line in cream at 70%. Change both together. */
+.fr-page .kv .fr-steps { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; background: var(--brand); color: #fff; }
+.fr-page .kv .fr-steps::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14;
+  background: url(/assets/img/patterns/jaali.svg); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
+.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.fr-page .kv .fr-steps__list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
+.fr-page .kv .fr-steps__list li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: baseline; }
+.fr-page .kv .fr-steps__n { font: 400 var(--body-fs)/var(--body-lh) var(--f); font-variant-numeric: tabular-nums; color: rgba(255, 248, 238, .7); transition: transform .45s var(--spring, ease); }
+.fr-page .kv .fr-steps__list li:hover .fr-steps__n { transform: translateX(3px); }
+.fr-page .kv .fr-steps__list h3 { margin: 0; font: 600 18px/1.35 var(--f); color: #fff; }
+.fr-page .kv .fr-steps__list p { margin: 4px 0 0; max-width: 72ch; font: 400 var(--body-fs)/var(--body-lh) var(--f); color: rgba(255, 248, 238, .7); text-wrap: pretty; }
+@media (max-width: 560px) { .fr-page .kv .fr-steps { padding: 28px 20px; } .fr-page .kv .fr-steps__list li { grid-template-columns: 40px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-steps__n { transition: none; } }
+/* ---------- the phone and tablet layout (VAR pass, 5 Dec 2026: the page is fluid now, FLUID_PAGES in lib/canvas.ts; it was the
+   1440 canvas zoomed to a quarter on phones) ---------- */
+@media (max-width: 1100px) {
+  .fr-page .kv .fr-band { grid-template-columns: minmax(0, 1fr); gap: var(--hd-gap); }
+  .fr-page .kv .sm__grid--res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fr-page .kv .fr-car { margin-top: -30px; }   /* the band's 24px gap, less the folder's 30px of tab room */
+}
+@media (max-width: 760px) {
+  .fr-page .kv .sm__grid--res { grid-template-columns: minmax(0, 1fr); }
+  .fr-page .kv .fr-srcs.sm__grid--res { grid-auto-columns: 86%; }
+  .fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: start; }
+  .fr-page .kv .fr-car__arrows { display: none; }
+}
+
+/* a button without its glow (the Button's shadow={false}, .btn--flat, as in the site's buttons.css): the sources' card actions
+   (VAR pass, 5 Dec 2026) */
+.fr-page .kv .btn.btn--flat, .fr-page .kv .btn.btn--flat:hover, .fr-page .kv .btn.btn--flat:focus-visible { --btn-shadow: 0 0 0 0 transparent; --btn-shadow-hover: 0 0 0 0 transparent; }
+
+
+/* ---------- the text sizes of the course detail page (7 Dec 2026, the user: "look at the course detail page and fix the text size"):
+   every section title as its group titles (course-detail.css .cd-gh .cf-group__t: 400 clamp(32px, 3vw, 42px)/1.08, -.02em), every
+   section introduction as their line under it (17px/1.6 in #4A3F35, 12px under the title, 620px at most), Kevin's sections, the
+   benefits block and his FAQ alike (were 60px titles and 16.5px intros, 16px under) ---------- */
+.fr-page .kv .h2.h2--sec, .fr-page #benefits .h2, .fr-page #faq .h2 {
+  font: 400 clamp(32px, 3vw, 42px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
+}
+.fr-page .kv .intro, .fr-page .kv .sm__titles .intro, .fr-page #benefits .intro, .fr-page #faq .intro {
+  margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
+}
+.fr-page #materials .intro, .fr-page #benefits .intro { margin-inline: auto; }

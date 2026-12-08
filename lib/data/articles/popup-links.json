@@ -1,0 +1,28 @@
+{
+ "sections": [
+  {
+   "id": "stepup-mentorship-programme",
+   "h": "StepUp Mentorship Programme",
+   "blocks": [
+    { "t": "ul", "items": ["**Date of Commencement:** 13th March 2024", "**Admission Open**"] },
+    { "t": "cta", "x": "View the StepUp Mentorship Programme", "href": "https://vajiramandravi.com/courses/mentorship-programs/layered-mentorship/" }
+   ]
+  },
+  {
+   "id": "general-studies-prelims-cum-mains-classroom-and-live-online-programme",
+   "h": "General Studies Prelims Cum Mains Classroom and LIVE Online Programme",
+   "blocks": [
+    { "t": "ul", "items": ["**Date of Commencement:** 14th April 2024", "**Admission Open for LIVE Online Mode**"] },
+    { "t": "cta", "x": "View the General Studies Prelims Cum Mains Programme", "href": "/courses/upsc-gs-course/" }
+   ]
+  },
+  {
+   "id": "general-studies-2-years-pcm-fledgling-classroom-and-live-online-programme",
+   "h": "General Studies 2 Years PCM Fledgling Classroom and LIVE Online Programme",
+   "blocks": [
+    { "t": "ul", "items": ["**Date of Commencement:** 10th May 2024 | 2nd June 2024", "**Admission Open**"] },
+    { "t": "cta", "x": "View the General Studies 2 Years PCM Fledgling Programme", "href": "/courses/2-year-upsc-course/" }
+   ]
+  }
+ ]
+}

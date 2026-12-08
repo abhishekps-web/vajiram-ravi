@@ -33,6 +33,16 @@ const LINK = [
 const MAP_BOX = [
   'cu:relative cu:z-1 cu:min-h-[290px] cu:w-full cu:overflow-hidden cu:bg-[#EDE6DA] cu:stacked:min-h-0 cu:stacked:aspect-[2/1] cu:xs:aspect-[4/3]',
 ].join(' ');
+const CARD_FIT = [
+  'cu:relative cu:grid cu:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] cu:w-full cu:text-left cu:max-[640px]:grid-cols-1',
+  'cu:overflow-hidden cu:rounded-(--r-card) cu:bg-white cu:shadow-[0_30px_50px_-28px_rgba(60,15,0,.6)]',
+].join(' ');
+const DETAILS_FIT = 'cu:relative cu:flex cu:flex-col cu:justify-center cu:min-w-0 cu:p-[clamp(20px,2vw,28px)]';
+const ADDRESS_FIT = 'cu:mt-[8px] cu:mb-0 cu:font-(family-name:--f-title) cu:font-semibold cu:text-[clamp(19px,1.5vw,22px)] cu:leading-[1.2] cu:tracking-[-.01em] cu:text-(--ink) cu:[text-wrap:balance]';
+const HOURS_FIT = 'cu:mt-[10px] cu:mb-0 cu:[font:600_15px/1.5_var(--f)] cu:text-(--ink)';
+const META_FIT = 'cu:flex cu:flex-col cu:gap-[8px] cu:mt-[14px] cu:mb-0 cu:p-0 cu:pt-[14px] cu:border-0 cu:border-t cu:border-solid cu:border-[#eadbc4] cu:list-none cu:xs:gap-0';
+const LINK_FIT = `${LINK} cu:text-[15.5px]!`;
+const MAP_BOX_FIT = 'cu:relative cu:z-1 cu:min-h-[220px] cu:w-full cu:overflow-hidden cu:bg-[#EDE6DA] cu:max-[640px]:min-h-0 cu:max-[640px]:aspect-[4/3]';
 const MAP_FRAME = 'cu:pointer-events-none cu:absolute cu:inset-x-0 cu:top-[-64px] cu:w-full cu:h-[calc(160%+128px)] cu:border-0';
 const POP = [
   'cu:group cu:absolute cu:z-2 cu:block cu:text-left cu:no-underline cu:left-[calc(50%-26px)] cu:bottom-[calc(20%+16px)] cu:-translate-x-1/2 cu:w-[220px] cu:xs:w-[210px] cu:rounded-[6px] cu:bg-white',
@@ -50,36 +60,42 @@ const POP_GO = [
 const POP_NAME = 'cu:block cu:[font:600_13.5px/1.3_var(--f)] cu:text-(--ink)';
 const POP_ADDRESS = 'cu:block cu:mt-[2px] cu:[font:400_12px/1.4_var(--f)] cu:text-(--body)';
 
-export default function ContactUs({ title = 'Contact us', intro = '', last = false }) {
+export function VisitCard({ fit = false, className = '', style }) {
   return (
-    <SectionWrapper id="visit" labelledBy="locH" half className={`band dots band--gap${last ? ' cu:[#visit&]:pb-(--sec-y)!' : ''}`}>
+    <div className={`${fit ? CARD_FIT : CARD} ${className}`.trim()} style={style}>
+      <div className={fit ? DETAILS_FIT : DETAILS}>
+        <p className={BADGE}>New Delhi centre</p>
+        <h3 className={fit ? ADDRESS_FIT : ADDRESS}>{CENTRE.address}</h3>
+        <p className={NEAR}>{fit ? CENTRE.near.join(' ') : CENTRE.near.map(line => <span key={line} className="cu:block">{line}</span>)}</p>
+        <p className={fit ? HOURS_FIT : HOURS}>{CENTRE.hours}</p>
+        <ul className={fit ? META_FIT : META}>
+          <li><a className={fit ? LINK_FIT : LINK} href={CENTRE.phone.href} aria-label={`Call us on ${CENTRE.phone.label}`}><Ico d={PHONE} /><span>{CENTRE.phone.label}</span></a></li>
+          <li><a className={fit ? LINK_FIT : LINK} href={`mailto:${CENTRE.email}`} aria-label={`Email us at ${CENTRE.email}`}><Ico d={MAIL} /><span>{CENTRE.email}</span></a></li>
+        </ul>
+      </div>
+      <div className={fit ? MAP_BOX_FIT : MAP_BOX}>
+        <iframe className={MAP_FRAME} src={CENTRE.embed} title={`Map: Vajiram & Ravi, ${CENTRE.address}`} tabIndex={-1} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <a className={POP} href={CENTRE.maps} target="_blank" rel="noopener noreferrer" aria-label={`${CENTRE.name}: open in Google Maps`}>
+          <span className={POP_PHOTO}>
+            <img className={POP_IMG} src={PHOTO.src} srcSet={photoSrcSet(PHOTO.src, PHOTO.w)} sizes="220px" alt="" width={PHOTO.w} height={PHOTO.h} loading="lazy" decoding="async" />
+          </span>
+          <span className={POP_BODY}>
+            <span className={POP_NAME}>{CENTRE.name}</span>
+            <span className={POP_ADDRESS}>{CENTRE.address}</span>
+            <span className={POP_GO} aria-hidden="true"><Ico d={GO} /></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export default function ContactUs({ title = 'Contact us', intro = '' }) {
+  return (
+    <SectionWrapper id="visit" labelledBy="locH" half className="band dots band--gap">
       <h2 id="locH" className="h2 h2--sec rv cu:mt-0!" style={{ "--d": ".12s" }}>{title}</h2>
       {intro && <p className="intro rv cu:text-balance" style={{ "--d": ".2s" }}>{intro}</p>}
-      <div className={`${CARD} rv`} style={{ "--d": ".28s" }}>
-        <div className={DETAILS}>
-          <p className={BADGE}>New Delhi centre</p>
-          <h3 className={ADDRESS}>{CENTRE.address}</h3>
-          <p className={NEAR}>{CENTRE.near.map(line => <span key={line} className="cu:block">{line}</span>)}</p>
-          <p className={HOURS}>{CENTRE.hours}</p>
-          <ul className={META}>
-            <li><a className={LINK} href={CENTRE.phone.href} aria-label={`Call us on ${CENTRE.phone.label}`}><Ico d={PHONE} /><span>{CENTRE.phone.label}</span></a></li>
-            <li><a className={LINK} href={`mailto:${CENTRE.email}`} aria-label={`Email us at ${CENTRE.email}`}><Ico d={MAIL} /><span>{CENTRE.email}</span></a></li>
-          </ul>
-        </div>
-        <div className={MAP_BOX}>
-          <iframe className={MAP_FRAME} src={CENTRE.embed} title={`Map: Vajiram & Ravi, ${CENTRE.address}`} tabIndex={-1} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-          <a className={POP} href={CENTRE.maps} target="_blank" rel="noopener noreferrer" aria-label={`${CENTRE.name}: open in Google Maps`}>
-            <span className={POP_PHOTO}>
-              <img className={POP_IMG} src={PHOTO.src} srcSet={photoSrcSet(PHOTO.src, PHOTO.w)} sizes="220px" alt="" width={PHOTO.w} height={PHOTO.h} loading="lazy" decoding="async" />
-            </span>
-            <span className={POP_BODY}>
-              <span className={POP_NAME}>{CENTRE.name}</span>
-              <span className={POP_ADDRESS}>{CENTRE.address}</span>
-              <span className={POP_GO} aria-hidden="true"><Ico d={GO} /></span>
-            </span>
-          </a>
-        </div>
-      </div>
+      <VisitCard className="rv" style={{ "--d": ".28s" }} />
     </SectionWrapper>
   );
 }

@@ -26,6 +26,7 @@
 @source "../components/layout/navigation-bar.jsx";
 @source "../components/layout/talk-modal.jsx";
 @source "../components/sections/home/why-choose.jsx";
+@source "../components/current-affairs/WhyChoose.tsx";   /* the Current affairs page's copy of the reasons (app/current-affairs) */
 @source "../components/sections/BestCoaching.jsx";
 @source "../components/sections/Legacy/Legacy.jsx";
 @source "../components/sections/home/batches.jsx";
@@ -36,9 +37,13 @@
 @source "../app/not-found.jsx";
 @source "../components/sections/contact-page.jsx";
 @source "../app/contact";
-@source "../components/sections/infographics-page.jsx";
-@source "../app/infographics";
+@source "../components/ui/download-grid.jsx";
+@source "../components/sections/author-page.jsx";
+@source "../components/sections/article-page.jsx";
 @source "../components/ui/page-hero.jsx";
+@source "../components/sections/text-page.jsx";   /* the plain text pages (app/disclaimer) */
+@source "../components/sections/fee-structure-page.jsx";   /* the fee structure page's tables (app/fee-structure) */
+@source "../app/fee-structure";
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
 @source "../components/sections/course";

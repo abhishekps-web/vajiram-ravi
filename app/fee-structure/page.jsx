@@ -1,0 +1,34 @@
+import NavigationBar from '@/components/layout/navigation-bar';
+import Footer from '@/components/layout/footer';
+import '@/app/tailwind-sections.css';
+import Stylesheet from '@/components/ui/stylesheet';
+import PageHero from '@/components/ui/page-hero';
+import FeeStructurePage from '@/components/sections/fee-structure-page';
+import { FEE_PAGE as P, FEE_FAQ_LIVE as FAQ, feeTables } from '@/lib/data/fee-structure';
+
+// The fee structure page (user 2026-12-07/08, from vajiramandravi.com/ias-fees-structure): the page head, then the official page's four
+// sections beside its table of contents (components/sections/fee-structure-page.jsx): the fee structure, the offline and online fee tables
+// and the FAQs. The root layout adds WhatsApp.
+// Plain ground: the sheet pattern (v25.css .sheet::before) is hidden on this page's sections (user 2026-12-07).
+export const metadata = { title: P.title, description: P.description };
+
+const LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.items.map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
+};
+
+export default function Page() {
+  return (
+    <>
+      <Stylesheet href="/css/course-finder.css" />
+      <NavigationBar />
+      <main id="top" className="course-page cu:[&_.sheet]:before:hidden!">
+        <PageHero id="feeHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>
+        <FeeStructurePage page={P} tables={feeTables()} faq={FAQ} />
+      </main>
+      <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />
+    </>
+  );
+}
