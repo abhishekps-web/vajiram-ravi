@@ -3,6 +3,7 @@ import PageHero from '@/components/ui/page-hero';
 import { T_H2, T_CAPS, T_BODY } from '@/components/ui/type';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { IssueCover } from '@/components/sections/magazine/magazine-cover';
+import { VideoFacade } from '@/components/sections/magazine/magazine-ui';
 import { SHARE_I, DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';
 
 // The hero is the study-material pages' own (user 2026-12-05, "we followed the same course detail pattern in the magazine pages, it
@@ -16,8 +17,6 @@ export const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)
 // the latest cover centred, the previous issue peeking out on its right and the one before on its left (user 2026-12-05, "align
 // it in the middle, instead of showing the back books at the right, show one at the right and one at the left"); they spread a
 // little on hover
-// the YouTube mark, as on the course page's topper videos (course-proof.jsx)
-const YT = <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><rect width="40" height="28" rx="7" fill="#FF0000" /><path d="M16 8.5v11l9.5-5.5z" fill="#fff" /></svg>;
 const STACK_R ='cu:[transform:translateX(25%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(29%)_rotate(5deg)]';
 const STACK_L = 'cu:[transform:translateX(-25%)_rotate(-4deg)] cu:fine:group-hover:[transform:translateX(-29%)_rotate(-5deg)]';
 // the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures
@@ -65,12 +64,7 @@ export default function MagazineHero({ v }) {
               (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos */}
           {W?.video && (
             <div className="cu:self-start cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
-              <div data-mag-video={W.video} data-mag-video-title={W.videoTitle} className="cu:relative cu:aspect-video cu:overflow-hidden cu:rounded-[12px] cu:bg-[#1A0A02] cu:shadow-[0_14px_28px_-20px_rgba(45,18,4,.5)]">
-                <button type="button" aria-label={`${P.play}: ${W.videoTitle}`} className="cu:group cu:absolute cu:inset-0 cu:block cu:size-full cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:focus-visible:outline-3 cu:focus-visible:outline-offset-[-3px] cu:focus-visible:outline-(--brand)">
-                  <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.03)]" src={`https://i.ytimg.com/vi/${W.video}/maxresdefault.jpg`} alt="" width="1280" height="720" decoding="async" fetchPriority="high" />
-                  <span className="cu:absolute cu:left-1/2 cu:top-1/2 cu:w-[68px] cu:h-12 cu:-translate-x-1/2 cu:-translate-y-1/2 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translate(-50%,-50%)_scale(1.1)] cu:[&>svg]:block cu:[&>svg]:size-full">{YT}</span>
-                </button>
-              </div>
+              <VideoFacade id={W.video} title={W.videoTitle} play={P.play} eager />
             </div>
           )}
           {!W?.video && (
@@ -137,7 +131,7 @@ export default function MagazineHero({ v }) {
                 <Button href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
               </div>
             )}
-            {L && !v.edition && (
+            {L && !v.edition && !W && (
             <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
               <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               <Button variant="outline" shadow={false} discIcons={DL_DISC} className={DL_ROLL} ariaLabel={P.downloadLabel(L.label, L.mb)} data-mag-dl={L.pdf} data-mag-file={fileName(v.coverName, L.label)}>{P.download}</Button>

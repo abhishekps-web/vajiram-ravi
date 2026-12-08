@@ -20,7 +20,7 @@ export default function MagazinePage({ v }) {
           … correct"). The Why section is no band any more (user 2026-12-08) */}
       <SectionWrapper id="read" labelledBy={v.archive ? 'issuesH' : 'whyH'} noBottom={!!v.related} className="cu:[overflow-x:clip] cu:flex cu:flex-col cu:gap-8 cu:max-[640px]:gap-7">
         {/* The Analyst has an archive with no files yet (its daily handouts, under the official page's month / year picker) */}
-        {v.archive && <MagazineArchive issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} />}
+        {v.archive && <MagazineArchive issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} />}
         {/* How to use and the FAQs only where the magazine has copy for them (GS Mains Probable has none, user 2026-12-07); What's
             inside before How to use where the official page has them that way (`insideFirst`: Economic Survey) */}
         {v.insideFirst && v.inside && <MagazineInside v={v} />}

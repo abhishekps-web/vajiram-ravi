@@ -79,7 +79,7 @@ function EditionCard({ it, name, latest, flash, i, a4 }) {
   );
 }
 
-export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty }) {
+export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty, filter }) {
   const [year, setYear] = useState('all');
   const [month, setMonth] = useState('all');
   // a yearly booklet filters by part in place of month (user 2026-12-08, "we could add a filter to filter the year and part")
@@ -116,7 +116,11 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
   const clearAll = () => { setYear('all'); setMonth('all'); setPart('all'); setSort('all'); };
   // a yearly booklet: Year and Part (its parts, read from the data: Part 1, Part 2; the one-part 2021 booklet shows under All parts)
   const partIds = [...new Set(issues.map((it) => it.part).filter(Boolean))].sort();
-  const filters = edition ? [
+  // a yearly report (Economic Survey): Year, named as each file is ("2023-24"), and Sort; no month (user 2026-12-09, "the filter is missing")
+  const filters = filter === 'year' ? [
+    { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...issues.map((it) => ({ id: it.year, label: it.lines?.[0] || it.year }))] },
+    { label: P.sort, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+  ] : edition ? [
     { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
     { label: P.partLabel, value: part, onChange: setPart, items: [{ id: 'all', label: P.allParts }, ...partIds.map((n) => ({ id: n, label: P.part(n) }))] },
   ] : [

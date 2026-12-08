@@ -2,7 +2,7 @@ import { FaqList } from '@/components/ui/faq';
 import Button from '@/components/ui/button';
 import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
-import { BOX, Head, H2, Diamond } from '@/components/sections/magazine/magazine-ui';
+import { BOX, Head, H2, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
 
@@ -66,8 +66,8 @@ function UseSteps({ s }) {
         <ol className="cu:m-0 cu:pl-[34px] cu:list-none">
           {s.items.map(([w, h, x], i) => (
             <li key={h} className="rv cu:relative cu:pb-10 cu:last:pb-0 cu:after:absolute cu:after:left-[-24px] cu:after:top-[9px] cu:after:-bottom-[9px] cu:after:w-px cu:after:bg-[rgba(45,18,4,.12)] cu:after:content-[''] cu:last:after:hidden cu:before:absolute cu:before:z-2 cu:before:left-[-29px] cu:before:top-[3.5px] cu:before:size-[11px] cu:before:box-border cu:before:rounded-full cu:before:bg-[#F9F0E4] cu:before:border-[1.5px] cu:before:border-solid cu:before:border-[rgba(45,18,4,.22)] cu:before:content-[''] cu:before:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:data-[on]:before:bg-(--brand) cu:data-[on]:before:border-(--brand) cu:motion-reduce:before:transition-none" style={{ '--d': `${0.1 + i * 0.06}s` }}>
-              <p className="cu:m-0 cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]">{w}</p>
-              <h3 className="cu:mt-1 cu:mb-0 cu:[font:400_25px/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-[22px]">{h}</h3>
+              {w && <p className="cu:m-0 cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]">{w}</p>}
+              <h3 className={`${w ? 'cu:mt-1' : 'cu:mt-0'} cu:mb-0 cu:[font:400_25px/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-[22px]`}>{h}</h3>
               <p className="cu:mt-2 cu:mb-0 cu:max-w-[58ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x}</p>
             </li>
           ))}
@@ -195,9 +195,17 @@ export function MagazineWhy({ v }) {
   return (
     <section id="why-monthly" aria-labelledby="whyH" className={BOX}>
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
-        <figure data-rm-hold="" data-held="" className="rv cu:m-0 cu:mt-1 cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)]cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
+        {/* the official page's embedded video in the photograph's place where it has one (Economic Survey's Videos, user 2026-12-09,
+            "youtube embedded video is missing"), sticky as the photograph is */}
+        {s.watch?.video ? (
+          <div className="rv cu:self-start cu:mt-1 cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:max-[900px]:mt-0" style={{ '--d': '0.05s' }}>
+            <VideoFacade id={s.watch.video} title={s.watch.videoTitle} play={P.play} />
+          </div>
+        ) : (
+        <figure data-rm-hold="" data-held="" className="rv cu:m-0 cu:mt-1 cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
           <img src={s.photo.src} srcSet={photoSrcSet(s.photo.src, s.photo.w)} sizes="(max-width: 900px) 92vw, 38vw" alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" decoding="async" className="cu:block cu:size-full cu:object-cover" style={{ objectPosition: s.photo.pos }} />
         </figure>
+        )}
         <div>
           <h2 id="whyH" className={`rv ${H2}`} style={{ '--d': '0.1s' }}>{s.title}</h2>
           <div className="rv" style={{ '--d': '0.14s' }}>
@@ -218,7 +226,7 @@ export function MagazineWhy({ v }) {
           )}
           {/* a yearly booklet (GS Mains Probable) has no actions here: two parts, not one issue to read, and the archive's cards carry
               them; its "Browse all editions" button was removed (user 2026-12-08, "remove this cta") */}
-          {L && !v.edition && (
+          {L && !v.edition && !v.watch && (
             <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
               <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               {/* beside Read, a text link down to the archive */}
