@@ -1821,6 +1821,10 @@ body:has(.course-page) .nav-band { isolation: isolate; }
 /* inner pages without the courses filter bar (/upcoming-batches, each course page): the band stays pinned behind the header so the page
    never shows round or under the header pill while it scrolls (user 2026-11-26); /courses has its own cover, the sticky .cf-bar::before */
 body:has(.course-page):not(:has(.cf-bar)) .nav-band { position: fixed; z-index: 40; }
+/* course pages: once the section tabs stick (from 1101px) or the fixed course bar shows (below), the band's hairline sat on their top edge;
+   it is dropped then, so header and tabs read as one band (Raiboy, relayed by the user 2026-12-08, "remove line … when is part of page") */
+body:has(.course-page) .nav-band { transition: border-color .2s ease; }
+body:has([data-page-chaps][data-stuck]) .nav-band, body:has([data-course-bar][data-on]) .nav-band { border-bottom-color: transparent; }
 /* the magazine pages have the filter bar too, but far down, under the hero card: pinned there as well, so the hero never scrolls under
    a bare strip with the bar's rounded corners showing it (user 2026-12-08, "header also has some sort of issue in the bg") */
 body:has([data-mag-years]) .nav-band { position: fixed; z-index: 40; }

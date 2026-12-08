@@ -5,7 +5,7 @@ import Button from '@/components/ui/button';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { BOX, Head } from '@/components/sections/magazine/magazine-ui';
 import { IssueCover } from '@/components/sections/magazine/magazine-cover';
-import { READ_I, DOWNLOAD_I, SHARE_I, DL_DISC, DL_ROLL, issueHash, fileName } from '@/components/sections/magazine/magazine-actions';
+import { DL_DISC, DL_ROLL, issueHash, fileName } from '@/components/sections/magazine/magazine-actions';
 import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE, IMG as G_IMG } from '@/components/ui/download-grid';
 
 // The archive (user 2026-12-05, "I am still not seeing download, share and view options, and I am not able to see the filtering
@@ -13,14 +13,10 @@ import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE, IMG as 
 // pieces. The shared FilterBar of /courses and /answer-sheets (sticky dropdowns, the phone filter sheet), without its search box
 // (user 2026-12-05, "we don't need a typed search, maybe a month dropdown": every issue is a month, so two pickers find any one in
 // two taps and nothing can be mistyped): Year (All years or one), Month (All months or one; with All years it lists that month in
-// every year) and Sort (newest or oldest first; its default is the bar's "all", so Clear filters puts it back). A status line counts what shows; 20 cards at a time, then Show more. Each card is the Figma's: the cover,
-// the month and size, a hairline, then Read and the download and share icon buttons (magazine-actions.jsx); the cover repeats Read
-// for the pointer but is out of the tab order, as the infographics cards' cover is. The Figma's grid / list switch is left out.
+// every year) and Sort (newest or oldest first; its default is the bar's "all", so Clear filters puts it back). A status line counts what shows; 20 cards at a time, then Show more. Each card is the GS Mains Probable cover card (EditionCard, below). The Figma's grid / list switch is left out.
 
 const PAGE = 20;
 const GRID = 'cu:grid cu:grid-cols-5 cu:gap-6 cu:m-0 cu:p-0 cu:list-none cu:max-[1180px]:grid-cols-4 cu:max-[860px]:grid-cols-3 cu:max-[560px]:grid-cols-2 cu:max-[560px]:gap-3';
-// the fee card's paper (white, the #EADBC4 hairline), a soft brand ring while a shared link has just brought you to it
-const CARD = 'cu:relative cu:flex cu:flex-col cu:h-full cu:p-3 cu:rounded-(--r-card) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_24px_-22px_rgba(45,18,4,.35)] cu:[transition:box-shadow_.6s_var(--ease)] cu:data-[flash]:shadow-[0_0_0_3px_rgb(194_65_12/.35)] cu:max-[560px]:p-2';
 // the status line where /answer-sheets has it (user 2026-12-08, "verify the filter system design is consistent"): 40px under the bar
 // (the catalogue's own top padding there, .cf-cols; none below 1024px, where the bar's 8px is the gap), 24px over the cards
 const STATUS = 'cu:mt-10 cu:mb-6 cu:max-[1023px]:mt-0 cu:[font:400_var(--small-fs)/var(--small-lh)_var(--f)] cu:text-(--body)';
@@ -29,11 +25,6 @@ const STATUS = 'cu:mt-10 cu:mb-6 cu:max-[1023px]:mt-0 cu:[font:400_var(--small-f
 // once Year or Part narrows the list ("5 booklets")
 const STATUS_QUIET = 'cu:sr-only';
 const AFTER_BAR = 'cu:mt-10 cu:max-[1023px]:mt-4'; // under 1024px 16px plus the bar's own 8px foot: the cards 24px under the pill (--hd-gap)
-const ICON_BTN = 'cu:[--btn-bg:#fff]';
-// Read keeps its label from 561px; on two-up phone cards it is the eye alone, so the three buttons fit a 150px card
-// (the button sheet's own width, padding and gap beat a plain utility, hence the `!`; String.raw keeps the `\_` escapes in the
-// class name the browser gets, as a JSX attribute string would, so it matches the rule Tailwind builds from this source)
-const READ_BTN = String.raw`cu:max-[560px]:w-(--btn-h)! cu:max-[560px]:px-0! cu:max-[560px]:gap-0! cu:max-[560px]:justify-center cu:max-[560px]:[&_.btn\_\_label]:hidden!`;
 // the edition card's Download PDF: the download disc rolling down (DL_ROLL); on a card under 180px (two across on a 320-360px phone,
 // where the button was the card's own width and its label ran under the disc; page-pass 2026-12-08) the disc alone, the accessible
 // name keeping the words; w-auto: the system makes every disc button full width up to 640px, this one sits on a cover
@@ -54,38 +45,9 @@ const DL_BTN = String.raw`cu:@max-[180px]:[&_.btn\_\_label]:hidden! cu:@max-[180
 // puts the ink in the middle (Mukta sits high in a 1 line box: 8.5px above and 10.5px below it before).
 const LATEST_LBL = 'cu:absolute cu:top-2 cu:left-2 cu:z-1 cu:inline-flex cu:items-center cu:justify-center cu:h-8 cu:px-3.5 cu:pt-[2px] cu:rounded-full cu:bg-(--brand) cu:shadow-[0_2px_8px_-2px_rgba(45,18,4,.35)] cu:text-white cu:text-center cu:[font:600_15px/1_var(--f)] cu:max-[560px]:top-1.5 cu:max-[560px]:left-1.5 cu:max-[560px]:h-7 cu:max-[560px]:px-2.5 cu:max-[560px]:[font:600_13px/1_var(--f)]';
 
-function IssueCard({ it, name, unit, latest, flash, i, a4 }) {
-  const read = `${P.read(it.label, unit)}, ${P.pdf} ${it.mb} MB (${P.newTab})`;
-  return (
-    <li id={issueHash(it.key)} className="cu:scroll-mt-[calc(var(--cf-top)+var(--cf-bar-h)+24px)]" style={{ '--d': `${0.04 + (i % 5) * 0.05}s` }}>
-      <article className={CARD} data-flash={flash ? '' : undefined} aria-labelledby={`${issueHash(it.key)}-h`}>
-        <div className="cu:relative">
-          <a className="cu:group cu:block cu:rounded-md cu:no-underline" href={it.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-            <IssueCover issue={it} name={name} eager={i < 5} a4={a4} />
-          </a>
-          {latest && <span className={LATEST_LBL}>{P.latestTag}</span>}
-        </div>
-        {/* the month and, at its right, the size (user 2026-12-05, "PDF, 29.2 MB show this in the right side"); on a narrow card
-            the size wraps under the month */}
-        <span className="cu:flex cu:flex-wrap cu:items-baseline cu:justify-between cu:gap-x-2 cu:gap-y-0.5 cu:mt-3 cu:mb-3">
-          <h3 id={`${issueHash(it.key)}-h`} className="cu:m-0 cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink)">{it.label}</h3>
-          <span className="cu:whitespace-nowrap cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{P.pdf}, {it.mb} MB</span>
-        </span>
-        <span className="cu:flex cu:items-center cu:gap-2 cu:mt-auto cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EFE3D4] cu:max-[560px]:gap-1.5">
-          <Button href={it.pdf} target="_blank" variant="outline" size="xs" shadow={false} iconStart={READ_I} ariaLabel={read} className={`${ICON_BTN} ${READ_BTN}`}>{P.readShort}</Button>
-          <span className="cu:flex cu:gap-2 cu:ml-auto cu:max-[560px]:gap-1.5">
-            <Button variant="outline" size="xs" shadow={false} iconOnly iconStart={DOWNLOAD_I} ariaLabel={P.downloadLabel(it.label, it.mb)} title={P.download}
-              className={ICON_BTN} data-mag-dl={it.pdf} data-mag-file={fileName(name, it.label)} />
-            <Button variant="outline" size="xs" shadow={false} iconOnly iconStart={SHARE_I} ariaLabel={P.share(it.label)} title={P.share(it.label)}
-              className={ICON_BTN} data-mag-share={it.key} data-mag-title={`${name}, ${it.label}`} data-mag-copied={P.copied} />
-          </span>
-        </span>
-      </article>
-    </li>
-  );
-}
-
-// A yearly booklet's edition (GS Mains Probable; Hrishikesh, relayed by the user 2026-12-08: "use the same card style as the
+// Every issue's card (all the magazine pages since user 2026-12-08, "we have to make changes we done in this gs mains probable to this
+// pages also", "use the same template"; the monthly magazines had the Figma's white card with Read, Download and Share, now the
+// GS Mains Probable one). First built for a yearly booklet's edition (GS Mains Probable; Hrishikesh, relayed by the user 2026-12-08: "use the same card style as the
 // infographics page, while retaining the month as the title. The card's action should allow users to view the PDF"): the
 // infographics card itself (download-grid.jsx's pieces: the cover alone, lifting and zooming on hover, the dark shade rising from
 // its foot with a white "View PDF" button over it, the button also shown on keyboard focus; on touch a tap on the cover opens the
@@ -175,11 +137,10 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
         <div className="cu:px-(--px)">
           <p className={quiet ? STATUS_QUIET : STATUS} role="status">{P.showing(Math.min(shown, list.length), list.length, list.length === 1 ? noun[0] : noun[1])}</p>
           {list.length > 0 ? (
-            /* a yearly booklet (GS Mains Probable): the infographics-style cards (EditionCard), more room between rows for their titles */
-            <ul className={edition ? `${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6${quiet ? ` ${AFTER_BAR}` : ''}` : GRID}>
-              {list.slice(0, shown).map((it, i) => (edition
-                ? <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
-                : <IssueCard key={it.key} it={it} name={name} unit={unit} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
+            /* every magazine: the infographics-style cards (EditionCard), more room between rows for their titles */
+            <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6${quiet ? ` ${AFTER_BAR}` : ''}`}>
+              {list.slice(0, shown).map((it, i) => (
+                <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
               ))}
             </ul>
           ) : (
