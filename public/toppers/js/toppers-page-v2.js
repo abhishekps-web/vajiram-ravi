@@ -423,8 +423,18 @@
     e.preventDefault(); goTo(a.dataset.tpK, +a.dataset.tpY || 0);
   });
   // (All courses: a mouse click goes to the course finder in js/abhi-nav.js, as in his nav)
-  const fromAddress = (smooth) => { show(...fromHash()); navMark(); if (/^#(cse|ifos)/.test(location.hash)) toBlock(cur, curY, smooth); };   // (V2)
+  // (only an address with a year scrolls to it: a bare #cse, the nav's "CSE toppers" link, opens the page at its hero; it used to jump
+  // to the latest year on load, so the hero was gone; user 2026-12-08, "when the screen is loading … the hero is missing")
+  const fromAddress = (smooth) => { show(...fromHash()); navMark(); if (/^#(cse|ifos)\/\d{4}|year=\d{4}/.test(location.hash)) toBlock(cur, curY, smooth); };   // (V2)
   addEventListener('hashchange', () => fromAddress(true));
+  // a reload starts at the hero too (user 2026-12-08, "when i hit reload the screen is at this same position"): the browser would put
+  // the page back where it was left; an address with a year still goes to that year
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // (every reload opens at the hero, whatever year is in the address, user 2026-12-08, "when ever reload is clicked it should take me
+  // to the hero"; a link with a year, opened fresh, still goes to it)
+  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload' && /^#(cse|ifos)\/\d{4}|year=\d{4}/.test(location.hash)) history.replaceState(null, '', `#${PAGE}`);
+  if (!/^#(cse|ifos)\/\d{4}|year=\d{4}/.test(location.hash)) scrollTo(0, 0);
   fromAddress(false);
 
   // ---------- V2: the sticky year selector (review 2026-12-01, "need sticky year selector"): the page's year tray with every year, CSE
@@ -439,7 +449,7 @@
       CATS[k].years.map(y => `<a class="tp-yr" href="#${k}/${y}" data-k="${k}" data-y="${y}">${k === PAGE ? '' : `<span class="tp-yr__k">${esc(CATS[k].label.split(' ')[0])}</span>`}${y}<span class="vh">, ${esc(CATS[k].exam)}, ${byYear(CATS[k], y).length} toppers</span></a>`).join('')).join('');
     const links = [...jump.querySelectorAll('.tp-yr')], ind = jump.querySelector('.tp-years__ind'), jbar = jump.closest('.tp-bar');
     const blocks = links.map(a => document.getElementById(blockId(a.dataset.k, +a.dataset.y)));
-    let on = null, hold = 0;
+    let on = null, hold = 0, seen = false;
     const mark = (a, force) => {
       if (!a || (a === on && !force)) return;
       if (on) on.removeAttribute('aria-current');
@@ -454,6 +464,12 @@
       const nav = $('#nav'), line = ((nav && nav.getBoundingClientRect().bottom) || 76) + jbar.offsetHeight + 40;
       let i = 0; blocks.forEach((b, k) => { if (b && b.getBoundingClientRect().top <= line) i = k; });
       mark(links[i]);
+      // (back above the years, the year chosen earlier leaves the address, so a reload opens at the hero, not that year; user
+      // 2026-12-08, "when i scroll back from 2023 and to top to the hero and clicks reload it take be back to 2023")
+      // (only after the years have been read on screen: while the page loads at a year it can pass the top for a moment)
+      const above = blocks[0] && blocks[0].getBoundingClientRect().top > line;
+      if (!above) seen = true;
+      else if (seen && /^#(cse|ifos)\/\d{4}/.test(location.hash)) history.replaceState(null, '', `#${PAGE}`);
     };
     let raf = 0;
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
