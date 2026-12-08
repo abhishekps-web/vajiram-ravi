@@ -1,0 +1,12 @@
+{
+ "sections": [
+  {
+   "id": "accommodation-details",
+   "h": "Accommodation Details",
+   "blocks": [
+    { "t": "p", "x": "The Institute is not in a position to provide hostel facility to its out-station students. However, we help our students to find suitable accommodation close to the Institute." },
+    { "t": "note", "items": ["**We do not endorse any broker, nor do we take responsibility for their actions.**"] }
+   ]
+  }
+ ]
+}

@@ -137,7 +137,7 @@ function Block({ b }) {
     case 'ol': return <ol className={`rv ${OL}`} style={rv.style}>{b.items.map((x) => <li key={x} className="cu:pl-1.5"><Rich text={x} /></li>)}</ol>;
     case 'note': return <div className={`rv ${NOTE}`} style={rv.style}>{b.items.map((x) => <p key={x}><Rich text={x} /></p>)}</div>;
     case 'table': return <Table b={b} />;
-    case 'cta': return <div className="rv cu:mt-4" style={rv.style}><Button variant="link" iconEnd="arrow" href={b.href} target="_blank" ariaLabel={`${b.x} ${P.newTab}`}>{b.x}</Button></div>;
+    case 'cta': return <div className="rv cu:mt-4" style={rv.style}>{external(b.href) ? <Button variant="link" iconEnd="arrow" href={b.href} target="_blank" ariaLabel={`${b.x} ${P.newTab}`}>{b.x}</Button> : <Button variant="link" iconEnd="arrow" href={b.href}>{b.x}</Button>}</div>;
     case 'files': return (
       <ul className={FILES}>
         {b.items.map(([t, h], i) => (
@@ -173,7 +173,7 @@ function Section({ id, title, children }) {
 export function ArticleHero({ a, author }) {
   return (
     <>
-      <PageHero id="articleHero" crumbs={[['/', 'Home'], [null, a.crumb]]} title={a.title} inner="cu:pb-14 cu:max-[760px]:pb-10">
+      <PageHero id="articleHero" crumbs={[['/', 'Home'], [null, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
         <span className={META}>
           <span>{P.by} <a className={META_A} href={author.href}>{author.name}</a></span>
           {DOT}
@@ -182,19 +182,21 @@ export function ArticleHero({ a, author }) {
           <span>{P.read(a.minutes)}</span>
         </span>
       </PageHero>
-      <div className={COVER_WRAP}>
-        <figure className={`rv ${COVER}`} style={{ '--d': '.24s' }}>
-          <img src={a.cover.src} alt={a.cover.alt} width={a.cover.w} height={a.cover.h} fetchPriority="high" decoding="async" />
-        </figure>
-      </div>
+      {a.cover && (
+        <div className={COVER_WRAP}>
+          <figure className={`rv ${COVER}`} style={{ '--d': '.24s' }}>
+            <img src={a.cover.src} alt={a.cover.alt} width={a.cover.w} height={a.cover.h} fetchPriority="high" decoding="async" />
+          </figure>
+        </div>
+      )}
     </>
   );
 }
 
 export default function ArticlePage({ a, author }) {
-  const { intro, sections, related, faq } = a.body;
+  const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
-  const index = [...sections.map((s) => ({ id: s.id, label: a.index[s.id] || s.h })), { id: 'faqs', label: a.index.faqs || faqTitle }];
+  const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
   return (
     <SectionWrapper id="article" labelledBy="articleHeroH" tight className="cu:overflow-clip! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
       <div className={GRID}>
