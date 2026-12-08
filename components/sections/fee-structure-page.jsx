@@ -25,6 +25,8 @@ const TH = 'cu:px-5 cu:py-3 cu:text-left cu:[font:700_12px/1.2_var(--f)] cu:trac
 const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:max-[640px]:p-0 cu:max-[640px]:block';
 const SR = 'cu:sr-only';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
+// the sticky bar sliding away up under the header once the tables are past (as the PYQ page's year bar)
+const AWAY = 'cu:[transition:opacity_.25s_var(--ease,ease),translate_.35s_var(--ease,ease),visibility_0s_linear_0s] cu:data-[away]:opacity-0 cu:data-[away]:[translate:0_-100%] cu:data-[away]:invisible cu:data-[away]:[transition:opacity_.25s_var(--ease,ease),translate_.35s_var(--ease,ease),visibility_0s_linear_.35s]';
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-[72ch]`;
 
 function FeeTable({ rows, T, caption }) {
@@ -122,7 +124,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return undefined;
-    const bar = el.nextElementSibling, page = el.closest('.course-page') || bar, ramp = 140;
+    const bar = el.nextElementSibling, wrap = el.parentElement, page = el.closest('.course-page') || bar, ramp = 140;
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -130,6 +132,14 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
       const d = el.getBoundingClientRect().top - top;
       page.style.setProperty('--stick', Math.min(1, Math.max(0, 1 - d / ramp)).toFixed(3));
       bar.toggleAttribute('data-stuck', d <= 0);
+      // once the tables have scrolled up under the pinned bar it slides away (user 2026-12-08, "when the user scrolls and reaches the
+      // end of the table the search and the tab must go hidden"), and comes back when they return; measured from the bar's pinned
+      // place, not its rect (it moves while it hides). On phones the side index's chip bar moves up into its place (--cf-bar-h 0).
+      const tables = document.getElementById('fee-fees');
+      const away = !!tables && d <= 0 && tables.getBoundingClientRect().bottom <= top + bar.offsetHeight;
+      bar.toggleAttribute('data-away', away);
+      bar.toggleAttribute('inert', away);
+      wrap.toggleAttribute('data-away', away);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
     tick();
@@ -139,9 +149,9 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   }, []);
 
   return (
-    <div className="cu:max-[640px]:[--cf-bar-h:118px]">
+    <div className="cu:max-[640px]:[--cf-bar-h:118px] cu:max-[640px]:data-[away]:[--cf-bar-h:0px]">
       <div ref={sentinel} className="cf-bar-sentinel" aria-hidden="true" />
-      <div className="cf-bar">
+      <div className={`cf-bar ${AWAY}`}>
         <div className="cf-bar__in cu:max-[640px]:flex-wrap! cu:max-[640px]:py-2.5!">
           {/* search, then the tabs 20px after it, as the course finder's search and filters (user 2026-12-08, "use this as a refernce point and fix the gap") */}
           <SearchBox value={q} onChange={setQ} label={P.searchLabel} className="cu:max-[640px]:basis-full" />
