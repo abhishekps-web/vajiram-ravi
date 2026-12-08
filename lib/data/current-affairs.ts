@@ -25,7 +25,7 @@ const links = {
  *     British spelling ("revolutionised").
  *   - the design lists "One Pagers: UPSC Mains Notes" twice (its third and tenth cards); it appears once here.
  *   - the live site has pages for some materials only. The others (Infographics, One Pagers, Quest Notes,
- *     Kurukshetra, Prelims Quick Revision, GS Mains Probable, Economic Survey) open its free study material page
+ *     Kurukshetra, GS Mains Probable, Economic Survey) open its free study material page (Prelims Quick Revision has its own, 8 Dec 2026)
  *     until each has its own; Kurukshetra shares the Yojana page there (links.yojanaKurukshetra).
  *   - "Current Affairs of June 2024" is the design's example month.
  */
@@ -107,7 +107,7 @@ export const frMaterials = {
       photo: "/assets/img/resources/quick-revision.webp",
       text: "Condensed revision booklets for the last six weeks before Prelims, when you need compression, not fresh reading.",
       icon: `${IMG}/icon-quick-revision.svg`,
-      href: links.studyMaterial,
+      href: "/upsc-study-materials/prelims-quick-revision",
     },
     {
       title: "GS Mains Probable",

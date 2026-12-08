@@ -1,13 +1,12 @@
 import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import '@/app/tailwind-sections.css';
-import { INFOGRAPHICS_PAGE as P, INFOGRAPHICS } from '@/lib/data/infographics';
 
 const GRID = 'cu:grid cu:grid-cols-4 cu:gap-x-6 cu:gap-y-10 cu:max-w-[1200px] cu:mx-auto cu:my-0 cu:p-0 cu:list-none cu:max-[1100px]:grid-cols-3 cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-x-3.5 cu:max-[640px]:gap-y-7';
 const ITEM = 'cu:group cu:relative';
 const CARD = 'cu:block cu:rounded-(--r-card,12px) cu:no-underline cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)';
 const FRAME = [
-  'cu:relative cu:isolate cu:block cu:overflow-hidden cu:aspect-[9/16] cu:rounded-(--r-card,12px) cu:bg-[#EADBC4]',
+  'cu:relative cu:isolate cu:block cu:overflow-hidden cu:rounded-(--r-card,12px) cu:bg-[#EADBC4]',
   'cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_18px_36px_-26px_rgba(45,18,4,.55)]',
   'cu:[transition:transform_.4s_var(--ease),box-shadow_.4s_var(--ease)] cu:motion-reduce:transition-none',
   'cu:fine:group-hover:[transform:translateY(-6px)] cu:fine:group-hover:shadow-[0_28px_44px_-24px_rgba(45,18,4,.55)]',
@@ -25,20 +24,20 @@ const SHADE = [
 ].join(' ');
 const IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';
 
-export default function InfographicsPage() {
+export default function DownloadGrid({ id, labelledBy, items, action, w, h }) {
   return (
-    <SectionWrapper id="infographics" labelledBy="infographicsHeroH" tight>
+    <SectionWrapper id={id} labelledBy={labelledBy} tight>
       <ul className={GRID}>
-        {INFOGRAPHICS.map((m, i) => (
+        {items.map((m, i) => (
           <li key={m.pdf} className={`rv ${ITEM}`} style={{ '--d': `${0.05 + (i % 4) * 0.07}s` }}>
             <a className={CARD} href={m.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-              <span className={FRAME}>
-                <img className={IMG} src={m.cover} alt="" width="720" height="1280" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+              <span className={FRAME} style={{ aspectRatio: `${w} / ${h}` }}>
+                <img className={IMG} src={m.cover} alt="" width={w} height={h} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
                 <span className={SHADE} />
               </span>
             </a>
             <span className={GO}>
-              <Button variant="white" size="xs" iconEnd="arrow" href={m.pdf} target="_blank" ariaLabel={`${m.title}: ${P.action} (opens in a new tab)`}>{P.action}</Button>
+              <Button variant="white" size="xs" iconEnd="arrow" href={m.pdf} target="_blank" ariaLabel={`${m.title}: ${action} (opens in a new tab)`}>{action}</Button>
             </span>
           </li>
         ))}

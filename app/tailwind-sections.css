@@ -37,7 +37,7 @@
 @source "../app/not-found.jsx";
 @source "../components/sections/contact-page.jsx";
 @source "../app/contact";
-@source "../components/sections/infographics-page.jsx";
+@source "../components/ui/download-grid.jsx";
 @source "../components/sections/author-page.jsx";
 @source "../components/sections/article-page.jsx";
 @source "../components/ui/page-hero.jsx";
