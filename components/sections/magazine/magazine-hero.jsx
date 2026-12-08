@@ -6,7 +6,7 @@ import { IssueCover } from '@/components/sections/magazine/magazine-cover';
 import { DOWNLOAD_I, SHARE_I, fileName } from '@/components/sections/magazine/magazine-actions';
 
 // The hero is the study-material pages' own (user 2026-12-05, "we followed the same course detail pattern in the magazine pages, it
-// is not good for this, we need a separate feel in the hero"): the shared PageHero that /answer-sheets, /infographics and
+// is not good for this, we need a separate feel in the hero"): the shared PageHero that /answer-sheets, /upsc-study-materials/infographics and
 // /gs-postal-books open with (the beige ground, the monuments at the sides, breadcrumb, title and lede centred), so the magazines
 // read as study materials, not as a course. The latest issue follows as a publisher's "current issue" card hung over the hero's
 // edge: the cover with the next two issues fanned behind it, the official intro, the one action, and the three figures.
