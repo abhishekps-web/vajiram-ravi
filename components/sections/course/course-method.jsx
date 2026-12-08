@@ -16,7 +16,7 @@ export default function CourseMethod({ v }) {
   const m = v.method;
   if (!m) return null;
   return (
-    <div id="method" className="rv cu:@container cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="method" className="rv cu:@container cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 lang={v.lang} className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance cu:max-w-[620px]">{m.title}</h2>
       <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{m.lead}</p>
       <ul className="cu:grid cu:grid-cols-2 cu:gap-3 cu:mt-(--hd-gap) cu:@min-[820px]:grid-cols-4 cu:mb-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:p-3 cu:max-[640px]:-m-3 cu:max-[640px]:mt-4 cu:max-[640px]:scroll-px-3 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden" id="methodRow" data-method-row>

@@ -5,7 +5,9 @@ import CourseTabs from './course-tabs';
 export default function CourseBar({ v, chapters }) {
   const C = P.chapters;
   return (
-    <div className="cu:fixed cu:inset-x-0 cu:z-30 cu:top-(--cbar-top,76px) cu:bg-[#FFFAF3] cu:text-(--ink) cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(122,42,10,.1)] cu:shadow-[0_10px_24px_-18px_rgba(60,25,5,.35)] cu:[transform:translateY(-12px)] cu:opacity-0 cu:invisible cu:pointer-events-none cu:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s_.35s] cu:motion-reduce:transition-none cu:data-[on]:[transform:none] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:pointer-events-auto cu:data-[on]:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s]" data-course-bar>
+    // no bottom line: this bar only shows in the sticky state (phones and tablets), where the line goes and the soft shadow stays, as on the
+    // desktop tabs (Raiboy, relayed by the user 2026-12-08, "the sticky bar issue is also for mobile")
+    <div className="cu:fixed cu:inset-x-0 cu:z-30 cu:top-(--cbar-top,76px) cu:bg-[#FFFAF3] cu:text-(--ink) cu:shadow-[0_10px_24px_-18px_rgba(60,25,5,.35)] cu:[transform:translateY(-12px)] cu:opacity-0 cu:invisible cu:pointer-events-none cu:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s_.35s] cu:motion-reduce:transition-none cu:data-[on]:[transform:none] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:pointer-events-auto cu:data-[on]:[transition:transform_.35s_var(--ease,ease),opacity_.25s_var(--ease,ease),visibility_0s]" data-course-bar>
       <div className="cu:flex cu:min-[1101px]:hidden cu:max-[640px]:hidden cu:items-center cu:gap-6 cu:px-(--px,24px) cu:py-3">
         <div className="cu:flex-1 cu:min-w-0">
           <p className="cu:m-0 cu:truncate cu:[font:700_17px/1.3_var(--f)] cu:max-[640px]:text-[15px]" lang={v.lang}>{v.title}</p>

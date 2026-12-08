@@ -15,7 +15,7 @@ const rvStars = (n, label) => (
 export default function CourseReviews({ v }) {
   if (!v.reviews || !v.rating) return null;
   return (
-    <div id="reviews" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="reviews" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <div className="cu:grid cu:grid-cols-[minmax(0,1fr)] cu:gap-7 cu:min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:min-[901px]:gap-10">
         <div className="rv cu:grid cu:content-start cu:gap-4 cu:min-[901px]:self-start cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))]" style={{ '--d': '0.1s' }}>
           <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:mb-3 cu:text-balance">{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--ink)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
