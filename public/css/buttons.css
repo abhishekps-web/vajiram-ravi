@@ -223,7 +223,9 @@
 
 /* FOCUS: no ring for mouse clicks; FOCUS-VISIBLE (keyboard): the white-gap flame ring, plus the hover look */
 .btn:focus { outline: none; }
-.btn:focus-visible { outline: none; box-shadow: var(--btn-ring), var(--btn-shadow-hover); }
+.btn:focus-visible { outline: none; color: var(--btn-fg-hover); box-shadow: var(--btn-ring), var(--btn-shadow-hover); }
+/* keeps its own shape: the site-wide :focus-visible (v25.css) rounds focused elements to 6px, which squared every pill and circle */
+.btn:not(.btn--link):focus-visible { border-radius: var(--btn-radius); }
 .btn:focus-visible::before { opacity: 1; }
 .btn--link:focus-visible { box-shadow: none; outline: 2px solid currentColor; outline-offset: 4px; }
 .btn--link:focus-visible .btn__label { background-size: 100% 1.5px; }
@@ -241,7 +243,7 @@
 .btn--link[aria-pressed="true"] .btn__label, .btn--link.is-selected .btn__label { background-size: 100% 1.5px; }
 
 /* DISABLED: faded, flat, no pointer feedback; a link without href cannot be followed (aria-disabled) */
-.btn:disabled, .btn[aria-disabled="true"] { opacity: var(--btn-disabled-opacity); cursor: not-allowed; box-shadow: var(--btn-edge); scale: 1; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: var(--btn-disabled-opacity); cursor: not-allowed; color: var(--btn-fg); box-shadow: var(--btn-edge); scale: 1; }
 .btn[aria-disabled="true"] { pointer-events: none; }
 .btn:disabled::before, .btn[aria-disabled="true"]::before { opacity: 0; }
 .btn:disabled .btn__t, .btn[aria-disabled="true"] .btn__t { transform: none; }

@@ -6,16 +6,17 @@ import '@/app/tailwind-sections.css';
 
 const delay = s => ({ '--d': `${s}s` });
 
-const SECTION = [
+export const TALK_GROUND = [
   'cu:relative cu:isolate cu:overflow-hidden cu:text-white',
   'cu:[background:radial-gradient(48%_60%_at_85%_20%,rgba(255,190,130,.3),transparent_70%),radial-gradient(45%_55%_at_8%_100%,rgba(170,70,30,.25),transparent_70%),linear-gradient(135deg,#E8683A_0%,#D45A2A_55%,#C24E22_100%)]',
   'cu:before:absolute cu:before:inset-[-44px] cu:before:-z-1 cu:before:pointer-events-none cu:before:opacity-[.14]',
   'cu:before:[background:url(/assets/img/patterns/jaali.svg)_0_0/44px_44px_repeat] cu:max-[640px]:before:[background-size:32px_32px]',
   'cu:before:[mask:radial-gradient(78%_70%_at_50%_55%,transparent_40%,#000_100%)]',
   'cu:before:[transition:opacity_.9s_var(--ease),transform_1.2s_var(--ease)]',
-  'cu:[.fx-on_&:not(:has(h2.in))]:before:opacity-0 cu:[.fx-on_&:not(:has(h2.in))]:before:[transform:translateY(18px)]',
   'cu:fine:hover:before:[transform:translate(22px,-22px)] cu:motion-reduce:before:transition-none cu:motion-reduce:before:[transform:none]',
 ].join(' ');
+
+const SECTION = `${TALK_GROUND} cu:[.fx-on_&:not(:has(h2.in))]:before:opacity-0 cu:[.fx-on_&:not(:has(h2.in))]:before:[transform:translateY(18px)]`;
 
 const INNER = [
   'cu:relative cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,600px)] cu:gap-x-[56px] cu:gap-y-(--hd-gap) cu:*:min-w-0',

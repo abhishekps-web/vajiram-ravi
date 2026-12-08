@@ -41,7 +41,7 @@ const FILE = [
   'cu:[transition:transform_.4s_var(--ease),border-color_.3s_var(--ease),box-shadow_.4s_var(--ease)] cu:motion-reduce:transition-none',
   'cu:fine:hover:[transform:translateY(-4px)] cu:fine:hover:border-[rgba(194,65,12,.35)] cu:fine:hover:shadow-[0_16px_30px_-22px_rgba(122,42,10,.45)] cu:has-[:focus-visible]:border-(--brand)',
 ].join(' ');
-const FILE_IC = 'cu:grid cu:place-items-center cu:shrink-0 cu:size-12 cu:rounded-full cu:bg-[#FFF1E6] cu:text-(--brand) cu:[transition:transform_.5s_var(--spring,ease)] cu:fine:group-hover:[transform:rotate(-8deg)_scale(1.06)] cu:[&_svg]:size-[22px]';
+const FILE_IC = 'cu:grid cu:max-[640px]:hidden cu:place-items-center cu:shrink-0 cu:size-12 cu:rounded-full cu:bg-[#FFF1E6] cu:text-(--brand) cu:[transition:transform_.5s_var(--spring,ease)] cu:fine:group-hover:[transform:rotate(-8deg)_scale(1.06)] cu:[&_svg]:size-[22px]';
 const STRETCH = "cu:text-inherit cu:no-underline cu:outline-none cu:after:absolute cu:after:inset-0 cu:after:content-[''] cu:after:rounded-(--r-box,16px) cu:focus-visible:after:outline-2 cu:focus-visible:after:outline-offset-4 cu:focus-visible:after:outline-solid cu:focus-visible:after:outline-(--brand)";
 
 const LINKS = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:mt-4 cu:mb-0 cu:p-0 cu:list-none cu:max-[640px]:grid-cols-1';
@@ -143,9 +143,11 @@ function Block({ b }) {
         {b.items.map(([t, h], i) => (
           <li key={h} className={`rv ${FILE}`} style={{ '--d': `${0.05 + i * 0.08}s` }}>
             <span className={FILE_IC}>{PDF}</span>
-            <span className="cu:grid cu:gap-0.5">
-              <a className={`${STRETCH} cu:[font:600_16.5px/1.35_var(--f)] cu:text-(--ink) cu:fine:group-hover:text-(--brand) cu:[transition:color_.3s_var(--ease)]`} href={h} target="_blank" rel="noopener">{t}<span className="cu:sr-only"> {P.newTab}</span></a>
-              <span className="cu:[font:500_13.5px/1.3_var(--f)] cu:text-[#8A6F5A]">{P.download}</span>
+            <span className="cu:grid">
+              <a className={`${STRETCH} cu:[font:600_16.5px/1.35_var(--f)] cu:text-(--ink) cu:fine:group-hover:text-(--brand) cu:[transition:color_.3s_var(--ease)]`} href={h} target="_blank" rel="noopener">{t}<span className="cu:sr-only">, {P.download} {P.newTab}</span></a>
+            </span>
+            <span className="cu:relative cu:z-[1] cu:ml-auto cu:shrink-0">
+              <Button size="xs" iconEnd="arrow" href={h} target="_blank" tabIndex={-1} aria-hidden="true">{P.downloadBtn}</Button>
             </span>
           </li>
         ))}

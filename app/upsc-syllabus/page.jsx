@@ -12,8 +12,8 @@ const TITLE = `${A.title} | Vajiram & Ravi IAS Institute`;
 export const metadata = {
   title: TITLE,
   description: A.excerpt,
-  openGraph: { title: TITLE, description: A.excerpt, siteName: 'Vajiram & Ravi', type: 'article', images: [{ url: A.cover.src, width: A.cover.w, height: A.cover.h, alt: A.cover.alt }] },
-  twitter: { card: 'summary_large_image', title: TITLE, description: A.excerpt, images: [A.cover.src] },
+  openGraph: { title: TITLE, description: A.excerpt, siteName: 'Vajiram & Ravi', type: 'article' },
+  twitter: { title: TITLE, description: A.excerpt },
 };
 
 const LD = [
@@ -22,7 +22,6 @@ const LD = [
     '@type': 'Article',
     headline: A.title,
     description: A.excerpt,
-    image: A.cover.src,
     datePublished: `${A.date}T${A.time}:00+05:30`,
     author: { '@type': 'Organization', name: AUTHOR.name, url: AUTHOR.href },
     publisher: { '@type': 'EducationalOrganization', name: 'Vajiram & Ravi' },

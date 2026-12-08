@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Button from '@/components/ui/button';
 import SearchBox from '@/components/ui/search-box';
 
@@ -57,7 +58,7 @@ function Choice({ label, value, onChange, items }) {
   );
 }
 
-export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'] }) {
+export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters' }) {
   const [sheet, setSheet] = useState(false);
   const fbtn = useRef(null);
   const sentinel = useRef(null);
@@ -82,8 +83,9 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
     };
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
+    window.__lenis?.stop();
     document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; };
+    return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; window.__lenis?.start(); };
   }, [sheet]);
 
   useEffect(() => {
@@ -114,15 +116,15 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
         <div className="cf-bar__in">
           {onQuery && <SearchBox value={query} onChange={onQuery} label={searchLabel} />}
           {filters.map(f => <Dropdown key={f.label} label={f.label} value={f.value} onChange={f.onChange} items={f.items} />)}
-          {filtering && <button type="button" className="cf-clear" onClick={clearAll}>Clear filters</button>}
-          <button type="button" ref={fbtn} className={onQuery ? 'cf-fbtn' : 'cf-fbtn cf-fbtn--wide'} aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
+          {filtering && <button type="button" className="cf-clear" onClick={clearAll}>{clearLabel}</button>}
+          {filters.length > 0 && <button type="button" ref={fbtn} className={onQuery ? 'cf-fbtn' : 'cf-fbtn cf-fbtn--wide'} aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
             {!onQuery && <span aria-hidden="true">Filters</span>}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
             {applied > 0 && <span className="cf-fbtn__n" aria-hidden="true">{applied}</span>}
-          </button>
+          </button>}
         </div>
       </div>
-      {sheet && (
+      {sheet && createPortal(
         <div className="cf-sheet">
           <div className="cf-sheet__ov" onClick={closeSheet} />
           <div className="cf-sheet__p" role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
@@ -140,7 +142,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
             </div>
           </div>
         </div>
-      )}
+      , document.body)}
     </>
   );
 }

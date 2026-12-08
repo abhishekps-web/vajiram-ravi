@@ -48,6 +48,8 @@
 @source "../app/upsc-study-materials";
 @source "../components/sections/answer-sheets-page.jsx";
 @source "../components/sections/answer-sheets-info.jsx";
+@source "../components/sections/gs-postal-books-page.jsx";
+@source "../components/sections/gs-postal-books-info.jsx";
 @source "../components/ui/reason-cards.jsx";
 @source "../app/answer-sheets";
 @source "../components/ui/review-form.jsx";
