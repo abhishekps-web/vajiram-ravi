@@ -39,22 +39,26 @@ const FIG = [
 
 export default function MagazineHero({ v }) {
   const L = v.latest;
+  const W = v.watch;
+  // the cover column: the latest issue (a link to its PDF), a yearly booklet's (no link), or a PDF-less series' drawn cover (The
+  // Analyst: a link to its playlist)
   const Stack = v.edition ? 'div' : 'a';
-  const month = L.label.split(' ')[0];
+  const stackLink = W ? W.href : L?.pdf;
+  const month = L?.label.split(' ')[0];
   // h1: [before, accent] reads "before: accent" (The Recitals); [before, accent, after] reads as written ("Yojana Magazine Summary
   // PDF for UPSC"); the accent in the brand colour, as on the beige grounds elsewhere
   const [t1, t2, t3] = v.h1;
   const title = <>{t3 === undefined ? <>{t1}: </> : t1}<span className="cu:text-(--brand)">{t2}</span>{t3}</>;
   return (
     <>
-      <PageHero id="magHero" crumbs={[['/', P.home], [null, P.crumb], [null, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
+      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [null, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
 
       <div className="cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10">
-        <article className={`rv ${CARD}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
+        <article className={`rv ${CARD}${v.strip ? '' : ' cu:min-[1101px]:grid-cols-[300px_minmax(0,1fr)]'}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
           {/* the latest cover, the next two issues fanned behind it (a new one every month, a series); decorative, the button is the link.
               A yearly booklet's hero has no Read (its parts are the archive's first cards, just below; user 2026-12-08), so its stack is
               no link and does not spread on hover: it would be a mouse-only way in that the keyboard cannot reach */}
-          <Stack {...(v.edition ? {} : { href: L.pdf, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:self-start cu:max-[760px]:hidden`}>
+          <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:self-start cu:max-[760px]:hidden`}>
             <span className="cu:relative cu:block cu:w-[62%] cu:mx-auto">
               {v.issues.slice(1, 3).map((it, k) => (
                 <span key={it.key} className={`cu:absolute cu:inset-0 cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_L : STACK_R}`}>
@@ -62,17 +66,20 @@ export default function MagazineHero({ v }) {
                 </span>
               ))}
               <span className="cu:relative cu:block">
-                <IssueCover issue={L} name={v.coverName} eager big a4={v.a4} />
+                <IssueCover issue={v.poster || L} name={v.coverName} eager big a4={v.a4} />
               </span>
             </span>
           </Stack>
 
           <div className="cu:min-w-0">
             <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
-            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{v.edition || L.label}</h2>
+            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{v.heading || v.edition || L.label}</h2>
             {/* the official intro (verbatim), the first two lines shown and the rest behind Read more (the team's Figma hero;
                 user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
-            {v.intro?.length > 0 && (
+            {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have
+                enough space") */}
+            {v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>)}
+            {!v.introOpen && v.intro?.length > 0 && (
               <div id="magIntro" data-mag-intro="" className="cu:group/intro cu:mt-(--hd-in)">
                 {v.intro.map((p, i) => (
                   <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : 'cu:m-0 cu:line-clamp-2 cu:group-data-[open]/intro:line-clamp-none'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
@@ -90,7 +97,13 @@ export default function MagazineHero({ v }) {
                 2026-12-08, "add a download option just above the read more to download the latest version, so the CTA must be
                 specific"; Read more opens the paragraph above it, so it stays right under its text, and the buttons come next, as on
                 the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name */}
-            {v.edition && (
+            {/* one named download in place of the parts (Economic Survey: the official "ECONOMIC SURVEY 2023-24 PDF" link) */}
+            {v.download && (
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+                <Button discIcons={DL_DISC} className={DL_ROLL} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
+              </div>
+            )}
+            {v.edition && !v.download && (
               <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
                 {v.parts.map((pt, i) => (
                   <Button key={pt.key} variant={i ? 'outline' : 'primary'} shadow={!i}
@@ -101,7 +114,13 @@ export default function MagazineHero({ v }) {
                 ))}
               </div>
             )}
-            {!v.edition && (
+            {/* a PDF-less series: its one action, the official playlist (The Analyst) */}
+            {W && (
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+                <Button href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
+              </div>
+            )}
+            {L && !v.edition && (
             <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
               <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               <Button variant="outline" shadow={false} discIcons={DL_DISC} className={DL_ROLL} ariaLabel={P.downloadLabel(L.label, L.mb)} data-mag-dl={L.pdf} data-mag-file={fileName(v.coverName, L.label)}>{P.download}</Button>
@@ -110,6 +129,7 @@ export default function MagazineHero({ v }) {
             )}
           </div>
 
+          {v.strip && (
           <ul className={FIGS}>
             {v.strip.map(([k, val]) => (
               <li key={k} className={FIG}>
@@ -120,6 +140,7 @@ export default function MagazineHero({ v }) {
               </li>
             ))}
           </ul>
+          )}
         </article>
       </div>
     </>

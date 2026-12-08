@@ -29,7 +29,10 @@ function DrawnCover({ issue, name }) {
         <span className="cu:shrink-0 cu:px-[9%] cu:pt-[10%] cu:[font:700_7.5cqi/1.25_var(--f)] cu:tracking-[.02em] cu:uppercase cu:text-(--ink) cu:text-balance cu:line-clamp-4">{issue.topic}</span>
       )}
       <span className="cu:flex cu:flex-1 cu:flex-col cu:items-end cu:justify-end cu:gap-[6cqi] cu:p-[9%] cu:text-right cu:text-(--ink)">
-        <span className="cu:size-2 cu:rotate-45 cu:bg-(--brand)" />
+        {/* a video series' cover (The Analyst) carries a play disc in the diamond's place */}
+        {issue.play
+          ? <span className="cu:grid cu:place-items-center cu:size-[18cqi] cu:rounded-full cu:bg-(--brand) cu:text-white"><svg viewBox="0 0 24 24" className="cu:size-[45%] cu:translate-x-[6%]" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg></span>
+          : <span className="cu:size-2 cu:rotate-45 cu:bg-(--brand)" />}
         <span className="cu:[font:500_12cqi/1.05_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em]">{month}{year && <><br />{year}</>}</span>
       </span>
     </span>

@@ -17,12 +17,8 @@ import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE, IMG as 
 
 const PAGE = 20;
 const GRID = 'cu:grid cu:grid-cols-5 cu:gap-6 cu:m-0 cu:p-0 cu:list-none cu:max-[1180px]:grid-cols-4 cu:max-[860px]:grid-cols-3 cu:max-[560px]:grid-cols-2 cu:max-[560px]:gap-3';
-// the status line where /answer-sheets has it (user 2026-12-08, "verify the filter system design is consistent"): 40px under the bar
-// (the catalogue's own top padding there, .cf-cols; none below 1024px, where the bar's 8px is the gap), 24px over the cards
-const STATUS = 'cu:mt-10 cu:mb-6 cu:max-[1023px]:mt-0 cu:[font:400_var(--small-fs)/var(--small-lh)_var(--f)] cu:text-(--body)';
-// a yearly booklet with no filter on: the count only repeats the hero's lede ("11 booklets since 2021"; user 2026-12-08, "11 booklets
-// not needed already saying in the top"), so it is read out but not shown, and the cards take its place under the bar; it shows again
-// once Year or Part narrows the list ("5 booklets")
+// the count ("Showing 20 of 90 issues", "11 booklets") is read out but not shown (user 2026-12-08, "11 booklets not needed", then
+// "Showing 20 of 90 issues no need to show"); it was a visible line 40px under the bar, as on /answer-sheets
 const STATUS_QUIET = 'cu:sr-only';
 const AFTER_BAR = 'cu:mt-10 cu:max-[1023px]:mt-4'; // under 1024px 16px plus the bar's own 8px foot: the cards 24px under the pill (--hd-gap)
 // the edition card's Download PDF: the download disc rolling down (DL_ROLL); on a card under 180px (two across on a 320-360px phone,
@@ -43,7 +39,10 @@ const DL_BTN = String.raw`cu:@max-[180px]:[&_.btn\_\_label]:hidden! cu:@max-[180
 // Since user 2026-12-08 ("remove the icon of the latest and keep the text and maybe increase the fontsize and keep the text centre
 // aligned"): no sparkle, the word alone at 600 15px (13px on two-up phone cards) in a 32px (28px) pill, centred; 2px of top padding
 // puts the ink in the middle (Mukta sits high in a 1 line box: 8.5px above and 10.5px below it before).
-const LATEST_LBL = 'cu:absolute cu:top-2 cu:left-2 cu:z-1 cu:inline-flex cu:items-center cu:justify-center cu:h-8 cu:px-3.5 cu:pt-[2px] cu:rounded-full cu:bg-(--brand) cu:shadow-[0_2px_8px_-2px_rgba(45,18,4,.35)] cu:text-white cu:text-center cu:[font:600_15px/1_var(--f)] cu:max-[560px]:top-1.5 cu:max-[560px]:left-1.5 cu:max-[560px]:h-7 cu:max-[560px]:px-2.5 cu:max-[560px]:[font:600_13px/1_var(--f)]';
+// Since user 2026-12-08 (a teammate's note, relayed: "Latest is not clear, move offset it"): the pill sits off the cover's top left corner,
+// half on the page cream, half on the cover (out of the frame, which clips), so it no longer competes with the cover art (it sat beside
+// the V&R logo); a 3px page-cream ring parts it from the cover, and it lifts with the cover on hover (the frame's -6px, same timing).
+const LATEST_LBL = 'cu:absolute cu:-top-3 cu:-left-2.5 cu:z-2 cu:pointer-events-none cu:inline-flex cu:items-center cu:justify-center cu:h-8 cu:px-3.5 cu:pt-[2px] cu:rounded-full cu:bg-(--brand) cu:shadow-[0_0_0_3px_#FFFAF3,0_4px_10px_-3px_rgba(45,18,4,.4)] cu:text-white cu:text-center cu:[font:600_15px/1_var(--f)] cu:[transition:transform_.4s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateY(-6px)] cu:max-[560px]:-top-2 cu:max-[560px]:-left-1.5 cu:max-[560px]:h-7 cu:max-[560px]:px-2.5 cu:max-[560px]:[font:600_13px/1_var(--f)]';
 
 // Every issue's card (all the magazine pages since user 2026-12-08, "we have to make changes we done in this gs mains probable to this
 // pages also", "use the same template"; the monthly magazines had the Figma's white card with Read, Download and Share, now the
@@ -68,9 +67,9 @@ function EditionCard({ it, name, latest, flash, i, a4 }) {
               ? <img className={`${G_IMG} cu:object-top`} src={it.cover} alt="" width="480" height={a4 ? 679 : 621} loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
               : <IssueCover issue={it} name={name} a4={a4} />}
             <span className={G_SHADE} />
-            {latest && <span className={LATEST_LBL}>{P.latestTag}</span>}
           </span>
         </a>
+        {latest && <span className={LATEST_LBL}>{P.latestTag}</span>}
         <span className={G_GO}>
           <Button variant="white" size="xs" discIcons={DL_DISC} className={`${DL_ROLL} ${DL_BTN}`} href={it.pdf} target="_blank" ariaLabel={dl} data-mag-dl={it.pdf} data-mag-file={file}>{P.downloadPdf}</Button>
         </span>
@@ -80,7 +79,7 @@ function EditionCard({ it, name, latest, flash, i, a4 }) {
   );
 }
 
-export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4 }) {
+export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4, plain }) {
   const [year, setYear] = useState('all');
   const [month, setMonth] = useState('all');
   // a yearly booklet filters by part in place of month (user 2026-12-08, "we could add a filter to filter the year and part")
@@ -116,7 +115,6 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
 
   const clearAll = () => { setYear('all'); setMonth('all'); setPart('all'); setSort('all'); };
   // a yearly booklet: Year and Part (its parts, read from the data: Part 1, Part 2; the one-part 2021 booklet shows under All parts)
-  const quiet = edition && year === 'all' && part === 'all';
   const partIds = [...new Set(issues.map((it) => it.part).filter(Boolean))].sort();
   const filters = edition ? [
     { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
@@ -130,15 +128,23 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
   return (
     <section id="issues" aria-labelledby="issuesH" className={BOX} data-mag-years>
       <Head id="issuesH" title={title} lead={lead} />
+      {/* a short list (`plain`: Economic Survey's three PDFs) is the cards alone, no filter bar or count */}
+      {plain ? (
+        <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6 cu:mt-(--hd-gap)`}>
+          {issues.map((it, i) => <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />)}
+        </ul>
+      ) : (<>
       {/* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
           grid scrolls past; a yearly booklet's bar has Year and Part */}
       <div className="cu:mt-(--hd-gap) cu:mx-[calc(var(--px)*-1)]">
         <FilterBar filters={filters} count={list.length} noun={noun} />
         <div className="cu:px-(--px)">
-          <p className={quiet ? STATUS_QUIET : STATUS} role="status">{P.showing(Math.min(shown, list.length), list.length, list.length === 1 ? noun[0] : noun[1])}</p>
+          {/* the count is read out, never shown (user 2026-12-08, "Showing 20 of 90 issues no need to show"; the booklets' was hidden
+              earlier the same day, "11 booklets not needed"): the cards sit under the bar; Show more and the empty line say the rest */}
+          <p className={STATUS_QUIET} role="status">{P.showing(Math.min(shown, list.length), list.length, list.length === 1 ? noun[0] : noun[1])}</p>
           {list.length > 0 ? (
             /* every magazine: the infographics-style cards (EditionCard), more room between rows for their titles */
-            <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6${quiet ? ` ${AFTER_BAR}` : ''}`}>
+            <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6 ${AFTER_BAR}`}>
               {list.slice(0, shown).map((it, i) => (
                 <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
               ))}
@@ -153,6 +159,7 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
           )}
         </div>
       </div>
+      </>)}
     </section>
   );
 }

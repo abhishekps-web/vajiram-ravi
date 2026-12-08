@@ -2,8 +2,7 @@ import { FaqList } from '@/components/ui/faq';
 import Button from '@/components/ui/button';
 import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
-import { CHEVRON, BACK_T } from '@/components/sections/magazine/magazine-hero';
-import { BOX, Head, H2 } from '@/components/sections/magazine/magazine-ui';
+import { BOX, Head, H2, Diamond } from '@/components/sections/magazine/magazine-ui';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
 
@@ -59,17 +58,21 @@ const HELP_CARD = "rv cu:relative cu:flex cu:w-full cu:max-w-[1040px] cu:items-c
 function UseSteps({ s }) {
   return (
     <div className="cu:mt-(--hd-gap)">
+      {/* held in the course page's box, as its 11-month structure is (course-schedule.jsx; user 2026-12-08, "use the same style as the
+          course detail page for this"): #F9F0E4 fill, #EADBC4 border, card corners, the hollow dots filled to match */}
+      <div className="cu:px-7 cu:py-8 cu:bg-[#F9F0E4] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px] cu:max-[640px]:py-6">
       <div className="cu:relative" data-tl="">
         <span className="cu:absolute cu:z-1 cu:left-[10px] cu:top-[9px] cu:w-px cu:h-0 cu:bg-(--brand) cu:[transition:height_.3s_var(--ease)] cu:motion-reduce:transition-none" aria-hidden="true" data-tl-fill="" />
         <ol className="cu:m-0 cu:pl-[34px] cu:list-none">
           {s.items.map(([w, h, x], i) => (
-            <li key={h} className="rv cu:relative cu:pb-10 cu:last:pb-0 cu:after:absolute cu:after:left-[-24px] cu:after:top-[9px] cu:after:-bottom-[9px] cu:after:w-px cu:after:bg-[rgba(45,18,4,.12)] cu:after:content-[''] cu:last:after:hidden cu:before:absolute cu:before:z-2 cu:before:left-[-29px] cu:before:top-[3.5px] cu:before:size-[11px] cu:before:box-border cu:before:rounded-full cu:before:bg-(--cream,#FFFAF3) cu:before:border-[1.5px] cu:before:border-solid cu:before:border-[rgba(45,18,4,.22)] cu:before:content-[''] cu:before:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:data-[on]:before:bg-(--brand) cu:data-[on]:before:border-(--brand) cu:motion-reduce:before:transition-none" style={{ '--d': `${0.1 + i * 0.06}s` }}>
+            <li key={h} className="rv cu:relative cu:pb-10 cu:last:pb-0 cu:after:absolute cu:after:left-[-24px] cu:after:top-[9px] cu:after:-bottom-[9px] cu:after:w-px cu:after:bg-[rgba(45,18,4,.12)] cu:after:content-[''] cu:last:after:hidden cu:before:absolute cu:before:z-2 cu:before:left-[-29px] cu:before:top-[3.5px] cu:before:size-[11px] cu:before:box-border cu:before:rounded-full cu:before:bg-[#F9F0E4] cu:before:border-[1.5px] cu:before:border-solid cu:before:border-[rgba(45,18,4,.22)] cu:before:content-[''] cu:before:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:data-[on]:before:bg-(--brand) cu:data-[on]:before:border-(--brand) cu:motion-reduce:before:transition-none" style={{ '--d': `${0.1 + i * 0.06}s` }}>
               <p className="cu:m-0 cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]">{w}</p>
               <h3 className="cu:mt-1 cu:mb-0 cu:[font:400_25px/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-[22px]">{h}</h3>
               <p className="cu:mt-2 cu:mb-0 cu:max-w-[58ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x}</p>
             </li>
           ))}
         </ol>
+      </div>
       </div>
       {s.budget && (
         <aside className={HELP_CARD} style={{ '--d': '0.3s' }} aria-labelledby="useBudgetH">
@@ -101,8 +104,9 @@ export function MagazineUse({ v }) {
         {s.items.map(([when, t, p], i) => (
           <li key={t} className="rv cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }}>
             <div className="cu:w-full cu:px-5 cu:py-5 cu:rounded-(--r-card,16px) cu:paper-card">
-              <span className={`cu:block ${T_CAPS}`}>{when}</span>
-              <h3 className={`cu:mt-1.5 cu:mb-0 ${T_H3}`}>{t}</h3>
+              {/* no caps label where the title says it (Economic Survey's stages) */}
+              {when && <span className={`cu:block ${T_CAPS}`}>{when}</span>}
+              <h3 className={`${when ? 'cu:mt-1.5' : 'cu:mt-0'} cu:mb-0 ${T_H3}`}>{t}</h3>
               <p className={CELL_P}>{p}</p>
             </div>
           </li>
@@ -132,6 +136,9 @@ const ICON = {
   device: <><rect x="12" y="5" width="22" height="38" rx="4" /><path d="M20 37h6" /><path d="M17 14h12M17 20h12M17 26h8" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
   layers: <><path d="M23 7 4 16.5 23 26l19-9.5Z" /><path d="M4 24.5 23 34l19-9.5" /><path d="M4 32.5 23 42l19-9.5" /></>,
   sprout: <><path d="M24 44V23" /><path d="M24 27C14.5 27 9 21.5 9 13c8.5 0 15 4.5 15 14Z" /><path d="M24 23c0-8.5 5.5-14 15-14 0 8.5-5.5 14-15 14Z" /><path d="M13 44h22" /><path d="M40 4l2.5-2M44 8.5l3-.5" /></>,
+  // Economic Survey's highlights (energy needs, sectoral performance), on the same grid and stroke
+  bolt: <><path d="M26 4 9 27h13l-3 17 18-24H24Z" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
+  chart: <><path d="M5 43h38" /><rect x="9" y="27" width="7" height="13" rx="1.5" /><rect x="20.5" y="18" width="7" height="22" rx="1.5" /><rect x="32" y="9" width="7" height="31" rx="1.5" /></>,
 };
 const Icon = ({ name, className }) => (
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={className}>{ICON[name]}</svg>
@@ -180,28 +187,38 @@ function FigureRow({ figures, label }) {
 export function MagazineWhy({ v }) {
   const s = v.why;
   const L = v.latest;
-  const month = L.label.split(' ')[0];
+  const month = L?.label.split(' ')[0];
+  // every paragraph shown, no Read more, on every magazine (user 2026-12-08, "not using the read more idea in this section … why read
+  // more when you have enough space"); the photograph keeps its own shape at the top of the column (data-held) instead of stretching
+  // down the longer text, and from 901px it sticks 24px under the header while the text scrolls past (user 2026-12-08, "make the
+  // image sticky with some top spacing")
   return (
     <section id="why-monthly" aria-labelledby="whyH" className={BOX}>
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
-        <figure data-rm-hold="" className="rv cu:m-0 cu:mt-1 cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
+        <figure data-rm-hold="" data-held="" className="rv cu:m-0 cu:mt-1 cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)]cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
           <img src={s.photo.src} srcSet={photoSrcSet(s.photo.src, s.photo.w)} sizes="(max-width: 900px) 92vw, 38vw" alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" decoding="async" className="cu:block cu:size-full cu:object-cover" style={{ objectPosition: s.photo.pos }} />
         </figure>
         <div>
           <h2 id="whyH" className={`rv ${H2}`} style={{ '--d': '0.1s' }}>{s.title}</h2>
-          {/* the first paragraph, the rest behind Read more (user 2026-12-05, "use the read more idea … the image on the left feels
-              stretched due to the content overload"), with the hero intro's toggle (initMagazineIntro); the photograph keeps its closed height */}
-          <div id="whyMore" data-mag-intro="" className="rv cu:group/intro" style={{ '--d': '0.14s' }}>
-            {s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${i ? 'cu:hidden cu:mt-4 cu:group-data-[open]/intro:block' : 'cu:mt-(--hd-in)'} ${P_BODY}`}>{p}</p>)}
-            {s.body.length > 1 && (
-              <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="whyMore" className="cu:group cu:mt-2 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:transition-transform cu:[&_svg]:duration-300 cu:group-data-[open]/intro:[&_svg]:rotate-180">
-                <span className={BACK_T}>{P.more}</span>{CHEVRON}
-              </button>
+          <div className="rv" style={{ '--d': '0.14s' }}>
+            {s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in)' : 'cu:mt-4'} ${P_BODY}`}>{p}</p>)}
+            {/* a list in the body (The Analyst's four benefits), with the brand diamond, then its closing line */}
+            {s.points?.length > 0 && (
+              <ul className="cu:m-0 cu:mt-4 cu:p-0 cu:list-none cu:flex cu:flex-col cu:gap-3">
+                {s.points.map((t) => <li key={t} className={`cu:relative cu:pl-6 ${P_BODY}`}><Diamond />{t}</li>)}
+              </ul>
             )}
+            {s.closing && <p className={`cu:mb-0 cu:mt-4 ${P_BODY}`}>{s.closing}</p>}
           </div>
+          {/* a video series' playlist (Economic Survey's Videos), the section's one action */}
+          {s.watch && (
+            <div className="rv cu:mt-7 cu:flex cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
+              <Button href={s.watch.href} target="_blank" iconEnd="arrow" ariaLabel={`${s.watch.label}: ${s.watch.title} (${P.newTab})`}>{s.watch.label}</Button>
+            </div>
+          )}
           {/* a yearly booklet (GS Mains Probable) has no actions here: two parts, not one issue to read, and the archive's cards carry
               them; its "Browse all editions" button was removed (user 2026-12-08, "remove this cta") */}
-          {!v.edition && (
+          {L && !v.edition && (
             <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
               <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               {/* beside Read, a text link down to the archive */}

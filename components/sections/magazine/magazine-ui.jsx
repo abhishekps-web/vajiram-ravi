@@ -17,7 +17,8 @@ export function Head({ id, title, lead, d = 0.05 }) {
   return (
     <>
       <h2 id={id} className={`rv ${H2}`} style={{ '--d': `${d}s` }}>{title}</h2>
-      {lead && <p className={`rv ${LEAD}`} style={{ '--d': `${d + 0.05}s` }}>{lead}</p>}
+      {/* a lead of more than one paragraph (Economic Survey's Importance) is a list of them */}
+      {lead && [].concat(lead).map((p, i) => <p key={i} className={`rv ${i ? `cu:mt-4 cu:mb-0 ${T_LEAD}` : LEAD}`} style={{ '--d': `${d + 0.05}s` }}>{p}</p>)}
     </>
   );
 }
