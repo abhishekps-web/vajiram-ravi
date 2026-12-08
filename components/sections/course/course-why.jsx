@@ -7,7 +7,54 @@ import { ICONS as FIT_ICONS } from '@/components/sections/course/course-fit';
 // (paper cards, an icon disc beside the title, the line under both; two across in the course column, where three squeezed the titles to three or four lines; a swipe row with dots on phones), on the page's
 // own ground (user 2026-12-07, "this ui is not blending the page": it was a full-bleed dark brown band). Icons from the homepage
 // reasons and Who it's for (the third field of each item in `FAMILY_WHY`).
-const ICONS = { ...HOME_ICONS, ...FIT_ICONS };
+// Each reason's own icon (user 2026-12-08, "icon should match the context"): the borrowed ones said other things (a building for the
+// syllabus, two people for one fee, a play screen for revision). Drawn on the set's 48px grid, 3px round stroke, the spark at the top
+// right: the syllabus read through a lens; Prelims and Mains as two parallel tracks from one start; an answer being written; replay
+// (revision classes and recordings); one paid pass (a ticket with its tear line and a tick). Twenty years keeps the medal.
+const WHY_ICONS = {
+  syllabus: (
+    <>
+      <path d="M31 21V8a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v28a3 3 0 0 0 3 3h13" />
+      <path d="M11 13h14M11 19.5h14M11 26h7" />
+      <circle cx="31" cy="31" r="8" />
+      <path d="M37 37l6 6" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  together: (
+    <>
+      <circle cx="8.5" cy="26" r="3.5" />
+      <path d="M12 26c5 0 5-8 11-8h17M12 26c5 0 5 8 11 8h17" />
+      <path d="M35 13l5 5-5 5M35 29l5 5-5 5" />
+      <path d="M40 6l2.5-2.5M43 11l3.5-.5" />
+    </>
+  ),
+  answer: (
+    <>
+      <path d="M34 14V8a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-2" />
+      <path d="M12 13h14M12 20h12M12 27h6" />
+      <path d="M38 16l5 5-15 15-6.5 1.5L23 31Z" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  replay: (
+    <>
+      <path d="M38 25a15 15 0 1 1-4.4-10.6" />
+      <path d="M33 7.4l.6 7-7 .6" />
+      <path d="M19.5 18.5v13l11-6.5Z" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  pass: (
+    <>
+      <path d="M5 13h36v8.5a4 4 0 0 0 0 8V38H5v-8.5a4 4 0 0 0 0-8Z" />
+      <path d="M31 17.5v2.5M31 24.5v2.5M31 31.5v2.5" />
+      <path d="M11.5 25.5l4 4 8-8.5" />
+      <path d="M40 6l2.5-2.5M43 11l3.5-.5" />
+    </>
+  ),
+};
+const ICONS = { ...HOME_ICONS, ...FIT_ICONS, ...WHY_ICONS };
 
 export default function CourseWhy({ v }) {
   if (!v.why) return null;

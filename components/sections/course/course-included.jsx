@@ -8,12 +8,15 @@ import Tabs, { initTabs } from '@/components/ui/tabs';
 // Over it the How it helps cards' paper stock without their colour (`--paper-grain`, app/tailwind-sections.css: a soft white sheen and a
 // fine fibre grain; user 2026-12-08, "use the texture of How will the ... help you? cards but not the same colour"; it replaced the jaali
 // lattice tried first). The schedule's box (course-schedule.jsx) has no texture: it takes the toggle sand #F9F0E4.
-// Sub-points take the brand diamond (the one list marker), not v2's checks.
+// The box runs the body column's full width, edge to edge with How it helps above and Curriculum below (user 2026-12-08, "there is
+// also an alignment issue with the What's included section"; it was capped at 920px, as the Overview's text, from 2026-12-04).
+// Sub-points take the brand check (user 2026-12-04: what the fee includes or unlocks is the one exception to the diamond list
+// marker; 01d245f swapped them for diamonds by mistake, restored user 2026-12-08, "the bullet points should be check marks like early").
 export default function CourseIncluded({ v }) {
   const inc = v.included;
   if (!inc) return null;
   return (
-    <div id="included" className="rv cu:max-w-[920px] cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-inc>
+    <div id="included" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-inc>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{inc.title}</h2>
       <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
       {inc.tabs.map((t, ti) => (
@@ -27,12 +30,12 @@ export default function CourseIncluded({ v }) {
               </p>
               <div>
                 <h3 className="cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)">{title}</h3>
-                <p className="cu:mt-1.5 cu:mb-0 cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)">{text}</p>
+                <p className="cu:mt-1.5 cu:mb-0 cu:text-pretty cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)">{text}</p>
                 {points && (
                   <ul className="cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none">
                     {points.map((q) => (
                       <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">
-                        <span aria-hidden="true" className="cu:shrink-0 cu:mt-[.5em] cu:size-[7px] cu:rotate-45 cu:bg-(--brand)" />
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-4 cu:shrink-0 cu:mt-[.2em] cu:text-(--brand)"><path d="M4.5 12.5l5 5L19.5 7" /></svg>
                         <span>{q}</span>
                       </li>
                     ))}
