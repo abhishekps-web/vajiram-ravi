@@ -147,6 +147,14 @@ export function initCourseCard() {
     const photo = card.querySelector('[data-course-photo]');
     if (sum && sum.inert === folded) sum.inert = !folded;
     if (photo && photo.inert !== folded) photo.inert = folded;
+    // The tabs leave with the card (user 2026-12-08, a shot of the LIVE-Online card with its top under the section tabs, "fix this
+    // also"): the card sticks inside the body grid, which ends at the FAQ, while the tabs stick inside #course, which runs on below
+    // it, so at the end the card was pushed up under tabs that stayed put. Once the card is pushed above its sticky top, the tabs
+    // move up by the same amount; the two leave together and the card is never under the tabs. Desktop only (both sticky there).
+    let stick = card;
+    while (stick && stick !== document.body && getComputedStyle(stick).position !== 'sticky') stick = stick.parentElement;
+    const push = wide.matches && stick && stick !== document.body ? Math.max(0, parseFloat(getComputedStyle(stick).top) - stick.getBoundingClientRect().top) : 0;
+    if (tabs) tabs.style.translate = push > 0.5 ? `0 ${-push}px` : '';
   };
   sync();
   if (cardBound) return;
