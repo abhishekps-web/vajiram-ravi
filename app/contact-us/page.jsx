@@ -2,7 +2,6 @@ import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
 import '@/app/tailwind-sections.css';
 import ContactPage from '@/components/sections/contact-page';
-import ContactUs from '@/components/sections/home/contact-us';
 import { CONTACT_PAGE as P, CENTRE } from '@/lib/data/contact';
 
 export const metadata = { title: P.title, description: P.description };
@@ -23,7 +22,6 @@ export default function Page() {
       <NavigationBar />
       <main id="top" className="course-page">
         <ContactPage />
-        <ContactUs title={P.visit.title} intro={P.visit.intro} last />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />
