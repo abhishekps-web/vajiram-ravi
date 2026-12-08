@@ -127,6 +127,10 @@ export function initCourseModes() {
   };
   const swap = async (url, push) => {
     let doc;
+    // in development the other mode is fetched again on every swap: the copy prefetched at load goes stale as soon as a file is
+    // edited, and a swap then showed the old markup (user 2026-12-08, "when i select enroll live only the cta is back to normal
+    // width", after the fee buttons went full width). Production keeps the prefetched copy, so the swap stays instant.
+    if (process.env.NODE_ENV !== 'production') cache.delete(url);
     try { doc = await load(url); } catch { location.href = url; return; }
     const src = doc.getElementById('course');
     const cur = document.getElementById('course');

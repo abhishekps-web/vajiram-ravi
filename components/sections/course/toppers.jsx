@@ -13,7 +13,7 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 // "cut card") until the row is on screen, holds there (HOLD), and only then starts to move, looping through a second, hidden copy
 // of the year's shields. It stops while the pointer is over it, while it has focus, while a finger is on it (and a moment after),
 // off screen, and under reduced motion; a year whose shields all fit does not run. Picking a year starts that year from AIR 1 with
-// the same hold. A soft fade sits on a side only while there is more on it. It replaces the 2026-12-07 grid of the 2025 top ten
+// the same hold. No fade at the edges (user 2026-12-08, "no need the fade effect"). It replaces the 2026-12-07 grid of the 2025 top ten
 // plus the homepage's year record. 2025 shows the cut-out portraits rising over the shield; earlier years their archive photos,
 // boxed in the shield's panel (the record's `.is-boxed`), and a missing photo the placeholder cut-out. Years whose names are only
 // placeholders ("Rank holder 1", 2015 in the data) are left out: no dummy content. Shields are sized from the body column
@@ -22,8 +22,8 @@ const SHOW = 10;
 const YEARS = recordWithPhotos(SHOW).filter((y) => !y.people.every((p) => /^Rank holder \d+$/.test(p.n)));
 
 const BOXED = 'cu:top-[calc(var(--dh)*.43)]! cu:w-[calc(var(--dw)*.911)]! cu:h-[calc(var(--dh)*.92)]! cu:object-cover cu:object-[50%_12%]';
-// the row fades out on a side only while there is more on that side (`data-back` / `data-more`, set by the behaviour)
-const ROW = 'cu:[&:not([hidden])]:flex cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.45)] cu:pb-2 cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:overscroll-x-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:[--fl:0px] cu:[--fr:0px] cu:data-back:[--fl:48px] cu:data-more:[--fr:72px] cu:[mask-image:linear-gradient(90deg,transparent_0,#000_var(--fl),#000_calc(100%_-_var(--fr)),transparent_100%)] cu:focus-visible:[outline:2px_solid_var(--brand)] cu:focus-visible:outline-offset-4 cu:rounded-sm';
+// no edge fade (user 2026-12-08, "no need the fade effect"); `data-back` / `data-more` are still set by the behaviour
+const ROW = 'cu:[&:not([hidden])]:flex cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.45)] cu:pb-2 cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:overscroll-x-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:[outline:2px_solid_var(--brand)] cu:focus-visible:outline-offset-4 cu:rounded-sm';
 
 export default function CourseToppers() {
   const T = P.toppers;
@@ -45,7 +45,7 @@ export default function CourseToppers() {
         {YEARS.map((y, yi) => (
           <ul key={y.y} id={`rank-${y.y}`} role="tabpanel" aria-labelledby={`rankT-${y.y}`} aria-label={T.label(y.y)} hidden={yi > 0 || undefined} tabIndex={0} className={ROW} data-rank-row={y.y}>
             {[0, 1].map((copy) => y.people.map((t, i) => (
-              <li key={`${copy}-${t.r}`} className="dr__item cu:[&[hidden]]:hidden!" hidden={copy ? true : undefined} aria-hidden={copy ? true : undefined} inert={copy ? true : undefined} data-copy={copy ? '' : undefined}>
+              <li key={`${copy}-${t.r}`} className="dr__item cu:[&[hidden]]:hidden! cu:px-[var(--tp-pad,calc(var(--dw)*.2))]!" hidden={copy ? true : undefined} aria-hidden={copy ? true : undefined} inert={copy ? true : undefined} data-copy={copy ? '' : undefined}>
                 <div className={`dr__fig ${i % 2 ? 'dr__fig--pre' : 'dr__fig--gs'}`}>
                   <span className="dr__gem" aria-hidden="true"><i></i></span>
                   <span className="dr__pic"><img src={t.src.includes('/portrait/2025/') ? t.src.replace(/\.webp$/, '-460.webp') : t.src} alt="" loading="lazy" decoding="async" className={isCutout(t.src) ? undefined : BOXED} /></span>
@@ -97,6 +97,17 @@ export function initCourseToppers() {
     r.scrollLeft = pos;
     fade(r);
   };
+  // whole shields on first load (user 2026-12-08, "reduce the inbetween gap of the topper cards so maybe we can show the last
+  // person completely while showing on the first load"): as many shields as fit the column at no less than .12 of a shield's
+  // width either side, the room left shared evenly as each one's side padding (`--tp-pad`, over podium.css's .2), so the row at
+  // rest ends on a whole shield (six at 1440, 33px apart, was 44px). Phones keep the swipe row's peek.
+  const space = () => {
+    const dr = box.querySelector('.dr'), r = row(), li = r?.children[0];
+    if (!li || innerWidth <= 640) { dr.style.removeProperty('--tp-pad'); return; }
+    const dw = parseFloat(getComputedStyle(li).width), w = r.clientWidth;
+    const n = Math.max(1, Math.floor(w / (dw * 1.24)));
+    dr.style.setProperty('--tp-pad', `${Math.floor(((w - n * dw) / (2 * n)) * 100) / 100}px`);
+  };
   // a year starts on AIR 1 and holds there before it runs
   const start = () => {
     const r = row();
@@ -105,6 +116,7 @@ export function initCourseToppers() {
     held = 0;
     pos = 0;
     r.scrollLeft = 0;
+    space();
     if (fits(r)) r.dataset.fit = ''; else delete r.dataset.fit;
     fade(r);
     if (seen) holdT = setTimeout(() => { held = 1; }, HOLD);
@@ -129,7 +141,7 @@ export function initCourseToppers() {
     if (e.isIntersecting && !seen) { seen = true; clearTimeout(holdT); held = 0; holdT = setTimeout(() => { held = 1; }, HOLD); }
     else if (!e.isIntersecting && seen) { seen = false; held = 0; clearTimeout(holdT); }
   }, { threshold: 0.6 }).observe(box.querySelector('.dr'));
-  addEventListener('resize', () => { const r = row(); if (r) { if (fits(r)) r.dataset.fit = ''; else delete r.dataset.fit; fade(r); } }, { passive: true });
+  addEventListener('resize', () => { space(); const r = row(); if (r) { if (fits(r)) r.dataset.fit = ''; else delete r.dataset.fit; fade(r); } }, { passive: true });
   start();
   raf = requestAnimationFrame(frame);
 }
