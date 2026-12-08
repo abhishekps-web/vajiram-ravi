@@ -27,7 +27,7 @@
 .cf-fbtn--wide { width: auto; gap: 10px; padding: 0 18px; border-radius: 999px; font: 600 15px/1 var(--f); color: var(--ink); }   /* a bar without search (the magazine archive, user 2026-12-05): on phones the filters are one labelled pill, not a lone circle */
 .cf-fbtn--wide svg { color: var(--brand); }
 .cf-fbtn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.cf-fbtn__n { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--brand); color: #fff; font: 700 11px/1 var(--f); box-sizing: border-box; }
+.cf-fbtn__n { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 2px 4px 0; border-radius: 9px; background: var(--brand); color: #fff; font: 700 11px/1 var(--f); box-sizing: border-box; }   /* 2px on top: Mukta sits high in a 1 line box, the digit was 3.8px from the top and 6.2px from the foot (user 2026-12-08, "1 is not in centre") */
 
 /* the filter sheet (phones): Mode and Medium as radio pills in a bottom sheet */
 /* the page behind never scrolls while the sheet is open (iOS Safari ignores overflow: hidden on <html>): only the sheet's body pans */
@@ -186,6 +186,9 @@
   .cf-group { scroll-margin-top: calc(var(--cf-top) + var(--cf-bar-h) + 70px); }
   .cf-bar { border-bottom: 0; box-shadow: none; }
   .cf-side { box-shadow: 0 10px 24px -18px rgba(60, 25, 5, calc(.35 * var(--stick))); }
+  /* a page with no pill row under the bar (the magazines, /answer-sheets) keeps the bar's own hairline and scroll shadow, so the cards pass
+     under an edge instead of looking sliced at their rounded corners (user 2026-12-08, "the top border radius is missing or cut") */
+  body:not(:has(.cf-side)) .cf-bar { border-bottom: 1px solid rgba(122, 42, 10, calc(.1 * var(--stick, 0))); box-shadow: 0 10px 24px -18px rgba(60, 25, 5, calc(.35 * var(--stick))); }   /* the edge only once stuck (user 2026-12-08, "i feel spacing issue": at rest the line under the pill split title, pill and cards) */
 }
 @media (max-width: 860px) { .cf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .cf-card__t { font-size: 16px; } .cf-path { padding: 28px; } }
 @media (max-width: 760px) {

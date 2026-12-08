@@ -1821,6 +1821,21 @@ body:has(.course-page) .nav-band { isolation: isolate; }
 /* inner pages without the courses filter bar (/upcoming-batches, each course page): the band stays pinned behind the header so the page
    never shows round or under the header pill while it scrolls (user 2026-11-26); /courses has its own cover, the sticky .cf-bar::before */
 body:has(.course-page):not(:has(.cf-bar)) .nav-band { position: fixed; z-index: 40; }
+/* the magazine pages have the filter bar too, but far down, under the hero card: pinned there as well, so the hero never scrolls under
+   a bare strip with the bar's rounded corners showing it (user 2026-12-08, "header also has some sort of issue in the bg") */
+body:has([data-mag-years]) .nav-band { position: fixed; z-index: 40; }
+/* once the filter bar sticks, the band ends where the bar sticks (--cf-top) and drops its hairline: the bar's own cream cover (.cf-bar::before)
+   fills the strip above it, header and bar read as one band, as on /answer-sheets, and the band no longer covers the dropdowns' top edge (it
+   ended 2px into them at 1440; user 2026-12-08, "top border is cut"). Shortened, never hidden: hidden, a fast scroll up showed the cards in
+   the strip under the header for a frame (user 2026-12-08, "hop you noticed this glitches") */
+body:has([data-mag-years] .cf-bar[data-stuck]) .nav-band { height: calc(var(--hdr-h, 68px) + 6px); border-bottom-color: transparent; }
+/* Read alongside (the homepage Resources) on the magazine pages' phones: title and intro left aligned like every other section title there
+   (user 2026-12-08, "in mobile view left align can be used"); centred from 641px and on the homepage as before */
+@media (max-width: 640px) {
+  body:has([data-mag-years]) #resources .sm__head { justify-content: flex-start; text-align: left; }
+  body:has([data-mag-years]) #resources .sm__titles { align-items: flex-start; text-align: left; }
+  body:has([data-mag-years]) #resources .sm__titles .intro { margin-left: 0; text-align: left; text-wrap: pretty; }
+}
 html.foot-curtain main.course-page, main.course-page { background: #FFFAF3; }   /* plain cream, no jaali pattern (user 2026-11-25; every inner page) */
 
 /* the left and right "smoke" of Success stories (#tcar, Stories.jsx): the full-bleed row fades out over its outer 7% each side,

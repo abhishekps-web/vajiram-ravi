@@ -137,8 +137,9 @@ const Icon = ({ name, className }) => (
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={className}>{ICON[name]}</svg>
 );
 
-// the beige jaali band of the course page's 11-month structure, full bleed
-const BAND = "cu:relative cu:isolate cu:mt-8 cu:py-16 cu:max-[640px]:mt-7 cu:max-[640px]:py-12 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+24px)] cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:pointer-events-none cu:before:border-y cu:before:border-solid cu:before:border-[rgba(194,65,12,.12)] cu:before:[background:linear-gradient(rgba(243,232,214,.9),rgba(243,232,214,.9)),url(/assets/img/patterns/bg-jaali.svg)_0_0/36px_36px_repeat,var(--hero-beige,#F3E8D6)]";
+// The Why section was a full-bleed beige jaali band with orange hairlines (a copy of the course page's 11-month band); removed with
+// that band (user 2026-12-08, "we are not following this section separation design"): it sits in the column on the page's cream as
+// its neighbours do (BOX).
 
 function Panel({ items, icons }) {
   return (
@@ -181,7 +182,7 @@ export function MagazineWhy({ v }) {
   const L = v.latest;
   const month = L.label.split(' ')[0];
   return (
-    <section id="why-monthly" aria-labelledby="whyH" className={BAND}>
+    <section id="why-monthly" aria-labelledby="whyH" className={BOX}>
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
         <figure data-rm-hold="" className="rv cu:m-0 cu:mt-1 cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
           <img src={s.photo.src} srcSet={photoSrcSet(s.photo.src, s.photo.w)} sizes="(max-width: 900px) 92vw, 38vw" alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" decoding="async" className="cu:block cu:size-full cu:object-cover" style={{ objectPosition: s.photo.pos }} />
@@ -198,13 +199,15 @@ export function MagazineWhy({ v }) {
               </button>
             )}
           </div>
-          <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
-            {/* a yearly booklet has two parts, not one issue to read: the archive's cards carry them, and the band keeps only the link down */}
-            {!v.edition && <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>}
-            {/* beside Read, a text link; alone (a yearly booklet), the band's one action, a secondary outline button (user 2026-12-07,
-                "add a secondary cta", of the bare "Browse all editions" link) */}
-            <Button variant={v.edition ? 'outline' : 'link'} href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
-          </div>
+          {/* a yearly booklet (GS Mains Probable) has no actions here: two parts, not one issue to read, and the archive's cards carry
+              them; its "Browse all editions" button was removed (user 2026-12-08, "remove this cta") */}
+          {!v.edition && (
+            <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
+              <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
+              {/* beside Read, a text link down to the archive */}
+              <Button variant="link" href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
+            </div>
+          )}
           {s.figures?.length > 0 && <FigureRow figures={s.figures} label={s.figuresLabel} />}
         </div>
       </div>

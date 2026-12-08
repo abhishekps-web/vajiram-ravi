@@ -91,18 +91,17 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return undefined;
-    const top = parseFloat(getComputedStyle(el).getPropertyValue('--cf-top')) || 92;
     const bar = el.nextElementSibling;
     const page = el.closest('.course-page') || bar;
     const ramp = 140;
     let raf = 0;
     const tick = () => {
       raf = 0;
-      const d = el.getBoundingClientRect().top - top;
+      const d = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(bar).top) || 92);
       page?.style.setProperty('--stick', Math.min(1, Math.max(0, 1 - d / ramp)).toFixed(3));
       bar?.toggleAttribute('data-stuck', d <= 0);
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const on = (e) => { if (e?.type === 'scroll') { if (raf) cancelAnimationFrame(raf); tick(); } else if (!raf) raf = requestAnimationFrame(tick); };
     tick();
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', on);

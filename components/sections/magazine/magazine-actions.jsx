@@ -13,7 +13,11 @@
 const SVG = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' };
 export const READ_I = <svg {...SVG}><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>;
 export const DOWNLOAD_I = <svg {...SVG}><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>;
-export const SHARE_I = <svg {...SVG}><circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" /><path d="m8.3 13.3 7.4 4.4M15.7 6.3l-7.4 4.4" /></svg>;
+// a disc button carrying the download glyph (discIcons={DL_DISC}) rolls it down on hover, not sideways as the arrow does (buttons.css
+// rolls on X): the GS Mains Probable hero's Download Part buttons and edition cards (user 2026-12-08)
+export const DL_DISC = [DOWNLOAD_I, DOWNLOAD_I];
+export const DL_ROLL = String.raw`cu:[&_.btn\_\_disc>svg+svg]:[transform:translateY(-220%)]! cu:[&:hover_.btn\_\_disc>svg]:[transform:translateY(220%)]! cu:[&:hover_.btn\_\_disc>svg+svg]:[transform:none]!`;
+export const SHARE_I =<svg {...SVG}><circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" /><path d="m8.3 13.3 7.4 4.4M15.7 6.3l-7.4 4.4" /></svg>;
 
 export const issueHash = (key) => `issue-${key}`;
 export const fileName = (name, label) => `${name} ${label}.pdf`.replace(/[^\w.&-]+/g, '-');
