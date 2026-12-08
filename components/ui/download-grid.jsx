@@ -23,7 +23,11 @@ export const SHADE = [
   'cu:opacity-0 cu:[transform:translateY(100%)] cu:[transition:transform_350ms_cubic-bezier(.22,1,.36,1),opacity_250ms_var(--ease-out)] cu:motion-reduce:transition-none',
   'cu:fine:group-hover:opacity-100 cu:fine:group-hover:[transform:none] cu:group-has-[:focus-visible]:opacity-100 cu:group-has-[:focus-visible]:[transform:none]',
 ].join(' ');
+const TITLE = 'cu:block cu:mt-3.5 cu:no-underline cu:[font:500_16px/1.4_var(--f)] cu:text-(--ink) cu:text-balance cu:[transition:color_.25s_ease] cu:group-hover:text-(--brand) cu:max-[640px]:mt-2.5 cu:max-[640px]:text-[15px]';
 export const IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';
+
+const open = (m) => (m.big || m.inline ? m.pdf : `https://docs.google.com/viewer?url=${encodeURIComponent(m.pdf)}`);
+const BIG_ACTION = 'Download PDF';
 
 export default function DownloadGrid({ id, labelledBy, items, action, w, h }) {
   return (
@@ -31,15 +35,18 @@ export default function DownloadGrid({ id, labelledBy, items, action, w, h }) {
       <ul className={GRID}>
         {items.map((m, i) => (
           <li key={m.pdf} className={`rv ${ITEM}`} style={{ '--d': `${0.05 + (i % 4) * 0.07}s` }}>
-            <a className={CARD} href={m.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-              <span className={FRAME} style={{ aspectRatio: `${w} / ${h}` }}>
-                <img className={IMG} src={m.cover} alt="" width={w} height={h} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
-                <span className={SHADE} />
+            <div className="cu:relative">
+              <a className={CARD} href={open(m)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                <span className={FRAME} style={{ aspectRatio: `${w} / ${h}` }}>
+                  <img className={IMG} src={m.cover} alt="" width={w} height={h} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+                  <span className={SHADE} />
+                </span>
+              </a>
+              <span className={GO}>
+                <Button variant="white" size="xs" iconEnd="arrow" href={open(m)} target="_blank" ariaLabel={`${m.title}: ${m.big ? BIG_ACTION : action} (opens in a new tab)`}>{m.big ? BIG_ACTION : action}</Button>
               </span>
-            </a>
-            <span className={GO}>
-              <Button variant="white" size="xs" iconEnd="arrow" href={m.pdf} target="_blank" ariaLabel={`${m.title}: ${action} (opens in a new tab)`}>{action}</Button>
-            </span>
+            </div>
+            <a className={TITLE} href={open(m)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">{m.title}</a>
           </li>
         ))}
       </ul>
