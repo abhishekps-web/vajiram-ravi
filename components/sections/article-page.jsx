@@ -8,6 +8,8 @@ import '@/app/tailwind-sections.css';
 import { ARTICLE_PAGE as P } from '@/lib/data/articles';
 import { formatDate } from '@/lib/data/authors';
 
+export const ARTICLE_MAIN = 'course-page cu:flex cu:flex-col cu:box-border cu:min-h-svh cu:[&>#article]:grow';
+
 const SCROLL = 'cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)] cu:max-[1023px]:scroll-mt-[calc(var(--hdr-h,76px)+90px)]';
 
 const GRID = 'cu:text-left cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-w-[1200px] cu:mx-auto cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0';
@@ -53,8 +55,6 @@ const LINK_ROW = [
 const BOX = 'cu:mt-12 cu:px-7 cu:py-6 cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:max-[640px]:px-5';
 const BOX_H = `cu:m-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)`;
 
-const AUTHOR = 'cu:group cu:relative cu:flex cu:items-start cu:gap-5 cu:mt-12 cu:px-7 cu:py-6 cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_18px_36px_-28px_rgba(45,18,4,.45)] cu:max-[640px]:flex-col cu:max-[640px]:gap-4 cu:max-[640px]:px-5';
-const AVATAR = 'cu:grid cu:place-items-center cu:shrink-0 cu:size-[72px] cu:rounded-full cu:bg-[#FBF6EE] cu:border-4 cu:border-solid cu:border-white cu:shadow-[0_8px_20px_-12px_rgba(60,25,5,.5)] cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:rotate(-8deg)_scale(1.04)]';
 
 const COVER_WRAP = 'cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10';
 const COVER = 'cu:block cu:max-w-[880px] cu:mx-auto cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-[#EADBC4] cu:shadow-[0_24px_48px_-30px_rgba(45,18,4,.55)] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto';
@@ -193,7 +193,7 @@ export function ArticleHero({ a, author }) {
   );
 }
 
-export default function ArticlePage({ a, author }) {
+export default function ArticlePage({ a }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
@@ -210,17 +210,6 @@ export default function ArticlePage({ a, author }) {
                 {s.blocks.map((b, i) => <Block key={i} b={b} />)}
               </Section>
             ))}
-            <aside className={`rv ${AUTHOR}`} style={{ '--d': '.05s' }} aria-label={`${P.writtenBy} ${author.name}`}>
-              <span className={AVATAR} aria-hidden="true">
-                <img className="cu:block cu:h-10 cu:w-auto" src="/assets/img/brand/logo-emblem.webp" alt="" width="222" height="227" loading="lazy" decoding="async" />
-              </span>
-              <div className="cu:min-w-0">
-                <p className="cu:m-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[#8A6F5A]">{P.writtenBy}</p>
-                <p className={`cu:mt-1.5 cu:mb-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)`}>{author.name}</p>
-                <p className={`cu:mt-2.5 cu:mb-0 cu:[font:400_15px/1.6_var(--f)] cu:text-(--body) cu:text-pretty`}>{author.bio[0]}</p>
-                <div className="cu:mt-3"><Button variant="link" size="sm" iconEnd="arrow" href={author.href}>{P.profile}</Button></div>
-              </div>
-            </aside>
             {related && (
               <div className={`rv ${BOX}`} style={{ '--d': '.05s' }}>
                 <h2 className={BOX_H}>{related.title}</h2>

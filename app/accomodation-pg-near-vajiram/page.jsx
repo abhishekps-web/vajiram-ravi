@@ -1,7 +1,7 @@
 import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
 import Stylesheet from '@/components/ui/stylesheet';
-import ArticlePage, { ArticleHero } from '@/components/sections/article-page';
+import ArticlePage, { ArticleHero, ARTICLE_MAIN } from '@/components/sections/article-page';
 import { articleBySlug } from '@/lib/data/articles';
 import { authorBySlug } from '@/lib/data/authors';
 
@@ -42,12 +42,12 @@ export default function Page() {
     <>
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
-      <main id="top" className="course-page">
+      <main id="top" className={ARTICLE_MAIN}>
         <ArticleHero a={A} author={AUTHOR} />
-        <ArticlePage a={A} author={AUTHOR} />
+        <ArticlePage a={A} />
       </main>
       <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />
     </>
   );
 }
