@@ -1821,6 +1821,10 @@ body:has(.course-page) .nav-band { isolation: isolate; }
 /* inner pages without the courses filter bar (/upcoming-batches, each course page): the band stays pinned behind the header so the page
    never shows round or under the header pill while it scrolls (user 2026-11-26); /courses has its own cover, the sticky .cf-bar::before */
 body:has(.course-page):not(:has(.cf-bar)) .nav-band { position: fixed; z-index: 40; }
+/* course pages: once the section tabs stick (from 1101px) or the fixed course bar shows (below), the band's hairline sat on their top edge;
+   it is dropped then, so header and tabs read as one band (Raiboy, relayed by the user 2026-12-08, "remove line … when is part of page") */
+body:has(.course-page) .nav-band { transition: border-color .2s ease; }
+body:has([data-page-chaps][data-stuck]) .nav-band, body:has([data-course-bar][data-on]) .nav-band { border-bottom-color: transparent; }
 html.foot-curtain main.course-page, main.course-page { background: #FFFAF3; }   /* plain cream, no jaali pattern (user 2026-11-25; every inner page) */
 
 /* the left and right "smoke" of Success stories (#tcar, Stories.jsx): the full-bleed row fades out over its outer 7% each side,

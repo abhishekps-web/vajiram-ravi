@@ -102,7 +102,7 @@ export const featuredProgramme = {
 
   modes: "Classroom and LIVE-Online",
 
-  primary: { label: "Enrol for the programme" },
+  primary: { label: "Enroll for the programme" },
   secondary: { label: "View programme details", href: links.gsCourse } satisfies ProgrammeLink,
 
   photos: [

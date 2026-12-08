@@ -198,6 +198,15 @@
 .btn.btn--ghost.btn--icon, .btn.btn--ghost.btn--icon.btn--on-dark { --btn-bg: transparent; --btn-fg: rgba(29, 23, 18, .55); --btn-edge: inset 0 0 0 0 transparent;
   --btn-bg-hover: rgba(29, 23, 18, .08); --btn-fg-hover: var(--ink); --btn-edge-hover: inset 0 0 0 0 transparent; }
 .btn.btn--ghost.btn--icon.btn--on-dark { --btn-fg: rgba(255, 255, 255, .7); --btn-bg-hover: rgba(255, 255, 255, .14); --btn-fg-hover: #fff; }
+/* the muted ink is the solid colour faded as one layer, not a see-through stroke: with an rgba stroke, where two paths of a glyph
+   cross (an arrow's shaft and head, the two lines of an X) the overlap painted darker (user 2026-12-08, the sample reader's arrows,
+   "the arrow on the right and left has opacity issues"). Same look at rest, full ink on hover */
+.btn.btn--ghost.btn--icon { --btn-fg: var(--ink); }
+.btn.btn--ghost.btn--icon.btn--on-dark { --btn-fg: #fff; }
+.btn.btn--ghost.btn--icon .btn__icon svg { opacity: .55; transition: opacity .2s ease; }
+.btn.btn--ghost.btn--icon.btn--on-dark .btn__icon svg { opacity: .7; }
+@media (hover: hover) { .btn.btn--ghost.btn--icon:not(:disabled):hover .btn__icon svg { opacity: 1; } }
+.btn.btn--ghost.btn--icon:focus-visible .btn__icon svg { opacity: 1; }
 /* PRIMARY icon-only (user 2026-11-21: the hero's previous / next): the brand fill and a white icon, no edge at rest; hover deepens to
    --brand-d with a soft white edge */
 .btn.btn--primary.btn--icon, .btn.btn--primary.btn--icon.btn--on-dark { --btn-bg: var(--brand); --btn-fg: #fff; --btn-edge: inset 0 0 0 0 transparent;
@@ -223,7 +232,9 @@
 
 /* FOCUS: no ring for mouse clicks; FOCUS-VISIBLE (keyboard): the white-gap flame ring, plus the hover look */
 .btn:focus { outline: none; }
-.btn:focus-visible { outline: none; box-shadow: var(--btn-ring), var(--btn-shadow-hover); }
+.btn:focus-visible { outline: none; color: var(--btn-fg-hover); box-shadow: var(--btn-ring), var(--btn-shadow-hover); }
+/* keeps its own shape: the site-wide :focus-visible (v25.css) rounds focused elements to 6px, which squared every pill and circle */
+.btn:not(.btn--link):focus-visible { border-radius: var(--btn-radius); }
 .btn:focus-visible::before { opacity: 1; }
 .btn--link:focus-visible { box-shadow: none; outline: 2px solid currentColor; outline-offset: 4px; }
 .btn--link:focus-visible .btn__label { background-size: 100% 1.5px; }
@@ -241,7 +252,7 @@
 .btn--link[aria-pressed="true"] .btn__label, .btn--link.is-selected .btn__label { background-size: 100% 1.5px; }
 
 /* DISABLED: faded, flat, no pointer feedback; a link without href cannot be followed (aria-disabled) */
-.btn:disabled, .btn[aria-disabled="true"] { opacity: var(--btn-disabled-opacity); cursor: not-allowed; box-shadow: var(--btn-edge); scale: 1; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: var(--btn-disabled-opacity); cursor: not-allowed; color: var(--btn-fg); box-shadow: var(--btn-edge); scale: 1; }
 .btn[aria-disabled="true"] { pointer-events: none; }
 .btn:disabled::before, .btn[aria-disabled="true"]::before { opacity: 0; }
 .btn:disabled .btn__t, .btn[aria-disabled="true"] .btn__t { transform: none; }

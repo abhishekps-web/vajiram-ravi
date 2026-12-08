@@ -315,16 +315,21 @@
   const drawAll = () => {
     const kinds = [PAGE];   // (this page's kind only; was CSE then IFoS on one page)
     panel.innerHTML = kinds.map(k => CATS[k].years.map(y => yearBlock(k, y)).join('')).join('');
-    // (the testimonials and Topper talks on one band after the CSE 2025 toppers, review 2026-12-01: testimonials first, as on the homepage)
+    // (the testimonials and Topper talks on one band, testimonials first, as on the homepage, review 2026-12-01; at the end of the
+    // page, after the last year's toppers and just before the footer, user 2026-12-07 "move this section to the bottom before the footer")
     const vids = $('#videos'), stories = $('#stories'), first = panel.querySelector('.tp-yblock');
-    if (first && (vids || stories)) { const band = document.createElement('div'); band.className = 'tp-talks'; if (stories) band.append(stories); if (vids) band.append(vids); first.after(band); }
+    if (first && (vids || stories)) { const band = document.createElement('div'); band.className = 'tp-talks'; if (stories) band.append(stories); if (vids) band.append(vids); panel.append(band); }
     drawn = true; balance();
   };
   // a year's block brought under the nav
   const toBlock = (k, y, smooth) => {
     const el = document.getElementById(blockId(k, y)); if (!el) return;
-    const nav = $('#nav'), jb = $('.tp-bar--all');   // (under the nav and the stuck year selector)
-    const top = scrollY + el.getBoundingClientRect().top - ((nav && nav.getBoundingClientRect().bottom) || 76) - (jb ? jb.offsetHeight : 0) - 12;
+    // (the year's heading lands a set gap under the stuck year selector, where the bar will be once stuck, not where it is now; the block's
+    // own top padding no longer leaves the previous year's last line showing under the bar: user 2026-12-08, "i am able to see the soon
+    // text of the toppers from 2020")
+    const nav = $('#nav'), jb = $('.tp-bar--all'), head = el.querySelector('.tp-rule') || el;
+    const under = jb ? (parseFloat(getComputedStyle(jb).top) || 0) + jb.offsetHeight : ((nav && nav.getBoundingClientRect().bottom) || 76);
+    const top = scrollY + head.getBoundingClientRect().top - under - (innerWidth <= 600 ? 20 : 36);
     scrollTo({ top, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   };
   const show = (k, y) => {

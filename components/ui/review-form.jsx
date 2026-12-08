@@ -23,10 +23,48 @@ const BODY = 'cu:grid cu:gap-4 cu:px-7 cu:pt-5 cu:pb-2 cu:max-[560px]:px-5';
 const ROW = 'cu:grid cu:gap-4 cu:min-[520px]:grid-cols-2';
 const LABEL = 'cu:block cu:mb-1.5 cu:p-0 cu:[font:600_13.5px/1.3_var(--f)] cu:text-(--ink)';
 const REQ = 'cu:text-(--brand)';
+// Outlined fields with a notched label (user 2026-12-08: a screenshot of an outlined "name" field, "in Write a review we need this
+// behaviour input box in our design style"; then "make the behaviour professional standard"; then "check and learn what other
+// sites with this exact same behaviour do and learn each micro movement"). The motion copies the outlined text field as MUI ships
+// it (measured on mui.com 2026-12-08) and Google's Material Web, in our colours:
+// - The label moves by transform only (translate + scale, origin top left), never top/left/font-size, so the text does not reflow
+//   or wobble: 200ms cubic-bezier(0,0,.2,1) (MUI's decelerate) for the move, its colour and its max-width. One weight in both
+//   states (a weight change cannot animate and pops): 500 15px, raised at scale .8 = 12px.
+// - At rest the label sits exactly where typed text sits (14px in, on the text line); raised, its middle is on the border line, and
+//   it stays 14px in (fieldset padding 9 + border 1 + notch padding 4), so the label never slides sideways except on the phone
+//   field, where it rests after the country code.
+// - The notch is a real gap in the border (an aria-hidden <fieldset> and an invisible <legend> holding the same words at the raised
+//   size). It shuts in 50ms when the label comes down and opens over 100ms after a 50ms wait when the label goes up, so the line
+//   is never open with nothing in the gap, and never drawn through the label.
+// - Border: 1px sand at rest, darker on hover, 2px brand on focus (no outer glow: the gap would cut it), the form's red when
+//   invalid (2px while focused). The label is the same muted brown raised or resting, brand while focused, red when invalid.
+// - The hint (placeholder) stays hidden while the label rests, and fades in (200ms) once the field is focused and the label is up.
+// - Autofill: the browser's autofill (and its hover preview) counts as filled, so the label rises instead of overlapping it.
+// - Caret in brand; reduced motion: no transitions. CSS only: each control is the `peer` and has a placeholder (a space, or its
+//   hint), so `:placeholder-shown:not(:focus):not(:autofill)` is the resting state. The label stays the field's <label>.
+const FIELD = 'cu:relative';
+const FLOAT = [
+  'cu:absolute cu:left-0 cu:top-0 cu:z-2 cu:origin-top-left cu:pointer-events-none cu:truncate cu:[font:500_15px/21px_var(--f)] cu:text-[#6B6158]',
+  'cu:[translate:14px_-8.4px] cu:[scale:.8] cu:max-w-[calc((100%-28px)/.8)]',
+  'cu:[transition:translate_.2s_cubic-bezier(0,0,.2,1),scale_.2s_cubic-bezier(0,0,.2,1),color_.2s_cubic-bezier(0,0,.2,1),max-width_.2s_cubic-bezier(0,0,.2,1)] cu:motion-reduce:transition-none',
+  'cu:peer-focus:text-(--brand) cu:peer-aria-invalid:text-[#C0362C]!',
+  'cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[scale:1] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:max-w-[calc(100%-28px)]',
+].join(' ');
+// resting place: on the typed text's line (a 44px field: the 21px line starts 11.5px down; the textarea's at its 12px padding)
+const FLOAT_IN = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:14px_11.5px]`;
+const FLOAT_AREA = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:14px_12px]`;
+const FLOAT_TEL = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:var(--cc-w,88px)_11.5px] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:max-w-[calc(100%-var(--cc-w,88px)-14px)]`;
+// the outline: 6px above the control so its 12px legend centres on the control's top edge
+const OUTLINE = [
+  'cu:absolute cu:inset-x-0 cu:bottom-0 cu:top-[-6px] cu:z-1 cu:m-0 cu:px-[9px] cu:py-0 cu:min-w-0 cu:rounded-lg cu:border cu:border-solid cu:border-[#E3D3BD] cu:pointer-events-none cu:text-left',
+  'cu:[transition:border-color_.15s_cubic-bezier(0,0,.2,1)] cu:motion-reduce:transition-none cu:peer-hover:border-[#A89886] cu:peer-focus:border-2 cu:peer-focus:px-[8px] cu:peer-focus:border-(--brand) cu:peer-aria-invalid:border-[#C0362C]!',
+  'cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[&>legend]:max-w-[.01px] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[&>legend]:[transition:max-width_50ms_cubic-bezier(0,0,.2,1)]',
+].join(' ');
+const NOTCH = 'cu:block cu:float-none cu:w-auto cu:max-w-full cu:h-3 cu:p-0 cu:overflow-hidden cu:invisible cu:whitespace-nowrap cu:[font:500_12px/12px_var(--f)] cu:[transition:max-width_.1s_cubic-bezier(0,0,.2,1)_50ms] cu:motion-reduce:transition-none cu:[&>span]:inline-block cu:[&>span]:px-1';
+const Outline = ({ label }) => <fieldset aria-hidden="true" className={OUTLINE}><legend className={NOTCH}><span>{label} *</span></legend></fieldset>;
 const CONTROL = [
-  'cu:block cu:w-full cu:box-border cu:px-3.5 cu:rounded-lg cu:border cu:border-solid cu:border-[#E3D3BD] cu:bg-white cu:[font:400_15px/1.4_var(--f)] cu:text-(--ink) cu:outline-none',
-  'cu:placeholder:text-[#A89886] cu:[transition:border-color_.2s_var(--ease),box-shadow_.2s_var(--ease)] cu:hover:border-[#D2BEA3]',
-  'cu:focus:border-(--brand) cu:focus:[box-shadow:0_0_0_3px_rgba(194,65,12,.14)] cu:aria-invalid:border-[#C0362C]',
+  'cu:peer cu:relative cu:block cu:w-full cu:box-border cu:px-3.5 cu:rounded-lg cu:border-0 cu:bg-transparent cu:[font:400_15px/21px_var(--f)] cu:text-(--ink) cu:caret-(--brand)',
+  'cu:outline-none! cu:focus-visible:outline-none! cu:placeholder:text-[#A89886] cu:placeholder:opacity-0 cu:focus:placeholder:opacity-100 cu:placeholder:[transition:opacity_.2s_cubic-bezier(.4,0,.2,1)]',
 ].join(' ');
 const INPUT = `${CONTROL} cu:h-11`;
 const AREA = `${CONTROL} cu:py-3 cu:min-h-[120px] cu:resize-y`;
@@ -92,8 +130,11 @@ export default function ReviewForm({ course }) {
               <FErr id="rvfRateErr" />
             </fieldset>
             <div>
-              <label className={LABEL} htmlFor="rvfExp">{R.experience}<Req /></label>
-              <textarea className={AREA} id="rvfExp" name="experience" rows={5} required minLength={R.minChars} aria-describedby="rvfExpErr" placeholder={R.experienceHint} />
+              <div className={FIELD}>
+                <textarea className={AREA} id="rvfExp" name="experience" rows={5} required minLength={R.minChars} aria-describedby="rvfExpErr" placeholder={R.experienceHint} />
+                <Outline label={R.experience} />
+                <label className={FLOAT_AREA} htmlFor="rvfExp">{R.experience}<Req /></label>
+              </div>
               <FErr id="rvfExpErr" />
             </div>
             <div className={GROUP} role="group" aria-labelledby="rvfDet" aria-describedby="rvfDetHint">
@@ -103,13 +144,15 @@ export default function ReviewForm({ course }) {
               </div>
             <div className={ROW}>
               <div>
-                <label className={LABEL} htmlFor="rvfName">{R.name}<Req /></label>
-                <input className={INPUT} id="rvfName" name="name" autoComplete="name" required aria-describedby="rvfNameErr" />
+                <div className={FIELD}>
+                  <input className={INPUT} id="rvfName" name="name" autoComplete="name" required aria-describedby="rvfNameErr" placeholder=" " />
+                  <Outline label={R.name} />
+                  <label className={FLOAT_IN} htmlFor="rvfName">{R.name}<Req /></label>
+                </div>
                 <FErr id="rvfNameErr" />
               </div>
               <div>
-                <label className={LABEL} htmlFor="rvfPhone">{R.phone}<Req /></label>
-                <span className={TEL}>
+                <span className={TEL} data-tel="">
                   <span className={TEL_CC} data-cc-box="">
                     <span data-cc-code="" aria-hidden="true">+{COUNTRIES.find((c) => c[0] === DEFAULT_COUNTRY)[2]}</span>
                     {CHEV_SVG}
@@ -117,20 +160,28 @@ export default function ReviewForm({ course }) {
                       {COUNTRIES.map(([iso, label, dial]) => <option key={iso} value={iso} data-dial={dial}>{label} (+{dial})</option>)}
                     </select>
                   </span>
-                  <input className={`${INPUT} cu:pl-[var(--cc-w,88px)]!`} id="rvfPhone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required aria-describedby="rvfPhoneErr" />
+                  <input className={`${INPUT} cu:pl-[var(--cc-w,88px)]!`} id="rvfPhone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required aria-describedby="rvfPhoneErr" placeholder=" " />
+                  <Outline label={R.phone} />
+                  <label className={FLOAT_TEL} htmlFor="rvfPhone">{R.phone}<Req /></label>
                 </span>
                 <FErr id="rvfPhoneErr" />
               </div>
             </div>
             <div className={ROW}>
               <div>
-                <label className={LABEL} htmlFor="rvfEmail">{R.email}<Req /></label>
-                <input className={INPUT} id="rvfEmail" name="email" type="email" autoComplete="email" required aria-describedby="rvfEmailErr" />
+                <div className={FIELD}>
+                  <input className={INPUT} id="rvfEmail" name="email" type="email" autoComplete="email" required aria-describedby="rvfEmailErr" placeholder=" " />
+                  <Outline label={R.email} />
+                  <label className={FLOAT_IN} htmlFor="rvfEmail">{R.email}<Req /></label>
+                </div>
                 <FErr id="rvfEmailErr" />
               </div>
               <div>
-                <label className={LABEL} htmlFor="rvfYear">{R.year}<Req /></label>
-                <input className={INPUT} id="rvfYear" name="batch_year" inputMode="numeric" maxLength={4} autoComplete="off" required aria-describedby="rvfYearErr" placeholder={R.yearHint} />
+                <div className={FIELD}>
+                  <input className={INPUT} id="rvfYear" name="batch_year" inputMode="numeric" maxLength={4} autoComplete="off" required aria-describedby="rvfYearErr" placeholder={R.yearHint} />
+                  <Outline label={R.year} />
+                  <label className={FLOAT_IN} htmlFor="rvfYear">{R.year}<Req /></label>
+                </div>
                 <FErr id="rvfYearErr" />
               </div>
             </div>
@@ -182,7 +233,7 @@ export function initReviewForm() {
   const india = () => f.country.value === 'IN';
   const syncCountry = () => {
     ccCode.textContent = '+' + dial();
-    if (ccBox.offsetWidth) f.phone.style.setProperty('--cc-w', ccBox.offsetWidth + 14 + 'px');
+    if (ccBox.offsetWidth) ccBox.closest('[data-tel]').style.setProperty('--cc-w', ccBox.offsetWidth + 14 + 'px');
   };
   const tidyPhone = (v) => {
     let d = digits(v);

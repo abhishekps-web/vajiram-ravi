@@ -25,6 +25,8 @@ export interface ButtonProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement
   href?: string;
   ariaLabel?: string;
   labelId?: string;
+  rollLabel?: ReactNode;
+  discIcons?: [ReactNode, ReactNode];
   [data: `data-${string}`]: string | number | boolean | undefined;
 }
 
@@ -48,11 +50,11 @@ const iconClass = (slot: string, name?: string) =>
   `btn__icon btn__icon--${slot}${name && isSwapIcon(name) ? ' btn__icon--swap' : ''}${name === 'arrow-left' ? ' btn__icon--flip' : ''}`;
 
 export function resolve({ variant = 'primary', size = 'md', iconStart, iconEnd, iconOnly = false, onDark = false, fullWidth = false,
-  loading = false, loadingLabel, disabled = false, selected, shadow = true, className = '' }: Opts = {}) {
+  loading = false, loadingLabel, disabled = false, selected, shadow = true, discIcons, className = '' }: Opts = {}) {
   if (!(VARIANTS as readonly string[]).includes(variant)) variant = 'primary';
   if (!(SIZES as readonly string[]).includes(size)) size = 'md';
   const fab = variant === 'fab';
-  const disc = !iconOnly && !fab && DISC.has(variant) && iconEnd === 'arrow';
+  const disc = !iconOnly && !fab && DISC.has(variant) && (iconEnd === 'arrow' || !!discIcons);
   const cls = ['btn', `btn--${variant}`, `btn--${size}`];
   if (iconOnly) cls.push('btn--icon');
   if (disc) cls.push('btn--disc');
@@ -174,9 +176,9 @@ function Icon({ icon, slot }: { icon: ButtonIcon; slot: string }) {
 export default function Button({
   variant = 'primary', size = 'md', label, children, iconStart, iconEnd, iconOnly = false, onDark = false,
   disabled = false, loading = false, loadingLabel, fullWidth = false, selected, shadow = true,
-  type = 'button', href, target, rel, ariaLabel, className, labelId, ...rest
+  type = 'button', href, target, rel, ariaLabel, className, labelId, rollLabel, discIcons, ...rest
 }: ButtonProps) {
-  const r = resolve({ variant, size, iconStart, iconEnd, iconOnly, onDark, fullWidth, loading, loadingLabel, disabled, selected, shadow, className });
+  const r = resolve({ variant, size, iconStart, iconEnd, iconOnly, onDark, fullWidth, loading, loadingLabel, disabled, selected, shadow, discIcons, className });
   const text = r.busyLabel ?? children ?? label;
   const a11yLabel = ariaLabel ?? (iconOnly ? (label ?? (typeof children === 'string' ? children : undefined)) : undefined);
   const state = {
@@ -193,10 +195,10 @@ export default function Button({
       <Icon icon={iconStart} slot="start" />
       <span className="btn__label">
         <span className="btn__t" id={labelId}>{text}</span>
-        {r.roll && <span className="btn__t" aria-hidden="true">{text}</span>}
+        {r.roll && <span className="btn__t" aria-hidden="true">{rollLabel ?? text}</span>}
       </span>
       {r.disc
-        ? <span className="btn__disc" aria-hidden="true"><Svg name="arrow" /><Svg name="arrow" /><span className="btn__spin" /></span>
+        ? <span className="btn__disc" aria-hidden="true">{discIcons ? <>{discIcons[0]}{discIcons[1]}</> : <><Svg name="arrow" /><Svg name="arrow" /></>}<span className="btn__spin" /></span>
         : <Icon icon={iconEnd} slot="end" />}
     </>
   );

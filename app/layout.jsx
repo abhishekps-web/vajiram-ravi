@@ -6,6 +6,7 @@ import DevCssReload from '@/components/layout/dev-css-reload';
 import DevReveal from '@/components/layout/dev-reveal';
 import { ENABLE_PRELOADER, INTRO_ONCE_PER_SESSION } from '@/lib/config';
 import { BASE_CSS } from '@/lib/css-layers.mjs';
+import { cssVersion } from '@/lib/css-version.mjs';
 
 export const metadata = {
   title: 'Best IAS Coaching in Delhi, India | Vajiram & Ravi IAS Institute',
@@ -27,7 +28,14 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&fami
 // The base stylesheets (buttons.css, then the layers v25 ... v49, in cascade order: lib/css-layers.mjs). In development each is its
 // own <link> (DevCssReload swaps an edited one live); in production they are one file, public/css/base.bundle.css, joined by
 // scripts/build-css.mjs before `next build` (one render-blocking request instead of ten; performance audit 2026-11-16).
-const BASE_HREFS = process.env.NODE_ENV === 'development' ? BASE_CSS.map(n => `/css/${n}.css`) : ['/css/base.bundle.css'];
+// The bundle's URL carries a hash of its own bytes (user 2026-12-07, "why iam i still seeing this": a deploy changed podium.css, the
+// HTML was the new one, and browsers and the edge went on serving the base.bundle.css they already had, so the page rendered new
+// markup with old rules). The name never changes, so without this nothing tells a cache the file is new. Read at build time; in
+// development each sheet is its own <link> and DevCssReload swaps it, so there is nothing to bust.
+const CSS_V = cssVersion('base.bundle');
+const BASE_HREFS = process.env.NODE_ENV === 'development'
+  ? BASE_CSS.map(n => `/css/${n}.css`)
+  : [`/css/base.bundle.css${CSS_V}`];
 
 // Runs before paint: html.js (the CSS's JS-on hooks) and, with the preloader on (ENABLE_PRELOADER, lib/config.js), the intro
 // itself (preloaderBoot() in components/layout/preloader.jsx: html.vrv-lock shows the overlay and holds scrolling until it lifts). With the

@@ -455,16 +455,16 @@ html #toppers.pd { background: var(--ground-beige); background-size: 100% 100%, 
 html #toppers.pd::before { opacity: .2; }
 html #toppers .pd__h, html #toppers .pd__h em { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); text-shadow: none; animation: none; }
 html #toppers .pd__h em { color: var(--brand); }
-html #toppers .dr__h { color: var(--ink); text-shadow: none; }
-html #toppers .dr__h::before { background: linear-gradient(90deg, transparent, rgba(194, 65, 12, .55)); }
-html #toppers .dr__h::after { background: linear-gradient(90deg, rgba(194, 65, 12, .55), transparent); }
-html #toppers .dr__n { background-image: linear-gradient(180deg, #E0661F 0%, #C2410C 55%, #9A3412 100%); filter: none; }
-html #toppers .dr__name { color: var(--ink); }
-html #toppers .dr__prog { color: #6b5d50; text-shadow: none; }
+html :is(#toppers, [data-tp-host]) .dr__h { color: var(--ink); text-shadow: none; }
+html :is(#toppers, [data-tp-host]) .dr__h::before { background: linear-gradient(90deg, transparent, rgba(194, 65, 12, .55)); }
+html :is(#toppers, [data-tp-host]) .dr__h::after { background: linear-gradient(90deg, rgba(194, 65, 12, .55), transparent); }
+html :is(#toppers, [data-tp-host]) .dr__n { background-image: linear-gradient(180deg, #E0661F 0%, #C2410C 55%, #9A3412 100%); filter: none; }
+html :is(#toppers, [data-tp-host]) .dr__name { color: var(--ink); }
+html :is(#toppers, [data-tp-host]) .dr__prog { color: #6b5d50; text-shadow: none; }
 /* Fewer shadows on the beige (user 2026-11-21, "many unneeded shadows in the toppers section"): the brown glow behind each reel item
    (it lifted light type off the orange) is gone, and the shields keep one light shadow instead of the heavy two-layer one. */
-html #toppers .dr__item::after, [data-course-reel] .dr__item::after { content: none; }
-html #toppers .dr__gem { filter: drop-shadow(0 8px 12px rgba(80, 48, 16, .16)); }
+html :is(#toppers, [data-tp-host]) .dr__item::after, [data-course-reel] .dr__item::after { content: none; }
+html :is(#toppers, [data-tp-host]) .dr__gem { filter: drop-shadow(0 8px 12px rgba(80, 48, 16, .16)); }
 /* No section-level shadow (user 2026-11-21): the upward shadow and rounded top (v49.css, from when Toppers slid over the hero) go now the
    page scrolls plainly and the section shares the hero's beige */
 html #toppers.pd, html main #toppers.pd { box-shadow: none; border-radius: 0; }
@@ -472,25 +472,26 @@ html #toppers.pd, html main #toppers.pd { box-shadow: none; border-radius: 0; }
 /* The record list's own scrollbar (user 2026-11-21, "make the scroll bar custom"): a slim rounded thumb in the brand orange on a soft
    beige track, inset from the list's edge, darker while held or hovered. Chrome, Edge and Safari draw it from ::-webkit-scrollbar;
    Firefox, which has no such pseudo-elements, gets the thin bar in the same colours. */
-#toppers .tp-list { scrollbar-width: thin; scrollbar-color: rgba(194, 65, 12, .55) rgba(194, 65, 12, .08); }
+:is(#toppers, [data-tp-host]) .tp-list { scrollbar-width: thin; scrollbar-color: rgba(194, 65, 12, .55) rgba(194, 65, 12, .08); }
 @supports selector(::-webkit-scrollbar) {
-  #toppers .tp-list { scrollbar-width: auto; scrollbar-color: auto; }
-  #toppers .tp-list::-webkit-scrollbar { width: 10px; }
-  #toppers .tp-list::-webkit-scrollbar-track { margin: 6px 0; border-radius: 999px; background: rgba(194, 65, 12, .07);
+  :is(#toppers, [data-tp-host]) .tp-list { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar { width: 10px; }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-track { margin: 6px 0; border-radius: 999px; background: rgba(194, 65, 12, .07);
     border: 3px solid transparent; background-clip: padding-box; }
-  #toppers .tp-list::-webkit-scrollbar-thumb { min-height: 40px; border-radius: 999px; background: rgba(194, 65, 12, .55);
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-thumb { min-height: 40px; border-radius: 999px; background: rgba(194, 65, 12, .55);
     border: 3px solid transparent; background-clip: padding-box; }
-  #toppers .tp-list::-webkit-scrollbar-thumb:hover { background-color: rgba(194, 65, 12, .8); }
-  #toppers .tp-list::-webkit-scrollbar-thumb:active { background-color: #C2410C; }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-thumb:hover { background-color: rgba(194, 65, 12, .8); }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-thumb:active { background-color: #C2410C; }
 }
 
-/* the record list's scrollbar: always visible, no track (user 2026-11-23) */
-#toppers .tp-list { scrollbar-color: rgba(194, 65, 12, .55) transparent; }
+/* (user 2026-12-07: these #toppers rules also match [data-tp-host], the course page's rank holders, which reuse the record)
+   the record list's scrollbar: always visible, no track (user 2026-11-23) */
+:is(#toppers, [data-tp-host]) .tp-list { scrollbar-color: rgba(194, 65, 12, .55) transparent; }
 @supports selector(::-webkit-scrollbar) {
-  #toppers .tp-list { scrollbar-color: auto; }
-  #toppers .tp-list::-webkit-scrollbar-track { background: transparent; }
-  #toppers .tp-list::-webkit-scrollbar-thumb { background-color: rgba(194, 65, 12, .55); }
-  #toppers .tp-list::-webkit-scrollbar-thumb:hover { background-color: rgba(194, 65, 12, .8); }
+  :is(#toppers, [data-tp-host]) .tp-list { scrollbar-color: auto; }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-track { background: transparent; }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-thumb { background-color: rgba(194, 65, 12, .55); }
+  :is(#toppers, [data-tp-host]) .tp-list::-webkit-scrollbar-thumb:hover { background-color: rgba(194, 65, 12, .8); }
 }
 
 /* Toppers tightened (user 2026-11-21, "tighten the space of the toppers section"): less padding at the section's top and bottom, a closer
@@ -524,10 +525,10 @@ html #toppers .dr__cta { margin-top: var(--hd-gap); }
 @media (max-width: 640px) { .tp-pane .tp-meta .dr__n { font-size: 40px; } .tp-pane .tp-meta .dr__name { font-size: 13px; letter-spacing: .05em; } }
 
 /* the chosen rank holder in the record list is a solid brand row with white type, as the chosen year tab is (user 2026-11-21) */
-html #toppers .tp-row[aria-current] { background-color: var(--brand, #C2410C); }
-html #toppers .tp-row[aria-current] b { color: #fff; }
-html #toppers .tp-row[aria-current] .tp-badge { background: rgba(255, 255, 255, .24); color: #fff; }
-html #toppers .tp-row[aria-current]:focus-visible { outline-color: var(--ink, #1D1712); }
+html :is(#toppers, [data-tp-host]) .tp-row[aria-current] { background-color: var(--brand, #C2410C); }
+html :is(#toppers, [data-tp-host]) .tp-row[aria-current] b { color: #fff; }
+html :is(#toppers, [data-tp-host]) .tp-row[aria-current] .tp-badge { background: rgba(255, 255, 255, .24); color: #fff; }
+html :is(#toppers, [data-tp-host]) .tp-row[aria-current]:focus-visible { outline-color: var(--ink, #1D1712); }
 
 
 /* the rank beside the name, the badge of the tab bar's counts (.tab__n, css/tabs.css), in a soft brand tint */
@@ -545,29 +546,29 @@ html #toppers .tp-row[aria-current]:focus-visible { outline-color: var(--ink, #1
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M4.5 0 9 4.5 4.5 9 0 4.5Z' fill='%23c2410c' fill-opacity='.7'/%3E%3C/svg%3E") right center / 9px 9px no-repeat; }
 .tp-row { overflow: hidden; }
 .tp-prog { position: absolute; left: 0; right: 0; bottom: 0; }
-html #toppers .tp-row { transition: background-color .4s var(--ease, ease); }
-html #toppers .tp-row b { transition: color .4s var(--ease, ease); }
-html #toppers .tp-row .tp-badge { transition: background-color .4s var(--ease, ease), color .4s var(--ease, ease); }
-@media (prefers-reduced-motion: reduce) { html #toppers .tp-row, html #toppers .tp-row b, html #toppers .tp-row .tp-badge { transition: none; } }
+html :is(#toppers, [data-tp-host]) .tp-row { transition: background-color .4s var(--ease, ease); }
+html :is(#toppers, [data-tp-host]) .tp-row b { transition: color .4s var(--ease, ease); }
+html :is(#toppers, [data-tp-host]) .tp-row .tp-badge { transition: background-color .4s var(--ease, ease), color .4s var(--ease, ease); }
+@media (prefers-reduced-motion: reduce) { html :is(#toppers, [data-tp-host]) .tp-row, html :is(#toppers, [data-tp-host]) .tp-row b, html :is(#toppers, [data-tp-host]) .tp-row .tp-badge { transition: none; } }
 @media (max-width: 600px) {
-  html #toppers .tp-record { padding-inline: 0; margin-top: 12px; }
-  html #toppers .tp-record > div { padding-inline: 8px; }
-  html #toppers .tp-frame { margin-top: 6px; padding-inline: 12px; padding-top: 6px; padding-bottom: 8px; }
-  html #toppers .tp-record > div > div:first-child { gap: 12px; }
-  html #toppers .tp-frame > div { margin-top: 10px; }
-  html #toppers .tp-row { padding-block: 6px; }
+  html :is(#toppers, [data-tp-host]) .tp-record { padding-inline: 0; margin-top: 12px; }
+  html :is(#toppers, [data-tp-host]) .tp-record > div { padding-inline: 8px; }
+  html :is(#toppers, [data-tp-host]) .tp-frame { margin-top: 6px; padding-inline: 12px; padding-top: 6px; padding-bottom: 8px; }
+  html :is(#toppers, [data-tp-host]) .tp-record > div > div:first-child { gap: 12px; }
+  html :is(#toppers, [data-tp-host]) .tp-frame > div { margin-top: 10px; }
+  html :is(#toppers, [data-tp-host]) .tp-row { padding-block: 6px; }
   html #toppers .dr__cta { margin-top: 20px; }
-  html #toppers .tp-frame::before, html #toppers .tp-frame::after { display: none; }
+  html :is(#toppers, [data-tp-host]) .tp-frame::before, html :is(#toppers, [data-tp-host]) .tp-frame::after { display: none; }
 }
 @media (max-width: 900px) {
-  html #toppers .tp-list { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; margin-left: 0; padding-inline: 0; }
+  html :is(#toppers, [data-tp-host]) .tp-list { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; margin-left: 0; padding-inline: 0; }
 }
 .tp-more-wrap { display: none; }
 @media (max-width: 900px) {
-  html #toppers .tp-more-wrap { display: flex; justify-content: flex-start; margin-top: -12px; padding-left: 10px; }
-  html #toppers .tp-more-wrap [hidden] { display: none; }
-  html #toppers .tp-list.is-clamped ul > li:nth-child(n+8) { display: none; }   /* 7 names (user 2026-11-25) */
-  html #toppers .tp-record .dr__h { scroll-margin-top: 96px; }
+  html :is(#toppers, [data-tp-host]) .tp-more-wrap { display: flex; justify-content: flex-start; margin-top: -12px; padding-left: 10px; }
+  html :is(#toppers, [data-tp-host]) .tp-more-wrap [hidden] { display: none; }
+  html :is(#toppers, [data-tp-host]) .tp-list.is-clamped ul > li:nth-child(n+8) { display: none; }   /* 7 names (user 2026-11-25) */
+  html :is(#toppers, [data-tp-host]) .tp-record .dr__h { scroll-margin-top: 96px; }
 }
 .dr__view.is-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
 .dr__view.is-scroll::-webkit-scrollbar { display: none; }
@@ -593,13 +594,13 @@ html .tp-sheet .dr__prog { color: #6b5d50; text-shadow: none; }
 
 @media (max-width: 900px) {
   .tp-prog { display: none; }
-  html #toppers .tp-row[aria-current] { background-color: transparent; }
-  html #toppers .tp-row[aria-current] b { color: var(--ink, #1D1712); }
-  html #toppers .tp-row[aria-current] .tp-badge { background: rgba(194, 65, 12, .1); color: var(--brand, #C2410C); }
+  html :is(#toppers, [data-tp-host]) .tp-row[aria-current] { background-color: transparent; }
+  html :is(#toppers, [data-tp-host]) .tp-row[aria-current] b { color: var(--ink, #1D1712); }
+  html :is(#toppers, [data-tp-host]) .tp-row[aria-current] .tp-badge { background: rgba(194, 65, 12, .1); color: var(--brand, #C2410C); }
 }
 @media (max-width: 600px) {
-  html #toppers .tp-frame .dr__h { margin-inline: 0; gap: 10px; }
-  html #toppers .tp-frame .dr__h::before, html #toppers .tp-frame .dr__h::after { width: auto; flex: 1 1 0; min-width: 16px; }
+  html :is(#toppers, [data-tp-host]) .tp-frame .dr__h { margin-inline: 0; gap: 10px; }
+  html :is(#toppers, [data-tp-host]) .tp-frame .dr__h::before, html :is(#toppers, [data-tp-host]) .tp-frame .dr__h::after { width: auto; flex: 1 1 0; min-width: 16px; }
 }
 
 /* More toppers in one view (user 2026-11-25): smaller shields and tighter gaps in the reel, about 11 across at 1440px (was 6),
@@ -618,7 +619,7 @@ html #toppers .dr { margin-top: var(--hd-gap); }
 @media (min-width: 601px) { html #toppers .dr__cta { margin-top: 28px; } }
 
 /* Record: programme names in full, no "…" (user 2026-11-25) */
-html #toppers .tp-pane .tp-meta .dr__prog { display: block; -webkit-line-clamp: unset; overflow: visible; }
+html :is(#toppers, [data-tp-host]) .tp-pane .tp-meta .dr__prog { display: block; -webkit-line-clamp: unset; overflow: visible; }
 
 /* Shield grounds in the Batches card colours (user 2026-11-25, a trial): the reel cycles GS, Prelims, Current affairs, Mains, Mentorship
    (BFAM in Batches.jsx); the record's shield is the GS colour. Undo: drop these rules. */
@@ -629,5 +630,10 @@ html #toppers .tp-pane .tp-meta .dr__prog { display: block; -webkit-line-clamp: 
 .dr__fig--mentor .dr__gem { background-image: url(../assets/img/toppers/figma/shield2-mentor.svg); }
 
 /* Year tabs: the selected pill in the eyebrow's colour, the dark cartouche's #2B1206 (user 2026-11-25; Toppers only) */
-html #toppers .tp-yrs .tabs__ind,
-html #toppers .tp-yrs .tab[aria-selected="true"]:not(.has-ind *) { background: #2B1206; }
+html :is(#toppers, [data-tp-host]) .tp-yrs .tabs__ind,
+html :is(#toppers, [data-tp-host]) .tp-yrs .tab[aria-selected="true"]:not(.has-ind *) { background: #2B1206; }
+
+/* the record on the course page ([data-tp-host], user 2026-12-07): the frame is narrower than the homepage's, so the heading's side
+   rules share what is left instead of their fixed widths, and the heading stays on one line */
+[data-tp-host] .tp-frame .dr__h { white-space: nowrap; }
+[data-tp-host] .tp-frame .dr__h::before, [data-tp-host] .tp-frame .dr__h::after { width: auto; flex: 1 1 0; min-width: 16px; }

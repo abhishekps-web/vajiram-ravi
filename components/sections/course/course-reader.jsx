@@ -1,35 +1,47 @@
 import Button, { setButtonLabel, setButtonLoading } from '@/components/ui/button';
 import { COURSE_READER } from '@/lib/data/course-reader';
 
-const ARROW = 'cu:flex-none cu:[--btn-bg:#fff] cu:max-[640px]:absolute cu:max-[640px]:z-2 cu:max-[640px]:top-[calc(50%-22px)] cu:max-[640px]:[--btn-shadow:0_6px_16px_-8px_rgb(40_20_0/.45)]';
-const PAGE = 'cu:block cu:w-full cu:h-auto cu:bg-white cu:[&[hidden]]:block cu:[&[hidden]]:invisible cu:max-[640px]:[&[hidden]]:hidden';
+const PAGE = 'cu:block cu:w-full cu:h-auto cu:bg-white cu:shadow-[0_3px_0_-1px_#fff,0_3px_0_0_rgb(120_95_55/.2),0_6px_0_-2px_#fff,0_6px_0_-1px_rgb(120_95_55/.18),0_26px_44px_-24px_rgb(40_20_0/.6)] cu:[&[hidden]]:block cu:[&[hidden]]:invisible cu:max-[640px]:[&[hidden]]:hidden';
 
+// See the material first (user 2026-12-08, "this feels so simple … search and find some reference and get inspired", then "my issue is the
+// UI style of this, can we do a better UI for this Sure Shot Test Series"): no longer a viewer's three bands (a white title bar, the
+// stage, a white counter bar) but one warm surface, as a publisher's "look inside" shows a book on a table (Penguin Random House's
+// Insight widget, Amazon's Look Inside, Issuu's reader): the stage colour #D9BFA5 under the How it helps paper grain, the title in the
+// serif on it (its "13 sample pages" line removed, user 2026-12-08 "13 sample pages no need"), Download and Full screen as the outline buttons of Talk to a counsellor filled white at the top right (brand on white 5.2:1, on the sand hover 4.7:1; the bare outline on the stage was 2.95:1; user 2026-12-08 "improve the accessibility of the top button", then "use this same style [Talk to a counsellor] ... maybe a white colour"), the spread open in the middle (a shade
+// down its spine, two page edges under each page, the page turn as before), larger now the arrows have left its sides, and one white
+// control under it, ← 1–2 of 13 →. A strip of page thumbnails was tried the same day and dropped ("adding a page indicator is not my issue").
 export default function CourseReader({ v }) {
   if (!v.reader) return null;
   const x = { ...COURSE_READER, ...(typeof v.reader === 'object' ? v.reader : {}) };
   const n = x.pages.length;
   const copy = { alt: x.alt, full: x.full, exitFull: x.exitFull, preparing: x.preparing, retry: x.retry, download: x.download, file: x.file };
   return (
-    <div id="reader" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-0 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="reader" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-0 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
-      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:flex cu:[&:fullscreen]:flex-col cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:flex cu:data-[full]:flex-col cu:data-[full]:rounded-none cu:data-[full]:border-0 cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
-        <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-5 cu:py-4 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2]">
-          <span className="cu:[font:600_16px/1.3_var(--f)] cu:text-(--ink) cu:min-w-0">{x.name}</span>
+      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:@container cu:flex cu:flex-col cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:[background:var(--paper-grain),#D9BFA5] cu:shadow-[inset_0_0_0_1px_rgb(120_95_55/.16),0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:rounded-none cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
+        <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:pt-6 cu:max-[640px]:px-4 cu:max-[640px]:pt-4">
+          <span className="cu:min-w-0">
+            <span className="cu:block cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.005em] cu:text-(--ink) cu:text-balance cu:max-[640px]:text-[18px]">{x.name}</span>
+          </span>
           <span className="cu:inline-flex cu:flex-none cu:items-center cu:gap-2.5 cu:[&_.btn[hidden]]:hidden cu:max-[640px]:gap-2">
-            <Button variant="outline" size="sm" className="cu:max-[640px]:w-(--btn-h)! cu:max-[640px]:px-0! cu:max-[640px]:gap-0! cu:max-[640px]:justify-center cu:max-[640px]:[&_.btn\_\_label]:hidden!" label={x.download} ariaLabel={x.downloadLabel} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>} data-rd-dl="" />
-            <Button variant="outline" size="sm" className="cu:max-[640px]:w-(--btn-h)! cu:max-[640px]:px-0! cu:max-[640px]:gap-0! cu:max-[640px]:justify-center cu:max-[640px]:[&_.btn\_\_label]:hidden!" label={x.full} ariaLabel={x.full} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></svg>} data-rd-full="" />
+            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]! cu:[--btn-edge:0_0_0_0_transparent]! cu:[--btn-edge-hover:0_0_0_0_transparent]! cu:@max-[620px]:w-(--btn-h)! cu:@max-[620px]:px-0! cu:@max-[620px]:gap-0! cu:@max-[620px]:justify-center cu:@max-[620px]:[&_.btn\_\_label]:hidden!" label={x.download} ariaLabel={x.downloadLabel} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>} data-rd-dl="" />
+            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]! cu:[--btn-edge:0_0_0_0_transparent]! cu:[--btn-edge-hover:0_0_0_0_transparent]! cu:@max-[620px]:w-(--btn-h)! cu:@max-[620px]:px-0! cu:@max-[620px]:gap-0! cu:@max-[620px]:justify-center cu:@max-[620px]:[&_.btn\_\_label]:hidden!" label={x.full} ariaLabel={x.full} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></svg>} data-rd-full="" />
           </span>
         </figcaption>
-        <div className="cu:flex cu:items-center cu:justify-center cu:gap-[clamp(14px,2vw,28px)] cu:px-6 cu:py-7 cu:bg-[#E9DFD0] cu:max-[640px]:[&_.btn:disabled]:opacity-0 cu:max-[640px]:[&_.btn:disabled]:pointer-events-none cu:max-[640px]:relative cu:max-[640px]:px-4 cu:max-[640px]:py-5 cu:[:is(:fullscreen,[data-full])>&]:flex-auto cu:[:is(:fullscreen,[data-full])>&]:min-h-0">
-          <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={x.prev} disabled className={`${ARROW} cu:max-[640px]:left-2.5`} data-rd-prev="" />
-          <div data-rd-spread="" className="cu:grid cu:grid-cols-2 cu:min-w-0 cu:grow-0 cu:shrink cu:basis-[min(980px,max(380px,calc((100svh_-_420px)*2000/1415)))] cu:shadow-[0_20px_40px_-24px_rgb(40_20_0/.55)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:basis-[260px] cu:max-[640px]:w-[260px] cu:max-[640px]:max-w-full cu:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_200px),calc((100svh_-_190px)*2000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_32px),calc((100svh_-_190px)*1000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:w-auto">
+        <div className="cu:flex cu:items-center cu:justify-center cu:px-7 cu:pt-6 cu:pb-2 cu:max-[640px]:px-4 cu:max-[640px]:pt-5 cu:[:is(:fullscreen,[data-full])>&]:flex-auto cu:[:is(:fullscreen,[data-full])>&]:min-h-0">
+          <div data-rd-spread="" className="cu:relative cu:grid cu:grid-cols-2 cu:min-w-0 cu:grow-0 cu:shrink cu:basis-[min(100%,max(380px,calc((100svh_-_400px)*2000/1415)))] cu:before:content-[''] cu:before:absolute cu:before:z-1 cu:before:inset-y-0 cu:before:left-[calc(50%-28px)] cu:before:w-14 cu:before:pointer-events-none cu:before:[background:linear-gradient(90deg,transparent,rgb(40_20_0/.07)_38%,rgb(40_20_0/.2)_50%,rgb(40_20_0/.07)_62%,transparent)] cu:data-one:before:hidden cu:max-[640px]:before:hidden cu:max-[640px]:grid-cols-1 cu:max-[640px]:basis-[260px] cu:max-[640px]:w-[260px] cu:max-[640px]:max-w-full cu:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_96px),calc((100svh_-_200px)*2000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_32px),calc((100svh_-_200px)*1000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:w-auto">
             <img data-rd-l="" className={PAGE} src={x.pages[0]} alt={`${x.alt} 1`} width="1000" height="1415" decoding="async" loading="lazy" />
-            {n > 1 && <img data-rd-r="" className={PAGE} src={x.pages[1]} alt={`${x.alt} 2`} width="1000" height="1415" decoding="async" loading="lazy" />}
+            {/* phones read one page at a time: the right page is never shown at 640px and under, whatever state the behaviour left it in
+                (user 2026-12-08, a phone shot with the two pages stacked, "in the mobile show single page") */}
+            {n > 1 && <img data-rd-r="" className={`${PAGE} cu:max-[640px]:hidden!`}src={x.pages[1]} alt={`${x.alt} 2`} width="1000" height="1415" decoding="async" loading="lazy" />}
           </div>
-          <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={x.next} disabled={n <= 2} className={`${ARROW} cu:max-[640px]:right-2.5`} data-rd-next="" />
         </div>
-        <div className="cu:flex cu:items-center cu:justify-center cu:px-4 cu:py-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EFE3D2]">
-          <span className="cu:min-w-24 cu:text-center cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)" aria-live="polite"><b data-rd-label="" className="cu:font-semibold cu:text-(--ink)">{n > 1 ? '1–2' : '1'}</b> {x.of} {n}</span>
+        <div className="cu:flex cu:justify-center cu:px-4 cu:pt-5 cu:pb-6 cu:max-[640px]:pb-4">
+          <span className="cu:inline-flex cu:items-center cu:gap-1 cu:p-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-10px_rgb(40_20_0/.45)]">
+            <Button variant="ghost" size="sm" iconOnly iconStart="arrow-left" label={x.prev} disabled data-rd-prev="" />
+            <span className="cu:min-w-[104px] cu:px-1 cu:text-center cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:tabular-nums" aria-live="polite"><b data-rd-label="" className="cu:font-semibold cu:text-(--ink)">{n > 1 ? '1–2' : '1'}</b> {x.of} {n}</span>
+            <Button variant="ghost" size="sm" iconOnly iconStart="arrow" label={x.next} disabled={n <= 2} data-rd-next="" />
+          </span>
         </div>
       </figure>
     </div>
@@ -96,7 +108,41 @@ export function initCourseReader() {
     let at = 0;
     const step = () => (one.matches ? 1 : 2);
 
+    // The page turn (user 2026-12-07, "the page turing animation is missing add that"; it was a 18px slide of the whole spread):
+    // a leaf pinned at the spine carries the page that leaves on its front and the page that arrives on its back, so a spread turns
+    // as a book's does. The half the leaf uncovers is held on its old page until the leaf has passed over it, or the new page would
+    // show before the turn reached it. One page at a time (phones) and reduced motion keep the slide.
+    const slide = (dir) => spread.animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    const TURN = 620;
+    const flip = (dir, was) => {
+      if (step() !== 2 || !R || R.hidden || !was.r) return slide(dir);
+      spread.querySelectorAll('[data-rd-leaf]').forEach((el) => el.remove());
+      spread.style.position = 'relative';
+      spread.style.perspective = '2200px';
+      const sheet = (src, css) => {
+        const d = document.createElement('div');
+        d.dataset.rdLeaf = '';
+        d.setAttribute('aria-hidden', 'true');
+        d.style.cssText = `position:absolute;top:0;bottom:0;pointer-events:none;background:#fff url("${src}") center/100% 100% no-repeat;${css}`;
+        return d;
+      };
+      const hold = sheet(dir > 0 ? was.l : was.r, `z-index:2;${dir > 0 ? 'left:0;right:50%;' : 'left:50%;right:0;'}`);
+      const leaf = document.createElement('div');
+      leaf.dataset.rdLeaf = '';
+      leaf.setAttribute('aria-hidden', 'true');
+      leaf.style.cssText = 'position:absolute;z-index:3;top:0;bottom:0;left:50%;right:0;transform-style:preserve-3d;transform-origin:left center;pointer-events:none;will-change:transform;box-shadow:0 0 44px rgb(40 20 0 / .3);';
+      const front = sheet(dir > 0 ? was.r : R.src, 'left:0;right:0;backface-visibility:hidden;');
+      const back = sheet(dir > 0 ? L.src : was.l, 'left:0;right:0;backface-visibility:hidden;transform:rotateY(180deg);');
+      leaf.append(front, back);
+      spread.append(hold, leaf);
+      const turn = leaf.animate([{ transform: `rotateY(${dir > 0 ? 0 : -180}deg)` }, { transform: `rotateY(${dir > 0 ? -180 : 0}deg)` }], { duration: TURN, easing: 'cubic-bezier(.42,.03,.26,1)' });
+      setTimeout(() => hold.remove(), TURN * 0.52);
+      const clear = () => { leaf.remove(); hold.remove(); };
+      turn.finished.then(clear, clear);
+    };
+
     const show = (dir = 0) => {
+      const was = { l: L.src, r: R && !R.hidden ? R.src : '' };
       const n = step();
       if (n === 2) at -= at % 2;
       L.src = pages[at];
@@ -107,15 +153,14 @@ export function initCourseReader() {
         else { R.hidden = true; R.alt = ''; }
       }
       lab.textContent = pair ? `${at + 1}–${at + 2}` : `${at + 1}`;
+      spread.toggleAttribute('data-one', !pair);
       const focused = document.activeElement;
       prev.disabled = at === 0;
       next.disabled = at + n >= pages.length;
       if (focused === prev && prev.disabled && !next.disabled) next.focus();
       if (focused === next && next.disabled && !prev.disabled) prev.focus();
       pages.slice(at + n, at + 2 * n).forEach((u) => { const im = new Image(); im.src = u; });
-      if (dir && !reduced()) {
-        spread.animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      }
+      if (dir && !reduced()) flip(dir, was);
     };
 
     prev.addEventListener('click', () => { if (at > 0) { at = Math.max(0, at - step()); show(-1); } });
@@ -137,13 +182,19 @@ export function initCourseReader() {
         window.__lenis?.[on ? 'stop' : 'start']?.();
         label(on);
       };
+      // Some browsers accept the request and never answer it (no fullscreenchange, the promise never settles: the Claude app's
+      // browser pane, embedded webviews), so the click did nothing (user 2026-12-08, "full screen is not working"). If the page is
+      // not full screen 400ms after the request, the reader fills the window instead; a late answer is undone.
       full.addEventListener('click', () => {
         if (rd.hasAttribute('data-full')) return fake(false);
         if (document.fullscreenElement) return document.exitFullscreen();
-        if (!rd.requestFullscreen) return fake(true);
-        rd.requestFullscreen().catch(() => fake(true));
+        if (!rd.requestFullscreen || !document.fullscreenEnabled) return fake(true);
+        let done = false;
+        const fall = () => { if (done) return; done = true; if (document.fullscreenElement !== rd) fake(true); };
+        const wait = setTimeout(fall, 400);
+        rd.requestFullscreen().then(() => { clearTimeout(wait); if (done && rd.hasAttribute('data-full')) document.exitFullscreen().catch(() => {}); done = true; }, () => { clearTimeout(wait); fall(); });
       });
-      document.addEventListener('fullscreenchange', () => label(document.fullscreenElement === rd));
+      document.addEventListener('fullscreenchange', () => label(document.fullscreenElement === rd || rd.hasAttribute('data-full')));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rd.hasAttribute('data-full')) fake(false); });
     }
 

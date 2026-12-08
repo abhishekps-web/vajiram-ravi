@@ -3,7 +3,7 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 export default function CourseLearn({ v }) {
   if (v.overview || !v.learn.length) return null;
   return (
-    <div id="learn" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="learn" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{P.learnTitle}</h2>
       <ul className="cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-4 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[760px]:grid-cols-1">
         {v.learn.map((t, i) => (
