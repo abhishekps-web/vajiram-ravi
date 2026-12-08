@@ -42,6 +42,8 @@
 @source "../components/sections/article-page.jsx";
 @source "../components/ui/page-hero.jsx";
 @source "../components/sections/text-page.jsx";   /* the plain text pages (app/disclaimer) */
+@source "../components/sections/pyq-page.jsx";   /* the previous year papers page (app/upsc-previous-year-papers) */
+@source "../app/upsc-previous-year-papers";
 @source "../components/sections/fee-structure-page.jsx";   /* the fee structure page's tables (app/fee-structure) */
 @source "../app/fee-structure";
 @source "../app/courses";
