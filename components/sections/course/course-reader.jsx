@@ -31,7 +31,9 @@ export default function CourseReader({ v }) {
         <div className="cu:flex cu:items-center cu:justify-center cu:px-7 cu:pt-6 cu:pb-2 cu:max-[640px]:px-4 cu:max-[640px]:pt-5 cu:[:is(:fullscreen,[data-full])>&]:flex-auto cu:[:is(:fullscreen,[data-full])>&]:min-h-0">
           <div data-rd-spread="" className="cu:relative cu:grid cu:grid-cols-2 cu:min-w-0 cu:grow-0 cu:shrink cu:basis-[min(100%,max(380px,calc((100svh_-_400px)*2000/1415)))] cu:before:content-[''] cu:before:absolute cu:before:z-1 cu:before:inset-y-0 cu:before:left-[calc(50%-28px)] cu:before:w-14 cu:before:pointer-events-none cu:before:[background:linear-gradient(90deg,transparent,rgb(40_20_0/.07)_38%,rgb(40_20_0/.2)_50%,rgb(40_20_0/.07)_62%,transparent)] cu:data-one:before:hidden cu:max-[640px]:before:hidden cu:max-[640px]:grid-cols-1 cu:max-[640px]:basis-[260px] cu:max-[640px]:w-[260px] cu:max-[640px]:max-w-full cu:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_96px),calc((100svh_-_200px)*2000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:basis-[min(calc(100vw_-_32px),calc((100svh_-_200px)*1000/1415))] cu:max-[640px]:[:is(:fullscreen,[data-full])_&]:w-auto">
             <img data-rd-l="" className={PAGE} src={x.pages[0]} alt={`${x.alt} 1`} width="1000" height="1415" decoding="async" loading="lazy" />
-            {n > 1 && <img data-rd-r="" className={PAGE} src={x.pages[1]} alt={`${x.alt} 2`} width="1000" height="1415" decoding="async" loading="lazy" />}
+            {/* phones read one page at a time: the right page is never shown at 640px and under, whatever state the behaviour left it in
+                (user 2026-12-08, a phone shot with the two pages stacked, "in the mobile show single page") */}
+            {n > 1 && <img data-rd-r="" className={`${PAGE} cu:max-[640px]:hidden!`}src={x.pages[1]} alt={`${x.alt} 2`} width="1000" height="1415" decoding="async" loading="lazy" />}
           </div>
         </div>
         <div className="cu:flex cu:justify-center cu:px-4 cu:pt-5 cu:pb-6 cu:max-[640px]:pb-4">
@@ -180,13 +182,19 @@ export function initCourseReader() {
         window.__lenis?.[on ? 'stop' : 'start']?.();
         label(on);
       };
+      // Some browsers accept the request and never answer it (no fullscreenchange, the promise never settles: the Claude app's
+      // browser pane, embedded webviews), so the click did nothing (user 2026-12-08, "full screen is not working"). If the page is
+      // not full screen 400ms after the request, the reader fills the window instead; a late answer is undone.
       full.addEventListener('click', () => {
         if (rd.hasAttribute('data-full')) return fake(false);
         if (document.fullscreenElement) return document.exitFullscreen();
-        if (!rd.requestFullscreen) return fake(true);
-        rd.requestFullscreen().catch(() => fake(true));
+        if (!rd.requestFullscreen || !document.fullscreenEnabled) return fake(true);
+        let done = false;
+        const fall = () => { if (done) return; done = true; if (document.fullscreenElement !== rd) fake(true); };
+        const wait = setTimeout(fall, 400);
+        rd.requestFullscreen().then(() => { clearTimeout(wait); if (done && rd.hasAttribute('data-full')) document.exitFullscreen().catch(() => {}); done = true; }, () => { clearTimeout(wait); fall(); });
       });
-      document.addEventListener('fullscreenchange', () => label(document.fullscreenElement === rd));
+      document.addEventListener('fullscreenchange', () => label(document.fullscreenElement === rd || rd.hasAttribute('data-full')));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rd.hasAttribute('data-full')) fake(false); });
     }
 

@@ -15,7 +15,9 @@ const SUM = 'cu:group/sum cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-poi
 const CHEV = 'cu:size-4 cu:shrink-0 cu:text-(--brand) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none';
 const SEC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand)';
 const SEC_N = 'cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
-const TOPICS = 'cu:grid cu:grid-cols-3 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-7 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[900px]:grid-cols-2 cu:max-[640px]:grid-cols-1';
+// two columns in every section (user 2026-12-08, "make it two column in all curriculum"; was three, two from 900px): topics like
+// "Constitutional framework and evolution" wrapped in the third-width columns. Phones keep one.
+const TOPICS = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-7 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[640px]:grid-cols-1';
 const TOPIC = "cu:relative cu:pl-5 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-['']";
 
 const UNFOLD = (

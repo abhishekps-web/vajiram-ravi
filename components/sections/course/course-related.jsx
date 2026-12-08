@@ -18,16 +18,19 @@ export default function CourseRelated({ v }) {
     <SectionWrapper id="related" labelledBy="relH" compact className="cu:ground-beige" data-related>
       <h2 id="relH" className="h2 h2--sec rv cu:text-center cu:mx-auto cu:text-balance" style={{ '--d': '0.05s' }}>{R.title}</h2>
       <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:mx-auto cu:max-w-[62ch] cu:text-center cu:text-balance cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
-      <div className="rv cu:relative cu:mt-(--hd-gap)" style={{ '--d': '0.16s' }}>
-        <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-6 cu:px-6 cu:pt-4 cu:pb-8 cu:max-[1023px]:-mx-(--px) cu:max-[1023px]:px-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:snap-x cu:snap-mandatory cu:scroll-px-6 cu:max-[1023px]:scroll-px-(--px) cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:min-[1024px]:[mask-image:linear-gradient(90deg,transparent,#000_24px,#000_calc(100%-24px),transparent)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>
+      <div className="rv cu:relative cu:mt-(--hd-gap) cu:min-[641px]:has-[[data-related-nav]:not([hidden])]:mb-6" style={{ '--d': '0.16s' }}>
+        <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-5 cu:px-5 cu:pt-4 cu:pb-8 cu:max-[1023px]:-mx-(--px) cu:max-[1023px]:px-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:snap-x cu:snap-mandatory cu:scroll-px-5 cu:max-[1023px]:scroll-px-(--px) cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>
           {v.cards.map((it) => <li key={it.id} className="cu:shrink-0 cu:snap-start cu:flex cu:basis-[calc((100%-60px)/4)] cu:max-[1180px]:basis-[calc((100%-40px)/3)] cu:max-[860px]:basis-[calc((100%-20px)/2)] cu:max-[560px]:basis-[82%] cu:[&>*]:w-full"><CourseCard it={it} now={BUILT} /></li>)}
         </ul>
-        <div className="cu:flex cu:items-center cu:justify-center cu:gap-3 cu:mt-2 cu:[&[hidden]]:hidden" data-related-nav hidden>
+        <div className="cu:flex cu:items-center cu:justify-center cu:gap-3 cu:mt-2 cu:[&[hidden]]:hidden cu:min-[641px]:absolute cu:min-[641px]:inset-x-[-22px] cu:min-[641px]:top-0 cu:min-[641px]:bottom-8 cu:min-[641px]:z-2 cu:min-[641px]:m-0 cu:min-[641px]:items-center cu:min-[641px]:justify-between cu:min-[641px]:pointer-events-none cu:min-[641px]:[&>*]:pointer-events-auto cu:min-[641px]:[&_.btn]:[--btn-bg:#fff] cu:min-[641px]:[&_.btn]:[--btn-shadow:0_8px_18px_-10px_rgba(60,25,5,.45)] cu:min-[641px]:[&_.btn:disabled]:opacity-0 cu:[&_.btn]:[transition:opacity_.3s_var(--ease)]" data-related-nav hidden>
           <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label={R.prev} className="cu:max-[640px]:hidden!" data-related-prev="" />
-          {/* carousel indicator (user 2026-12-04, "add a carousel indicator here"): between the arrows, under the cards (user 2026-12-08, the arrows
-              moved off the rail's edges, where they covered the cards). One dot per scroll position, at most MAX_DOTS; the behaviour hides the spare ones */}
+          {/* carousel indicator (user 2026-12-04, "add a carousel indicator here"): centred under the cards, with the arrows on the rail's
+              edges at the cards' middle from 641px, as the /courses rail (user 2026-12-08, "Related courses side arrows are missing", "use
+              this same approach" with a shot of /courses' rail; supersedes the same day's 0725ea9, which put them under the cards beside
+              the dots because they covered the cards: they sit half over the last card, as on /courses). Phones swipe,
+              no arrows. One dot per scroll position, at most MAX_DOTS; the behaviour hides the spare ones */}
           <CarouselDots id="relDots" tone="light" label={R.dots} labels={Array.from({ length: Math.min(v.cards.length, MAX_DOTS) }, (_, k) => R.dot(k + 1, Math.min(v.cards.length, MAX_DOTS)))} active={0}
-            controls="relTrack" />
+            controls="relTrack" className="cu:min-[641px]:absolute cu:min-[641px]:left-1/2 cu:min-[641px]:top-[calc(100%+12px)] cu:min-[641px]:-translate-x-1/2" />
           <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} className="cu:max-[640px]:hidden!" data-related-next="" />
         </div>
       </div>

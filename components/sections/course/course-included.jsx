@@ -21,7 +21,8 @@ export default function CourseIncluded({ v }) {
           {t.items.map(([n, unit, title, text, points]) => (
             <li key={title} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-3.5 cu:py-6 cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
               <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1">
-                <b className="cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)">{n}</b>
+                {/* the figure in brand orange (user 2026-12-08, "use this color for number", a shot of these figures in the brand rust; was ink): #C2410C on the #F6EDE0 box is about 4.4:1, fine at 30-38px */}
+                <b className="cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--brand)">{n}</b>
                 <span className="cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)">{unit}</span>
               </p>
               <div>
