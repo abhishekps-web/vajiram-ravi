@@ -132,7 +132,7 @@ export default function BatchesPage({ items, groups, copy: P }) {
   return (
     <>
       <FilterBar query={query} onQuery={setQuery} searchLabel={P.searchLabel} filters={filters} count={count} noun={[P.one, P.many]} />
-      <SectionWrapper id="all-batches" aria-label={P.listLabel} tight>
+      <SectionWrapper id="all-batches" aria-label={P.listLabel} tight className="cu:[#all-batches&]:pt-[40px]! cu:max-[1023px]:[#all-batches&]:pt-0!">
         <div className="cf-cols cu:p-0!">
           <div className="cf-main">
             <div id="batchGrid" className="cu:grid cu:grid-cols-[minmax(0,1fr)] cu:gap-[56px] cu:max-[560px]:gap-[44px] cu:text-left cu:[&_[hidden]]:hidden!">

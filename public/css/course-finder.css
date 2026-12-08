@@ -207,7 +207,7 @@
 
 /* phones: each category's cards are a swipe row, the next card peeking in, with dots under it */
 @media (max-width: 560px) {
-  .cf-rail .cf-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--px) * -1); padding: 4px var(--px) 12px; scroll-padding-inline: var(--px); overscroll-behavior-x: contain; }
+  .cf-rail .cf-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overflow-y: hidden; margin: -8px calc(var(--px) * -1) -28px; padding: 12px var(--px) 40px; scroll-padding-inline: var(--px); overscroll-behavior-x: contain; }
   .cf-rail .cf-grid::-webkit-scrollbar { display: none; }
   .cf-rail .cf-card { scroll-snap-align: start; }
   .cf-rail__dots { display: flex; justify-content: center; margin-top: 6px; }
