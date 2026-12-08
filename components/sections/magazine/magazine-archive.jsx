@@ -79,7 +79,7 @@ function EditionCard({ it, name, latest, flash, i, a4 }) {
   );
 }
 
-export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4, plain }) {
+export default function MagazineArchive({ issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty }) {
   const [year, setYear] = useState('all');
   const [month, setMonth] = useState('all');
   // a yearly booklet filters by part in place of month (user 2026-12-08, "we could add a filter to filter the year and part")
@@ -90,7 +90,7 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
   const noun = P.units[unit] || P.units.issue;
 
   const list = useMemo(() => {
-    const hit = issues.filter((it) => (year === 'all' || it.year === year) && (month === 'all' || it.key.slice(5) === month) && (part === 'all' || it.part === part));
+    const hit = issues.filter((it) => (year === 'all' || it.year === year) && (month === 'all' || it.key.slice(5, 7) === month) && (part === 'all' || it.part === part));
     return sort === 'old' ? [...hit].reverse() : hit;
   }, [issues, year, month, part, sort]);
   useEffect(() => setShown(PAGE), [year, month, part, sort]);
@@ -150,7 +150,10 @@ export default function MagazineArchive({ issues, years, latestKeys, name, unit,
               ))}
             </ul>
           ) : (
-            <p className="cf-none">{edition ? P.noneEdition : P.none} <button type="button" className="cf-clear" onClick={clearAll}>{P.clear}</button></p>
+            /* nothing published yet (The Analyst's handouts: the official CMS returned none, 8 Dec 2026): one plain line, no Clear */
+            !issues.length && empty
+              ? <p className="cf-none">{empty}</p>
+              : <p className="cf-none">{edition ? P.noneEdition : P.none} <button type="button" className="cf-clear" onClick={clearAll}>{P.clear}</button></p>
           )}
           {list.length > shown && (
             <div className="cu:flex cu:justify-center cu:mt-8">

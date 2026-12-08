@@ -16,7 +16,9 @@ export const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)
 // the latest cover centred, the previous issue peeking out on its right and the one before on its left (user 2026-12-05, "align
 // it in the middle, instead of showing the back books at the right, show one at the right and one at the left"); they spread a
 // little on hover
-const STACK_R = 'cu:[transform:translateX(25%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(29%)_rotate(5deg)]';
+// the YouTube mark, as on the course page's topper videos (course-proof.jsx)
+const YT = <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><rect width="40" height="28" rx="7" fill="#FF0000" /><path d="M16 8.5v11l9.5-5.5z" fill="#fff" /></svg>;
+const STACK_R ='cu:[transform:translateX(25%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(29%)_rotate(5deg)]';
 const STACK_L = 'cu:[transform:translateX(-25%)_rotate(-4deg)] cu:fine:group-hover:[transform:translateX(-29%)_rotate(-5deg)]';
 // the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures
 const CARD = [
@@ -54,10 +56,24 @@ export default function MagazineHero({ v }) {
       <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [null, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
 
       <div className="cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10">
-        <article className={`rv ${CARD}${v.strip ? '' : ' cu:min-[1101px]:grid-cols-[300px_minmax(0,1fr)]'}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
+        <article className={`rv ${CARD}${v.strip ? '' : W?.video ? ' cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] cu:max-[1100px]:grid-cols-[minmax(0,1fr)]' : ' cu:min-[1101px]:grid-cols-[300px_minmax(0,1fr)]'}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
           {/* the latest cover, the next two issues fanned behind it (a new one every month, a series); decorative, the button is the link.
               A yearly booklet's hero has no Read (its parts are the archive's first cards, just below; user 2026-12-08), so its stack is
               no link and does not spread on hover: it would be a mouse-only way in that the keyboard cannot reach */}
+          {/* a video series (The Analyst): the official page's embedded video in the cover's place (user 2026-12-08, "use an embedded yt
+              video instead of the daily video"); its thumbnail and the YouTube mark until played, then the player in place
+              (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos */}
+          {W?.video && (
+            <div className="cu:self-start cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
+              <div data-mag-video={W.video} data-mag-video-title={W.videoTitle} className="cu:relative cu:aspect-video cu:overflow-hidden cu:rounded-[12px] cu:bg-[#1A0A02] cu:shadow-[0_14px_28px_-20px_rgba(45,18,4,.5)]">
+                <button type="button" aria-label={`${P.play}: ${W.videoTitle}`} className="cu:group cu:absolute cu:inset-0 cu:block cu:size-full cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:focus-visible:outline-3 cu:focus-visible:outline-offset-[-3px] cu:focus-visible:outline-(--brand)">
+                  <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.03)]" src={`https://i.ytimg.com/vi/${W.video}/maxresdefault.jpg`} alt="" width="1280" height="720" decoding="async" fetchPriority="high" />
+                  <span className="cu:absolute cu:left-1/2 cu:top-1/2 cu:w-[68px] cu:h-12 cu:-translate-x-1/2 cu:-translate-y-1/2 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translate(-50%,-50%)_scale(1.1)] cu:[&>svg]:block cu:[&>svg]:size-full">{YT}</span>
+                </button>
+              </div>
+            </div>
+          )}
+          {!W?.video && (
           <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:self-start cu:max-[760px]:hidden`}>
             <span className="cu:relative cu:block cu:w-[62%] cu:mx-auto">
               {v.issues.slice(1, 3).map((it, k) => (
@@ -70,6 +86,7 @@ export default function MagazineHero({ v }) {
               </span>
             </span>
           </Stack>
+          )}
 
           <div className="cu:min-w-0">
             <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
@@ -145,6 +162,27 @@ export default function MagazineHero({ v }) {
       </div>
     </>
   );
+}
+
+// the hero's video (The Analyst): a click swaps the thumbnail for the youtube-nocookie player, playing; binds once
+let videoBound = false;
+export function initMagazineVideo() {
+  if (videoBound) return;
+  videoBound = true;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mag-video] > button');
+    if (!btn) return;
+    const box = btn.parentElement;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.magVideo}?autoplay=1&rel=0`;
+    f.title = box.dataset.magVideoTitle || 'YouTube video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.className = 'cu:absolute cu:inset-0 cu:size-full cu:border-0';
+    Object.assign(f.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0' });
+    btn.replaceWith(f);
+    f.focus();
+  });
 }
 
 // Read more / Show less on the hero intro; binds once per box
