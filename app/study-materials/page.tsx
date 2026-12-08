@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 /**
  * The Current affairs page: free UPSC study material (first built as the Free Resources page in Solomon's repo, /free-resources
- * there, 7 Dec 2026), added here at its own address. Built from this site's own header, page head, FAQ and footer; the root
+ * there, 7 Dec 2026), added here at its own address, /study-materials (user 2026-12-08, "rename the link to study materials"; was /current-affairs, which redirects). Built from this site's own header, page head, FAQ and footer; the root
  * layout adds the WhatsApp button.
  */
 export default function CurrentAffairsRoute() {

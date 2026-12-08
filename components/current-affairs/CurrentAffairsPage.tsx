@@ -63,10 +63,10 @@ function Folder({ item: m, i }: { item: FolderItem; i: number }) {
 }
 
 /** His listing pages' breadcrumb (Courses, FAQs, Upcoming batches): Home, then this page. */
-const CRUMBS = [["/", "Home"], [null, "Current affairs"]];
+const CRUMBS = [["/", "Home"], [null, "Study material"]];
 
 /**
- * The Current affairs page (/current-affairs; built as the Free Resources page in Solomon's repo, /free-resources there, and
+ * The Current affairs page (/study-materials, was /current-affairs; built as the Free Resources page in Solomon's repo, /free-resources there, and
  * moved here on 7 Dec 2026; Figma 1361:38711, 21 Nov 2026): its words and order from the design.
  * 7 Dec 2026 (the user): the page head as the course index's (his PageHero: breadcrumb, title, introduction, the collage at the
  * sides), this site's header, FAQ and footer, and no
@@ -78,7 +78,7 @@ const CRUMBS = [["/", "Home"], [null, "Current affairs"]];
  *   4. why it matters: the team homepage's "Why Vajiram & Ravi" cards (WhyChoose, its copy here), under a centred head
  *   5. the role of study material: the course detail page's numbered points (its "How the programme helps"), beside a photograph
  *   6. FAQs: his FAQ section (components/ui/faq: the heading and introduction, the rows; no button, 7 Dec 2026)
- * The footer follows outside it (app/current-affairs) and the root layout adds the floating WhatsApp button.
+ * The footer follows outside it (app/study-materials) and the root layout adds the floating WhatsApp button.
  */
 export default function CurrentAffairsPage() {
   return (
@@ -163,22 +163,15 @@ export default function CurrentAffairsPage() {
           </div>
 
           <div className="kv">
-            {/* 5. the role of study material: the course detail page's numbered points (its "How the programme helps": a hairline over
-                each, the number large in the brand serif, every point open), stacked beside the photograph (7 Dec 2026, the user) */}
+            {/* 5. the role of study material: the course page's "Enrol in five steps" card (course/course-join.jsx; user 2026-12-08,
+                "change the layout to look like this"): the brand-orange box with the jaali, the title in white, the points numbered 01-03 */}
             <section className="fr-sec fr-role2" aria-labelledby="frRole">
-              <div className="fr-role2__hd">
-                <h2 id="frRole" className="h2 h2--sec rv" style={d(0.12)}>
-                  {frRole.heading}
-                </h2>
-              </div>
-              <div className="fr-role3">
-                <figure className="fr-role3__ph rv" style={d(0.16)}>
-                  <img src={frRole.points[0].photo.src} alt={frRole.points[0].photo.alt} width={frRole.points[0].photo.width} height={frRole.points[0].photo.height} loading="lazy" decoding="async" />
-                </figure>
-                <ol className="fr-role3__pts">
+              <div className="fr-steps rv" style={d(0.12)}>
+                <h2 id="frRole" className="fr-steps__t">{frRole.heading}</h2>
+                <ol className="fr-steps__list">
                   {frRole.points.map((p, i) => (
-                    <li key={p.title} className="rv" style={d(0.2 + 0.06 * i)}>
-                      <span className="fr-role3__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <li key={p.title} className="rv" style={d(0.16 + 0.07 * i)}>
+                      <span className="fr-steps__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                       <div>
                         <h3>{p.title}</h3>
                         <p>{p.text}</p>

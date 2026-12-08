@@ -11,7 +11,7 @@ const links = {
 };
 
 /**
- * The Current affairs page (/current-affairs; the Free Resources page in Solomon's repo), in the words of the Figma workfile's "UPSC Study Materials –
+ * The Current affairs page (/study-materials, was /current-affairs; the Free Resources page in Solomon's repo), in the words of the Figma workfile's "UPSC Study Materials –
  * consistent – 22 Oct" (1361:38711, 21 Nov 2026): the head, all study materials, the sources, the benefits, the
  * role of study material in preparation and the FAQs. Laid out in the language of the About page.
  *

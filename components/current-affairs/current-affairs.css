@@ -148,8 +148,6 @@
    the heading, the button at the right ---------- */
 /* its foot: compact, as every section (VAR, 7 Dec 2026) */
 .fr-page .kv .fr-role2 { padding-bottom: calc(var(--sec-y) * .65); }
-.fr-page .kv .fr-role2__hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
-.fr-page .kv .fr-role2__hd .h2 { max-width: 720px; }
 
 /* ---------- 6. FAQs: the team site's FAQ section (src/team-staging/components/ui/faq), his sheets' look as it is (7 Dec 2026;
    was Kevin's FAQ restyled here) ---------- */
@@ -160,39 +158,34 @@
 /* no pattern behind it: the page's plain ground, as the sections around it (7 Dec 2026, the user; WhyChoose draws the faded jaali) */
 .fr-page #benefits { background: transparent !important; }
 
-/* 5. the role of study material, as the course detail page's numbered points (course-detail.css .cd-top .cd-how, 7 Dec 2026): the
-   photograph and the points side by side, half and half; each point under a warm hairline (#E2C7A8), its number 400 44px in the
-   brand serif, its title 600 22px/1.25 serif, its line 15px/1.55; all three open, spread over the photograph's height */
-.fr-page .kv .fr-role3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: stretch; margin-top: var(--hd-gap); }
-.fr-page .kv .fr-role3__ph { position: relative; min-height: 420px; margin: 0; overflow: hidden; border-radius: 12px; background: var(--sand);
-  box-shadow: 0 24px 48px -32px rgba(80, 48, 16, .35); }
-.fr-page .kv .fr-role3__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fr-page .kv .fr-role3__pts { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-.fr-page .kv .fr-role3__pts li { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; padding-top: 20px; border-top: 1px solid #E2C7A8; }
-/* no line over the first point (7 Dec 2026, the user), the lines only between them */
-.fr-page .kv .fr-role3__pts li:first-child { padding-top: 0; border-top: 0; }
-.fr-page .kv .fr-role3__n { font: 400 44px/1 var(--f-title); letter-spacing: -.02em; color: var(--brand); font-variant-numeric: lining-nums; }
-.fr-page .kv .fr-role3__pts h3 { margin: 0; font: 600 22px/1.25 var(--f-title); letter-spacing: -.005em; color: var(--ink); text-wrap: balance; }
-.fr-page .kv .fr-role3__pts p { margin: 6px 0 0; font: 400 15px/1.55 var(--f); color: var(--body); text-wrap: pretty; }
 
+/* 5. the role of study material, as the course page's "Enrol in five steps" card (course/course-join.jsx, user 2026-12-08): flat
+   brand orange, 20px corners, the jaali at 14% fading in from the edges; the title Newsreader 500 in white; each point a 50px number
+   column (the body size, cream at 70%), a Mukta 600 18px title and its line in cream at 70%. Change both together. */
+.fr-page .kv .fr-steps { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; background: var(--brand); color: #fff; }
+.fr-page .kv .fr-steps::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14;
+  background: url(/assets/img/patterns/jaali.svg); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
+.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.fr-page .kv .fr-steps__list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
+.fr-page .kv .fr-steps__list li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: baseline; }
+.fr-page .kv .fr-steps__n { font: 400 var(--body-fs)/var(--body-lh) var(--f); font-variant-numeric: tabular-nums; color: rgba(255, 248, 238, .7); transition: transform .45s var(--spring, ease); }
+.fr-page .kv .fr-steps__list li:hover .fr-steps__n { transform: translateX(3px); }
+.fr-page .kv .fr-steps__list h3 { margin: 0; font: 600 18px/1.35 var(--f); color: #fff; }
+.fr-page .kv .fr-steps__list p { margin: 4px 0 0; max-width: 72ch; font: 400 var(--body-fs)/var(--body-lh) var(--f); color: rgba(255, 248, 238, .7); text-wrap: pretty; }
+@media (max-width: 560px) { .fr-page .kv .fr-steps { padding: 28px 20px; } .fr-page .kv .fr-steps__list li { grid-template-columns: 40px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-steps__n { transition: none; } }
 /* ---------- the phone and tablet layout (VAR pass, 5 Dec 2026: the page is fluid now, FLUID_PAGES in lib/canvas.ts; it was the
    1440 canvas zoomed to a quarter on phones) ---------- */
 @media (max-width: 1100px) {
   .fr-page .kv .fr-band { grid-template-columns: minmax(0, 1fr); gap: var(--hd-gap); }
   .fr-page .kv .sm__grid--res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fr-page .kv .fr-car { margin-top: -30px; }   /* the band's 24px gap, less the folder's 30px of tab room */
-  .fr-page .kv .fr-role2__hd { flex-direction: column; align-items: flex-start; gap: var(--hd-gap); }
-  .fr-page .kv .fr-role3 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .fr-page .kv .fr-role3__ph { min-height: 0; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 760px) {
   .fr-page .kv .sm__grid--res { grid-template-columns: minmax(0, 1fr); }
   .fr-page .kv .fr-srcs.sm__grid--res { grid-auto-columns: 86%; }
   .fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: start; }
   .fr-page .kv .fr-car__arrows { display: none; }
-  .fr-page .kv .fr-role3__pts li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; }
-  .fr-page .kv .fr-role3__n { font-size: 38px; }
-  .fr-page .kv .fr-role3__pts h3 { font-size: 20px; }
 }
 
 /* a button without its glow (the Button's shadow={false}, .btn--flat, as in the site's buttons.css): the sources' card actions
