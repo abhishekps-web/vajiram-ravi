@@ -324,8 +324,12 @@
   // a year's block brought under the nav
   const toBlock = (k, y, smooth) => {
     const el = document.getElementById(blockId(k, y)); if (!el) return;
-    const nav = $('#nav'), jb = $('.tp-bar--all');   // (under the nav and the stuck year selector)
-    const top = scrollY + el.getBoundingClientRect().top - ((nav && nav.getBoundingClientRect().bottom) || 76) - (jb ? jb.offsetHeight : 0) - 12;
+    // (the year's heading lands a set gap under the stuck year selector, where the bar will be once stuck, not where it is now; the block's
+    // own top padding no longer leaves the previous year's last line showing under the bar: user 2026-12-08, "i am able to see the soon
+    // text of the toppers from 2020")
+    const nav = $('#nav'), jb = $('.tp-bar--all'), head = el.querySelector('.tp-rule') || el;
+    const under = jb ? (parseFloat(getComputedStyle(jb).top) || 0) + jb.offsetHeight : ((nav && nav.getBoundingClientRect().bottom) || 76);
+    const top = scrollY + head.getBoundingClientRect().top - under - (innerWidth <= 600 ? 20 : 36);
     scrollTo({ top, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   };
   const show = (k, y) => {

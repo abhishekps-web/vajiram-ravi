@@ -177,8 +177,10 @@ export function ArticleHero({ a, author }) {
     <>
       <PageHero id="articleHero" crumbs={[['/', 'Home'], [null, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
         <span className={META}>
-          <span>{P.by} <a className={META_A} href={author.href}>{author.name}</a></span>
-          {DOT}
+          {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
+              hangs at a line's end (user 2026-12-08, as the disclaimer) */}
+          <span className="cu:max-[640px]:basis-full">{P.by} <a className={META_A} href={author.href}>{author.name}</a></span>
+          <span aria-hidden="true" className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" />
           <time dateTime={`${a.date}T${a.time}:00+05:30`}>{formatDate(a.date)}</time>
           {DOT}
           <span>{P.read(a.minutes)}</span>
@@ -200,7 +202,7 @@ export default function ArticlePage({ a }) {
   const faqTitle = P.faqTitle(a.topic);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
   return (
-    <SectionWrapper id="article" labelledBy="articleHeroH" tight className="cu:overflow-clip! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+    <SectionWrapper id="article" labelledBy="articleHeroH" tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
       <div className={GRID}>
         <div className={`cf-main ${COL}`}>
           <article>
@@ -228,7 +230,9 @@ export default function ArticlePage({ a }) {
             )}
           </article>
         </div>
-        <SideIndex title={P.indexTitle} items={index} prefix="s-" hashKey="s" style={{ '--d': '.2s' }}>
+        {/* on phones and tablets the contents are a row of underline tabs flush under the hero (.cf-side--tabs, course-finder.css;
+            user 2026-12-08, "fix the tab", after the disclaimer), not pills */}
+        <SideIndex title={P.indexTitle} items={index} prefix="s-" hashKey="s" className="cf-side--tabs" style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">{P.help.k}</p>
             <p className="cf-help__t">{P.help.t}</p>

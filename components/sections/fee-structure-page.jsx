@@ -20,7 +20,8 @@ import '@/app/tailwind-sections.css';
 // The tables take the course pages' comparison-table look (course-compare.jsx: white, a #EADBC4 border, 12px corners, hairlines),
 // the head row in the brand orange with white caps; a course with a page of ours links to it (no arrow, user 2026-12-08, "remove
 // the arrow mark"; the name turns brand on hover, and its underline sweeps in as the link Button's does, user 2026-12-08). On phones each row stacks: the course over its duration, the fee under them
-// (the head row hidden, each value labelled for screen readers).
+// (the head row hidden, each value labelled for screen readers), the price in the brand's dark orange there (user 2026-12-08, "in mobile
+// view update the colour of the price to a dark orange").
 // the head row as the article pages' tables (article-page.jsx, the syllabus page; user 2026-12-08, "use a colour like this for the heading
 // of table"): #FBF6EE ground, a #EADBC4 rule under it, warm-grey 600 12px caps (was white caps on the brand orange)
 const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
@@ -58,7 +59,7 @@ function FeeTable({ rows, T, caption }) {
                   {n
                     ? c.fees.map(([m, l]) => (
                       <span key={m} className="cu:block cu:whitespace-nowrap cu:max-[640px]:inline-block cu:max-[640px]:mr-4">
-                        <b className="cu:[font:600_17px/1.4_var(--f)] cu:text-(--ink)">₹{m}</b>
+                        <b className="cu:[font:600_17px/1.4_var(--f)] cu:text-(--ink) cu:max-[640px]:text-(--brand)">₹{m}</b>
                         {l && <span className="cu:ml-1.5 cu:[font:400_13px/1.4_var(--f)] cu:text-[#6B5A4E]">{l}</span>}
                       </span>
                     ))
