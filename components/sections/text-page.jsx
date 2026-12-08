@@ -42,11 +42,12 @@ export function TextPageHero({ id, page: P }) {
   return (
     <PageHero id={`${id}Hero`} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
       {/* the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
-          their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time */}
+          their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
+          author is its own line and the date and read time the second, so no diamond is left hanging at a line's end */}
       {P.by && (
         <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META}`}>
-          <span>By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
-          {DIAMOND}<time dateTime={P.updated}>{P.updatedText}</time>
+          <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
+          <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
           {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
         </span>
       )}
@@ -64,10 +65,11 @@ export default function TextPage({ id, page: P }) {
   );
   // with `sections` (the disclaimer, user 2026-12-08, "add a table of content and talk to us banner in the left"): the /faqs layout,
   // the shared SideIndex on the left (its contents, then the FAQ page's Talk to us card) beside the text, each part a /courses group
-  // heading; the route loads course-finder.css
+  // heading; the route loads course-finder.css. Below 1024px the tab row sits flush under the hero, as the course page's tabs do
+  // (no section padding above it; user 2026-12-08, "fix the spacing issue")
   if (S) {
     return (
-      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
         <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
           <div className="cf-main">
             <div className="cu:max-w-[820px]">
@@ -82,17 +84,15 @@ export default function TextPage({ id, page: P }) {
                   <Facts rows={P.contact} />
                 </section>
               )}
+              {/* phones and tablets (user 2026-12-08, "optimize the disclaimer for mobile"): the side column is a sticky row of underline
+                  tabs there (.cf-side--tabs, user 2026-12-08, "instead of chip use a tab"), which hides its card, so the Talk to us card
+                  closes the text instead */}
+              <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
-          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
-            <div className="cf-help">
-              <p className="cf-help__k">{HELP.k}</p>
-              <p className="cf-help__t">{HELP.t}</p>
-              <p className="cf-help__p">{HELP.p}</p>
-              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{HELP_CTA}</Button>
-            </div>
-          </SideIndex>
-        </div>
+          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" className="cf-side--tabs" style={d(0.2)}>
+            <Help />
+          </SideIndex>        </div>
       </SectionWrapper>
     );
   }
@@ -103,6 +103,18 @@ export default function TextPage({ id, page: P }) {
         {P.contact?.length > 0 && <Facts rows={P.contact} />}
       </article>
     </SectionWrapper>
+  );
+}
+
+// the /faqs Talk to us card
+function Help({ className = '' }) {
+  return (
+    <div className={`cf-help ${className}`}>
+      <p className="cf-help__k">{HELP.k}</p>
+      <p className="cf-help__t">{HELP.t}</p>
+      <p className="cf-help__p">{HELP.p}</p>
+      <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{HELP_CTA}</Button>
+    </div>
   );
 }
 

@@ -21,7 +21,9 @@ import '@/app/tailwind-sections.css';
 // the head row in the brand orange with white caps; a course with a page of ours links to it (no arrow, user 2026-12-08, "remove
 // the arrow mark"; the name turns brand on hover, and its underline sweeps in as the link Button's does, user 2026-12-08). On phones each row stacks: the course over its duration, the fee under them
 // (the head row hidden, each value labelled for screen readers).
-const TH = 'cu:px-5 cu:py-3 cu:text-left cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-white cu:whitespace-nowrap';
+// the head row as the article pages' tables (article-page.jsx, the syllabus page; user 2026-12-08, "use a colour like this for the heading
+// of table"): #FBF6EE ground, a #EADBC4 rule under it, warm-grey 600 12px caps (was white caps on the brand orange)
+const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
 const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:max-[640px]:p-0 cu:max-[640px]:block';
 const SR = 'cu:sr-only';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
@@ -34,7 +36,7 @@ function FeeTable({ rows, T, caption }) {
     <div className="cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white" style={{ '--d': '.08s' }}>
       <table className="cu:w-full cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
         <caption className={SR}>{caption}</caption>
-        <thead className="cu:bg-(--brand) cu:max-[640px]:hidden">
+        <thead className="cu:max-[640px]:hidden">
           <tr>
             <th scope="col" className={`${TH} cu:w-[58%]`}>{T.course}</th>
             <th scope="col" className={TH}>{T.fee}</th>
@@ -164,7 +166,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
           />
         </div>
       </div>
-    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip!">
+    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0!">
       <div className="cu:w-full cu:text-left cu:grid cu:grid-cols-[300px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[260px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
         <div className="cf-main">
           <div id="fee-fees" className="cf-group cu:mt-0!">
@@ -199,8 +201,17 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <Head id={faqs.id} label={faqs.label} />
             <FaqList items={faq.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
           </section>
+          {/* phones and tablets, as the disclaimer (user 2026-12-08, "optimize accommodation and fees structure page for mobile"): the
+              contents are a row of underline tabs flush under the search bar (.cf-side--tabs), which hides the side card, so the Talk to
+              us card closes the page instead */}
+          <div className="cf-help cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!">
+            <p className="cf-help__k">{FAQ_PAGE.help.k}</p>
+            <p className="cf-help__t">{FAQ_PAGE.help.t}</p>
+            <p className="cf-help__p">{FAQ_PAGE.help.p}</p>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{FAQ_SECTION.cta}</Button>
+          </div>
         </div>
-        <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" style={{ '--d': '.2s' }}>
+        <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" className="cf-side--tabs" style={{ '--d': '.2s' }}>
           {/* the /faqs Talk to us card under the contents, word for word (user 2026-12-08, "add a banner under the table of contents";
               brings back the card removed earlier the same day) */}
           <div className="cf-help">
