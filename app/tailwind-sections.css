@@ -40,6 +40,7 @@
 @source "../components/sections/infographics-page.jsx";
 @source "../app/infographics";
 @source "../components/sections/author-page.jsx";
+@source "../components/sections/article-page.jsx";
 @source "../components/ui/page-hero.jsx";
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
