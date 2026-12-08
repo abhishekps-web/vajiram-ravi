@@ -149,7 +149,7 @@ export const frSources = {
       cta: "Practise questions",
       href: links.dailyCurrentAffairs,
       tag: "Practice",
-      icon: `${IMG}/icon-answer-writing.svg`,
+      photo: "/assets/img/resources/cutout/previous-year-papers.webp",
     },
     {
       title: "Current Affairs Course for UPSC",
@@ -157,7 +157,7 @@ export const frSources = {
       cta: "View the course",
       href: links.currentAffairsCourse,
       tag: "Course",
-      photo: "/assets/img/resources/cutout/upsc-calendar.webp",
+      photo: "/assets/img/photos/why-6-classroom-online-800.webp",
     },
     {
       title: "Current Affairs of June 2024",

@@ -95,10 +95,14 @@
    two at a time: the course detail page's rail (.cd-rail: a track that snaps card by card, room around it for the folders' tilt,
    lift and shadow, no scroll bar), its round white arrows at the track's sides (.cd-arrow), his dots under it. The folders' tabs
    sit level with the heading (each folder has 30px of room on top for its tab) */
+/* the track runs 24px out to each side and 72px below (user 2026-12-08, "there is a clip for the shadow"): room for the hover
+   shadow, which reaches about 52px below a card; the sides stay under the 28px card gap so the next card never peeks in; those 24px fade to
+   transparent (mask), so the shadow dies away there instead of stopping at a hard line */
 .fr-page .kv .fr-car { position: relative; min-width: 0; margin-top: -26px; }
 .fr-page .kv .fr-srcs.sm__grid--res { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--card-gap)) / 2);
-  margin: -10px -12px -40px; padding: 10px 12px 40px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-  scroll-padding-inline: 12px; scrollbar-width: none; }
+  margin: -10px -24px -72px; padding: 10px 24px 72px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .fr-page .kv .fr-srcs.sm__grid--res::-webkit-scrollbar { display: none; }
 /* snap only at each page's first card: two cards a page here, one on phones (below) */
 .fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: none; }
