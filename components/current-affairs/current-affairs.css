@@ -221,3 +221,11 @@
   margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
 }
 .fr-page #materials .intro, .fr-page #benefits .intro { margin-inline: auto; }
+
+/* phones: one section space between light sections, not two (user 2026-12-09, "top and bottom padding should be consistent", on Why
+   free study material and the FAQs): Why, the orange Role box and the FAQs are light sections in a row, each with its own top and
+   bottom padding, so the gap under Why and above the FAQs was 83px against 42px above Why; the second of each pair drops its top
+   padding, so every gap is the one 42px (.65 of --sec-y) */
+@media (max-width: 640px) {
+  .fr-page .kv .fr-role2, .fr-page #faq { padding-top: 0 !important; }
+}

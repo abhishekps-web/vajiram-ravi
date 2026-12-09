@@ -215,7 +215,7 @@ export default function GsPostalBooksPage() {
   return (
     <>
       <FilterBar query={query} onQuery={setQuery} searchLabel={P.searchLabel} filters={[]} clearLabel="Clear" />
-      <SectionWrapper id="books" aria-label={P.listLabel} tight className="cu:[#books&]:pt-[40px]! cu:max-[1023px]:[#books&]:pt-0!">
+      <SectionWrapper id="books" aria-label={P.listLabel} tight className="cu:[#books&]:pt-[40px]! cu:max-[1023px]:[#books&]:pt-0! cu:max-[640px]:[#books&]:pb-0!">
         <div className="cf-cols cu:p-0!">
           <div className="cf-main">
             <div id="cfGroups">

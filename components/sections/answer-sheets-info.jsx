@@ -28,7 +28,9 @@ export function SheetsMains() {
   return (
     // noTop: the sheets above already end with one section space (--sec-y) under their last cards; with this section's own top padding
     // too there were 149px between the cards and the title (user 2026-12-09, "fix the spacing between the card and the upsc toppers answersheet")
-    <SectionWrapper id="sheetsMains" labelledBy="sheetsMainsH" compact noTop>
+    // no bottom padding on phones (user 2026-12-09, "check for padding issue"): with the FAQ section's own top padding the gap above
+    // its heading was 85px against about 44px between the other blocks; now it is the FAQ's 42px alone
+    <SectionWrapper id="sheetsMains" labelledBy="sheetsMainsH" compact noTop className="cu:max-[640px]:pb-0!">
       <h2 id="sheetsMainsH" className={H2} style={{ '--d': '.12s' }}>{M.title}</h2>
       <div className="cu:mt-(--hd-gap) cu:max-w-[760px] cu:mx-auto cu:grid cu:gap-4">
         {M.paras.map((p, i) => (

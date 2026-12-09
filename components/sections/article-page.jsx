@@ -3,6 +3,7 @@ import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
 import PageHero from '@/components/ui/page-hero';
+import ShareArticle from '@/components/ui/share-article';
 import { FaqList } from '@/components/ui/faq';
 import '@/app/tailwind-sections.css';
 import { ARTICLE_PAGE as P } from '@/lib/data/articles';
@@ -175,7 +176,8 @@ function Section({ id, title, children }) {
 // `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
 // About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, /accomodation-pg-near-vajiram; user 2026-12-09)
-export function ArticleHero({ a, author, align, media, size }) {
+// `share`: the Share article row under the read time (/accomodation-pg-near-vajiram, user 2026-12-09)
+export function ArticleHero({ a, author, align, media, size, share }) {
   const left = align === 'left';
   return (
     <>
@@ -189,6 +191,7 @@ export function ArticleHero({ a, author, align, media, size }) {
           {DOT}
           <span>{P.read(a.minutes)}</span>
         </span>
+        {share && <ShareArticle className="cu:mt-5 cu:max-[640px]:mt-4" />}
       </PageHero>
       {a.cover && (
         <div className={COVER_WRAP}>

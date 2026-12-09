@@ -4,7 +4,10 @@ import '@/app/tailwind-sections.css';
 import Stylesheet from '@/components/ui/stylesheet';
 import PageHero from '@/components/ui/page-hero';
 import FeeStructurePage from '@/components/sections/fee-structure-page';
+import RelatedPosts from '@/components/sections/related-posts';
+import { RELATED_POSTS } from '@/lib/data/related-posts';
 import { Byline } from '@/components/sections/text-page';
+import ShareArticle from '@/components/ui/share-article';
 import { FEE_PAGE as P, FEE_FAQ_LIVE as FAQ, feeTables } from '@/lib/data/fee-structure';
 import { ABOUT_HEAD } from '@/lib/data/about';
 
@@ -31,8 +34,10 @@ export default function Page() {
         {/* the lede, then the /disclaimer byline under it (user 2026-12-09); all left aligned (user 2026-12-09, "align everything to the left") */}
         {/* the About page's photograph of the institute on the right (user 2026-12-09), from 1024px */}
         <PageHero id="feeHero" align="left" size="course" crumbs={P.crumbs} title={P.heading}
-          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}>{P.intro}<span className="cu:flex cu:justify-start cu:mt-4 cu:max-[640px]:mt-3"><Byline page={P} className="cu:justify-start!" /></span></PageHero>
+          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}>{P.intro}<span className="cu:flex cu:justify-start cu:mt-4 cu:max-[640px]:mt-3"><Byline page={P} className="cu:justify-start!" /></span><ShareArticle className="cu:mt-5 cu:max-[640px]:mt-4" /></PageHero>
         <FeeStructurePage page={P} tables={feeTables()} faq={FAQ} />
+        {/* the Related articles carousel after the page (user 2026-12-09, moved here from /upsc-syllabus) */}
+        <RelatedPosts id="fee-related" title={RELATED_POSTS.title} items={RELATED_POSTS.items} />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />

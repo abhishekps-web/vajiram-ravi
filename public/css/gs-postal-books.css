@@ -96,14 +96,16 @@
 .gsb-mbar { display: none; }
 @media (max-width: 1023px) {
   .gsb .cf-side .gsb-cart { display: none; }
-  .gsb-mbar { display: block; position: fixed; z-index: 90; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  /* a full-width bar at the foot of the screen, as the course pages' phone enrol dock (CourseDock, fee-card.jsx; user 2026-12-09, "make
+     this as bottom bar same as we done on the course details page"; was a floating pill 12px in from the edges): white, the dock's top
+     hairline and soft upward shadow, 12px inside plus the safe area, the cart summary and View cart sharing the width half and half */
+  .gsb-mbar { display: block; position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    background: #fff; box-shadow: 0 -1px 0 rgba(45, 18, 4, .1), 0 -10px 28px -16px rgba(40, 15, 0, .35); animation: gsbUp .5s cubic-bezier(.22, .8, .24, 1) both; }
   /* (the site's grained paper, --paper-grain over the hero beige #F3E8D6, with a warm hairline and ink text; user 2026-12-09, "change
      the colour of the view cart container to a dark beige", then "can we use this colour" with a swatch of it; sand #D2B98F was
      picked first; was the ink #1E1A17 with white text) */
-  .gsb-mbar__btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 7px 7px 7px 16px; border: 0; border-radius: 999px;
-    background: var(--paper-grain), var(--hero-beige, #F3E8D6); color: var(--ink, #1E1A17); font: inherit; text-align: left; cursor: pointer;
-    box-shadow: inset 0 0 0 1px rgba(110, 66, 18, .18), 0 16px 32px -14px rgba(60, 30, 5, .45); animation: gsbUp .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both;
-    transition: translate .3s var(--ease, ease); }
+  .gsb-mbar__btn { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; width: 100%; padding: 0 0 0 6px;
+    border: 0; border-radius: 0; background: none; color: var(--ink, #1E1A17); font: inherit; text-align: left; cursor: pointer; }
   .gsb-mbar__btn:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 3px; }
   .gsb-mbar__ic { position: relative; display: grid; place-items: center; }
   .gsb-mbar__n { position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px;
@@ -111,9 +113,9 @@
   .gsb-mbar__tx { display: grid; gap: 1px; flex: 1; min-width: 0; }
   .gsb-mbar__tx b { font: 600 15px/1.25 var(--f); }
   .gsb-mbar__tx span { font: 400 13px/1.25 var(--f); color: rgba(30, 26, 23, .72); font-variant-numeric: tabular-nums; }
-  .gsb-mbar__go { flex: none; padding: 8px 18px; border-radius: 999px; background: var(--btn-brand-grad, linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%));
+  .gsb-mbar__go { display: grid; place-items: center; height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap; background: var(--btn-brand-grad, linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%));
     font: 700 16px/1.25 var(--f); color: #fff; transition: scale .25s var(--spring, ease); }
-  body:has(.gsb-mbar) { padding-bottom: 84px; }
+  body:has(.gsb-mbar) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   html:has(.gsb-mbar) .wa { translate: 0 -68px; transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .5s cubic-bezier(.22, .8, .24, 1); }
   .gsb-sheet .cf-sheet__p { padding-bottom: env(safe-area-inset-bottom); }
   .gsb-sheet .gsb-cart__list { max-height: 46vh; }
@@ -133,9 +135,8 @@ html:has(.gsb-sheet) .wa { opacity: 0; pointer-events: none; }
 }
 @keyframes gsbWin { from { opacity: 0; translate: 0 14px; scale: .98; } }
 @media (hover: hover) and (pointer: fine) { .gsb-mbar__btn:hover .gsb-mbar__go { scale: 1.05; } }
-@keyframes gsbUp { from { opacity: 0; translate: 0 16px; } }
+@keyframes gsbUp { from { opacity: 0; translate: 0 100%; } }
 @media (min-width: 641px) and (max-width: 1023px) {
-  .gsb-mbar { left: 50%; right: auto; width: min(560px, calc(100% - 24px)); translate: -50% 0; }
   .gsb-sheet .cf-sheet__p { max-width: 560px; margin: 0 auto; border-radius: 20px 20px 0 0; }
 }
 

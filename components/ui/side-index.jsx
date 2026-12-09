@@ -6,6 +6,7 @@ const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? '
 export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', className = '', style, children }) {
   const [active, setActive] = useState(items[0]?.id);
   const list = useRef(null);
+  const jump = useRef(0);
   const ids = items.map(i => i.id).join(',');
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     if (!el || !cur) return;
     if (matchMedia('(max-width: 1023px)').matches) {
       const edge = 24, l = cur.offsetLeft, r = l + cur.offsetWidth;
-      if (el.scrollWidth > el.clientWidth + 1 && (l - edge < el.scrollLeft || r + edge > el.scrollLeft + el.clientWidth)) el.scrollTo({ left: Math.max(0, l - (el.clientWidth - cur.offsetWidth) / 2), behavior: smooth() });
+      if (el.scrollWidth > el.clientWidth + 1 && (l - edge < el.scrollLeft || r + edge > el.scrollLeft + el.clientWidth)) el.scrollTo({ left: Math.max(0, l - (el.clientWidth - cur.offsetWidth) / 2), behavior: Date.now() < jump.current ? 'auto' : smooth() });
       return;
     }
     if (el.scrollHeight <= el.clientHeight + 1) return;
@@ -43,6 +44,8 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
   const pick = id => {
     setActive(id);
     try { history.replaceState(null, '', `#${hashKey}=${id}`); } catch {}
+    jump.current = Date.now() + 2000;
+    addEventListener('scrollend', () => { jump.current = 0; }, { once: true });
     document.getElementById(`${prefix}${id}`)?.scrollIntoView({ behavior: smooth(), block: 'start' });
   };
 

@@ -1,4 +1,5 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
+import ShareArticle from '@/components/ui/share-article';
 import PageHero from '@/components/ui/page-hero';
 import SideIndex from '@/components/ui/side-index';
 import Button from '@/components/ui/button';
@@ -56,10 +57,12 @@ export function Byline({ page: P, className = '' }) {
 // `align` and `media` pass through to PageHero: the disclaimer has the fee structure page's hero, left aligned with the About page's
 // building photograph at the right (user 2026-12-09, "update the hero of disclaimer as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, the disclaimer; user 2026-12-09)
-export function TextPageHero({ id, page: P, align, media, size }) {
+// `share`: the Share article row under the byline (the disclaimer, user 2026-12-09)
+export function TextPageHero({ id, page: P, align, media, size, share }) {
   return (
     <PageHero id={`${id}Hero`} align={align} size={size} media={media} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
       <Byline page={P} className={align === 'left' ? 'cu:justify-start!' : ''} />
+      {share && <ShareArticle className="cu:mt-5 cu:max-[640px]:mt-4" />}
     </PageHero>
   );
 }

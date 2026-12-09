@@ -1,10 +1,12 @@
 'use client';
+import { useId, useRef, useState } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
 import { FaqList } from '@/components/ui/faq';
 import { T_BODY } from '@/components/ui/type';
 import Button from '@/components/ui/button';
 import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
+import { FEE_UPDATES as U } from '@/lib/data/fee-structure';
 import '@/app/tailwind-sections.css';
 
 // The fee structure page's body (app/fee-structure), reworked to the official page vajiramandravi.com/ias-fees-structure (user
@@ -28,9 +30,25 @@ const SR = 'cu:sr-only';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-[72ch]`;
 
+// On phones (640px and under) a table shows its first PHONE_ROWS courses and a full-width outline button for the rest (user 2026-12-09,
+// "optimize this page for mobile": the two tables, 39 and 40 courses as cards, made the page about 14,000px tall there); "Show fewer"
+// folds them again and brings the table's top back into view. Wider screens always show every row.
+const PHONE_ROWS = 8;
 function FeeTable({ rows, T, caption }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const box = useRef(null);
+  const more = rows.length > PHONE_ROWS;
+  const toggle = () => {
+    setOpen(!open);
+    if (open && box.current) {
+      const top = box.current.getBoundingClientRect().top;
+      if (top < 0) (window.__lenis ? window.__lenis.scrollTo(box.current, { offset: -140, immediate: true }) : box.current.scrollIntoView());
+    }
+  };
   return (
-    <div className="cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white" style={{ '--d': '.08s' }}>
+    <>
+    <div ref={box} className="cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white" style={{ '--d': '.08s' }}>
       <table className="cu:w-full cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
         <caption className={SR}>{caption}</caption>
         <thead className="cu:max-[640px]:hidden">
@@ -40,11 +58,11 @@ function FeeTable({ rows, T, caption }) {
             <th scope="col" className={TH}>{T.duration}</th>
           </tr>
         </thead>
-        <tbody>
-          {rows.map(c => {
+        <tbody id={id}>
+          {rows.map((c, i) => {
             const [[n]] = c.fees;
             return (
-              <tr key={c.name} className="cu:group/row cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:[transition:background-color_.25s] cu:fine:hover:bg-[#FFF8F0] cu:max-[640px]:grid cu:max-[640px]:grid-cols-[minmax(0,1fr)_auto] cu:max-[640px]:gap-x-4 cu:max-[640px]:gap-y-1.5 cu:max-[640px]:px-4 cu:max-[640px]:py-4">
+              <tr key={c.name} className={`${more && !open && i >= PHONE_ROWS ? 'cu:max-[640px]:hidden ' : ''}cu:group/row cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:[transition:background-color_.25s] cu:fine:hover:bg-[#FFF8F0] cu:max-[640px]:grid cu:max-[640px]:grid-cols-[minmax(0,1fr)_auto] cu:max-[640px]:gap-x-4 cu:max-[640px]:gap-y-1.5 cu:max-[640px]:px-4 cu:max-[640px]:py-4`}>
                 <th scope="row" className={`${TD} cu:text-left cu:font-normal cu:max-[640px]:col-span-2`}>
                   {c.href
                     ? <a href={c.href} lang={c.lang} className={`${NAME} cu:no-underline cu:pb-[2px] cu:[box-decoration-break:clone] cu:[background:linear-gradient(currentColor,currentColor)_0_calc(100%_-_5px)/0_1.5px_no-repeat] cu:[&:lang(hi)]:[background-position:0_100%] cu:[transition:color_.25s,background-size_.4s_var(--btn-pop)] cu:hover:bg-size-[100%_1.5px] cu:focus-visible:bg-size-[100%_1.5px] cu:group-hover/row:text-(--brand) cu:focus-visible:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-sm`}>{c.name}</a>
@@ -71,6 +89,12 @@ function FeeTable({ rows, T, caption }) {
         </tbody>
       </table>
     </div>
+    {more && (
+      <div className="cu:mt-4 cu:min-[641px]:hidden">
+        <Button variant="outline" size="sm" fullWidth shadow={false} aria-expanded={open} aria-controls={id} onClick={toggle}>{open ? T.showLess : T.showAll.replace('{n}', rows.length)}</Button>
+      </div>
+    )}
+    </>
   );
 }
 
@@ -80,7 +104,9 @@ const LINK = 'cu:font-semibold cu:text-(--brand) cu:no-underline cu:pb-[2px] cu:
 function Rich({ p }) {
   if (typeof p === 'string') return p;
   return p.map((r, i) => (typeof r === 'string' ? r
-    : r.a ? <a key={i} href={r.href} className={LINK}>{r.a}</a>
+    : r.a ? (/^https?:/.test(r.href)
+      ? <a key={i} href={r.href} className={LINK} target="_blank" rel="noopener">{r.a}<span className="vh"> (opens in a new tab)</span></a>
+      : <a key={i} href={r.href} className={LINK}>{r.a}</a>)
     : <b key={i} className="cu:font-semibold cu:text-(--ink)">{r.b}</b>));
 }
 
@@ -96,6 +122,30 @@ function Head({ id, label, d = '0s' }) {
   );
 }
 
+// "Latest UPSC Exam 2027 Updates" (user 2026-12-09, "this section is missing add this section back"; the official page's box, its
+// copy FEE_UPDATES), above the FAQs (user 2026-12-09, "this section should be on top of faq"): a section like the others, its title
+// the page's section heading (user 2026-12-09, "use a proper heading"; it was a brand pill inside the card) and an entry in On this
+// page ("add this section to the content rail as well"); the heading inside a paper card (user 2026-12-09, "move the heading in
+// side the box") (#FBF6EE, the #EADBC4 hairline, card corners) with a
+// clock and the last-updated line, then each update on its own line led by the system 7px brand diamond (user 2026-12-09, "use
+// diamonds instead of arrow"); its links are the page's (semibold brand, the underline sweeping in).
+const CLOCK = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
+const DIAMOND = <span className="cu:block cu:size-[7px] cu:mt-[calc(.5lh-3.5px)] cu:ml-0.5 cu:bg-(--brand) cu:rotate-45" aria-hidden="true" />;
+const UPD_LI = `cu:grid cu:grid-cols-[12px_minmax(0,1fr)] cu:gap-3 cu:m-0 ${T_BODY} cu:max-w-none!`;
+function Updates({ s }) {
+  return (
+    <section id={`fee-${s.id}`} className="cf-group" aria-labelledby={`feeh-${s.id}`}>
+      <div className="rv cu:p-8 cu:max-[640px]:p-4 cu:rounded-(--r-card,16px) cu:bg-[#FBF6EE] cu:border cu:border-[#EADBC4]">
+        <Head id={s.id} label={s.label} />
+        <p className="cu:mt-3 cu:mb-0 cu:flex cu:items-center cu:gap-2 cu:[font:500_14px/1.4_var(--f)] cu:text-[#6B5A4E] cu:[&_svg]:size-4 cu:[&_svg]:shrink-0">{CLOCK}{U.updated}</p>
+        <ul className="cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:grid cu:gap-3.5">
+          {U.items.map((it, i) => <li key={i} className={UPD_LI}>{DIAMOND}<span><Rich p={it} /></span></li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function FeeStructurePage({ page: P, tables, faq }) {
   const T = P.table;
   const [structure, offline, online, faqs] = P.toc;
@@ -106,7 +156,9 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   // on phones and tablets the contents are a chip row: each chip a short name (`P.chips`), so more than one fits on the screen (user
   // 2026-12-09, "optimize the 3 pages for mobile"; the official titles made each chip 250-345px wide on a 375px phone)
   const chip = (s) => ({ ...s, label: <><span className="cu:max-[1023px]:hidden">{s.label}</span><span className="cu:min-[1024px]:hidden">{P.chips[s.id]}</span></> });
-  const index = [offline, online, structure, faqs].map(chip);
+  const updates = { id: 'updates', label: U.title };
+  // the related posts row after the page is not in the index (user 2026-12-09, "remove related post from the content rail and on the mobile too")
+  const index = [offline, online, structure, updates, faqs].map(chip);
 
   return (
     <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!">
@@ -127,6 +179,8 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
               {P.structure.map((p, i) => <p key={i} className={P_TXT}><Rich p={p} /></p>)}
             </div>
           </section>
+
+          <Updates s={updates} />
 
           <section id={`fee-${faqs.id}`} className="cf-group" aria-labelledby={`feeh-${faqs.id}`}>
             <Head id={faqs.id} label={faqs.label} />
