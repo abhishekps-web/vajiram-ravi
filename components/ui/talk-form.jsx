@@ -2,7 +2,7 @@ import Button, { setButtonLoading } from '@/components/ui/button';
 import { $, $$, esc, PHONE, SITE } from '@/lib/site';
 import { CATS } from '@/lib/data/courses';
 import { BATCHES } from '@/lib/data/batches';
-import { TIMES, MSG } from '@/lib/data/talk-to-us';
+import { TIMES, MSG, SUPPORT_TOPICS, SUPPORT_MSG } from '@/lib/data/talk-to-us';
 import '@/app/tailwind-sections.css';
 
 const FORM = [
@@ -108,6 +108,82 @@ export default function TalkForm({ p = '', className = '', style, source = 'home
       </div>
     </form>
   );
+}
+
+const TEXTAREA = `${FIELD} cu:block cu:w-full cu:h-auto! cu:min-h-[3.2em] cu:mt-[6px] cu:resize-none cu:bg-transparent cu:leading-[1.6]! cu:placeholder:text-[rgba(27,42,82,.38)] cu:placeholder:font-medium`;
+
+export function SupportForm({ p = 's-', className = '', style, source = 'contact-support' }) {
+  return (
+    <form className={`${FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source}>
+      <h3 className={EYEBROW} id={`${p}formH`}>Help &amp; support</h3>
+      <p className={SENT}>
+        <Clause say="Hi, I'm " label="Full name" htmlFor={`${p}sName`}>
+          <input id={`${p}sName`} className={INPUT} name="name" autoComplete="name" required placeholder="your full name" aria-label="Your full name" />
+        </Clause>
+        <Clause say="and I need help with " label="Topic" htmlFor={`${p}sTopic`}>
+          <select id={`${p}sTopic`} className={SELECT} name="topic" required aria-label="What you need help with">
+            <option value="">pick a topic</option>
+            {SUPPORT_TOPICS.map(t => <option key={t}>{t}</option>)}
+          </select>
+        </Clause>
+        <Clause say="Please call me on " label="Mobile number" htmlFor={`${p}sPhone`} tel>
+          <span className="cu:[font:600_1.05em_Caveat,cursive] cu:text-[rgba(27,42,82,.6)]" aria-hidden="true">+91</span>
+          <input id={`${p}sPhone`} className={`${INPUT} cu:flex-[1_1_0%] cu:w-auto!`} name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength="10" autoComplete="tel-national" required placeholder="10-digit mobile" aria-label="Your 10-digit mobile number" />
+        </Clause>
+        <Clause say="or email me on " label="Email (optional)" htmlFor={`${p}sEmail`}>
+          <input id={`${p}sEmail`} className={INPUT} name="email" type="email" autoComplete="email" placeholder="you@email.com" aria-label="Your email, optional" />
+        </Clause>
+        <span className="cu:block cu:mt-[4px]">
+          <label htmlFor={`${p}sQuery`}>My query is </label>
+          <textarea id={`${p}sQuery`} className={TEXTAREA} name="query" rows="2" required minLength="5" placeholder="tell us in a few words" />
+        </span>
+      </p>
+      <p className={ERR} id={`${p}formErr`} role="alert" />
+      <Button type="submit" id={`${p}formBtn`} fullWidth iconEnd="arrow" className="cu:mt-[18px]">Send my query</Button>
+      <p className={CONSENT}>
+        By submitting, you agree that Vajiram &amp; Ravi may contact you by phone, WhatsApp, SMS or email about your query. See our{" "}
+        <a className={CONSENT_LINK} href={`${SITE}privacy-policy/`} target="_blank" rel="noopener">Privacy Policy</a> for details.
+      </p>
+      <div className={DONE} id={`${p}formOk`} role="status" tabIndex="-1">
+        <h3 className={EYEBROW}>Query received</h3>
+        <p id={`${p}okMsg`} />
+      </div>
+    </form>
+  );
+}
+
+export function bindSupportForm(p = 's-') {
+  const form = $(`#${p}form`);
+  if (!form || form._bound) return form;
+  form._bound = true;
+  const field = Object.fromEntries(Object.keys(SUPPORT_MSG).map(id => [id, $(`#${p}${id}`)]));
+  const { sName, sPhone, sTopic, sQuery } = field;
+  const err = $(`#${p}formErr`), btn = $(`#${p}formBtn`);
+  if (window.enhanceSelect) window.enhanceSelect(sTopic);
+  sPhone.addEventListener('input', () => { sPhone.value = sPhone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10})/, '').slice(0, 10); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid'));
+    sName.value = sName.value.trim();
+    sQuery.value = sQuery.value.trim();
+    const bad = Object.keys(field).find(k => !field[k].checkValidity());
+    if (bad) { field[bad].setAttribute('aria-invalid', 'true'); err.textContent = SUPPORT_MSG[bad]; field[bad].focus(); return; }
+    err.textContent = '';
+    setButtonLoading(btn, true, 'Sending…');
+    const data = { ...Object.fromEntries(new FormData(form)), phone: '+91' + sPhone.value, source: form.dataset.source, page: location.pathname };
+    try {
+      await send(form.dataset.endpoint, data);
+      $(`#${p}okMsg`).textContent = `Our support team will call +91 ${sPhone.value} about ${sTopic.value.toLowerCase()}.`;
+      form.classList.add('done');
+      $(`#${p}formOk`).focus();
+    } catch (ex) {
+      err.textContent = ex.message === 'not-configured'
+        ? `Online queries aren't connected yet, so nothing was sent. Please call ${PHONE}, Monday to Saturday, 9 am to 7 pm.`
+        : `We couldn't send your query. Try again, or call ${PHONE}.`;
+    } finally { setButtonLoading(btn, false); }
+  });
+  return form;
 }
 
 const optgroup = (label, items) => `<optgroup label="${esc(label)}">${items.map(t => `<option>${esc(t)}</option>`).join('')}</optgroup>`;

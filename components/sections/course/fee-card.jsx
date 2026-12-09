@@ -24,7 +24,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
       {course.title && (
         <div className="cu:hidden cu:min-[1101px]:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:grid-rows-[1fr]" data-course-sum inert>
           <div className="cu:min-h-0 cu:overflow-hidden">
-            <div className="cu:flex cu:items-center cu:gap-3 cu:px-3 cu:pt-3 cu:pb-3 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:opacity-0 cu:[transform:translateY(-6px)] cu:[transition:opacity_.4s_var(--ease),transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:opacity-100 cu:in-data-[scrolled]:[transform:none]">
+            <div className="cu:flex cu:items-center cu:gap-3 cu:px-5 cu:pt-4 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:opacity-0 cu:[transform:translateY(-6px)] cu:[transition:opacity_.4s_var(--ease),transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:opacity-100 cu:in-data-[scrolled]:[transform:none]">
               <div className="cu:min-w-0 cu:flex-1">
                 <p className="cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2" lang={course.lang} aria-hidden="true">{course.title}</p>
                 {course.rating && (
@@ -46,7 +46,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
           </div>
         </div>
       )}
-      <div className="cu:px-3 cu:pt-3 cu:pb-3">
+      <div className="cu:px-5 cu:pt-4 cu:pb-5">
         {!course.photo?.src && (
           <div className="cu:flex cu:items-center cu:justify-end cu:gap-3 cu:-mt-2 cu:-mr-2">
             <div className="cu:flex cu:items-center cu:gap-2">
