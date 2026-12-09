@@ -55,7 +55,7 @@ export default function MagazineHero({ v }) {
   // h1: [before, accent] reads "before: accent" (The Recitals); [before, accent, after] reads as written ("Yojana Magazine Summary
   // PDF for UPSC"); the accent in the brand colour, as on the beige grounds elsewhere
   const [t1, t2, t3] = v.h1;
-  const title = <>{t3 === undefined ? <>{t1}: </> : t1}<span className="cu:text-(--brand)">{t2}</span>{t3}</>;
+  const title = <>{t3 === undefined ? <>{t1}: </> : t1}{t2 && <span className="cu:text-(--brand)">{t2}</span>}{t3}</>;
   return (
     <>
       <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
@@ -132,7 +132,8 @@ export default function MagazineHero({ v }) {
             {/* a yearly booklet: one specific download per part of the latest edition, under the intro and its Read more (user
                 2026-12-08, "add a download option just above the read more to download the latest version, so the CTA must be
                 specific"; Read more opens the paragraph above it, so it stays right under its text, and the buttons come next, as on
-                the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name */}
+                the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name; no `btn--fit`, so on phones each fills the width, the system's full-width CTA (user
+                2026-12-10, "make this cta fill width, only for this page"; this block draws on GS Mains Probable alone) */}
             {/* one named download in place of the parts (Economic Survey: the official "ECONOMIC SURVEY 2023-24 PDF" link) */}
             {v.download && (
               <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
@@ -143,7 +144,7 @@ export default function MagazineHero({ v }) {
               <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
                 {v.parts.map((pt, i) => (
                   <Button key={pt.key} variant={i ? 'outline' : 'primary'} shadow={!i}
-                    discIcons={DL_DISC} className={`${DL_ROLL} btn--fit`}
+                    discIcons={DL_DISC} className={DL_ROLL}
                     href={pt.pdf} target="_blank" ariaLabel={P.downloadLabel(pt.label, pt.mb)} data-mag-dl={pt.pdf} data-mag-file={fileName(v.coverName, pt.label)}>
                     {pt.part ? P.downloadPart(pt.part) : P.download}
                   </Button>

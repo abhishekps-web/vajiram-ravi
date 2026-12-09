@@ -92,11 +92,19 @@
 }
 /* `.btn--fit` opts a button out of both phone rules: it keeps its own width, the label and the disc side by side (user 2026-12-10,
    Hrishikesh, "make the btn content fit in mobile", the magazine pages' Why section Read) */
-/* magazine pages only (user 2026-12-10: no change to the course detail page or any other page today): the Read alongside cards'
+/* the Free resources cards, the homepage's and the magazine pages' Read alongside (magazine pages first, user 2026-12-10; the homepage
+   the same day, "Yes, fix homepage"): the cards'
    left column only balances the disc, so on a 320-360px phone it gives way first and a long label ("See the summaries") never runs
-   under the disc; the homepage's Resources cards still do (to fix with the user's OK) */
+   under the disc */
 @media (max-width: 640px) {
-  body:has([data-mag-years]) #resGrid .btn.btn--disc { grid-template-columns: minmax(0, var(--btn-disc)) minmax(max-content, 1fr) var(--btn-disc); }
+  #resGrid .btn.btn--disc { grid-template-columns: minmax(0, var(--btn-disc)) minmax(max-content, 1fr) var(--btn-disc); }
+  /* the label keeps 10px each side, so the left column gives way before the words reach the disc (user 2026-12-10, "is there a cta
+     issue": at 360px "See the summaries" sat 1px from it, the 38px left column still in place); 15px type under 360px, where the card
+     is 194px */
+  #resGrid .btn.btn--disc > .btn__label { padding-inline: 10px; }
+}
+@media (max-width: 359px) {
+  #resGrid .btn.btn--disc > .btn__label { font-size: 15px; }
 }
 /* under 360px a fitted arrow CTA too wide for its card ("Read the August summary" needs 266px, the hero card has 231 at 320px) takes
    the full-width shape instead, the label and disc still side by side (QA 2026-12-10) */

@@ -33,11 +33,12 @@ export function MagazineInside({ v, wrap }) {
 }
 
 // a closing line under a block, its bold lead-in first (The Recitals' time budget, the summaries' "Or both" and "The summary")
-// `note.full`: the column's width, not 48em (user 2026-12-10, Kurukshetra's "Or both", "this also" full width)
+// a note (Or both, The summary, Time budget) runs the column's full width on every magazine page (user 2026-12-10, Kurukshetra's "Or
+// both", then Yojana's, then "this updates should be reflected in the following pages also"; was 48em)
 function Note({ note }) {
   if (!note) return null;
   return (
-    <p className={`rv cu:mt-6 cu:mb-0 ${note.full ? 'cu:max-w-none' : 'cu:max-w-[48em]'} cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
+    <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
       <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.text}
     </p>
   );
@@ -129,7 +130,7 @@ export function MagazineUse({ v, wrap }) {
           <ReasonCards id="useCards" items={s.items.map(([, t, d], i) => ({ t, d, icon: s.icons[i] }))} icons={ICON} className={s.items.length % 2 ? '' : 'cu:min-[641px]:grid-cols-2!'} />
         </div>
         <Note note={s.budget} />
-        {s.closing && <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-[48em] cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>{s.closing}</p>}
+        {s.closing && <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>{s.closing}</p>}
       </SectionWrapper>
     );
   }
