@@ -482,14 +482,15 @@ function EducatorFlow({ educators }: { educators: Educator[] }) {
   );
 }
 
-export default function Faculties() {
+// `eyebrow={false}`: no Faculty label over the title (the About page; user 2026-12-09, "remove" on the About page's Faculty, Our values and Since 1976 eyebrows)
+export default function Faculties({ column = false, eyebrow = true }: { column?: boolean; eyebrow?: boolean }) {
   const { heading, lead } = facultyIntro;
   return (
-    <SectionWrapper id="educators" labelledBy="educators-h" compact className="cu:isolate cu:overflow-clip cu:text-[#2a1a12] cu:leading-[1.45]">
+    <SectionWrapper id="educators" labelledBy="educators-h" compact={!column} column={column} className="cu:isolate cu:overflow-clip cu:text-[#2a1a12] cu:leading-[1.45]">
       <TextMotion rootId="educators" />
       <div className="cu:flex cu:flex-col cu:items-center cu:w-full cu:text-center cu:[&_.h2]:mx-auto cu:[&_.h2]:text-center cu:[&_.intro]:mx-auto cu:[&_.intro]:text-center cu:[&_.intro]:[text-wrap:balance]">
-        <SectionLabel>Faculty</SectionLabel>
-        <h2 id="educators-h" className="h2 h2--sec rv" style={{ "--d": ".12s" } as CSSProperties}>
+        {eyebrow && <SectionLabel>Faculty</SectionLabel>}
+        <h2 id="educators-h" className={`h2 h2--sec rv ${eyebrow ? "" : "cu:mt-0!"}`} style={{ "--d": ".12s" } as CSSProperties}>
           {heading.lead} {heading.emphasis}
         </h2>
         <p className="intro rv" style={{ "--d": ".2s" } as CSSProperties}>{lead}</p>

@@ -1,50 +1,57 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
-import ReasonCards from '@/components/ui/reason-cards';
 import FaqSection from '@/components/ui/faq';
-import { SHEETS_WHY as W, SHEETS_FAQ as F } from '@/lib/data/answer-sheets';
+import ReasonCards from '@/components/ui/reason-cards';
+import { SHEETS_FAQ as F, SHEETS_MAINS as M, SHEETS_IMPORTANCE as I } from '@/lib/data/answer-sheets';
 import '@/app/tailwind-sections.css';
 
-// drawn like the homepage's reason icons (why-choose.jsx ICONS): a 48 grid, one line, round ends, two small rays at the top right
-export const SHEET_ICONS = {
-  clock: (
-    <>
-      <circle cx="23" cy="26" r="16" />
-      <path d="M23 16v10l7 4.5" />
-      <path d="M19 6h8" />
-      <path d="M39 6l2.5-2.5M43 11l3.5-.5" />
-    </>
-  ),
-  diagram: (
-    <>
-      <rect x="5" y="10" width="14" height="10" rx="2.5" />
-      <rect x="27" y="10" width="14" height="10" rx="2.5" />
-      <rect x="16" y="34" width="14" height="10" rx="2.5" />
-      <path d="M12 20v6.5h22V20M23 26.5V34" />
-      <path d="M39 4l2.5-2.5M43.5 8l3-.5" />
-    </>
-  ),
-  checked: (
-    <>
-      <path d="M33 21V8a3 3 0 0 0-3-3H11a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h13" />
-      <path d="M14 14h13M14 21h13M14 28h7" />
-      <path d="M28 36l4.5 4.5L43 30" />
-      <path d="M39 6l2.5-2.5M43 11l3.5-.5" />
-    </>
-  ),
+// the benefits' icons, drawn like the homepage reason icons (why-choose.jsx): a 48 grid, one 3px line, round ends, two small rays
+// at the top right where the drawing leaves room (user 2026-12-09, "can we add icons instead of numbers"); sized as the homepage
+// reason cards (reason-cards.jsx: 30px in a 56px white disc, 44px on phones) so the line weight matches (user 2026-12-09, "check the icon weight")
+const ICON = {
+  structure: (<><rect x="7" y="7" width="30" height="8" rx="2.5" /><rect x="7" y="20" width="30" height="12" rx="2.5" /><rect x="7" y="37" width="18" height="6" rx="2.5" /><path d="M41 6l2.5-2.5M44.5 11l3-.5" /></>),
+  key: (<><circle cx="15" cy="32" r="9" /><path d="M21.5 25.5L40 7M34 13l5 5M29 18l4 4" /></>),
+  diagram: (<><rect x="5" y="10" width="14" height="10" rx="2.5" /><rect x="27" y="10" width="14" height="10" rx="2.5" /><rect x="16" y="34" width="14" height="10" rx="2.5" /><path d="M12 20v6.5h22V20M23 26.5V34" /><path d="M39 4l2.5-2.5M43.5 8l3-.5" /></>),
+  clock: (<><circle cx="23" cy="26" r="16" /><path d="M23 16v10l7 4.5" /><path d="M19 6h8" /><path d="M39 6l2.5-2.5M43 11l3.5-.5" /></>),
+  bulb: (<><path d="M22 5a13 13 0 0 0-7.5 23.6V34h15v-5.4A13 13 0 0 0 22 5z" /><path d="M16 40h12M18 45h8" /><path d="M40 6l2.5-2.5M43.5 11l3-.5" /></>),
+  checked: (<><path d="M33 21V8a3 3 0 0 0-3-3H11a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h13" /><path d="M14 14h13M14 21h13M14 28h7" /><path d="M28 36l4.5 4.5L43 30" /><path d="M39 6l2.5-2.5M43 11l3.5-.5" /></>),
+  scales: (<><path d="M24 8v32M15 42h18M9 14h30" /><path d="M9 14L4 26a5 5 0 0 0 10 0zM39 14l-5 12a5 5 0 0 0 10 0z" /></>),
+  medal: (<><circle cx="22" cy="31" r="11" /><path d="M15.5 22L10 5h8l4 9 4-9h8l-5.5 17" /><path d="M22 26v10" /><path d="M40 8l2.5-2.5M43.5 13l3-.5" /></>),
+  pen: (<><path d="M31 7l10 10-23 23H8V30z" /><path d="M26 12l10 10" /></>),
 };
 
-export function SheetsWhy() {
+// the official page's "for UPSC Mains" and "Importance" sections, after the sheets and before the FAQs, as there (user 2026-12-09;
+// "What a topper's copy teaches that notes can't", written for this page and not on the official one, removed the same day, "remove it"):
+// one section, the two blocks 64px apart (56px on phones), titles 500 24-36px, the nine benefits as paper cards with an icon,
+// 3 / 2 / 1 across
+const H2 = 'h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-[900px]! cu:text-balance cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!';
+const BODY = 'cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body,#4A4A4A) cu:text-pretty';
+export function SheetsMains() {
   return (
-    // flat beige, no jaali pattern, and no eyebrow, so the title starts the section (user 2026-12-05, "remove the eyebro and the pattern";
-    // was cu:ground-beige and a "Why it works" SectionLabel)
-    // title at the GS postal books block-title size (500 30px, 24px on phones) and the card titles 18px, as "What's in every book" (user 2026-12-05)
-    // the title on one line from 641px and the intro in two balanced lines, 600px wide (user 2026-12-05, "make the heading a single line and the subhead as 2 lines")
-    // the three cards held to 1000px from 1001px, so each is narrower and taller (user 2026-12-05, "reduce the width of the card a increase the height"; they ran the full 1320px column)
-    <SectionWrapper id="sheetsWhy" labelledBy="sheetsWhyH" compact className="cu:bg-(--hero-beige)">
-      <h2 id="sheetsWhyH" className="h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-none! cu:text-balance cu:min-[641px]:whitespace-nowrap cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!" style={{ '--d': '.12s' }}>{W.title}</h2>
-      <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{W.intro}</p>
-      <div className="cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:[&_h3]:text-[18px]! cu:min-[1001px]:max-w-[1000px] cu:mx-auto">
-        <ReasonCards id="sheetsWhyCards" items={W.points} icons={SHEET_ICONS} dotsLabel={W.dots} />
+    // noTop: the sheets above already end with one section space (--sec-y) under their last cards; with this section's own top padding
+    // too there were 149px between the cards and the title (user 2026-12-09, "fix the spacing between the card and the upsc toppers answersheet")
+    // no bottom padding on phones (user 2026-12-09, "check for padding issue"): with the FAQ section's own top padding the gap above
+    // its heading was 85px against about 44px between the other blocks; now it is the FAQ's 42px alone
+    <SectionWrapper id="sheetsMains" labelledBy="sheetsMainsH" compact noTop className="cu:max-[640px]:pb-0!">
+      {/* the photo at the left, the title and the two paragraphs at the right, the photo the larger share of a 1240px row, 6fr / 5fr ("make the image a bit more bigger", twice; was 5fr / 7fr, then 1fr / 1fr in 1120px), from 900px; stacked, photo first, below
+          (user 2026-12-09, "for this section use a image at the left and content to right, use diamond to address the points"; then "use the same content as this no need for diamond": the official text) */}
+      <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] cu:gap-x-12 cu:items-center cu:max-w-[1240px] cu:mx-auto cu:max-[900px]:grid-cols-1 cu:max-[900px]:gap-y-8">
+        {/* the same height, narrower (user 2026-12-09, "let the height of the image be the same, reduce the width"): 5fr of the row and
+            10:9, about 540 x 490px at 1440 (was 6fr and 4:3, 650 x 490px); 4:3 again once it stacks */}
+        <img className="rv cu:block cu:w-full cu:h-auto cu:aspect-[10/9] cu:object-cover cu:rounded-(--r-card,16px) cu:max-[900px]:aspect-[4/3]" src={M.photo.src} alt={M.photo.alt} width={M.photo.width} height={M.photo.height} loading="lazy" decoding="async" style={{ '--d': '.05s' }} />
+        <div>
+          <h2 id="sheetsMainsH" className={`${H2} cu:text-left! cu:mx-0!`} style={{ '--d': '.12s' }}>{M.title}</h2>
+          {M.paras.map((p, i) => (
+            <p key={i} className={`rv ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in)'} cu:mb-0 ${BODY}`} style={{ '--d': `${0.18 + i * 0.08}s` }}>{p}</p>
+          ))}
+        </div>
+      </div>
+      <h2 id="sheetsImportanceH" className={`${H2} cu:mt-16! cu:max-[640px]:mt-14!`} style={{ '--d': '.12s' }}>{I.title}</h2>
+      <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{I.intro}</p>
+      {/* the shared ReasonCards, the cards of the magazines' "Why should you read Yojana Magazine?" (user 2026-12-09, "need to update the
+          cards take a look at the cards in the why should read yojana section"): the icon disc beside the title, the line under both, 3 / 2
+          across, a swipe row with its own dots on phones (bound by initReasonDots in answer-sheets-page.jsx) */}
+      <div className="rv cu:mt-(--hd-gap) cu:max-w-[1120px] cu:mx-auto" style={{ '--d': '0.1s' }}>
+        <ReasonCards id="sheetsImpRow" items={I.items} icons={ICON} dotsLabel={I.title} />
       </div>
     </SectionWrapper>
   );

@@ -1,0 +1,263 @@
+/* ---------- "How the 11 months are structured." (#msp, the timeline): user 2026-12-04, "typography hierarchy needs more work; the side
+   dotted scroll animation has more attention than it needs; change the colour to the brand orange". Loaded after the other sheets.
+   Desktop first (mobile is designed later) ---------- */
+
+/* The line and dots: brand orange (was teal #326F66), and a guide, not a feature (user 2026-12-04, twice: "this is taking lots of
+   attention"). A hairline track, the scroll fill a pale tint of the brand, every dot a small hollow ring; only the step being read gets
+   one small solid dot. No glow, no bounce, no solid orange line */
+main.cd .cd-tl { --cd-brand: var(--brand, #C2410C); }
+main.cd .cd-tl li::before { left: 9px !important; top: 8px !important; width: 8px !important; height: 8px !important; background: #F3E8D6 !important;
+  box-shadow: 0 0 0 1px rgb(194 65 12 / .3) !important; transform: none !important; }
+main.cd .cd-tl.is-live li.is-on::before { background: #F3E8D6 !important; box-shadow: 0 0 0 1px rgb(194 65 12 / .55) !important; }
+main.cd .cd-tl li.is-now:not(.is-on)::before { background: #F3E8D6 !important; box-shadow: 0 0 0 1px rgb(194 65 12 / .3) !important; }
+main.cd .cd-tl.is-live li.is-cur::before { background: var(--brand, #C2410C) !important; box-shadow: 0 0 0 1px var(--brand, #C2410C) !important; }
+main.cd .cd-tl.is-live li::before { transition: background-color .3s ease, box-shadow .3s ease !important; }
+main.cd .cd-tl li:not(:last-child)::after { left: 12.5px; top: 20px; border-left: 1px solid rgb(194 65 12 / .14) !important; }
+main.cd .cd-tl.is-live::before { left: 12.5px !important; width: 1px !important; background: rgb(194 65 12 / .4) !important; }
+
+/* Each step is one group: when + title tight (4), the text a step further (8), the next step well apart (40) */
+main.cd .cd-tl li { padding-bottom: 40px; }
+main.cd .cd-tl li:last-child { padding-bottom: 0; }
+main.cd .cd-tl__when { color: var(--brand, #C2410C) !important; font-weight: 600; letter-spacing: .1em; }
+main.cd .cd-tl h3 { margin-top: 4px; }
+main.cd .cd-tl h3 + p { margin-top: 8px; max-width: 58ch; color: var(--body, #4A4A4A); }
+
+/* ---------- Curriculum: a quiet bar above the subjects, the count on the left and Expand all / Collapse all on the right (user 2026-12-04,
+   "we need an expand and collapse all option"). A text button in brand orange, not a filled CTA (the filled one was removed on 12-01,
+   "remove the cta"); the chevrons point apart to expand, together to collapse ---------- */
+main.cd #curriculum .cd-cur__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px;
+  padding: 0 4px 12px; border-bottom: 1px solid #EFE3D4; }
+main.cd #curriculum .cd-cur__sum { margin: 0; font: 600 15px/1.4 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }   /* (heavier and in the headings' ink: user 2026-12-04, "add a bit more hierarchy for this text") */
+main.cd #curriculum .cd-cur__all { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 2px; border: 0; background: none;
+  font: 600 15px/1.2 var(--f, "Mukta"), sans-serif; color: var(--brand, #C2410C); cursor: pointer;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+main.cd #curriculum .cd-cur__all:hover { text-decoration-color: currentColor; }
+main.cd #curriculum .cd-cur__all:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 3px; border-radius: 4px; }
+main.cd #curriculum .cd-cur__all svg path { transition: transform .25s ease; }
+main.cd #curriculum .cd-cur__all.is-all .cd-cur__all-a { transform: translateY(5.5px) rotate(180deg); transform-origin: 8px 5.25px; }
+main.cd #curriculum .cd-cur__all.is-all .cd-cur__all-b { transform: translateY(-5.5px) rotate(180deg); transform-origin: 8px 10.75px; }
+@media (prefers-reduced-motion: reduce) { main.cd #curriculum .cd-cur__all svg path { transition: none; } }
+/* (the section is a grid and .cd-cur is display: contents, so the bar takes its own full-width row between the intro and the subjects) */
+main.cd #curriculum .cd-cur__top { grid-column: 1 / -1 !important; grid-row: 4 !important; margin-top: 28px !important; }
+main.cd #curriculum .cd-cur__list { grid-row: 5 !important; margin-top: 0 !important; }
+main.cd #curriculum .cd-cur__cta { grid-row: 6 !important; }
+
+/* ---------- Toppers, calmer (user 2026-12-04, "this topper section is too loud ... just show the recent rank holders, use the same card,
+   we might not need the switcher from 2025 to 2015 and ranks"): the six latest rank holders (AIR 1 to 6, UPSC CSE 2025) in rank order,
+   standing still in one row, every shield in the one tone; the heading on one line, no orange italic. (The card size, --dw/--dh, is the old
+   reel's: the row cannot carry .dr, which would wake the reel's script) */
+/* (the header stays centred, as the section after it; the heading on one line) */
+main.cd #toppers .pd__h { max-width: none !important; }
+main.cd #toppers .tp-recent { --dw: clamp(100px, 7.6vw, 120px); --dh: calc(var(--dw) * 1.24089); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: var(--hd-gap, 24px) 0 0; padding: 0;
+  list-style: none; }
+main.cd #toppers .tp-recent .dr__item { width: auto !important; min-width: 0; margin: 0 !important; flex: none !important; }
+main.cd #toppers .dr__cta { margin-top: 40px; }
+
+/* ---------- Reviews: the actions live under the rating summary, each a step down (user 2026-12-04, "see the Studied this course? banner and
+   the show all reviews, we can add that under the 4.5 review container in a proper hierarchy and separation"): the score and its bars,
+   then "Show all reviews" (reading more, tied to the score), then over a hairline the quieter "Studied this course?" prompt and its button.
+   (Was a full-width button under the cards and a full-width banner under the section) */
+/* (refined, user 2026-12-04 "could be better": the summary is one card like the reviews beside it; reading more is a quiet link right under the
+   bars, the written reviews' count in it; the one button in the column is Write a review, after a hairline) */
+main.cd #stories .sx-rv .cd-rsum { gap: 16px !important; padding: 22px 20px 24px; background: #FBF7EC; border: 1px solid rgba(45, 18, 4, .08); border-radius: 12px; }
+main.cd #stories .cd-rsum__more { margin-top: -4px; }
+main.cd #stories .cd-rsum__more .btn { width: auto; --btn-fs: 15px; }
+main.cd #stories .cd-rsum__write { margin-top: 4px; padding-top: 20px; border-top: 1px solid rgb(122 42 10 / .14); }
+main.cd #stories .cd-rsum__wh { margin: 0; font: 500 19px/1.25 var(--f-title, "Newsreader"), Georgia, serif; color: var(--ink, #1E1A17); }
+main.cd #stories .cd-rsum__wp { margin: 6px 0 0; font: 400 14px/1.5 var(--f, "Mukta"), sans-serif; color: var(--body, #4A4A4A); }
+main.cd #stories .cd-rsum__write .btn { margin-top: 14px; }
+
+/* Curriculum rows (user 2026-12-04, "the drop down arrow will move to the left side ... we no need the numbers anymore ... not this circled
+   dropdown but a much simpler version"): a plain brand chevron where the number was, pointing right while closed and turning down when the
+   subject opens (the disclosure convention for an arrow on the left); the module count stays on the right; the modules line up under the name */
+main.cd .cd-cur .qa summary .qa__ic { box-sizing: border-box !important; width: 18px !important; height: 18px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important; color: var(--brand, #C2410C) !important;
+  transform: rotate(-90deg) !important; transition: transform .3s var(--ease, ease), translate .2s ease !important; }
+main.cd .cd-cur .qa:not([open]) summary:hover .qa__ic { translate: 2px 0; }
+main.cd .cd-cur .qa[open] summary .qa__ic { transform: none !important; }
+main.cd .cd-cur .cd-syl summary { gap: 12px; }
+main.cd .cd-cur .cd-syl__n { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { main.cd .cd-cur .qa summary .qa__ic { transition: none !important; } }
+
+/* (user 2026-12-04, "spacing issues and you could add an icon here"): the old under-the-list rule gave the link a 20px top margin inside its
+   wrapper (32px above it, 40px below); now it sits 12px under the bars and 20px above the hairline, its box the height of its text, with a
+   chevron that says the list opens below and turns up once it has */
+main.cd #stories .sx-rv .cd-rsum__more { margin-top: -4px; }
+main.cd #stories .sx-rv .cd-rsum__more .cd-rvw__more { margin: 0 !important; height: auto !important; min-height: 0; padding: 2px 0 !important; }
+main.cd #stories .cd-rsum__write { margin-top: 4px; }
+main.cd #stories .cd-rsum__chev { transition: transform .3s var(--ease, ease) !important; }
+main.cd #stories .cd-rvw__more[aria-expanded="true"] .cd-rsum__chev { transform: rotate(180deg) !important; }
+@media (hover: hover) and (pointer: fine) {
+  main.cd #stories .cd-rvw__more[aria-expanded="false"]:hover .cd-rsum__chev { transform: translateY(2px) !important; }
+  main.cd #stories .cd-rvw__more[aria-expanded="true"]:hover .cd-rsum__chev { transform: rotate(180deg) translateY(2px) !important; }
+}
+
+/* the modules start under the subject's name, now that the chevron (18px + 12px) stands where the number was */
+main.cd #curriculum .cd-syl__mods { padding-left: 30px !important; }
+
+/* Two-way toggles (user 2026-12-04, "there is a contrast issue to understand the tab"): the enrol card's Classroom / LIVE-Online and the
+   compare section's tabs had a #F9F0E4 track on white or cream (about 1.1:1), so the unselected option read as loose text. The track now has
+   the beige ground and a hairline edge; the unselected option shows the brand on hover */
+/* (the tab bars below are back on the repo's tabs.css track, user 2026-12-04, "use the latest from abhishek repo"; the enrol card's mode switch keeps this) */
+
+/* Talk to a counsellor (user 2026-12-04, "side padding is wrong ... maybe a better layout, use the same component"): its centred wrap kept
+   60px more on the right than every other section (897 against 957); it now runs to the same edge. From 1400px the heading stands beside the
+   form (as the band on the homepage), top-aligned with it; under that, over it */
+@media (min-width: 1280px) {
+  main.cd #counsel .cd-wrap { width: auto !important; max-width: none !important; margin-left: var(--px, 60px) !important; margin-right: 0 !important; }
+}
+@media (min-width: 1400px) {
+  main.cd #counsel .cd-talk__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 600px) !important; column-gap: 48px; align-items: start; }
+  main.cd #counsel .cd-talk__head { padding-top: 8px; }
+}
+
+/* Proof tabs (user 2026-12-04, "when changing tab there is a height issue"): the four panels stood in one grid cell, the hidden ones keeping
+   their space, so every tab was as tall as the photos (468px) and the shorter forms left about 180px empty. A hidden panel now takes no
+   room (as on phones already) and the shown one fades in; the tabs above stay put, only what follows moves */
+main.cd #proof .cd-get2 > .cd-pf__p[hidden] { display: none !important; }
+main.cd #proof .cd-get2 > .cd-pf__p:not([hidden]) { animation: cdPfIn .35s var(--ease, ease) both; }
+@keyframes cdPfIn { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { main.cd #proof .cd-get2 > .cd-pf__p:not([hidden]) { animation: none; } }
+/* its tabs get the same visible track as the other toggles */
+
+/* Timeline (user 2026-12-04: "no need to blink and move", then "animation is missing"): the line fills as you read, as before, and each
+   dot it reaches fills in with a soft colour change. What is gone is the blink: no solid "current" dot jumping from step to step, no ring
+   or pop on it; a reached dot stays filled, an unreached one is a hollow ring on the hairline track */
+main.cd .cd-tl.is-live::before { display: block !important; left: 12.5px !important; width: 1px !important; background: rgb(194 65 12 / .45) !important;
+  transition: height .25s linear !important; }
+main.cd .cd-tl li::before, main.cd .cd-tl.is-live li::before, main.cd .cd-tl.is-live li.is-cur::before {
+  background: #F3E8D6 !important; box-shadow: 0 0 0 1px rgb(194 65 12 / .55) !important; transform: none !important;
+  transition: background-color .4s ease, box-shadow .4s ease !important; }
+main.cd .cd-tl.is-live li.is-on::before, main.cd .cd-tl.is-live li.is-on.is-cur::before { background: var(--brand, #C2410C) !important; box-shadow: 0 0 0 1px var(--brand, #C2410C) !important; }
+main.cd .cd-tl li:not(:last-child)::after { border-left-color: rgb(194 65 12 / .22) !important; }
+@media (prefers-reduced-motion: reduce) { main.cd .cd-tl.is-live::before, main.cd .cd-tl li::before { transition: none !important; } }
+
+/* Topper photos rail (user 2026-12-04, "no need of auto scroll, fix the padding with a side gradient, the arrows need proper positioning"):
+   it bled into the left page margin (by --px) but stopped at the column on the right, cards cut hard at both ends. It now keeps to the content
+   column, the cards dissolving into the page over 40px at each end; the arrows are always shown, centred on the photos and on the column's
+   edges (half outside, as the Instructors arrows). The drift is off in course-detail.js */
+@media (min-width: 1024px) {
+  main.cd #proof #lifeGal { margin-left: 0 !important; margin-right: 0 !important; width: auto !important; }
+  main.cd #proof #lifeGal .lg__track { padding-inline: 40px !important; scroll-padding-inline: 40px !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); }
+  main.cd #proof #lifeGal .lg__arw { opacity: 1 !important; pointer-events: auto !important; translate: 0 0 !important; }
+  main.cd #proof #lifeGal .lg__prev { left: 0 !important; }   /* (inside the column: at -22px an overflow clip cut its left half) */
+  main.cd #proof #lifeGal .lg__next { right: 0 !important; }
+}
+
+/* Toppers: the top ten of UPSC CSE 2025, as the line above says, five to a row (user 2026-12-04, "try to show min 10") */
+main.cd #toppers .tp-recent { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; row-gap: 36px !important; }
+
+/* Enrol in five steps: the step leads, its number is a small quiet label (user 2026-12-04, "hierarchy must be for the content, not the
+   numbers"); no discs, no connecting line. White on the hero ground (4.7:1); the list order is in the <ol> itself */
+main.cd .cd-fees__box .cd-steps--five li { padding-left: 42px !important; }
+main.cd .cd-fees__box .cd-steps--five li::before,
+main.cd .cd-fees__box .cd-steps--five li:last-child::before,
+main.cd .cd-fees__box .cd-steps--five.is-auto li::before,
+main.cd .cd-fees__box .cd-steps--five.is-auto li:not(.is-on)::before,
+main.cd .cd-fees__box .cd-steps--five.is-auto li.is-done:not(.is-on)::before,
+main.cd .cd-fees__box .cd-steps--five.is-auto li.is-on::before { top: 6px !important; width: auto !important; height: auto !important; display: block !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; transform: none !important; color: #fff !important; font: 600 13px/1 var(--cd-label) !important; letter-spacing: .06em !important; }
+main.cd .cd-fees__box .cd-steps--five li::after { display: none !important; }
+
+/* Talk to a counsellor runs full width now the card stops at the FAQ (the heading beside the form) */
+@media (min-width: 1280px) {
+  main.cd > section#counsel { padding-right: var(--px, 60px) !important; }
+}
+
+/* the sample reader's page turn (js/course-detail.js): a leaf over the turning page, its two faces back to back, a soft shade crossing it */
+main.cd .cd-rd__spread { position: relative; perspective: 2600px; }
+main.cd .cd-rd__leaf { position: absolute; z-index: 3; transform-style: preserve-3d; pointer-events: none; will-change: transform; }
+main.cd .cd-rd__face { position: absolute; inset: 0; background: #fff center / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+main.cd .cd-rd__face--b { transform: rotateY(180deg); }
+main.cd .cd-rd__face i { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgb(40 20 0 / .22), rgb(40 20 0 / 0) 45%, rgb(255 255 255 / .18)); }
+
+/* Secondary-page eyebrow (user 2026-12-04, "use this type of eyebrow", a reference tag reading INVESTIGATIONS; it replaces the outline
+   cartouche chosen earlier the same day): a small plain tag, hairline border, a whisper of white fill, 6px corners, uppercase in a warm
+   grey (#6B5A4E on the cream, 6.3:1). Same type as the homepage label (Geist 12px, uppercase) with a little less tracking, 26px tall */
+main.cd .lbl--quiet { display: inline-flex; align-items: center; box-sizing: border-box; width: fit-content; height: 26px; margin: 0; padding: 0 9px;
+  border: 1px solid #E6DACB; border-image: none; border-radius: 6px; background: rgb(255 255 255 / .55);
+  font: 500 12px/16px "Geist", var(--f, "Mukta"), sans-serif; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; color: #6B5A4E; }
+
+/* Enrol card switching, smooth (user 2026-12-04, "make animation of switching smooth and flawless"). Mode: one orange thumb slides under
+   the two labels (the fill used to jump from one button to the other); the labels cross-fade their colour as it passes. Plan: the boxes
+   ease their ring and fill. The panel under them fades up when the mode changes, and a changed fee rises in (js/course-detail.js) */
+main.cd .cd-mode { position: relative; isolation: isolate; }
+main.cd .cd-mode::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2);
+  border-radius: 9px; background: #C2410C; box-shadow: 0 4px 10px -6px rgb(122 42 10 / .6); transition: transform .42s cubic-bezier(.65, 0, .25, 1); }
+main.cd .cd-mode:has(> button:nth-of-type(2)[aria-checked="true"])::before { transform: translateX(calc(100% + 4px)); }
+main.cd .cd-mode > button { position: relative; z-index: 1; transition: color .22s ease, background-color .2s ease !important; }
+main.cd .cd-mode > button[aria-checked="true"] { background: transparent !important; }
+main.cd .cd-plans__opt { transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease, opacity .3s ease !important; }
+main.cd .cd-plans__p b { display: inline-block; }
+main.cd [data-hx-panel]:not([hidden]) { animation: cdPanelIn .36s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes cdPanelIn { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  main.cd .cd-mode::before { transition: none; }
+  main.cd [data-hx-panel]:not([hidden]) { animation: none; }
+}
+
+/* Toppers: each card's programme line is the proof now ("which programme did this rank holder take"), so it is read, not hinted: 12.5px
+   sentence case, the full text (it was 8.5px capitals clipped to two lines, "INTERVIEW GUIDANCE..."). The year moved to the heading */
+main.cd #toppers .tp-recent .dr__prog { font: 400 12.5px/1.4 var(--f, "Mukta"), sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
+  -webkit-line-clamp: unset !important; display: block !important; overflow: visible !important; color: #6B5A4E !important; margin-top: 4px; }
+
+/* Enrol in five steps: each step's sub text at 90% white (user 2026-12-04, "reduce the text opacity to 90% for the ... sub text"); was 86% */
+main.cd .cd-fees__box .cd-steps--five li > span { color: rgb(255 255 255 / .9) !important; opacity: 1 !important; }
+
+/* Section nav: one underline that slides to the marked link (js/course-detail.js, .cd-sn__ind) in place of each link's own line, which
+   shrank and grew at every change and blinked out between listed sections (user 2026-12-04, "a blinking animation which is not a
+   standard way"). It moves only when the marked section changes, and fades in the first time a section is marked */
+.cd-sn__in { position: relative; }
+.cd-sn__a::after { display: none !important; }
+.cd-sn__ind { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px 3px 0 0; background: var(--brand, #C2410C); pointer-events: none;
+  opacity: 0; transition: opacity .2s ease; }
+.cd-sn__ind.is-on { opacity: 1; transition: transform .35s cubic-bezier(.22, .8, .24, 1), width .35s cubic-bezier(.22, .8, .24, 1), opacity .2s ease; }
+@media (prefers-reduced-motion: reduce) { .cd-sn__ind, .cd-sn__ind.is-on { transition: none; } }
+
+/* Timeline dots on the date line (user 2026-12-04, "the dot and the date need to be parallel"): the dot was centred at 12px, set for the
+   old 12px date, while the date shrank (10px desktop, 11.5px phones), so every dot sat 5px below its line. Each dot is now centred on its
+   date line (half the line-height), and the track and the scroll fill start from that centre */
+main.cd .cd-tl li::before, main.cd .cd-tl.is-live li::before, main.cd .cd-tl.is-live li.is-cur::before { top: 2.5px !important; }
+main.cd .cd-tl.is-live::before { top: 6.5px !important; }
+main.cd .cd-tl li:not(:last-child)::after { top: 14.5px !important; }
+@media (max-width: 640px) {
+  main.cd .cd-tl li::before, main.cd .cd-tl.is-live li::before, main.cd .cd-tl.is-live li.is-cur::before { top: 3.5px !important; }
+  main.cd .cd-tl.is-live::before { top: 7.5px !important; }
+  main.cd .cd-tl li:not(:last-child)::after { top: 15.5px !important; }
+}
+
+/* ---------- The enrol card's Mode switch and the phone dock's, as the repo's tab bar (user 2026-12-04, "tab not updated here"; components/ui/
+   tabs.jsx + public/css/tabs.css, its full-width .tabs--fill): the #F9F0E4 track, no edge, 14px corners and 4px inset; 40px tabs with 10px
+   corners, 600 15px ink labels (14px on phones), a brand hover tint, a press settle and an inset focus ring; one flat brand pill under the
+   chosen label that springs across as tabs.css's does ---------- */
+main.cd .cd-mode { gap: 0 !important; padding: 4px !important; border-radius: 14px !important; background: #F9F0E4 !important; box-shadow: none !important; }
+main.cd .cd-mode > button { height: 40px !important; padding: 0 14px !important; border-radius: 10px !important; font: 600 15px/1 var(--f, "Mukta"), sans-serif !important;
+  color: var(--ink, #1D1712) !important; transition: background-color .3s var(--ease, ease), color .3s var(--ease, ease) .05s !important; }
+main.cd .cd-mode > button[aria-checked="false"]:hover { background: rgba(194, 65, 12, .08) !important; color: var(--brand, #C2410C) !important; }
+main.cd .cd-mode > button[aria-checked="true"] { color: #fff !important; }
+main.cd .cd-mode > button:focus-visible { outline: 2px solid var(--brand, #C2410C) !important; outline-offset: -2px !important; }
+main.cd .cd-mode > button:active { scale: .97; }
+main.cd .cd-mode::before { width: calc((100% - 8px) / 2) !important; border-radius: 10px !important; background: var(--brand, #C2410C) !important; box-shadow: none !important;
+  transition: transform .45s cubic-bezier(.7, 0, .2, 1) !important; }
+@supports (transition-timing-function: linear(0, 1)) { main.cd .cd-mode::before { transition: transform .57s var(--spring-pill, cubic-bezier(.7, 0, .2, 1)) !important; } }
+main.cd .cd-mode:has(> button:nth-of-type(2)[aria-checked="true"])::before { transform: translateX(100%) !important; }
+@media (max-width: 760px) {
+  .cdp .cd-dock .cd-dock__seg { gap: 0 !important; padding: 4px !important; border-radius: 14px !important; background: #F9F0E4 !important; box-shadow: none !important; }
+  .cdp .cd-dock .cd-dock__seg button { height: 40px !important; min-height: 40px !important; border-radius: 10px !important; font: 600 14px/1 var(--f, "Mukta"), sans-serif !important;
+    color: var(--ink, #1D1712) !important; box-shadow: none !important; }
+  .cdp .cd-dock .cd-dock__seg button[aria-checked="true"] { background: var(--brand, #C2410C) !important; color: #fff !important; }
+  .cdp .cd-dock .cd-dock__seg button:focus-visible { outline: 2px solid var(--brand, #C2410C) !important; outline-offset: -2px !important; border-radius: 10px !important; }
+  .cdp .cd-dock .cd-dock__seg button:active { scale: .97; }
+}
+@media (max-width: 640px) { main.cd .cd-mode > button { font-size: 14px !important; padding: 0 12px !important; } }
+@media (prefers-reduced-motion: reduce) { main.cd .cd-mode::before { transition: none !important; } main.cd .cd-mode > button:active, .cdp .cd-dock .cd-dock__seg button:active { scale: none; } }
+
+/* "How to join" over Enrol in five steps (user 2026-12-04): the dark cartouche eyebrow of Talk to a counsellor's "Free counselling" (the brand
+   cartouche.svg as a 9-slice border image, white Geist 12px uppercase, 30px tall), 16px to the heading as every eyebrow */
+main.cd .cd-fees__box .cd-fees__lbl { display: flex; margin: 0; }
+main.cd .cd-fees__box .cd-fees__lbl span { display: inline-flex; align-items: center; box-sizing: border-box; height: 30px; padding: 0 11px;
+  border: solid transparent; border-width: 0 13px; border-image: url(/assets/img/brand/cartouche.svg) 0 13 fill / 0 13px / 0 stretch;
+  font: 500 12px/16px "Geist", var(--f, "Mukta"), sans-serif; letter-spacing: .96px; text-transform: uppercase; white-space: nowrap; color: #fff; }
+main.cd .cd-fees__box .cd-fees__lbl + .cd-fees__h { margin-top: 16px !important; }

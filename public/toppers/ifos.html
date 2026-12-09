@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/abhi-talks.css?v=3">
 <link rel="stylesheet" href="css/abhi-nav-v2.css?v=3">
 <!-- the Toppers page (branch kevin-toppers, started fresh 2026-11-25) -->
-<link rel="stylesheet" href="css/toppers-page-v2.css?v=167">
+<link rel="stylesheet" href="css/toppers-page-v2.css?v=169">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="tpp" data-tp-page="ifos">
@@ -83,6 +83,9 @@
     <!-- centred as the homepage's Toppers section (user 2026-11-25): label, two-line heading; the year tabs sit at the hero's foot -->
     <div class="tp-wrap tp-hero__in">
       <!-- the breadcrumb as on the course page (review 2026-11-26, "also we need breadcrumbs") -->
+      <!-- phones: the course page's Back link in place of the breadcrumb (user 2026-12-10, "moving to a back button idea like the course
+           detail page"; components/ui/back-link.jsx, change both together); the breadcrumb shows from 761px -->
+      <a class="tp-back" href="/toppers/" data-back><span class="tp-back__disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m15 18-6-6 6-6"/></svg></span><span class="tp-back__t">Back</span></a>
       <nav class="tp-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/toppers/">Toppers</a><span aria-hidden="true">/</span><span aria-current="page">IFoS toppers</span></nav>
       <!-- (no logo over the heading: review 2026-11-27, "we can remove the logo from hero"; heading text from the same review) -->
       <h1 class="tp-h" id="tpH"><span class="tp-shine tp-shine--ink" data-shine="Toppers from">Toppers from</span> <em class="tp-shine tp-shine--brand" data-shine="Vajiram &amp;&nbsp;Ravi">Vajiram &amp;&nbsp;Ravi</em></h1>
@@ -121,6 +124,7 @@
 <script src="js/data/courses.js?v=1"></script>
 <script src="js/data/toppers-live.js?v=2"></script>
 <script src="js/data/toppers-extra.js?v=1"></script>
+<script>/* the Back link: back to the previous page of this site in this tab, else its own link (components/ui/back-link.jsx goBack, change both together) */(function(){function P(u){return u.pathname.replace(/\/+$/,'').replace(/\/index\.html$/,'')||'/'}function B(){var n=window.navigation;if(n&&n.entries&&n.currentEntry){var h=P(new URL(n.currentEntry.url)),l=n.entries();for(var i=n.currentEntry.index-1;i>=0;i--){var u;try{u=new URL(l[i].url)}catch(_){continue}if(u.origin!==location.origin)break;if(P(u)!==h){n.traverseTo(l[i].key);return true}}return false}var r=null;try{r=document.referrer&&new URL(document.referrer)}catch(_){}if(!r||r.origin!==location.origin||history.length<2)return false;history.back();return true}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-back]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(B())e.preventDefault()})})();</script>
 <script src="js/toppers-page-v2.js?v=84"></script>
 <script src="js/abhi-footer.js?v=2"></script>
 <script src="js/abhi-videos.js?v=2"></script>

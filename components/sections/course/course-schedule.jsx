@@ -1,10 +1,8 @@
+import SectionHead from '@/components/ui/section-head';
 const VENUE_ARROW = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 
 // How the 11 months are structured (user 2026-12-08, "we are using a section separation with a bg, but in the overall pages in the
-// website we are not using this separation"): no full-bleed band any more; the section sits in the body column like the others, and
-// the timeline is held in a box in What's included's shape (#EADBC4 border, --r-card), filled #F9F0E4, the fee card's mode toggle
-// sand (user 2026-12-08, "use the live online bg for the How the 11 months are structured bg and no need of texture"), the hollow
-// dots filled to match.
+// website we are not using this separation"), then (user 2026-12-10, "make the container color to the whole section and we dont want that container idea"): no box; the whole section is a full-bleed #F9F0E4 band (the fee card's mode toggle sand), the hollow dots filled to match.
 export default function CourseSchedule({ v }) {
   if (!v.schedule) return null;
   const s = v.schedule;
@@ -12,10 +10,9 @@ export default function CourseSchedule({ v }) {
   const alt = v.modes?.find((m) => !m.current);
   const ven = now && alt && s.venue[now.key];
   return (
-    <div id="schedule" className="rv cu:relative cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{s.title}</h2>
-      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{s.lead}</p>
-      <div className="cu:grid cu:gap-7 cu:mt-(--hd-gap) cu:px-7 cu:py-8 cu:bg-[#F9F0E4] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px] cu:max-[640px]:py-6">
+    <div id="schedule" className="rv cu:relative cu:isolate cu:mt-8 cu:py-14 cu:max-[640px]:mt-7 cu:max-[640px]:py-10 cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:-left-[100vw] cu:before:-right-[100vw] cu:before:bg-[#F9F0E4] cu:before:content-[''] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+      <SectionHead title={s.title} lead={s.lead} />
+      <div className="cu:grid cu:gap-7 cu:mt-(--hd-gap)">
         <div className="cu:relative" data-tl>
         <span className="cu:absolute cu:z-1 cu:left-[10px] cu:top-[9px] cu:w-px cu:h-0 cu:bg-(--brand) cu:[transition:height_.3s_var(--ease)] cu:motion-reduce:transition-none" aria-hidden="true" data-tl-fill />
         <ol className="cu:m-0 cu:pl-[34px] cu:list-none">

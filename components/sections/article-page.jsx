@@ -3,6 +3,7 @@ import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
 import PageHero from '@/components/ui/page-hero';
+import ShareArticle from '@/components/ui/share-article';
 import { FaqList } from '@/components/ui/faq';
 import '@/app/tailwind-sections.css';
 import { ARTICLE_PAGE as P } from '@/lib/data/articles';
@@ -16,7 +17,7 @@ const GRID = 'cu:text-left cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-s
 const COL = 'cu:min-w-0 cu:max-w-[780px]';
 const SEC = `cu:pt-12 cu:first:pt-0 cu:max-[640px]:pt-10 ${SCROLL}`;
 
-const H2 = `cu:m-0 cu:[font:500_clamp(26px,2.4vw,32px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`;
+const H2 = `cu:m-0 cu:[font:500_clamp(26px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`;
 const H3 = `cu:mt-10 cu:mb-0 cu:[font:500_clamp(22px,1.9vw,25px)/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`;
 const H4 = 'cu:mt-7 cu:mb-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink)';
 const BODY = 'cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty cu:[&_strong]:font-semibold cu:[&_strong]:text-(--ink)';
@@ -31,7 +32,7 @@ const KICKER = 'cu:mt-6 cu:mb-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.12
 
 const TABLE_BOX = 'cu:mt-5 cu:overflow-x-auto cu:overflow-y-hidden cu:rounded-[12px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:[scrollbar-width:thin]';
 const TABLE = 'cu:w-full cu:min-w-[640px] cu:border-collapse cu:text-left cu:[font:400_15px/1.45_var(--f)] cu:text-(--body)';
-const TH = 'cu:px-4 cu:py-3 cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
+const TH = 'cu:px-4 cu:py-3 cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
 const TD = 'cu:px-4 cu:py-3 cu:align-top cu:border-0 cu:border-b cu:border-solid cu:border-[#F1E6D6] cu:[transition:background-color_.25s_var(--ease)]';
 const TR = 'cu:fine:hover:[&>td:not([rowspan])]:bg-[#FFF8F0] cu:last:[&>td]:border-b-0 cu:last:[&>td]:bg-[#FFF4EC] cu:last:[&>td]:font-semibold cu:last:[&>td]:text-(--ink)';
 
@@ -172,11 +173,15 @@ function Section({ id, title, children }) {
   );
 }
 
-export function ArticleHero({ a, author }) {
+// `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
+// About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
+// `size` passes through too ("course": the course detail page's title and lede sizes, /accomodation-pg-near-vajiram; user 2026-12-09)
+export function ArticleHero({ a, author, align, media, size }) {
+  const left = align === 'left';
   return (
     <>
-      <PageHero id="articleHero" crumbs={[['/', 'Home'], [null, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
-        <span className={META}>
+      <PageHero id="articleHero" align={align} size={size} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
+        <span className={`${META} ${left ? 'cu:justify-start!' : ''}`}>
           {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
               hangs at a line's end (user 2026-12-08, as the disclaimer) */}
           <span className="cu:max-[640px]:basis-full">{P.by} <a className={META_A} href={author.href}>{author.name}</a></span>
@@ -197,13 +202,19 @@ export function ArticleHero({ a, author }) {
   );
 }
 
-export default function ArticlePage({ a }) {
+// `wide`: the grid runs the content column's full width, so the side index starts at the hero's left edge (with ArticleHero's
+// `align="left"`; /accomodation-pg-near-vajiram, user 2026-12-09, "line it up"); otherwise at most 1200px, centred. With `wide` the
+// phone chip row also pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on fee structure
+// and /faqs (user 2026-12-09, "update the mobile for disclaimer and accommodation as well", "bring back the chip row")
+const CHIP_ROW = 'cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!';
+// `share`: the share row after the text, before any FAQs (/accomodation-pg-near-vajiram, user 2026-12-09, moved out of the hero)
+export default function ArticlePage({ a, wide = false, share = false }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
   return (
-    <SectionWrapper id="article" labelledBy="articleHeroH" tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
-      <div className={GRID}>
+    <SectionWrapper id="article" labelledBy="articleHeroH" tight className={`cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] ${wide ? CHIP_ROW : ''}`}>
+      <div className={`${GRID} ${wide ? 'cu:w-full cu:max-w-none!' : ''}`}>
         <div className={`cf-main ${COL}`}>
           <article>
             {intro.map((b, i) => (b.t === 'p'
@@ -220,6 +231,7 @@ export default function ArticlePage({ a }) {
                 <LinkGrid items={related.items} />
               </div>
             )}
+            {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
             {faq.length > 0 && (
               <section id="s-faqs" className={SEC} aria-labelledby="faqs">
                 <div id="faq" className="cu:[background:none]! cu:text-left">
@@ -229,6 +241,16 @@ export default function ArticlePage({ a }) {
               </section>
             )}
           </article>
+          {/* with `wide` (accommodation), as the disclaimer and fee structure: on phones and tablets the side card is hidden, so the
+              Talk to us card closes the article (user 2026-12-09, "optimize the 3 pages for mobile") */}
+          {wide && (
+            <div className="cf-help cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!">
+              <p className="cf-help__k">{P.help.k}</p>
+              <p className="cf-help__t">{P.help.t}</p>
+              <p className="cf-help__p">{P.help.p}</p>
+              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.help.cta}</Button>
+            </div>
+          )}
         </div>
         {/* on phones and tablets the contents are the course finder's sticky chip row under the hero (user 2026-12-08, "update the
             tab in this"; underline tabs, .cf-side--tabs, before) */}

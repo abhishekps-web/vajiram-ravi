@@ -9,7 +9,7 @@ import PageHero from "@/components/ui/page-hero";
 import FaqSection from "@/components/ui/faq";
 import Button from "@/components/ui/button";
 import CarouselDots from "@/components/ui/carousel-dots";
-import { frBenefits, frFaq, frHero, frMaterials, frRole, frSources } from "@/lib/data/current-affairs";
+import { frBenefits, frFaq, frHero, frMaterials, frReadMore, frRole, frSources } from "@/lib/data/current-affairs";
 import "./team-globals.css";
 import "./base.css";
 import "./shared.css";
@@ -63,7 +63,7 @@ function Folder({ item: m, i }: { item: FolderItem; i: number }) {
 }
 
 /** His listing pages' breadcrumb (Courses, FAQs, Upcoming batches): Home, then this page. */
-const CRUMBS = [["/", "Home"], [null, "Study material"]];
+const CRUMBS = [["/", "Home"], ["/study-materials", "Study material"]];   // every crumb a link, the current page too (user 2026-12-09)
 
 /**
  * The Current affairs page (/study-materials, was /current-affairs; built as the Free Resources page in Solomon's repo, /free-resources there, and
@@ -87,6 +87,7 @@ export default function CurrentAffairsPage() {
       <div className="cf-page ab-page fr-page">
         <main id="top" className="ab fr course-page">
           {/* 1. the head: the course index's */}
+          {/* (no Read more under the introduction: user 2026-12-09, "remove this from study materials hero section") */}
           <PageHero id="frHero" crumbs={CRUMBS} eyebrow={null} title={frHero.title}>{frHero.intro}</PageHero>
 
           <div className="kv">
@@ -103,16 +104,23 @@ export default function CurrentAffairsPage() {
                     </p>
                   </div>
                 </div>
-                <ul className="sm__grid sm__grid--res rise">
-                  {frMaterials.items.map((m, i) => <Folder key={m.title} item={m} i={i} />)}
-                </ul>
+                {/* on phones a swipe row with the homepage Resources' dots (user 2026-12-08, mobile pass; was nine folders stacked,
+                    about 4,400px); from 761px the grid as before, the dots hidden */}
+                <div className="fr-mcar" data-car data-car-name="Materials">
+                  <ul className="sm__grid sm__grid--res rise" data-car-track>
+                    {frMaterials.items.map((m, i) => <Folder key={m.title} item={m} i={i} />)}
+                  </ul>
+                  <div className="fr-car__dots fr-mcar__dots">
+                    <CarouselDots tone="light" label={frReadMore.materials} labels={frMaterials.items.map((m) => m.title)} active={0} onSelect={undefined} fillRef={undefined} fillProps={undefined} className="" />
+                  </div>
+                </div>
               </div>
             </section>
 
             {/* 3. the sources: on the course detail page's darker beige, the materials' folder cards */}
             <section className="fr-band" aria-labelledby="frSrc">
               {/* the words in a reading column on the left: the heading, the first paragraph as a lead and the rest under it */}
-              <div className="fr-band__copy">
+              <div className="fr-band__copy" id="frSrcCopy">
                 <h2 id="frSrc" className="h2 h2--sec rv" style={d(0.12)}>
                   {frSources.heading}
                 </h2>
@@ -124,6 +132,7 @@ export default function CurrentAffairsPage() {
                     <p key={p.slice(0, 24)}>{p}</p>
                   ))}
                 </div>
+                {/* (no Read more under the paragraphs: user 2026-12-09, "remove the read more") */}
               </div>
               {/* the four sources beside it as folder cards like the materials' (7 Dec 2026, the user), in a carousel a page of two at a time
                   (one and a part on phones): the course detail page's rail, a track that snaps card by card, with his round arrows at

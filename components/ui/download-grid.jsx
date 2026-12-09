@@ -19,6 +19,8 @@ export const GO = [
   'cu:has-[:focus-visible]:scale-100 cu:has-[:focus-visible]:opacity-100 cu:has-[:focus-visible]:[&>*]:pointer-events-auto',
 ].join(' ');
 export const SHADE = [
+  // the infographics page's original overlay, back (user 2026-12-09, "we must use the already existing overlay in the info graphics"; Fixes VAJ-40):
+  // #2B1206 at 82% at the foot to clear at its top, the bottom quarter of the cover. The orange gradient and the frosted glass of 2026-12-09 are undone
   'cu:pointer-events-none cu:absolute cu:inset-x-0 cu:bottom-0 cu:h-1/4 cu:z-[1] cu:bg-[linear-gradient(to_top,rgba(43,18,6,.82)_0%,rgba(43,18,6,.45)_48%,rgba(43,18,6,0)_100%)]',
   'cu:opacity-0 cu:[transform:translateY(100%)] cu:[transition:transform_350ms_cubic-bezier(.22,1,.36,1),opacity_250ms_var(--ease-out)] cu:motion-reduce:transition-none',
   'cu:fine:group-hover:opacity-100 cu:fine:group-hover:[transform:none] cu:group-has-[:focus-visible]:opacity-100 cu:group-has-[:focus-visible]:[transform:none]',
@@ -43,7 +45,7 @@ export default function DownloadGrid({ id, labelledBy, items, action, w, h }) {
                 </span>
               </a>
               <span className={GO}>
-                <Button variant="white" size="xs" iconEnd="arrow" href={open(m)} target="_blank" ariaLabel={`${m.title}: ${m.big ? BIG_ACTION : action} (opens in a new tab)`}>{m.big ? BIG_ACTION : action}</Button>
+                <Button variant="white" size="sm" iconEnd="arrow" href={open(m)} target="_blank" ariaLabel={`${m.title}: ${m.big ? BIG_ACTION : action} (opens in a new tab)`}>{m.big ? BIG_ACTION : action}</Button>
               </span>
             </div>
             <a className={TITLE} href={open(m)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">{m.title}</a>
