@@ -12,6 +12,7 @@
 @source "../components/ui/carousel-dots.jsx";
 @source "../components/ui/section-label.tsx";
 @source "../components/ui/pagination.jsx";   /* the numbered pages under a long grid (the magazine archives, user 2026-12-09) */
+@source "../components/sections/page-index.jsx";   /* the all-pages index, /pages (user 2026-12-09) */
 @source "../components/ui/section-head.jsx";   /* the 30px section title and its lead, 8px apart (user 2026-12-09) */
 @source "../components/ui/circular-carousel.tsx";
 @source "../components/sections/home/faculties.tsx";
