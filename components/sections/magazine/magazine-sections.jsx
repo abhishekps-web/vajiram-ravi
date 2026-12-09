@@ -116,15 +116,19 @@ export function MagazineUse({ v, wrap }) {
   }
   // the summaries' reasons (user 2026-12-09, Hrishikesh: "this section should follow the layout and card style used for the 'Why choose
   // this programme' section on the course detail page"): course-why.jsx's shared ReasonCards, two across, each an icon disc beside its
-  // title and the line under both (no caps label: the course cards have none), a swipe row with dots on phones (`initMagazineUse`)
+  // title and the line under both (no caps label: the course cards have none), a swipe row with dots on phones (`initMagazineUse`).
+  // Carried to Economic Survey's Importance and The Analyst's Benefits (user 2026-12-10, "the changes must be also reflected here"):
+  // four reasons two across, three (the survey's stages) three across so none sits alone on a row; a closing line (The Analyst's
+  // conclusion) under the cards in the note's type
   if (s.icons) {
     return (
       <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
         <Head id="useH" title={s.title} lead={s.lead} />
         <div className="rv cu:mt-(--hd-gap)" style={{ '--d': '0.1s' }}>
-          <ReasonCards id="useCards" items={s.items.map(([, t, d], i) => ({ t, d, icon: s.icons[i] }))} icons={ICON} className="cu:min-[641px]:grid-cols-2!" />
+          <ReasonCards id="useCards" items={s.items.map(([, t, d], i) => ({ t, d, icon: s.icons[i] }))} icons={ICON} className={s.items.length % 2 ? '' : 'cu:min-[641px]:grid-cols-2!'} />
         </div>
         <Note note={s.budget} />
+        {s.closing && <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-[48em] cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>{s.closing}</p>}
       </SectionWrapper>
     );
   }

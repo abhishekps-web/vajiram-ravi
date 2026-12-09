@@ -24,11 +24,12 @@ export default function MagazinePage({ v }) {
           Mains Probable has none, user 2026-12-07); What's inside first where the official page has it so (`insideFirst`: Economic
           Survey). */}
       {[
-        v.archive && ((wrap) => <MagazineArchive key="issues" wrap={wrap} issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} />),
+        v.archive && ((wrap) => <MagazineArchive key="issues" wrap={wrap} issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} topics={!!v.archive.topics} search={!!v.archive.search} />),
         v.insideFirst && v.inside && ((wrap) => <MagazineInside key="inside" v={v} wrap={wrap} />),
         v.use && ((wrap) => <MagazineUse key="use" v={v} wrap={wrap} />),
         !v.insideFirst && v.inside && ((wrap) => <MagazineInside key="inside" v={v} wrap={wrap} />),
-        (wrap) => <MagazineWhy key="why" v={v} wrap={wrap} />,
+        // the photograph-and-story section only where the entry has one (The Analyst's benefits moved to the Why cards, 2026-12-10)
+        v.why && ((wrap) => <MagazineWhy key="why" v={v} wrap={wrap} />),
       ].filter(Boolean).map((section, i, all) => {
         const first = i === 0;
         const last = i === all.length - 1;

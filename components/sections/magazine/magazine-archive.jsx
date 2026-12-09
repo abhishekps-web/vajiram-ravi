@@ -12,7 +12,7 @@ import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE, IMG as 
 
 // The archive (user 2026-12-05, "I am still not seeing download, share and view options, and I am not able to see the filtering
 // and sorting options"; replaces the year tabs and one-link cards): after the team's Figma archive, built from the site's own
-// pieces. The shared FilterBar of /courses and /answer-sheets (sticky dropdowns, the phone filter sheet), without its search box
+// pieces. The shared FilterBar of /courses and /answer-sheets (sticky dropdowns, the phone filter sheet), without its search box where the cards are months alone (Yojana, whose cards carry topics, has it: `search`, 2026-12-10)
 // (user 2026-12-05, "we don't need a typed search, maybe a month dropdown": every issue is a month, so two pickers find any one in
 // two taps and nothing can be mistyped): Year (All years or one), Month (All months or one; with All years it lists that month in
 // every year) and Sort (newest or oldest first; its default is the bar's "all", so Clear filters puts it back). A status line counts what shows; 20 cards at a time, then Show more. Each card is the GS Mains Probable cover card (EditionCard, below). The Figma's grid / list switch is left out.
@@ -68,13 +68,13 @@ const LATEST_DOT = 'cu:block cu:size-[6px] cu:rotate-45 cu:bg-white cu:max-[560p
 // infographics page, while retaining the month as the title. The card's action should allow users to view the PDF"): the
 // infographics card itself (download-grid.jsx's pieces: the cover alone, lifting and zooming on hover, the dark shade rising from
 // its foot with a white "View PDF" button over it, the button also shown on keyboard focus; on touch a tap on the cover opens the
-// PDF), with the Latest pill on the cover and the edition ("2026 Part 1") as the title under it. One action: the size is in the
+// PDF), with the Latest pill on the cover and the book's name and edition ("GS Mains Probable 2026 Part 1", user 2026-12-10) as the title under it. One action: the size is in the
 // button's name; Download and Share are not on these cards.
-function EditionCard({ it, name, latest, flash, i, a4 }) {
+function EditionCard({ it, name, latest, flash, i, a4, topics }) {
   // the action is View PDF (user 2026-12-09, "change download pdf to view pdf"; Download PDF with the download glyph from 2026-12-08):
   // a plain link to the file in a new tab with the button's own arrow disc; every host these PDFs are on serves them as application/pdf
   // (checked 2026-12-09), so the browser shows them and its viewer can save them
-  const view = `${P.viewLabel(it.label, it.mb)} (${P.newTab})`;
+  const view = `${P.viewLabel(topics && it.topic ? `${it.topic}, ${it.title}` : it.title, it.mb)} (${P.newTab})`;
   return (
     <li id={issueHash(it.key)} className="cu:group cu:@container cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)]" aria-labelledby={`${issueHash(it.key)}-h`}>
       <div className="cu:relative">
@@ -93,13 +93,21 @@ function EditionCard({ it, name, latest, flash, i, a4 }) {
           <Button variant="white" size="sm" iconEnd="arrow" className={DL_BTN} href={it.pdf} target="_blank" ariaLabel={view}>{P.viewPdf}</Button>
         </span>
       </div>
-      <h3 id={`${issueHash(it.key)}-h`} className="cu:mt-3.5 cu:mb-0 cu:[font:600_16px/1.3_var(--f)] cu:text-(--body) cu:max-[560px]:mt-2.5 cu:max-[560px]:text-[15px]">{it.label}{latest && <span className="cu:sr-only">, {P.latestTag.toLowerCase()}</span>}</h3>
+      <h3 id={`${issueHash(it.key)}-h`} className="cu:mt-3.5 cu:mb-0 cu:[font:600_16px/1.3_var(--f)] cu:text-(--body) cu:max-[560px]:mt-2.5 cu:max-[560px]:text-[15px]">{topics && it.topic
+        /* the issue's topic (Yojana), the month on a quieter line under it: both in the heading, so a screen reader and the search read
+           "Citizen Empowerment, August 2026" (user 2026-12-10); a long topic wraps, never clipped */
+        ? <><span className="cu:block cu:text-(--ink) cu:text-balance">{it.topic}</span><span className="cu:block cu:mt-1 cu:[font:400_14px/1.35_var(--f)] cu:text-(--body) cu:max-[560px]:text-[13px]"><span className="cu:sr-only">, </span>{it.title}</span></>
+        : it.title}{latest && <span className="cu:sr-only">, {P.latestTag.toLowerCase()}</span>}</h3>
     </li>
   );
 }
 
-export default function MagazineArchive({ wrap, issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty, filter }) {
+export default function MagazineArchive({ wrap, issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty, filter, topics, search }) {
   const [year, setYear] = useState('all');
+  // a typed search where the cards carry topics (Yojana; user 2026-12-10, "add a search option like the course detail page in mob and
+  // desktop"): the shared FilterBar's SearchBox, as on /courses, beside the pickers on desktop and beside the Filters button on phones;
+  // it matches the topic, the month and the year, every word in any order
+  const [query, setQuery] = useState('');
   const [month, setMonth] = useState('all');
   // a yearly booklet filters by part in place of month (user 2026-12-08, "we could add a filter to filter the year and part")
   const [part, setPart] = useState('all');
@@ -113,10 +121,12 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
   const noun = P.units[unit] || P.units.issue;
 
   const list = useMemo(() => {
-    const hit = issues.filter((it) => (year === 'all' || it.year === year) && (month === 'all' || it.key.slice(5, 7) === month) && (part === 'all' || it.part === part));
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const hit = issues.filter((it) => (year === 'all' || it.year === year) && (month === 'all' || it.key.slice(5, 7) === month) && (part === 'all' || it.part === part)
+      && (!words.length || words.every((w) => `${it.topic || ''} ${it.title}`.toLowerCase().includes(w))));
     return sort === 'old' ? [...hit].reverse() : hit;
-  }, [issues, year, month, part, sort]);
-  useEffect(() => setPage(1), [year, month, part, sort]);
+  }, [issues, year, month, part, sort, query]);
+  useEffect(() => setPage(1), [year, month, part, sort, query]);
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   const shown = list.slice((page - 1) * PAGE, page * PAGE);
 
@@ -128,6 +138,7 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
       if (!it) return;
       setMonth('all');
       setPart('all');
+      setQuery('');
       setYear(it.year);
       setFlash(key);
       setTimeout(() => document.getElementById(issueHash(key))?.scrollIntoView({ block: 'center' }), 60);
@@ -138,7 +149,7 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
     return () => window.removeEventListener('hashchange', go);
   }, [issues]);
 
-  const clearAll = () => { setYear('all'); setMonth('all'); setPart('all'); setSort('all'); };
+  const clearAll = () => { setYear('all'); setMonth('all'); setPart('all'); setSort('all'); setQuery(''); };
   // a yearly booklet: Year and Part (its parts, read from the data: Part 1, Part 2; the one-part 2021 booklet shows under All parts)
   const partIds = [...new Set(issues.map((it) => it.part).filter(Boolean))].sort();
   // a yearly report (Economic Survey): Year, named as each file is ("2023-24"), and Sort; no month (user 2026-12-09, "the filter is missing")
@@ -166,7 +177,7 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
       {/* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
           grid scrolls past; a yearly booklet's bar has Year and Part */}
       <div className="cu:mt-[calc(var(--hd-gap)-12px)] cu:max-[760px]:mt-[calc(var(--hd-gap)-8px)] cu:mx-[calc(var(--px)*-1)]">
-        <FilterBar filters={filters} count={list.length} noun={noun} />
+        <FilterBar filters={filters} count={list.length} noun={noun} {...(search ? { query, onQuery: setQuery, searchLabel: P.searchLabel } : {})} />
         <div className="cu:px-(--px)">
           {/* the count is read out, never shown (user 2026-12-08, "Showing 20 of 90 issues no need to show"; the booklets' was hidden
               earlier the same day, "11 booklets not needed"): the cards sit under the bar; Show more and the empty line say the rest */}
@@ -175,14 +186,14 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
             /* every magazine: the infographics-style cards (EditionCard), more room between rows for their titles */
             <ul className={`${GRID} cu:gap-y-9 cu:max-[560px]:gap-y-6 ${AFTER_BAR}`}>
               {shown.map((it, i) => (
-                <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} />
+                <EditionCard key={it.key} it={it} name={name} latest={latestKeys.includes(it.key)} flash={flash === it.key} i={i} a4={a4} topics={topics} />
               ))}
             </ul>
           ) : (
             /* nothing published yet (The Analyst's handouts: the official CMS returned none, 8 Dec 2026): one plain line, no Clear */
             !issues.length && empty
               ? <p className="cf-none">{empty}</p>
-              : <p className="cf-none">{edition ? P.noneEdition : P.none} <button type="button" className="cf-clear" onClick={clearAll}>{P.clear}</button></p>
+              : <p className="cf-none">{query ? P.noneSearch : edition ? P.noneEdition : P.none} <button type="button" className="cf-clear" onClick={clearAll}>{P.clear}</button></p>
           )}
           <Pagination page={page} pages={pages} onChange={setPage} label={P.pages} prev={P.prevPage} next={P.nextPage} pageLabel={P.pageN} className="cu:mt-12 cu:max-[560px]:mt-9" />
         </div>

@@ -65,9 +65,10 @@ export default function MagazineHero({ v }) {
               no link and does not spread on hover: it would be a mouse-only way in that the keyboard cannot reach */}
           {/* a video series (The Analyst): the official page's embedded video in the cover's place (user 2026-12-08, "use an embedded yt
               video instead of the daily video"); its thumbnail and the YouTube mark until played, then the player in place
-              (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos */}
+              (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos. Sticky 24px under
+              the header beside the longer intro from 1101px, as the covers' stack is (user 2026-12-10, "make the yt embedded sticky") */}
           {W?.video && (
-            <div className="cu:self-start cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
+            <div className="cu:self-start cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
               <VideoFacade id={W.video} title={W.videoTitle} play={P.play} eager />
             </div>
           )}

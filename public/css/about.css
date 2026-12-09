@@ -184,7 +184,10 @@ main.ab.ab-page {
    centred pair, the story's lines held to about 62 characters, rather than the story running to the page's edge */
 @media (min-width: 901px) {
   /* photograph to story: the homepage Why block's gap, clamp(24px, 5vw, 72px), 72px at 1440 (user 2026-12-09, "use the same gap" as Why Vajiram & Ravi; 48px before) */
-  .ab-page #started > .cu\:grid { grid-template-columns: auto minmax(0, 600px); justify-content: center; column-gap: clamp(24px, 5vw, 72px); }
+  /* on the page's side margins (user 2026-12-10, "the side margins arent consistent"): the photograph at the left edge (--px), the
+     story running to the right edge, as the homepage Why block and every other About section. Was a centred pair with the story held
+     to 600px, which sat 184px in from each side at 1440 against the page's 60px (supersedes the centring of 26 Nov) */
+  .ab-page #started > .cu\:grid { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(24px, 5vw, 72px); }
   /* the photo column is the photo's own width (user 2026-12-09, "spacing issue with the image and the text"): on a short screen the
      photo narrows to fit the height, and in a fixed 400px column the empty rest of the column added to the gap (84px for 64px at 1280x650) */
   .ab-page #started .ab-car { width: min(400px, calc((100svh - var(--hdr-h) - 64px) * .75)); }
