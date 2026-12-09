@@ -348,3 +348,5 @@ main.ab.ab-page {
 }
 /* no box round the notes (user 2026-12-10, "remove the container"): no border, fill or inner padding; the text keeps the card's width */
 .ab-page .ab-notice--one { padding: 0; border: 0; border-radius: 0; background: none; }
+/* the Who we are paragraph at normal letter spacing, as the story's paragraphs under it (user 2026-12-10, "letter spacing looks different": `.intro` sets -.01em) */
+.ab-page .ab-who__p { letter-spacing: normal; }
