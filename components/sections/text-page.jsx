@@ -3,6 +3,7 @@ import ShareArticle from '@/components/ui/share-article';
 import PageHero from '@/components/ui/page-hero';
 import SideIndex from '@/components/ui/side-index';
 import Button from '@/components/ui/button';
+import LatestUpdates, { LATEST_UPDATES_TITLE } from '@/components/ui/latest-updates';
 import { T_BODY, T_CAPS } from '@/components/ui/type';
 import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
 import '@/app/tailwind-sections.css';
@@ -64,7 +65,7 @@ export function TextPageHero({ id, page: P, align, media, size }) {
 }
 
 // `share`: the share row after the text, before the Talk to us card (the disclaimer, user 2026-12-09, moved out of the hero)
-export default function TextPage({ id, page: P, share = false }) {
+export default function TextPage({ id, page: P, share = false, updates = false }) {
   const S = P.sections;
   const text = (
     <div className="rv cu:[&>p:first-child]:mt-0" style={d(0.04)}>
@@ -99,12 +100,13 @@ export default function TextPage({ id, page: P, share = false }) {
                   chip row there (user 2026-12-08, "update this tab to chip"; underline tabs, .cf-side--tabs, before), which hides its card,
                   so the Talk to us card closes the text instead */}
               {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
+              {updates && <LatestUpdates id={`${id}-updates`} headingId={`${id}h-updates`} className="cu:mt-10!" />}
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
           {/* the chip row on phones and tablets, as on fee structure (user 2026-12-09, "bring back the chip row"; hidden for a turn
               the same day as a single chip) */}
-          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
+          <SideIndex title={P.sideTitle} items={updates ? [{ id: 'text', label: S.text }, { id: 'updates', label: LATEST_UPDATES_TITLE }] : [{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>
       </SectionWrapper>

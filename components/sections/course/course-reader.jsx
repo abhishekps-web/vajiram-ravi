@@ -6,7 +6,7 @@ const PAGE = 'cu:block cu:w-full cu:h-auto cu:bg-white cu:shadow-[0_3px_0_-1px_#
 // See the material first (user 2026-12-08, "this feels so simple … search and find some reference and get inspired", then "my issue is the
 // UI style of this, can we do a better UI for this Sure Shot Test Series"): no longer a viewer's three bands (a white title bar, the
 // stage, a white counter bar) but one warm surface, as a publisher's "look inside" shows a book on a table (Penguin Random House's
-// Insight widget, Amazon's Look Inside, Issuu's reader): the stage colour #D9BFA5 under the How it helps paper grain, the title in the
+// Insight widget, Amazon's Look Inside, Issuu's reader): the stage colour #E6D6C3 under the How it helps paper grain, the title in the
 // serif on it (its "13 sample pages" line removed, user 2026-12-08 "13 sample pages no need"), Download and Full screen as the outline buttons of Talk to a counsellor filled white at the top right (brand on white 5.2:1, on the sand hover 4.7:1; the bare outline on the stage was 2.95:1; user 2026-12-08 "improve the accessibility of the top button", then "use this same style [Talk to a counsellor] ... maybe a white colour"), the spread open in the middle (a shade
 // down its spine, two page edges under each page, the page turn as before), larger now the arrows have left its sides, and one white
 // control under it, ← 1–2 of 13 →. A strip of page thumbnails was tried the same day and dropped ("adding a page indicator is not my issue").
@@ -18,7 +18,7 @@ export default function CourseReader({ v }) {
   return (
     <div id="reader" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-0 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
-      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:@container cu:flex cu:flex-col cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:[background:var(--paper-grain),#D9BFA5] cu:shadow-[inset_0_0_0_1px_rgb(120_95_55/.16),0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:rounded-none cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
+      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:@container cu:flex cu:flex-col cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:[background:var(--paper-grain),#E6D6C3] cu:shadow-[inset_0_0_0_1px_rgb(120_95_55/.16),0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:rounded-none cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
         <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:pt-6 cu:max-[640px]:px-4 cu:max-[640px]:pt-4">
           <span className="cu:min-w-0">
             <span className="cu:block cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.005em] cu:text-(--ink) cu:text-balance cu:max-[640px]:text-[18px]">{x.name}</span>

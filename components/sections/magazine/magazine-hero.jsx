@@ -117,7 +117,7 @@ export default function MagazineHero({ v }) {
                     edge instead of being clipped by it (user 2026-12-09, "when show less is clicked … the text has bit of a problem") */}
                 <div data-mag-intro-text="">
                 {v.intro.map((p, i) => (
-                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : 'cu:m-0 cu:line-clamp-2 cu:group-data-[open]/intro:line-clamp-none'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
+                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : `cu:m-0 ${v.introLines === 5 ? 'cu:line-clamp-5' : 'cu:line-clamp-2'} cu:group-data-[open]/intro:line-clamp-none`} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
                 ))}
                 </div>
                 <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="magIntro" className="cu:group cu:mt-1 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180">

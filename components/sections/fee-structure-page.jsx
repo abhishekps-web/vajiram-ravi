@@ -161,7 +161,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   const chip = (s) => ({ ...s, label: <><span className="cu:max-[1023px]:hidden">{s.label}</span><span className="cu:min-[1024px]:hidden">{P.chips[s.id]}</span></> });
   const updates = { id: 'updates', label: U.title };
   // the related posts row after the page is not in the index (user 2026-12-09, "remove related post from the content rail and on the mobile too")
-  const index = [offline, online, structure, updates, faqs].map(chip);
+  const index = [offline, online, structure, faqs, updates].map(chip);
 
   return (
     <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!">
@@ -183,17 +183,17 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             </div>
           </section>
 
-          <Updates s={updates} />
-
           {/* the share row just before the FAQs (user 2026-12-09, moved out of the hero): it closes the content above, 32px under the
               updates box (28px on phones), and the FAQs keep their section space below it (user 2026-12-09, "fix the spacing issue":
               it had a section space on both sides and floated between the two) */}
-          <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />
 
           <section id={`fee-${faqs.id}`} className="cf-group" aria-labelledby={`feeh-${faqs.id}`}>
             <Head id={faqs.id} label={faqs.label} />
             <FaqList items={faq.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
           </section>
+
+          <Updates s={updates} />
+          <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />
           {/* (the chip row pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on /faqs;
               user 2026-12-09, "fix the spacing issue the padding on top of the chip": it pinned 8px higher, 4px under the band) */}
           {/* phones and tablets, as the disclaimer (user 2026-12-08, "optimize accommodation and fees structure page for mobile"): the
