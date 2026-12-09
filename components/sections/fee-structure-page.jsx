@@ -24,7 +24,7 @@ import '@/app/tailwind-sections.css';
 // view update the colour of the price to a dark orange").
 // the head row as the article pages' tables (article-page.jsx, the syllabus page; user 2026-12-08, "use a colour like this for the heading
 // of table"): #FBF6EE ground, a #EADBC4 rule under it, warm-grey 600 12px caps (was white caps on the brand orange)
-const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
+const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
 const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:max-[640px]:p-0 cu:max-[640px]:block';
 const SR = 'cu:sr-only';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';

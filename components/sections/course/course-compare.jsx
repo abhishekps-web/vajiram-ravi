@@ -18,13 +18,13 @@ export default function CourseCompare({ v }) {
             <caption className="cu:sr-only">{`${c.title}: ${g.label}`}</caption>
             <thead className="cu:max-[860px]:block">
               <tr className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:max-[860px]:hidden" />
+                <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:bg-(--brand) cu:max-[860px]:hidden" />
                 {g.cols.map((x) => (
-                  <th key={x.href} scope="col" className={`cu:text-left cu:align-top cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:max-[860px]:px-4 cu:max-[860px]:text-[14.5px] ${x.current ? 'cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)]' : ''}`}>
-                    <span className={`cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase ${x.current ? 'cu:text-(--brand)' : 'cu:text-[#8A776A]'}`}>{x.kind}</span>
-                    <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:max-[860px]:text-[16.5px]">{x.title}</span>
-                    <span className="cu:block cu:mt-2 cu:[font:400_13px/1.5_var(--f)] cu:text-(--body)">{x.facts.join(' · ')}</span>
-                    {x.fee && <span className="cu:block cu:mt-3 cu:[font:400_13px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:[font:700_22px/1.2_var(--f)] cu:[&_b]:text-(--ink) cu:[&_b]:mr-1.5"><b>{x.fee}</b>{c.gst}</span>}
+                  <th key={x.href} scope="col" className={`cu:text-left cu:align-top cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-l cu:border-solid cu:border-l-[rgba(255,255,255,.22)] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-white cu:max-[860px]:px-4 cu:max-[860px]:text-[14.5px] ${x.current ? 'cu:bg-[#A8360A]' : 'cu:bg-(--brand)'}`}>
+                    <span className={`cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase ${x.current ? 'cu:text-[#FFD9A8]' : 'cu:text-white/75'}`}>{x.kind}</span>
+                    <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-white cu:max-[860px]:text-[16.5px]">{x.title}</span>
+                    <span className="cu:block cu:mt-2 cu:[font:400_13px/1.5_var(--f)] cu:text-white/85">{x.facts.join(' · ')}</span>
+                    {x.fee && <span className="cu:block cu:mt-3 cu:[font:400_13px/1.4_var(--f)] cu:text-white/85 cu:[&_b]:[font:700_22px/1.2_var(--f)] cu:[&_b]:text-white cu:[&_b]:mr-1.5"><b>{x.fee}</b>{c.gst}</span>}
                   </th>
                 ))}
               </tr>

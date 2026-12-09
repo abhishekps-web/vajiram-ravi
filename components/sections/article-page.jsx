@@ -32,7 +32,7 @@ const KICKER = 'cu:mt-6 cu:mb-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.12
 
 const TABLE_BOX = 'cu:mt-5 cu:overflow-x-auto cu:overflow-y-hidden cu:rounded-[12px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:[scrollbar-width:thin]';
 const TABLE = 'cu:w-full cu:min-w-[640px] cu:border-collapse cu:text-left cu:[font:400_15px/1.45_var(--f)] cu:text-(--body)';
-const TH = 'cu:px-4 cu:py-3 cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
+const TH = 'cu:px-4 cu:py-3 cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
 const TD = 'cu:px-4 cu:py-3 cu:align-top cu:border-0 cu:border-b cu:border-solid cu:border-[#F1E6D6] cu:[transition:background-color_.25s_var(--ease)]';
 const TR = 'cu:fine:hover:[&>td:not([rowspan])]:bg-[#FFF8F0] cu:last:[&>td]:border-b-0 cu:last:[&>td]:bg-[#FFF4EC] cu:last:[&>td]:font-semibold cu:last:[&>td]:text-(--ink)';
 
