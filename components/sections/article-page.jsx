@@ -201,13 +201,16 @@ export function ArticleHero({ a, author, align, media }) {
 }
 
 // `wide`: the grid runs the content column's full width, so the side index starts at the hero's left edge (with ArticleHero's
-// `align="left"`; /accomodation-pg-near-vajiram, user 2026-12-09, "line it up"); otherwise at most 1200px, centred
+// `align="left"`; /accomodation-pg-near-vajiram, user 2026-12-09, "line it up"); otherwise at most 1200px, centred. With `wide` the
+// phone chip row also pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on fee structure
+// and /faqs (user 2026-12-09, "update the mobile for disclaimer and accommodation as well", "bring back the chip row")
+const CHIP_ROW = 'cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!';
 export default function ArticlePage({ a, wide = false }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
   return (
-    <SectionWrapper id="article" labelledBy="articleHeroH" tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+    <SectionWrapper id="article" labelledBy="articleHeroH" tight className={`cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] ${wide ? CHIP_ROW : ''}`}>
       <div className={`${GRID} ${wide ? 'cu:w-full cu:max-w-none!' : ''}`}>
         <div className={`cf-main ${COL}`}>
           <article>
@@ -234,6 +237,16 @@ export default function ArticlePage({ a, wide = false }) {
               </section>
             )}
           </article>
+          {/* with `wide` (accommodation), as the disclaimer and fee structure: on phones and tablets the side card is hidden, so the
+              Talk to us card closes the article (user 2026-12-09, "optimize the 3 pages for mobile") */}
+          {wide && (
+            <div className="cf-help cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!">
+              <p className="cf-help__k">{P.help.k}</p>
+              <p className="cf-help__t">{P.help.t}</p>
+              <p className="cf-help__p">{P.help.p}</p>
+              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.help.cta}</Button>
+            </div>
+          )}
         </div>
         {/* on phones and tablets the contents are the course finder's sticky chip row under the hero (user 2026-12-08, "update the
             tab in this"; underline tabs, .cf-side--tabs, before) */}

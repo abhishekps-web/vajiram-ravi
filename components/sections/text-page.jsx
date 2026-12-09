@@ -77,7 +77,7 @@ export default function TextPage({ id, page: P }) {
   // (no section padding above it; user 2026-12-08, "fix the spacing issue")
   if (S) {
     return (
-      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
         <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
           <div className="cf-main">
             <div className="cu:max-w-[820px]">
@@ -100,6 +100,8 @@ export default function TextPage({ id, page: P }) {
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
+          {/* the chip row on phones and tablets, as on fee structure (user 2026-12-09, "bring back the chip row"; hidden for a turn
+              the same day as a single chip) */}
           <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>

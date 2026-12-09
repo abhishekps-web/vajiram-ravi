@@ -103,10 +103,13 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   // "lets remove search and tab and show offline table under the online just as before and add it the on this page section"): the
   // search and Offline / Online tabs bar (2026-12-08/09) is gone. Then the introduction and the FAQs. No counts in the index.
   const panels = [[offline, tables.offline, P.offline], [online, tables.online, P.online]];
-  const index = [{ ...offline }, { ...online }, { ...structure }, { ...faqs }];
+  // on phones and tablets the contents are a chip row: each chip a short name (`P.chips`), so more than one fits on the screen (user
+  // 2026-12-09, "optimize the 3 pages for mobile"; the official titles made each chip 250-345px wide on a 375px phone)
+  const chip = (s) => ({ ...s, label: <><span className="cu:max-[1023px]:hidden">{s.label}</span><span className="cu:min-[1024px]:hidden">{P.chips[s.id]}</span></> });
+  const index = [offline, online, structure, faqs].map(chip);
 
   return (
-    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!">
       <div className="cu:w-full cu:text-left cu:grid cu:grid-cols-[300px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[260px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
         <div className="cf-main">
           {panels.map(([s, rows, copy], i) => (
@@ -129,6 +132,8 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <Head id={faqs.id} label={faqs.label} />
             <FaqList items={faq.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
           </section>
+          {/* (the chip row pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on /faqs;
+              user 2026-12-09, "fix the spacing issue the padding on top of the chip": it pinned 8px higher, 4px under the band) */}
           {/* phones and tablets, as the disclaimer (user 2026-12-08, "optimize accommodation and fees structure page for mobile"): the
               contents are the course finder's chip row under the hero (user 2026-12-08, "update this tab to chip"; underline tabs,
               .cf-side--tabs, before), which hides the side card, so the Talk to us card closes the page instead */}

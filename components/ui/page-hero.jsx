@@ -28,8 +28,9 @@ export function HeroArt({ className = '' }) {
 // `inner`: classes for the content box (the magazine pages add bottom room for the card hung over the hero's edge)
 // `align="left"`: breadcrumb, title and lede from the content column's left edge (the fee structure page, user 2026-12-09, "align
 // everything to the left"); centred by default
-// `media`: a picture beside the text, right of it from 1024px and hidden below (the fee structure page, the About page's building
-// photograph; user 2026-12-09, "on the right side we need to add a image", "use the image in the about section of vajiram building")
+// `media`: a picture beside the text, right of it from 1024px and under it, full width, below (the fee structure page, the About
+// page's building photograph; user 2026-12-09, "on the right side we need to add a image", "use the image in the about section of
+// vajiram building"; on phones too since user 2026-12-09, "the image is missing": it was hidden below 1024px)
 export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', media, inner = '', children }) {
   const left = align === 'left';
   const text = (
@@ -57,9 +58,10 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, alig
       <HeroArt />
       {media
         ? (
-          <div className="cu:w-full cu:grid cu:items-center cu:gap-16 cu:min-[1024px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] cu:max-[1180px]:gap-10">
+          <div className="cu:w-full cu:grid cu:items-center cu:gap-16 cu:min-[1024px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] cu:max-[1180px]:gap-10 cu:max-[1023px]:gap-6">
             {text}
-            <div className="rv cu:max-[1023px]:hidden cu:overflow-hidden cu:rounded-(--r-card,16px) cu:shadow-[0_14px_32px_-22px_rgba(60,30,5,.35)] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-full cu:[&_img]:object-cover" style={{ '--d': '.24s' }}>{media}</div>
+            {/* tablets (641-1023px), full width: a wider 2:1 crop so the hero does not run a screen tall */}
+            <div className="rv cu:min-[641px]:max-[1023px]:[&_img]:aspect-[2/1]! cu:overflow-hidden cu:rounded-(--r-card,16px) cu:shadow-[0_14px_32px_-22px_rgba(60,30,5,.35)] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-full cu:[&_img]:object-cover" style={{ '--d': '.24s' }}>{media}</div>
           </div>
         )
         : text}
