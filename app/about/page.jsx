@@ -3,6 +3,7 @@ import Footer from '@/components/layout/footer';
 import Stylesheet from '@/components/ui/stylesheet';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
+import { Breadcrumb } from '@/components/ui/page-hero';
 import Faculties from '@/components/sections/home/faculties';
 import ContactUs from '@/components/sections/home/contact-us';
 import AboutStats from '@/components/about/AboutStats';
@@ -33,11 +34,9 @@ export default function AboutPage() {
         <SectionWrapper id="about-head" labelledBy="aboutH" compact className="ab-head cu:max-[640px]:pt-7!">
           <span className="ab-head__bg ab-head__bg--l" aria-hidden="true" />
           <span className="ab-head__bg" aria-hidden="true" />
-          <nav className="ab-crumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">About us</span>
-          </nav>
+          {/* the shared breadcrumb, the course detail page's (user 2026-12-09, "use the same style as the bread crumb in the course detail
+              page … in all the page"); was .ab-crumb, Home / About us */}
+          <Breadcrumb crumbs={[['/', 'Home'], ['/about', 'About us']]} center />
           <div className="ab-head__tag">
             <SectionLabel align="center" tone="dark">{head.tag}</SectionLabel>
           </div>

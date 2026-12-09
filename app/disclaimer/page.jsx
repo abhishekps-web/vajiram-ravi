@@ -17,7 +17,7 @@ export default function Page() {
       <NavigationBar />
       <main id="top" className="course-page">
         {/* the fee structure page's hero: left aligned, the About page's building photograph at the right from 1024px (user 2026-12-09) */}
-        <TextPageHero id="disclaimer" page={P} align="left"
+        <TextPageHero size="course" id="disclaimer" page={P} align="left"
           media={<img src={PHOTO.src} alt={PHOTO.alt} width={PHOTO.width} height={PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />} />
         <TextPage id="disclaimer" page={P} />
       </main>

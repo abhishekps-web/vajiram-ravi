@@ -174,11 +174,12 @@ function Section({ id, title, children }) {
 
 // `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
 // About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
-export function ArticleHero({ a, author, align, media }) {
+// `size` passes through too ("course": the course detail page's title and lede sizes, /accomodation-pg-near-vajiram; user 2026-12-09)
+export function ArticleHero({ a, author, align, media, size }) {
   const left = align === 'left';
   return (
     <>
-      <PageHero id="articleHero" align={align} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
+      <PageHero id="articleHero" align={align} size={size} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
         <span className={`${META} ${left ? 'cu:justify-start!' : ''}`}>
           {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
               hangs at a line's end (user 2026-12-08, as the disclaimer) */}
