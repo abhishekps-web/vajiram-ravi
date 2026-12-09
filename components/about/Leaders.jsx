@@ -10,7 +10,7 @@ export default function Leaders() {
   return (
     // the shared SectionWrapper (compact, a cream section): --sec-y × .65 above and below, the eyebrow 16px over the title, as
     // every completed page (user 2026-12-09); it was a hand-written section, 104px on top and 30px under the eyebrow
-    <SectionWrapper id="leaders" labelledBy="abLeaders" compact className="ab-lp">
+    <SectionWrapper id="leaders" labelledBy="abLeaders" column className="ab-lp">
       <div className="ab-head--c">
         <SectionLabel>{ABOUT_LEADERS.label}</SectionLabel>
         <h2 id="abLeaders" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_LEADERS.heading}</h2>

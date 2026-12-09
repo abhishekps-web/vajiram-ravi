@@ -29,8 +29,8 @@ export default function AboutPage() {
     <>
       <NavigationBar />
       <Stylesheet href="/css/about.css" />
-      <main id="top" className="ab ab-page">
-        <div className="ab-head">
+      <main id="top" className="ab ab-page course-page">
+        <SectionWrapper id="about-head" labelledBy="aboutH" compact className="ab-head cu:max-[640px]:pt-7!">
           <span className="ab-head__bg ab-head__bg--l" aria-hidden="true" />
           <span className="ab-head__bg" aria-hidden="true" />
           <nav className="ab-crumb" aria-label="Breadcrumb">
@@ -41,8 +41,8 @@ export default function AboutPage() {
           <div className="ab-head__tag">
             <SectionLabel align="center" tone="dark">{head.tag}</SectionLabel>
           </div>
-          <h1 className="h2 h2--sec rv ab-head__h" style={{ '--d': '.1s' }}>{head.title}</h1>
-        </div>
+          <h1 id="aboutH" className="h2 h2--sec rv ab-head__h" style={{ '--d': '.1s' }}>{head.title.replace(head.accent, '')}<span className="ab-head__accent">{head.accent}</span></h1>
+        </SectionWrapper>
 
         <figure className="ab-hero-photo">
           <div className="ab-hero-photo__in">
@@ -55,7 +55,7 @@ export default function AboutPage() {
 
         <AboutIntro />
         <AboutStory />
-        <SectionWrapper id="values" labelledBy="valuesH" compact className="ab-values">
+        <SectionWrapper id="values" labelledBy="valuesH" column className="ab-values">
           <header className="ab-centred">
             <SectionLabel align="center">{ABOUT_VALUES.label}</SectionLabel>
             <h2 id="valuesH" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
@@ -65,17 +65,17 @@ export default function AboutPage() {
         </SectionWrapper>
         <Leaders />
 
-        <Faculties />
+        <Faculties column />
         <ContactUs />
-        <section className="ab-sec ab-sec--note" aria-label="Branches">
+        <SectionWrapper id="branches" noTop className="ab-notes" aria-label="Branches">
           {/* the official "Place of functioning" and "Disclaimer" (user 2026-12-09, "make sure the contents are same") */}
           {ABOUT_NOTICE.map(([label, text]) => (
             <p key={label} className="ab-notice rv">
-              <img src="/assets/img/about/butta.svg" alt="" aria-hidden="true" width={16} height={16} />
+              <span className="ab-notice__mark" aria-hidden="true" />
               <span><b>{label}:</b> {text}</span>
             </p>
           ))}
-        </section>
+        </SectionWrapper>
       </main>
       <Footer />
       <AboutBehaviour />

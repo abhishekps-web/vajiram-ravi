@@ -13,7 +13,6 @@
   color: var(--ink);
 }
 .ab-page .ab-head--c { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.ab-page .ab-sec { position: relative; padding: 104px var(--px) 0; }
 @media (prefers-reduced-motion: reduce) {
   }
 @keyframes abFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -34,6 +33,11 @@
    behind the words' top line leaves white text over 4.5:1 (the words start about 30% down on the longest value) */
 .ab-page .ab-val::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
   background: linear-gradient(180deg, rgb(30 10 4 / .1) 0%, rgb(30 10 4 / .55) 22%, rgb(30 10 4 / .85) 45%, rgb(30 10 4 / .92) 100%); }
+/* desktop panels 400px tall, not 480 (user 2026-12-09, "reduce the height of this also"): the tallest open text (04, 262px) then starts 26% down, so the wash reaches .85 by 26% (it was .85 at 45%); the longest side label (277px) still fits the 304px it has */
+@media (min-width: 1101px) {
+  .ab-page .ab-vals__row { height: 400px; }
+  .ab-page .ab-val::before { background: linear-gradient(180deg, rgb(30 10 4 / .1) 0%, rgb(30 10 4 / .6) 14%, rgb(30 10 4 / .85) 26%, rgb(30 10 4 / .92) 100%); }
+}
 .ab-page .ab-val[data-on]::before { opacity: 1; }
 /* a closed panel: its number at the top, its title running up the side; the whole panel is its button */
 .ab-page .ab-val__btn { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
@@ -60,19 +64,21 @@
   display: flex; align-items: center; gap: 12px; max-width: 1180px; box-sizing: border-box; margin: 24px auto 0; padding: 16px 22px; border-radius: 10px; border: 1px dashed var(--rule);
   background: rgb(255 255 255 / .6); font: 400 15.5px/1.5 var(--f); color: var(--body);
 }
-.ab-page .ab-notice img { flex: none; width: 16px; height: 16px; }
+/* the marker is the system's one list mark, the 7px brand diamond (user 2026-12-09, "use the diamond instead of flower"; was butta.svg), centred on the first line (15.5px/1.5) */
+.ab-page .ab-notice__mark { flex: none; width: 7px; height: 7px; margin-top: 8px; background: var(--brand); rotate: 45deg; }
 /* two notes now, the official "Place of functioning" and "Disclaimer" (user 2026-12-09): 12px apart, the mark on the first line
    when a note runs to two, the label in the ink */
 .ab-page .ab-notice + .ab-notice { margin-top: 12px; }
+/* the notes take the Contact us card's width, 900px, so their edges line up with it (user 2026-12-09, "make this align with Contact us card"; was 1180px) */
+.ab-page .ab-notice { max-width: 900px; }
 .ab-page .ab-notice { align-items: flex-start; }
-.ab-page .ab-notice img { margin-top: 4px; }
 .ab-page .ab-notice b { font-weight: 600; color: var(--ink); }
 /* the team site's faculty carousel and "Contact us" card (src/team, 26 Nov 2026) sit on this page's ground; the note on
    branches follows the card closely */
 /* (user 2026-12-09, "bottom padding is missing") the last section before the footer: the full --sec-y under it, as the
    completed pages end (Upcoming batches, Courses, Infographics: 90px at 1440); .ab-sec.ab-sec--note so the phone rule's 64px
    top doesn't reach it */
-.ab-page .ab-sec.ab-sec--note { padding-top: 0; padding-bottom: var(--sec-y); }
+/* #branches is a SectionWrapper with noTop (user 2026-12-09, "use the section wrapper for all section wrapping"): no top, the default full --sec-y under it */
 /* ---------- 4. the people who lead Vajiram & Ravi, as portraits (Leaders; kept 30 Nov 2026 of the three layouts compared): the
    story rising over the photograph under the pointer ---------- */
 /* each portrait at most 340px wide, the three centred (user 2026-12-09, "this section card is too big": they filled the column, 424 x 540 at
@@ -81,6 +87,8 @@
 .ab-page .ab-lp__card { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: var(--sand); outline: none;
   box-shadow: 0 30px 60px -44px rgb(43 18 6 / .6); transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
 .ab-page .ab-lp__card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+/* the heading and the three cards on one screen (user 2026-12-09, "reduce the leadership card height to fit the view"): from 1101px a card is the screen less 240px (the 192px heading block and 24px above and below), 280px to its 4:5 height of 425px; the hover text needs 262px at most */
+@media (min-width: 1101px) { .ab-page .ab-lp__card { aspect-ratio: auto; height: clamp(280px, calc(100svh - 240px), 425px); } }
 /* at rest, as the homepage's faculty cards: the name in white and the role in gold over a dark fade at the photograph's foot */
 .ab-page .ab-lp__card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .8;
   background: linear-gradient(180deg, transparent 52%, rgb(30 14 6 / .55) 76%, rgb(30 14 6 / .88) 100%); transition: opacity .4s cubic-bezier(.22, 1, .36, 1); }
@@ -116,7 +124,8 @@
    drawing faint at both sides, the left one mirrored, here sized to the band's full height) and its crumb (.cf-crumb: centred,
    Home dark and underlined, the page muted), holding its homepage intro (HeroIntro) on that ground. The band starts under its
    nav, on its cream band (team-globals.css .nav-band). */
-.ab-page .ab-head { position: relative; isolation: isolate; overflow: hidden; padding-top: calc(var(--hdr-h, 54px) + var(--hdr-gap, 14px) + 40px); background: #F3E8D6; }
+.ab-page .ab-head { position: relative; isolation: isolate; overflow: hidden; background: #F3E8D6; }
+/* its top is PageHero's (user 2026-12-09, "the hero section top spacing is not consistent"): the SectionWrapper's compact --sec-y × .65, 28px on phones (cu:max-[640px]:pt-7!); <main> already clears the header */
 .ab-page .ab-head::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/assets/img/patterns/grain.png); background-size: 220px; mix-blend-mode: soft-light; opacity: .4; }
 .ab-page .ab-head__bg {
   position: absolute; top: 0; right: 0; bottom: 0; width: 34%; z-index: -1; pointer-events: none;
@@ -164,28 +173,33 @@ main.ab.ab-page {
 .ab-page .ab-head__tag + #about-vr { padding-top: 18px !important; }
 /* (26 Nov 2026) the head band now holds the crumb, the tag and the title only, as the team site's course page head (its intro
    block follows the photograph as "Who we are") */
-.ab-page .ab-head { padding-bottom: 64px; }
 /* the title as every page head's (PageHero; user 2026-12-09, "are we following the spacing and typography" of the completed
    pages): 64px at 1440, tracking -.025em, the eyebrow 16px above it and the crumb 18px above that */
 .ab-page .ab-head__h { margin: var(--hd-lbl) auto 0; max-width: 15em; text-align: center; font: 400 clamp(40px, 4.6vw, 64px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; }
 @media (max-width: 640px) { .ab-page .ab-head__h { font-size: 36px; } }
+/* the accent in brand orange under the dark eyebrow, as the homepage Toppers heading on the same beige (user 2026-12-09) */
+.ab-page .ab-head__accent { color: var(--brand); }
 .ab-page #about-vr { background: transparent; }
 /* How it started (26 Nov 2026, the user: the text too wide to read, the section centred): its photograph and story as one
    centred pair, the story's lines held to about 62 characters, rather than the story running to the page's edge */
 @media (min-width: 901px) {
-  /* 48px between photograph and story (user 2026-12-09, "a lot of gap in between the image and text"): the homepage's 72px
-     suits its 829px story column, not this centred 400 + 600 pair; 48px is the system's image-beside-text gap in a narrow
-     block (the magazine hero card's cover to its words, the course page's column to its side card) */
-  .ab-page #started > .cu\:grid { grid-template-columns: minmax(0, 400px) minmax(0, 600px); justify-content: center; column-gap: 48px; }
+  /* photograph to story: the homepage Why block's gap, clamp(24px, 5vw, 72px), 72px at 1440 (user 2026-12-09, "use the same gap" as Why Vajiram & Ravi; 48px before) */
+  .ab-page #started > .cu\:grid { grid-template-columns: auto minmax(0, 600px); justify-content: center; column-gap: clamp(24px, 5vw, 72px); }
+  /* the photo column is the photo's own width (user 2026-12-09, "spacing issue with the image and the text"): on a short screen the
+     photo narrows to fit the height, and in a fixed 400px column the empty rest of the column added to the gap (84px for 64px at 1280x650) */
+  .ab-page #started .ab-car { width: min(400px, calc((100svh - var(--hdr-h) - 64px) * .75)); }
   .ab-page #started header .h2 { max-width: none; }
 }
 /* (26 Nov 2026) the photograph in its white frame again, rising over the head's foot so the head's beige and its drawing run
    on behind its upper part; the four figures over its foot, white on a dark fade */
-.ab-page .ab-head { padding-bottom: 260px; }
+/* the room for the photograph rising over the head's foot: the wrapper's bottom padding is .65 --sec-y, so the rest is the title's margin, 260px in all */
+.ab-page .ab-head__h { margin-bottom: calc(260px - var(--sec-y) * .65); }
 .ab-page .ab-hero-photo { position: relative; z-index: 2; margin: -210px var(--px) 0; padding: 10px; border-radius: 32px; background: #fff;
   box-shadow: 0 40px 80px -50px rgb(43 18 6 / .65), 0 0 0 1px rgb(110 66 18 / .1); }
 .ab-page .ab-hero-photo__in { position: relative; overflow: hidden; border-radius: 24px; }
 .ab-page .ab-hero-photo img { display: block; width: 100%; height: 560px; object-fit: cover; border-radius: 0; box-shadow: none; }
+/* the whole photograph, figures included, on the first screen (user 2026-12-09, "reduce the image height it is not fitting"): the image top sits about 358px down, so it takes the screen less 392px (24px clear under the frame), 360px to 560px */
+@media (min-width: 761px) { .ab-page .ab-hero-photo img { height: clamp(360px, calc(100svh - 392px), 560px); } }
 .ab-page .ab-hero-photo__stats { position: absolute; inset: auto 0 0; padding: 120px 0 34px;
   background: linear-gradient(180deg, rgb(20 12 6 / 0) 0%, rgb(20 12 6 / .55) 45%, rgb(20 12 6 / .82) 100%); }
 .ab-page .ab-hero-photo__stats .hx__stats { margin-top: 0 !important; }
@@ -206,8 +220,6 @@ main.ab.ab-page {
    lib/canvas FLUID_PAGES). The team's own sections (the nav, who we are, how it started, the educators, Contact us, the footer)
    bring their own phone layouts; these are ours. ---------- */
 @media (max-width: 760px) {
-  /* the page's sections at the homepage's phone rhythm */
-  .ab-page .ab-sec { padding-top: 64px; }
 }
 /* our values on tablets: the panels side by side as on desktop, the open one wider and its words narrower, so they fit it */
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -282,3 +294,25 @@ main.ab.ab-page {
 .ab-page .ab-car__fade { position: absolute; inset: auto 0 0; z-index: 2; height: 34%; pointer-events: none;
   background: linear-gradient(0deg, rgba(43, 18, 6, .62), rgba(43, 18, 6, .22) 55%, transparent); }
 .ab-page .ab-car__dots { position: absolute; inset: auto 0 22px; z-index: 3; display: flex; justify-content: center; }
+/* the section heads left aligned on phones (user 2026-12-09, "use left align in mobile" for Who we are, then "make the mobile screen
+   left aligned" for Leadership and Values), as the magazine pages' Read alongside at 640px and under: the eyebrow, title and intro
+   start at the column's left edge; centred from 641px. The page head (the h1 over the photograph) stays centred */
+@media (max-width: 640px) {
+  .ab-page #about-vr, .ab-page .ab-head--c, .ab-page .ab-centred { text-align: left; }
+  .ab-page #about-vr > div, .ab-page .ab-head--c, .ab-page .ab-centred { align-items: flex-start; }
+  .ab-page :is(#about-vr, .ab-head--c, .ab-centred) .lbl { align-self: flex-start; margin-inline: 0; justify-content: flex-start; }
+  .ab-page :is(#about-vr, .ab-head--c, .ab-centred) :is(.h2, .intro) { margin-inline: 0; text-align: left; text-wrap: pretty; }
+}
+/* the homepage's Faculty and Contact us heads on this page's phones too (user 2026-12-09, "make the mobile screen left aligned"),
+   scoped to About so the homepage keeps them centred */
+@media (max-width: 640px) {
+  .ab-page #educators div:has(> .h2) { align-items: flex-start; text-align: left; }
+  .ab-page #educators .lbl { align-self: flex-start; margin-inline: 0; justify-content: flex-start; }
+  .ab-page :is(#educators, #visit) :is(.h2, .intro) { margin-inline: 0; text-align: left; text-wrap: pretty; }
+}
+/* Faculty to Contact us on phones (user 2026-12-09, "the course detail page section spacing and about page section spacing have
+   difference"): the carousel's dots run 30px above Faculty's end, and Contact us' half top is 21px, 51px in all; 26px makes the
+   56px every other section on this page keeps on phones (desktop is 64px as it stands) */
+@media (max-width: 640px) {
+  .ab-page #visit { padding-top: 26px !important; }
+}
