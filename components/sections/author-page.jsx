@@ -29,7 +29,7 @@ const TOPIC = [
 ].join(' ');
 
 const HEAD = 'cu:flex cu:items-end cu:justify-between cu:gap-4 cu:flex-wrap';
-const H2 = 'cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
+const H2 = 'cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
 const COUNT = 'cu:m-0 cu:[font:500_15px/1.3_var(--f)] cu:text-(--body)';
 const LIST = 'cu:grid cu:gap-5 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none';
 const CARD = [

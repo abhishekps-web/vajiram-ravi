@@ -16,7 +16,7 @@ const GRID = 'cu:text-left cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-s
 const COL = 'cu:min-w-0 cu:max-w-[780px]';
 const SEC = `cu:pt-12 cu:first:pt-0 cu:max-[640px]:pt-10 ${SCROLL}`;
 
-const H2 = `cu:m-0 cu:[font:500_clamp(26px,2.4vw,32px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`;
+const H2 = `cu:m-0 cu:[font:500_clamp(26px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`;
 const H3 = `cu:mt-10 cu:mb-0 cu:[font:500_clamp(22px,1.9vw,25px)/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`;
 const H4 = 'cu:mt-7 cu:mb-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink)';
 const BODY = 'cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty cu:[&_strong]:font-semibold cu:[&_strong]:text-(--ink)';
