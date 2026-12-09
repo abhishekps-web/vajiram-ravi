@@ -9,7 +9,7 @@
   border-radius: 2px 4px 4px 2px; background: #F1E4CF; box-shadow: 0 0 0 1px rgb(77 31 8 / .06), 0 16px 26px -14px rgb(77 31 8 / .5); }
 .gsb-card .cf-card__body { gap: 3px; padding-bottom: 14px; }
 .gsb-card .cf-card__t { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
-.gsb-card__ed { margin: 0; font: 400 14px/1.35 var(--f); color: var(--body, #4A4A4A); }
+.gsb-card__ed { font-weight: 400; color: var(--body, #4A4A4A); white-space: nowrap; }
 .gsb-card .cf-card__start { flex: 1 1 0; }
 .gsb-card[data-in] { border-color: rgba(194, 65, 12, .45); }
 .gsb-card .gsb-add { position: relative; z-index: 2; margin-left: auto; }
@@ -42,7 +42,9 @@
 .gsb-cart__n.is-pop, .gsb-mbar__n.is-pop { animation: gsbPop .45s var(--spring, cubic-bezier(.34, 1.4, .5, 1)); }
 @keyframes gsbPop { 40% { scale: 1.3; } }
 .gsb-cart__empty { margin: 0; font: 400 var(--small-fs, 14.5px)/1.5 var(--f); color: var(--body, #4A4A4A); }
-.gsb-cart__list { display: grid; gap: 8px; max-height: 236px; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none;
+/* room between the books and the scrollbar (user 2026-12-09, Hrishikesh, "fix the spacing between the cart item and the scroll bar":
+   the thin bar sat on the cards' right edge): the gutter is kept and the list pads 8px before it */
+.gsb-cart__list { display: grid; gap: 8px; max-height: 236px; margin: 0; padding: 0 8px 0 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; list-style: none;
   scrollbar-width: thin; scrollbar-color: rgba(122, 42, 10, .25) transparent; }
 .gsb-ci { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 10px;
   background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .08); animation: gsbIn .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both; }
@@ -58,6 +60,23 @@
 .gsb-cart__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin: 0; padding-top: 12px; border-top: 1px solid rgba(122, 42, 10, .14); }
 .gsb-cart__sum dt { font: 500 var(--small-fs, 14.5px)/1.5 var(--f); color: var(--body, #4A4A4A); }
 .gsb-cart__sum dd { margin: 0; font: 600 18px/1.35 var(--f); color: var(--ink, #1E1A17); text-align: right; font-variant-numeric: tabular-nums; }
+/* the side column's summary: the count, the subtotal and View cart, one button opening the cart window (user 2026-12-09, Hrishikesh,
+   "hide this list of books and instead show the number of items, the price, and an indication that it can be opened in a modal") */
+.gsb-cart__open { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(122, 42, 10, .1); font: inherit; color: var(--ink, #1E1A17); text-align: left; cursor: pointer;
+  transition: box-shadow .25s var(--ease, ease), translate .25s var(--ease, ease); }
+.gsb-cart__open:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 2px; }
+.gsb-cart__covers { display: flex; flex: none; padding-left: 8px; }
+.gsb-cart__covers img { display: block; width: 26px; height: 35px; margin-left: -8px; object-fit: cover; border-radius: 1px 3px 3px 1px;
+  box-shadow: 0 0 0 1.5px #fff, 0 2px 6px -2px rgb(77 31 8 / .45); }
+.gsb-cart__info { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.gsb-cart__info b { font: 600 15px/1.3 var(--f); }
+.gsb-cart__info span { font: 400 13.5px/1.3 var(--f); color: var(--body, #4A4A4A); font-variant-numeric: tabular-nums; }
+/* no icon (user 2026-12-09, "remove the icon from view cart"; was an expand mark) */
+.gsb-cart__view { flex: none; font: 600 14px/1 var(--f); color: var(--brand, #C2410C); }
+@media (hover: hover) and (pointer: fine) {
+  .gsb-cart__open:hover { translate: 0 -2px; box-shadow: 0 0 0 1px rgba(194, 65, 12, .4), 0 10px 20px -14px rgba(60, 30, 5, .4); }
+}
 .gsb-cart__note { margin: -4px 0 0; font: 400 13px/1.45 var(--f); color: var(--muted, #6B6B6B); }
 
 /* the side column: the subject list never shrinks; the cart's book list does (one book always in view), and tightens on short screens */
@@ -96,13 +115,23 @@
     font: 700 16px/1.25 var(--f); color: #fff; transition: scale .25s var(--spring, ease); }
   body:has(.gsb-mbar) { padding-bottom: 84px; }
   html:has(.gsb-mbar) .wa { translate: 0 -68px; transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .5s cubic-bezier(.22, .8, .24, 1); }
-  html:has(.gsb-sheet) .wa { opacity: 0; pointer-events: none; }
   .gsb-sheet .cf-sheet__p { padding-bottom: env(safe-area-inset-bottom); }
-  .gsb-sheet__x { position: absolute; z-index: 1; top: 10px; right: 10px; }
-  .gsb-sheet .gsb-cart { margin: 0; padding: 6px 0 10px; background: none; box-shadow: none; }
-  .gsb-sheet .gsb-cart__hd { padding-right: 48px; }
   .gsb-sheet .gsb-cart__list { max-height: 46vh; }
 }
+/* the cart window: the bottom sheet below 1024px, a centred window from 1024px (opened from the side column's summary) */
+html:has(.gsb-sheet) .wa { opacity: 0; pointer-events: none; }
+.gsb-sheet__x { position: absolute; z-index: 1; top: 10px; right: 10px; }
+.gsb-sheet .gsb-cart { margin: 0; padding: 6px 0 10px; background: none; box-shadow: none; }
+.gsb-sheet .gsb-cart__hd { padding-right: 48px; }
+@media (min-width: 1024px) {
+  .gsb-sheet { align-items: center; justify-content: center; padding: 24px; }
+  .gsb-sheet .cf-sheet__p { width: min(480px, 100%); max-height: min(720px, 86vh); border-radius: 20px; box-shadow: 0 30px 60px -24px rgba(40, 15, 5, .45);
+    animation: gsbWin .32s var(--ease, cubic-bezier(.22, 1, .36, 1)) both; }
+  .gsb-sheet .cf-sheet__grab { display: none; }
+  .gsb-sheet .cf-sheet__bd { padding: 18px 24px 16px; }
+  .gsb-sheet .gsb-cart__list { max-height: 50vh; }
+}
+@keyframes gsbWin { from { opacity: 0; translate: 0 14px; scale: .98; } }
 @media (hover: hover) and (pointer: fine) { .gsb-mbar__btn:hover .gsb-mbar__go { scale: 1.05; } }
 @keyframes gsbUp { from { opacity: 0; translate: 0 16px; } }
 @media (min-width: 641px) and (max-width: 1023px) {
@@ -119,5 +148,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gsb-cart__n.is-pop, .gsb-mbar__n.is-pop, .gsb-ci, .gsb-mbar__btn { animation: none; }
-  .gsb-ci__x, .gsb-mbar__go { transition: none; }
+  .gsb-ci__x, .gsb-mbar__go, .gsb-cart__open { transition: none; }
+  .gsb-sheet .cf-sheet__p { animation: none; }
 }

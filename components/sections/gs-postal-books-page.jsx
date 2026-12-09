@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Button from '@/components/ui/button';
 import CarouselDots from '@/components/ui/carousel-dots';
 import FilterBar from '@/components/ui/filter-bar';
@@ -29,39 +30,14 @@ const BY_ASIN = new Map(GS_BOOKS.map(b => [b.asin, b]));
 const GROUP_T = Object.fromEntries(GS_BOOK_GROUPS.map(g => [g.id, g.t]));
 const haystack = b => `${b.title} ${GROUP_T[b.group]} ${b.edition}`.toLowerCase();
 
-function initGsProgrammes() {
-  const box = document.querySelector('[data-gsb-prg]');
-  if (!box || box.dataset.bound) return;
-  box.dataset.bound = '1';
-  const track = box.querySelector('[data-gsb-prg-track]');
-  const nav = box.querySelector('[data-gsb-prg-nav]');
-  const prev = box.querySelector('[data-gsb-prg-prev]');
-  const next = box.querySelector('[data-gsb-prg-next]');
-  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-  const step = () => { const c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
-  const sync = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    nav.hidden = max <= 2;
-    track.tabIndex = max <= 2 ? -1 : 0;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max - 2;
-  };
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth() }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth() }));
-  track.addEventListener('keydown', e => { if (e.target !== track) return; if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
-  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-  addEventListener('resize', sync, { passive: true });
-  sync();
-}
-
 function BookCard({ b, i, on, hidden, onToggle }) {
   return (
     <article className="cf-card gsb-card rv" hidden={hidden} data-in={on ? '' : undefined} style={{ '--d': `${0.06 + (i % 3) * 0.07}s` }}>
       <a className="cf-card__a" href={amazonHref(b.asin)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" />
       <span className="cf-card__pic gsb-card__pic"><img src={b.cover} alt="" width="320" height="430" loading="lazy" decoding="async" /></span>
       <div className="cf-card__body">
-        <h3 className="cf-card__t">{b.title}</h3>
-        <p className="gsb-card__ed">{P.edition.replace('{y}', b.edition)}</p>
+        {/* the edition on the title's line (user 2026-12-09, Hrishikesh, "merge the title and body"; was its own line under the title) */}
+        <h3 className="cf-card__t">{b.title}<span className="gsb-card__ed"><span aria-hidden="true"> · </span><span className="vh">, </span>{P.edition.replace('{y}', b.edition)}</span></h3>
       </div>
       <div className="cf-card__ft">
         <div className="cf-card__start"><span><small>{P.onAmazon}</small><b>{rupees(b.price)}</b></span></div>
@@ -121,7 +97,10 @@ function BookRail({ g, books, shown, cart, onToggle }) {
   );
 }
 
-function Cart({ id, cart, onRemove, pop }) {
+// `onOpen`: the side column's summary (user 2026-12-09, Hrishikesh: "hide this list of books and instead show the number of items,
+// the price, and an indication that it can be opened in a modal"): no list, one button with the count and the subtotal that opens the
+// cart in its window (the bottom sheet on phones, a centred window from 1024px), then Buy on Amazon
+function Cart({ id, cart, onRemove, pop, onOpen }) {
   const box = useRef(null);
   const books = cart.map(a => BY_ASIN.get(a));
   const n = books.length, sum = books.reduce((s, b) => s + b.price, 0);
@@ -138,7 +117,14 @@ function Cart({ id, cart, onRemove, pop }) {
         <span key={pop} className={`gsb-cart__n${n ? ' is-pop' : ' is-zero'}`} aria-label={P.cart.books(n)}>{n}</span>
       </div>
       {n === 0 && <p className="gsb-cart__empty">{P.cart.empty}</p>}
-      {n > 0 && (
+      {n > 0 && onOpen && (
+        <button type="button" className="gsb-cart__open" aria-haspopup="dialog" aria-controls="gsbSheet" onClick={onOpen}>
+          <span className="gsb-cart__covers" aria-hidden="true">{books.slice(-3).map(b => <img key={b.asin} src={b.cover} alt="" width="30" height="40" decoding="async" />)}</span>
+          <span className="gsb-cart__info"><b>{P.cart.books(n)}</b><span>{P.cart.subtotal} {rupees(sum)}</span></span>
+          <span className="gsb-cart__view">{P.cart.view}</span>
+        </button>
+      )}
+      {n > 0 && !onOpen && (
         <ul className="gsb-cart__list" data-lenis-prevent>
           {books.map((b, k) => (
             <li key={b.asin} className="gsb-ci" data-asin={b.asin}>
@@ -149,7 +135,7 @@ function Cart({ id, cart, onRemove, pop }) {
           ))}
         </ul>
       )}
-      {n > 0 && <dl className="gsb-cart__sum"><dt>{P.cart.subtotal}</dt><dd>{rupees(sum)}</dd></dl>}
+      {n > 0 && !onOpen && <dl className="gsb-cart__sum"><dt>{P.cart.subtotal}</dt><dd>{rupees(sum)}</dd></dl>}
       <Button href={n ? amazonCartHref(cart) : '#'} disabled={!n} target="_blank" iconEnd="arrow" fullWidth className="gsb-cart__go">{P.cart.go}</Button>
       <p className="gsb-cart__note">{P.cart.note}</p>
     </section>
@@ -163,7 +149,7 @@ export default function GsPostalBooksPage() {
   const [pop, setPop] = useState(0);
   const [live, setLive] = useState('');
   const [sheet, setSheet] = useState(false);
-  const barBtn = useRef(null);
+  const opener = useRef(null);
   const panel = useRef(null);
 
   const terms = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
@@ -185,7 +171,6 @@ export default function GsPostalBooksPage() {
     const m = location.hash.match(/^#sub[=-]([\w-]+)$/);
     if (m) setTimeout(() => document.getElementById(`sub-${m[1]}`)?.scrollIntoView({ block: 'start' }), 0);
     import('@/components/ui/reason-cards').then(r => r.initReasonDots('gsbInsideCards'));
-    initGsProgrammes();
   }, []);
 
   const toggle = useCallback((a, on) => {
@@ -200,9 +185,10 @@ export default function GsPostalBooksPage() {
   }, []);
   const removeOne = useCallback(a => toggle(a, false), [toggle]);
 
+  const openSheet = useCallback(() => { opener.current = document.activeElement; setSheet(true); }, []);
   const closeSheet = useCallback(() => {
     setSheet(false);
-    requestAnimationFrame(() => barBtn.current?.focus());
+    requestAnimationFrame(() => opener.current?.isConnected && opener.current.focus());
   }, []);
 
   useEffect(() => { if (!n && sheet) setSheet(false); }, [n, sheet]);
@@ -223,10 +209,7 @@ export default function GsPostalBooksPage() {
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     document.addEventListener('keydown', key);
-    const wide = matchMedia('(min-width: 1024px)');
-    const off = () => { if (wide.matches) setSheet(false); };
-    wide.addEventListener('change', off);
-    return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; wide.removeEventListener('change', off); };
+    return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; };
   }, [sheet, closeSheet]);
 
   return (
@@ -249,21 +232,22 @@ export default function GsPostalBooksPage() {
             {shown.size === 0 && <p className="cf-none">{P.empty} <button type="button" className="cf-clear" onClick={() => setQuery('')}>{P.clearSearch}</button></p>}
           </div>
           <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" style={{ '--d': '.2s' }}>
-            <Cart id="gsbCart" cart={cart} onRemove={removeOne} pop={pop} />
+            <Cart id="gsbCart" cart={cart} onRemove={removeOne} pop={pop} onOpen={openSheet} />
           </SideIndex>
         </div>
       </SectionWrapper>
       <p className="vh" aria-live="polite">{live}</p>
       {n > 0 && (
         <div className="gsb-mbar">
-          <button type="button" className="gsb-mbar__btn" ref={barBtn} aria-haspopup="dialog" aria-expanded={sheet} aria-controls="gsbSheet" onClick={() => setSheet(true)}>
+          <button type="button" className="gsb-mbar__btn" aria-haspopup="dialog" aria-expanded={sheet} aria-controls="gsbSheet" onClick={openSheet}>
             <span className="gsb-mbar__ic">{CART}<span key={pop} className="gsb-mbar__n is-pop">{n}</span></span>
             <span className="gsb-mbar__tx"><b>{P.cart.inCart(n)}</b><span>{rupees(sum)}</span></span>
             <span className="gsb-mbar__go">{P.cart.view}</span>
           </button>
         </div>
       )}
-      {sheet && (
+      {/* in <body>: <main> is its own stacking layer, under the header, so the dim layer left the header bright */}
+      {sheet && createPortal(
         <div className="cf-sheet gsb-sheet" id="gsbSheet">
           <div className="cf-sheet__ov" onClick={closeSheet} />
           <div className="cf-sheet__p" role="dialog" aria-modal="true" aria-label={P.cart.title} ref={panel}>
@@ -273,7 +257,8 @@ export default function GsPostalBooksPage() {
               <Cart id="gsbSheetCart" cart={cart} onRemove={removeOne} pop={pop} />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
