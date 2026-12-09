@@ -12,7 +12,7 @@ import { ABOUT_STORY, ABOUT_PHOTOS } from '@/lib/data/about';
 // (initStoryPhotos, run by AboutBehaviour). The slides' own styles: public/css/about.css (.ab-slide …).
 export default function AboutStory() {
   return (
-    <SectionWrapper id="started" labelledBy="started-legacyH" compact className="cu:[background:var(--ground-jaali)] cu:overflow-clip">
+    <SectionWrapper id="started" labelledBy="started-legacyH" column className="cu:overflow-clip">
       <div className="cu:grid cu:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] cu:max-[900px]:grid-cols-1 cu:items-center cu:gap-x-[clamp(24px,5vw,72px)] cu:gap-y-[28px] cu:text-left">
         <figure className="rv ab-car cu:m-0 cu:aspect-[3/4] cu:w-[min(100%,calc((100svh-var(--hdr-h)-64px)*.75))] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video cu:overflow-hidden cu:rounded-(--r-card) cu:bg-[#eadbc4] cu:[box-shadow:0_24px_48px_-32px_rgb(80_48_16/.35)]" style={{ '--d': '.05s' }}>
           {ABOUT_PHOTOS.map((p, i) => (

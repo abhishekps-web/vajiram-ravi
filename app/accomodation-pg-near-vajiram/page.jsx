@@ -4,6 +4,10 @@ import Stylesheet from '@/components/ui/stylesheet';
 import ArticlePage, { ArticleHero, ARTICLE_MAIN } from '@/components/sections/article-page';
 import { articleBySlug } from '@/lib/data/articles';
 import { authorBySlug } from '@/lib/data/authors';
+import { ABOUT_HEAD } from '@/lib/data/about';
+import '@/app/tailwind-sections.css';
+
+const PHOTO = ABOUT_HEAD.photo;
 
 const A = articleBySlug('accomodation-pg-near-vajiram');
 const AUTHOR = authorBySlug(A.author);
@@ -43,8 +47,10 @@ export default function Page() {
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
       <main id="top" className={ARTICLE_MAIN}>
-        <ArticleHero a={A} author={AUTHOR} />
-        <ArticlePage a={A} />
+        {/* the fee structure page's hero: left aligned, the About page's building photograph at the right from 1024px (user 2026-12-09) */}
+        <ArticleHero size="course" a={A} author={AUTHOR} align="left"
+          media={<img src={PHOTO.src} alt={PHOTO.alt} width={PHOTO.width} height={PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />} />
+        <ArticlePage a={A} wide />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />

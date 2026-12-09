@@ -21,7 +21,7 @@ const TITLE = 'h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-none!
 export function GsBooksInside() {
   return (
     <SectionWrapper id="inside" labelledBy="gsbInsideH" compact className="cu:bg-[#FFFAF3]">
-      <h2 id="gsbInsideH" className={`${TITLE} cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!`} style={{ '--d': '.12s' }}>{W.title}</h2>
+      <h2 id="gsbInsideH" className={`${TITLE} cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!`} style={{ '--d': '.12s' }}>{W.title}</h2>
       <div className="rv cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:[&_h3]:text-[18px]!" style={{ '--d': '.24s' }}>
         <ReasonCards id="gsbInsideCards" items={W.points} icons={ICONS} dotsLabel={W.dots} />
       </div>
@@ -33,7 +33,7 @@ export function GsBooksProgrammes() {
   const cards = R.ids.map(id => DATA.items.find(it => it.id === id)).filter(Boolean);
   return (
     <SectionWrapper id="programmes" labelledBy="gsbPrgH" compact className="cu:bg-(--hero-beige)" data-gsb-prg>
-      <h2 id="gsbPrgH" className={TITLE} style={{ '--d': '.08s' }}>{R.title}</h2>
+      <h2 id="gsbPrgH" className={`${TITLE} cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!`} style={{ '--d': '.08s' }}>{R.title}</h2>
       <p className="intro rv cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.16s' }}>{R.intro}</p>
       <div className="rv cu:relative cu:mt-(--hd-gap)" style={{ '--d': '.24s' }}>
         <ul id="gsbPrgTrack" data-gsb-prg-track tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.label}

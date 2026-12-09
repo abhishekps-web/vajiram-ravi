@@ -42,7 +42,8 @@ export default function CourseHero({ v }) {
           <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(42,26,12,.4)]">{SEP}</li>
           <li><a className="cu:text-[#2A1A0C] cu:no-underline cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:hover:text-(--brand) cu:hover:decoration-(--brand) cu:focus-visible:text-(--brand) cu:focus-visible:decoration-(--brand)" href="/courses">{P.courses}</a></li>
           <li aria-hidden="true" className="cu:[&_svg]:size-3.5 cu:text-[rgba(42,26,12,.4)]">{SEP}</li>
-          <li className="cu:min-w-0 cu:max-w-[48ch] cu:max-[640px]:max-w-full"><span aria-current="page" lang={v.lang} title={v.title} className="cu:block cu:truncate cu:text-[rgba(42,26,12,.6)]">{v.title}</span></li>
+          <li className="cu:min-w-0 cu:max-w-[48ch] cu:max-[640px]:max-w-full">{/* the current course, the page itself: plain text marked aria-current, not a link (user 2026-12-09, "the recitals is the current page so it wont be clickable") */}
+            <span aria-current="page" lang={v.lang} title={v.title} className="cu:block cu:truncate cu:text-[rgba(42,26,12,.6)]">{v.title}</span></li>
         </ol>
       </nav>
       <div className="cu:flex cu:flex-col">

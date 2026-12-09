@@ -4,7 +4,7 @@ import SearchBox from '@/components/ui/search-box';
 import { Dropdown } from '@/components/ui/filter-bar';
 import { T_BODY } from '@/components/ui/type';
 import Button from '@/components/ui/button';
-import { DOWNLOAD_I, fileName } from '@/components/sections/magazine/magazine-actions';
+import { DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';
 import { MAGAZINE_PAGE as M } from '@/lib/data/magazines';
 import '@/app/tailwind-sections.css';
 
@@ -50,7 +50,7 @@ export const paperKey = (set, y, n) => `${set}-${y}-${n}`;
 // Download; user 2026-12-08, "optimize for mobile": one 220px folder per paper filled the screen with two papers)
 const GRID = 'cu:grid cu:grid-cols-2 cu:gap-x-3 cu:gap-y-5 cu:@min-[430px]:gap-y-7 cu:@min-[700px]:grid-cols-3 cu:@min-[930px]:grid-cols-4 cu:m-0 cu:p-0 cu:list-none';
 const F_CARD = 'cu:group cu:relative cu:block cu:h-[220px] cu:@max-[429px]:h-[206px] cu:cursor-pointer cu:[perspective:1100px] cu:[transition:translate_.4s_var(--ease)] cu:fine:hover:[translate:0_-4px]';
-const DL_PHONE = String.raw`cu:@max-[429px]:w-(--btn-h)! cu:@max-[429px]:px-0! cu:@max-[429px]:gap-0! cu:@max-[429px]:justify-center cu:@max-[429px]:[&_.btn\_\_label]:hidden!`;
+const DL_PHONE = String.raw`cu:@max-[429px]:w-(--btn-h)! cu:@max-[429px]:px-0! cu:@max-[429px]:gap-0! cu:@max-[429px]:justify-center cu:@max-[429px]:[&_.btn\_\_label]:hidden! cu:@max-[429px]:[&_.btn\_\_disc]:m-0! cu:@max-[429px]:[grid-template-columns:auto]! cu:@max-[429px]:place-content-center!`;   // the disc alone, centred, on two-up phone cards
 const F_GRAIN = 'cu:before:absolute cu:before:inset-0 cu:before:rounded-[inherit] cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:bg-[length:200px_auto] cu:before:opacity-45 cu:before:mix-blend-soft-light cu:before:pointer-events-none';
 const F_BACK = [
   'cu:absolute cu:inset-x-0 cu:top-[18px] cu:bottom-0 cu:rounded-[6px] cu:rounded-tl-none cu:[background:linear-gradient(#ECDABA,#E3CDA6_70%)]',
@@ -83,8 +83,7 @@ const F_FRONT = [
 ].join(' ');
 const F_TAG = 'cu:relative cu:block cu:[font:700_11px/1.2_var(--f)] cu:uppercase cu:tracking-[.06em] cu:text-[#E57512] cu:@max-[429px]:text-[10px] cu:@max-[429px]:tracking-[.04em]';
 const F_NAME = 'cu:relative cu:mt-1 cu:mb-0 cu:line-clamp-2 cu:[font:600_17px/1.25_var(--f-title)] cu:text-pretty cu:tracking-[-.015em] cu:text-[#2A2016] cu:@max-[429px]:text-[15px]';
-const F_ROW = 'cu:relative cu:flex cu:items-center cu:justify-between cu:gap-2 cu:mt-auto cu:pt-2.5 cu:[border-top:1px_dashed_#C9A98C]';
-const F_SIZE = 'cu:min-w-0 cu:[font:400_12.5px/1.4_var(--f)] cu:text-[#5A4632] cu:whitespace-nowrap cu:@max-[429px]:text-[12px]';
+const F_ROW = 'cu:relative cu:flex cu:items-center cu:justify-start cu:gap-2 cu:mt-auto cu:pt-2.5 cu:[border-top:1px_dashed_#C9A98C]';
 
 function PaperCard({ p, stage }) {
   const file = fileName('UPSC', p.full);
@@ -105,10 +104,14 @@ function PaperCard({ p, stage }) {
         <div className={F_FRONT}>
           <span className={F_TAG}>{p.paper || stage}</span>
           <h3 id={`paper-${p.key}`} className={F_NAME} title={p.name}>{p.title || p.name}</h3>
+          {/* no size line: the button alone, at the left (user 2026-12-09, "remove the pdf size form the cards and make the button
+              left aligned"); the size stays in the button's accessible name */}
           <div className={F_ROW}>
-            <span className={F_SIZE}>{M.pdf}, {size(p.bytes)}</span>
-            <Button onDark size="xs" iconStart={DOWNLOAD_I} ariaLabel={`${M.download} ${p.full}, ${M.pdf} ${size(p.bytes)}`}
-              className={`cu:m-0! cu:w-auto! cu:shrink-0 ${DL_PHONE}`} data-mag-dl={p.url} data-mag-file={file}>{M.download}</Button>
+            {/* the Study material page's card button (user 2026-12-09, "update the cta look the cta in the current affairs 2026 study
+                materials"): the white on-dark primary with its disc at the right, here the download glyph rolling down (DL_DISC / DL_ROLL,
+                as the magazine hero's Download); xs to fit beside the size in a 225px folder */}
+            <Button onDark size="xs" discIcons={DL_DISC} ariaLabel={`${M.download} ${p.full}, ${M.pdf} ${size(p.bytes)}`}
+              className={`${DL_ROLL} cu:m-0! cu:w-auto! cu:shrink-0 ${DL_PHONE}`} data-mag-dl={p.url} data-mag-file={file}>{M.download}</Button>
           </div>
         </div>
       </article>
@@ -147,7 +150,7 @@ function Rich({ p }) {
 function Head({ id, label }) {
   return (
     <header className="cf-group__head">
-      <h2 id={`pyqh-${id}`} className="cf-group__t">{label}</h2>
+      <h2 id={`pyqh-${id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{label}</h2>
     </header>
   );
 }
@@ -306,9 +309,10 @@ export default function PyqPage({ page: P, sets, text: X }) {
     <>
       <div ref={sentinel} className="cf-bar-sentinel" aria-hidden="true" />
       <div className={`cf-bar ${AWAY}`} data-away={away || undefined} inert={away || undefined}>
-        {/* the search and the year over the papers' column (the index's 320px / 280px column and the gap to its left from 1025px);
+        {/* the search and the year left aligned, from the content column's left edge, level with the index, as on /courses (user
+            2026-12-09, "the search bar and the dropdown should be left aligned"; they sat over the papers' column from 1025px);
             on phones the year stays in the bar beside the search (the course finder hides its dropdowns there for a filter sheet) */}
-        <div className={`cf-bar__in cu:min-[1025px]:pl-[384px] cu:min-[1025px]:max-[1180px]:pl-[320px] ${PHONE_DD}`}>
+        <div className={`cf-bar__in ${PHONE_DD}`}>
           <SearchBox value={query} onChange={setQuery} label={P.search} />
           <Dropdown label={P.yearLabel} value={year} onChange={setYear} items={[{ id: 'all', label: P.allYears }, ...allYears.map(y => ({ id: y, label: y }))]} />
           {filtering && <button type="button" className="cf-clear" onClick={clearAll}>{P.clear}</button>}

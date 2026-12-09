@@ -1,9 +1,6 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
-import { ControlledTabs } from '@/components/ui/tabs';
-import SearchBox from '@/components/ui/search-box';
 import { FaqList } from '@/components/ui/faq';
 import { T_BODY } from '@/components/ui/type';
 import Button from '@/components/ui/button';
@@ -17,6 +14,7 @@ import '@/app/tailwind-sections.css';
 // shell, so the FAQ cards keep their homepage look; each section a /courses group heading.
 // It replaces the 2026-12-07/08 version (a search and mode bar over the course finder's categories, each a rail of fee cards, then
 // a table per category); the search and mode filter went with it: the official page has neither, and its tables are short.
+// (A search and Offline / Online tabs bar came back on 2026-12-08 and was removed again on 2026-12-09.)
 // The tables take the course pages' comparison-table look (course-compare.jsx: white, a #EADBC4 border, 12px corners, hairlines),
 // the head row in the brand orange with white caps; a course with a page of ours links to it (no arrow, user 2026-12-08, "remove
 // the arrow mark"; the name turns brand on hover, and its underline sweeps in as the link Button's does, user 2026-12-08). On phones each row stacks: the course over its duration, the fee under them
@@ -28,8 +26,6 @@ const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-[#FBF6EE] cu:border-0 cu:border-b
 const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:max-[640px]:p-0 cu:max-[640px]:block';
 const SR = 'cu:sr-only';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
-// the sticky bar sliding away up under the header once the tables are past (as the PYQ page's year bar)
-const AWAY = 'cu:[transition:opacity_.25s_var(--ease,ease),translate_.35s_var(--ease,ease),visibility_0s_linear_0s] cu:data-[away]:opacity-0 cu:data-[away]:[translate:0_-100%] cu:data-[away]:invisible cu:data-[away]:[transition:opacity_.25s_var(--ease,ease),translate_.35s_var(--ease,ease),visibility_0s_linear_.35s]';
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-[72ch]`;
 
 function FeeTable({ rows, T, caption }) {
@@ -88,10 +84,14 @@ function Rich({ p }) {
     : <b key={i} className="cu:font-semibold cu:text-(--ink)">{r.b}</b>));
 }
 
+// the section titles at weight 500, as the article pages' titles (user 2026-12-09, "make the fee structure title weight 500"; the
+// shared .cf-group__t is 600 on /courses, /faqs and the disclaimer, unchanged)
+const TITLE = 'cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!';   // 36px on desktop (user 2026-12-09)
+
 function Head({ id, label, d = '0s' }) {
   return (
     <header className="cf-group__head rv" style={{ '--d': d }}>
-      <h2 id={`feeh-${id}`} className="cf-group__t">{label}</h2>
+      <h2 id={`feeh-${id}`} className={TITLE}>{label}</h2>
     </header>
   );
 }
@@ -99,97 +99,27 @@ function Head({ id, label, d = '0s' }) {
 export default function FeeStructurePage({ page: P, tables, faq }) {
   const T = P.table;
   const [structure, offline, online, faqs] = P.toc;
-  // Offline / Online tabs over the two fee tables (user 2026-12-08, "add a tab at the top of the content"), with the search back
-  // ("lets bring back the search too"): it filters the course names of the table shown. Both sections stay in the page, the other
-  // one `hidden`. `#toc=online` opens on the online table.
-  const [mode, setMode] = useState(offline.id);
-  const [q, setQ] = useState('');
-  useEffect(() => { if (/[#&]toc=online\b/.test(location.hash)) setMode(online.id); }, [online.id]);
-  const term = q.trim().toLowerCase();
-  const shown = rows => (term ? rows.filter(r => r.name.toLowerCase().includes(term)) : rows);
+  // The offline table, then the online table under it, each its own section and its own entry in On this page (user 2026-12-09,
+  // "lets remove search and tab and show offline table under the online just as before and add it the on this page section"): the
+  // search and Offline / Online tabs bar (2026-12-08/09) is gone. Then the introduction and the FAQs. No counts in the index.
   const panels = [[offline, tables.offline, P.offline], [online, tables.online, P.online]];
-  // The side index (user 2026-12-08, "update the table of content since we introduces the tab"): the two tables are one place now,
-  // so one entry for them, named after the table the tab shows (the official heading), then the
-  // introduction and the FAQs. Offline first (user 2026-12-08, "at first we will show this"). No counts on the tabs or the index
-  // (user 2026-12-08, "remove the number form the tab and the table of content").
-  const cur = mode === online.id ? online : offline;
-  const index = [
-    { id: 'fees', label: cur.label },
-    { ...structure },
-    { ...faqs },
-  ];
-
-  // The tabs and search are the course finder's sticky bar (user 2026-12-08, "the tab and search should be sticky, just like in the
-  // course finder page"): the same `.cf-bar` (course-finder.css), full width under the hero, pinned under the header, its cream
-  // ground and shadow fading in as it reaches the header (`--stick` and `data-stuck`, as FilterBar sets them). On phones the tabs
-  // and the search are two rows, so the bar is taller there (`--cf-bar-h`, which also places the side index's chip bar under it).
-  const sentinel = useRef(null);
-  useEffect(() => {
-    const el = sentinel.current;
-    if (!el) return undefined;
-    const bar = el.nextElementSibling, wrap = el.parentElement, page = el.closest('.course-page') || bar, ramp = 140;
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
-      const top = parseFloat(getComputedStyle(el).getPropertyValue('--cf-top')) || 92;
-      const d = el.getBoundingClientRect().top - top;
-      page.style.setProperty('--stick', Math.min(1, Math.max(0, 1 - d / ramp)).toFixed(3));
-      bar.toggleAttribute('data-stuck', d <= 0);
-      // once the tables have scrolled up under the pinned bar it slides away (user 2026-12-08, "when the user scrolls and reaches the
-      // end of the table the search and the tab must go hidden"), and comes back when they return; measured from the bar's pinned
-      // place, not its rect (it moves while it hides). On phones the side index's chip bar moves up into its place (--cf-bar-h 0).
-      const tables = document.getElementById('fee-fees');
-      const away = !!tables && d <= 0 && tables.getBoundingClientRect().bottom <= top + bar.offsetHeight;
-      bar.toggleAttribute('data-away', away);
-      bar.toggleAttribute('inert', away);
-      wrap.toggleAttribute('data-away', away);
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    tick();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
-  }, []);
+  // on phones and tablets the contents are a chip row: each chip a short name (`P.chips`), so more than one fits on the screen (user
+  // 2026-12-09, "optimize the 3 pages for mobile"; the official titles made each chip 250-345px wide on a 375px phone)
+  const chip = (s) => ({ ...s, label: <><span className="cu:max-[1023px]:hidden">{s.label}</span><span className="cu:min-[1024px]:hidden">{P.chips[s.id]}</span></> });
+  const index = [offline, online, structure, faqs].map(chip);
 
   return (
-    <div className="cu:max-[640px]:[--cf-bar-h:118px] cu:max-[640px]:data-[away]:[--cf-bar-h:0px]">
-      <div ref={sentinel} className="cf-bar-sentinel" aria-hidden="true" />
-      <div className={`cf-bar ${AWAY}`}>
-        <div className="cf-bar__in cu:max-[640px]:flex-wrap! cu:max-[640px]:py-2.5!">
-          {/* search, then the tabs 20px after it, as the course finder's search and filters (user 2026-12-08, "use this as a refernce point and fix the gap") */}
-          <SearchBox value={q} onChange={setQ} label={P.searchLabel} className="cu:max-[640px]:basis-full" />
-          <ControlledTabs
-            label={P.modeTabs.label}
-            controls="fee-fees"
-            value={mode}
-            onChange={id => { setMode(id); requestAnimationFrame(() => { const s = document.getElementById(`fee-${id}`); if (s && s.getBoundingClientRect().top < document.querySelector('.cf-bar').getBoundingClientRect().bottom) s.scrollIntoView({ block: 'start' }); }); }}
-            items={panels.map(([s]) => ({ id: s.id, label: P.modeTabs[s.id] }))}
-          />
-        </div>
-      </div>
-    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0!">
+    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!">
       <div className="cu:w-full cu:text-left cu:grid cu:grid-cols-[300px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[260px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
         <div className="cf-main">
-          <div id="fee-fees" className="cf-group cu:mt-0!">
-            {panels.map(([s, rows, copy]) => {
-              const list = shown(rows);
-              return (
-                <section key={s.id} id={`fee-${s.id}`} hidden={mode !== s.id} role="tabpanel" className="cf-group cu:mt-0! cu:[&[hidden]]:hidden!" aria-labelledby={`feeh-${s.id}`}>
-                  <header className="cf-group__head"><h2 id={`feeh-${s.id}`} className="cf-group__t">{s.label}</h2></header>
-                  <p className={P_TXT}>{copy.lead}</p>
-                  {copy.note && <p className="cu:mt-3 cu:mb-0 cu:[font:600_14px/1.5_var(--f)] cu:text-[#6B5A4E]">{copy.note}</p>}
-                  {list.length
-                    ? <FeeTable rows={list} T={T} caption={s.label} />
-                    : (
-                      <p className="cu:mt-(--hd-gap) cu:mb-0 cu:flex cu:flex-wrap cu:items-center cu:gap-x-3 cu:gap-y-1 cu:px-5 cu:py-6 cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:[font:400_15.5px/1.5_var(--f)] cu:text-(--body)" role="status">
-                        {P.none}
-                        <button type="button" onClick={() => setQ('')} className="cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14.5px/1.5_var(--f)] cu:text-(--brand) cu:underline cu:underline-offset-4">{P.clear}</button>
-                      </p>
-                    )}
-                </section>
-              );
-            })}
-          </div>
+          {panels.map(([s, rows, copy], i) => (
+            <section key={s.id} id={`fee-${s.id}`} className={`cf-group ${i ? '' : 'cu:mt-0!'}`} aria-labelledby={`feeh-${s.id}`}>
+              <Head id={s.id} label={s.label} />
+              <p className={`${P_TXT} rv`} style={{ '--d': '.04s' }}>{copy.lead}</p>
+              {copy.note && <p className="cu:mt-3 cu:mb-0 cu:[font:600_14px/1.5_var(--f)] cu:text-[#6B5A4E] rv" style={{ '--d': '.06s' }}>{copy.note}</p>}
+              <FeeTable rows={rows} T={T} caption={s.label} />
+            </section>
+          ))}
 
           <section id={`fee-${structure.id}`} className="cf-group" aria-labelledby={`feeh-${structure.id}`}>
             <Head id={structure.id} label={structure.label} />
@@ -202,8 +132,10 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <Head id={faqs.id} label={faqs.label} />
             <FaqList items={faq.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
           </section>
+          {/* (the chip row pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on /faqs;
+              user 2026-12-09, "fix the spacing issue the padding on top of the chip": it pinned 8px higher, 4px under the band) */}
           {/* phones and tablets, as the disclaimer (user 2026-12-08, "optimize accommodation and fees structure page for mobile"): the
-              contents are the course finder's chip row under the search bar (user 2026-12-08, "update this tab to chip"; underline tabs,
+              contents are the course finder's chip row under the hero (user 2026-12-08, "update this tab to chip"; underline tabs,
               .cf-side--tabs, before), which hides the side card, so the Talk to us card closes the page instead */}
           <div className="cf-help cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!">
             <p className="cf-help__k">{FAQ_PAGE.help.k}</p>
@@ -224,6 +156,5 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
         </SideIndex>
       </div>
     </SectionWrapper>
-    </div>
   );
 }

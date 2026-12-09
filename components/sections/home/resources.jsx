@@ -31,7 +31,8 @@ function ResourceCard({ title, desc, action, tab, image, href, target }) {
 
 // The homepage's Free resources; other pages pass their own cards and heading (the magazine pages' Read alongside, user 2026-12-05):
 // `label` null drops the eyebrow. The id stays `resources`, so its styles and behaviours apply (one per page).
-export default function Resources({ items = RESOURCES, label = 'Free resources', title = 'Your preparation can begin today.', intro = 'Daily current affairs, a monthly magazine and the official papers, free, from the Vajiram & Ravi editorial desk.' }) {
+// `titleClass`: extra classes for the title (the magazine pages set it to their 36px section titles, user 2026-12-09).
+export default function Resources({ items = RESOURCES, label = 'Free resources', title = 'Your preparation can begin today.', intro = 'Daily current affairs, a monthly magazine and the official papers, free, from the Vajiram & Ravi editorial desk.', titleClass = '' }) {
   return (
     <SectionWrapper id="resources" labelledBy="resrcH" compact className="sm">
       <Stylesheet href="/css/resources.css" />
@@ -39,7 +40,7 @@ export default function Resources({ items = RESOURCES, label = 'Free resources',
         <div className="sm__head">
           <div className="sm__titles">
             {label && <SectionLabel>{label}</SectionLabel>}
-            <h2 id="resrcH" className={`h2 h2--sec rv${label ? '' : ' cu:mt-0!'}`} style={{ '--d': '.12s' }}>{title}</h2>
+            <h2 id="resrcH" className={`h2 h2--sec rv${label ? '' : ' cu:mt-0!'}${titleClass ? ` ${titleClass}` : ''}`} style={{ '--d': '.12s' }}>{title}</h2>
             {intro && <p className="intro rv" style={{ '--d': '.2s' }}>{intro}</p>}
           </div>
         </div>

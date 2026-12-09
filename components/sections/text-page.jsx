@@ -38,19 +38,28 @@ const META = 'cu:[font:500_15.5px/1.5_var(--f)] cu:text-[#5A4434]';
 const DIAMOND = <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand)" aria-hidden="true"></span>;
 const BY_LINK = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:decoration-(--brand) cu:focus-visible:text-(--brand)';
 
-export function TextPageHero({ id, page: P }) {
+// the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
+// their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
+// author is its own line and the date and read time the second, so no diamond is left hanging at a line's end.
+// Exported for the fee structure page, which shows it under its lede (user 2026-12-09); `className` places it there.
+export function Byline({ page: P, className = '' }) {
+  if (!P.by) return null;
   return (
-    <PageHero id={`${id}Hero`} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
-      {/* the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
-          their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
-          author is its own line and the date and read time the second, so no diamond is left hanging at a line's end */}
-      {P.by && (
-        <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META}`}>
-          <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
-          <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
-          {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
-        </span>
-      )}
+    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
+      <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
+      <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
+      {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
+    </span>
+  );
+}
+
+// `align` and `media` pass through to PageHero: the disclaimer has the fee structure page's hero, left aligned with the About page's
+// building photograph at the right (user 2026-12-09, "update the hero of disclaimer as well")
+// `size` passes through too ("course": the course detail page's title and lede sizes, the disclaimer; user 2026-12-09)
+export function TextPageHero({ id, page: P, align, media, size }) {
+  return (
+    <PageHero id={`${id}Hero`} align={align} size={size} media={media} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
+      <Byline page={P} className={align === 'left' ? 'cu:justify-start!' : ''} />
     </PageHero>
   );
 }
@@ -69,12 +78,14 @@ export default function TextPage({ id, page: P }) {
   // (no section padding above it; user 2026-12-08, "fix the spacing issue")
   if (S) {
     return (
-      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
         <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
           <div className="cf-main">
             <div className="cu:max-w-[820px]">
               <section id={`${id}-text`} className="cf-group cu:mt-0!" aria-labelledby={`${id}h-text`}>
-                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t">{S.text}</h2></header>
+                {/* the title at weight 500, as the article pages' and the fee structure page's (user 2026-12-09, "make the disclaimer title
+                    weight 500"; the shared .cf-group__t is 600) */}
+                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{S.text}</h2></header>
                 <div className="cu:mt-(--hd-gap)">{text}</div>
               </section>
               {P.contact?.length > 0 && (
@@ -90,6 +101,8 @@ export default function TextPage({ id, page: P }) {
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
+          {/* the chip row on phones and tablets, as on fee structure (user 2026-12-09, "bring back the chip row"; hidden for a turn
+              the same day as a single chip) */}
           <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>

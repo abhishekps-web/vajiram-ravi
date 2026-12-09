@@ -3,6 +3,7 @@ import Button from '@/components/ui/button';
 import Tabs, { initTabs } from '@/components/ui/tabs';
 import { recordWithPhotos, isCutout } from '@/components/sections/home/toppers-record';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
+import SectionHead from '@/components/ui/section-head';
 
 // Rank holders (client fixes 2026-12-07, point 5, "Only CSE 2025 is shown and the first card is cut off at the left. Add year tabs
 // (2025, 2024 and so on) so the record for every year can be seen, and fix the cut card"; user 2026-12-08, a screenshot of the
@@ -38,8 +39,7 @@ export default function CourseToppers() {
           <path d="M-.4 0H1.4V.33610H.95555V.72641C.95555 .77699 .77906 .88738 .49904 .96006C.21903 .88738 .04445 .77699 .04445 .72641V.33610H-.4Z" />
         </clipPath>
       </svg>
-      <h2 id="rankH" className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{T.title}</h2>
-      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{T.lead}</p>
+      <SectionHead id="rankH" title={T.title} lead={T.lead} />
       <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={T.years} items={YEARS.map((y) => ({ id: String(y.y), label: String(y.y), domId: `rankT-${y.y}` }))} />
       <div className="dr cu:!mx-0 cu:!mt-2 cu:[--dw:clamp(84px,12.8cqw,120px)]! cu:max-[640px]:[--dw:92px]!">
         {YEARS.map((y, yi) => (

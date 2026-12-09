@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { bindDots } from "@/components/ui/rail";
 
 /**
  * The Current affairs page's own behaviour: the sources' carousel. The header, the Let's talk dialog, the reveals, the FAQ accordion,
@@ -8,6 +9,13 @@ import { useEffect } from "react";
  */
 export default function CaBehaviour() {
   useEffect(() => {
+    // the Why cards' phone dots, each group bound to the row it controls (benefits-whyCards here): WhyChoose's own initWhyDots looks
+    // for #whyCards and is never run on this page, so the dots marked nothing and did not follow the swipe (user 2026-12-09, "fix the
+    // carousel indicator")
+    document.querySelectorAll<HTMLElement>(".fr-page .why__dots").forEach((g) => {
+      const dots = [...g.querySelectorAll<HTMLButtonElement>("button[aria-controls]")];
+      bindDots(document.getElementById(dots[0]?.getAttribute("aria-controls") ?? ""), dots);
+    });
     // the sources' carousel (as the course page's rails), a page at a time: as many cards as are in view make a page (two on wide
     // screens, one on phones), the arrows turn a page and fade out at either end, one dot per page (his dots' look, CarouselDots;
     // the extra ones hidden) marks the page in view and turns to its own
@@ -34,7 +42,7 @@ export default function CaBehaviour() {
         wrap.classList.toggle("is-static", n <= 1);
         dotBtns.forEach((d, i) => {
           d.hidden = i >= n;
-          d.setAttribute("aria-label", `Sources, page ${i + 1} of ${n}`);
+          d.setAttribute("aria-label", `${wrap.dataset.carName || "Sources"}, page ${i + 1} of ${n}`);
           if (i === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
         });
       };

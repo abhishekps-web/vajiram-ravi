@@ -43,7 +43,7 @@ export const links = {
   monthlyMagazine: `${SITE}/upsc-study-materials/monthly-current-affairs-magazine/`,
 
   yojanaKurukshetra: `${SITE}/upsc-study-materials/yojana-magazine-pdf/`,
-  previousYearPapers: `${SITE}/upsc-previous-year-papers/`,
+  previousYearPapers: '/upsc-previous-year-papers',
   toppersAnswerSheets: `${SITE}/upsc-ias-toppers-copy-and-answer-sheets/`,
   essayPractice: `${SITE}/upsc-study-materials/weekly-essay/`,
   upscBooks: `${SITE}/upsc-exam/upsc-book-list/`,

@@ -482,10 +482,10 @@ function EducatorFlow({ educators }: { educators: Educator[] }) {
   );
 }
 
-export default function Faculties() {
+export default function Faculties({ column = false }: { column?: boolean }) {
   const { heading, lead } = facultyIntro;
   return (
-    <SectionWrapper id="educators" labelledBy="educators-h" compact className="cu:isolate cu:overflow-clip cu:text-[#2a1a12] cu:leading-[1.45]">
+    <SectionWrapper id="educators" labelledBy="educators-h" compact={!column} column={column} className="cu:isolate cu:overflow-clip cu:text-[#2a1a12] cu:leading-[1.45]">
       <TextMotion rootId="educators" />
       <div className="cu:flex cu:flex-col cu:items-center cu:w-full cu:text-center cu:[&_.h2]:mx-auto cu:[&_.h2]:text-center cu:[&_.intro]:mx-auto cu:[&_.intro]:text-center cu:[&_.intro]:[text-wrap:balance]">
         <SectionLabel>Faculty</SectionLabel>

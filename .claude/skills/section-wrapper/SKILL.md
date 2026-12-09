@@ -44,6 +44,9 @@ export default function Example() {
 | `tight` | 50% / full | a light section that follows another light one |
 | `half` | 33% / 33% | a small, single-card section (Contact us) |
 | `noBottom` | – / 0 | a section that runs straight into the next |
+| `column` | 32px / 32px (28px on phones) | an inner page whose sections run as one column, as the course page body (About; user 2026-12-09): 64px between sections, 56px on phones |
+| `column="first"` / `"last"` / `"only"` | full `--sec-y` on the column's outer side, 32px (28px) inside | the first and last sections of such a column, so the page keeps its full space above and below the run (the magazine pages, user 2026-12-09, "use section wrapper for all sections"); add `noBottom` where the next section brings its own top |
+| `noTop` | 0 / full | a short note that runs on from the section above (About's branch notes under the Contact us card; user 2026-12-09) |
 | `bleed` | sides 0 | content that must reach the screen edges (full-width art). Not for carousels: keep rails inside the gutter and put their arrows in it, as Batches and Topper talks do (`inset-x-[calc(var(--px)*-1)]`). |
 
 Any other prop (`style`, `data-*`, `aria-*`) passes through to the `<section>`.
