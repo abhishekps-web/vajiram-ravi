@@ -9,10 +9,14 @@ import { SHEET_TOPPERS, SHEET_EXAMS, SHEETS_PAGE as P, PAPERS, EXAM_FILTER, SHEE
 const PORTRAIT = '/assets/img/toppers/portrait/placeholder-topper.webp';
 const EXAM = Object.fromEntries(SHEET_EXAMS.map(e => [e.id, e]));
 
+// a PDF file: the page with its folded corner and a "PDF" band across its foot, the band in the tile's colour and its letters in
+// --pdf-ink (white; brand while the tile turns brand on hover) (user 2026-12-09, "use pdf icon here"; was a plain page)
 const PDF = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <path d="M7 21h10a2 2 0 0 0 2-2V9.4a1 1 0 0 0-.3-.7l-4.4-4.4a1 1 0 0 0-.7-.3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z" />
-    <path d="M13 3v6h6" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M6 11V5a2 2 0 0 1 2-2h6.2a1 1 0 0 1 .7.3l4.8 4.8a1 1 0 0 1 .3.7V11M6 19v.5A1.5 1.5 0 0 0 7.5 21h11a1.5 1.5 0 0 0 1.5-1.5V19" />
+    <path d="M14 3v5h6" />
+    <rect x="2.5" y="11.5" width="19" height="7.5" rx="1.6" fill="currentColor" stroke="none" />
+    <text x="12" y="17.3" textAnchor="middle" fill="var(--pdf-ink,#fff)" stroke="none" style={{ font: '700 6.2px/1 var(--f), sans-serif', letterSpacing: '.04em' }}>PDF</text>
   </svg>
 );
 
@@ -30,11 +34,12 @@ const FILE = [
 // (VAR audit 2026-12-05) icon and arrow in the warm label colour (§4.1 #8A776A; were #9A6B4F and #B9A595), the icon well ringed with the hairline (§4.3);
 // the copy name is the Meta value (§2: Mukta 600 16px/1.15; was 600 14px/1.25), the line under it Fine print (§2, §4.1: Mukta 400 12.5px/1.4 #6B5A4E
 // on every width; was 500 12.5px muted, 11.5px on phones, under the 12px floor)
-const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 cu:rounded-md cu:bg-white cu:text-[#8A776A] cu:shadow-[0_0_0_1px_rgba(45,18,4,.08)] cu:[&_svg]:size-4 cu:[transition:background-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:group-hover/file:bg-(--brand) cu:fine:group-hover/file:text-white';
+const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 cu:rounded-md cu:bg-white cu:text-[#8A776A] cu:shadow-[0_0_0_1px_rgba(45,18,4,.08)] cu:[&_svg]:size-[22px] cu:max-[560px]:[&_svg]:size-5 cu:text-(--brand)! cu:[transition:background-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:group-hover/file:bg-(--brand) cu:fine:group-hover/file:text-white! cu:fine:group-hover/file:[--pdf-ink:var(--brand)]';
 const FILE_T = 'cu:block cu:[font:600_16px/1.15_var(--f)] cu:text-(--ink) cu:truncate';
 const FILE_S = 'cu:block cu:mt-0.5 cu:[font:400_12.5px/1.4_var(--f)] cu:text-[#6B5A4E] cu:truncate';
-const FILE_GO = 'cu:size-[14px] cu:text-[#8A776A] cu:[transition:color_.25s_var(--ease),transform_.3s_var(--ease)] cu:fine:group-hover/file:text-(--brand) cu:fine:group-hover/file:[transform:translate(2px,-2px)] cu:max-[560px]:hidden';
-const GO = <svg className={FILE_GO} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" /></svg>;
+const FILE_GO = 'cu:size-4 cu:text-[#8A776A] cu:[transition:color_.25s_var(--ease),transform_.3s_var(--ease)] cu:fine:group-hover/file:text-(--brand) cu:fine:group-hover/file:[transform:translateY(2px)] cu:max-[560px]:hidden';
+// a download mark (arrow into a tray), nudging down on hover (user 2026-12-09, "change the arrow to download icon"; was a north-east arrow)
+const GO = <svg className={FILE_GO} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7.5M4.8 6.8 8 10l3.2-3.2M2.5 11v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V11" /></svg>;
 const copyLabel = s => (s.t.includes(' · ') ? s.t.split(' · ').slice(1).join(' · ') : SHEET_SINGLE);
 // (VAR audit 2026-12-05) the result line is Small (§2: Mukta 400 --small-fs/--small-lh, --body; was 500 15px/1.4, not on the scale)
 const STATUS = 'cf-rise cu:mt-0 cu:mb-6 cu:[font:400_var(--small-fs)/var(--small-lh)_var(--f)] cu:text-(--body)';
@@ -148,6 +153,11 @@ function SheetCard({ t, featured = false, onMore }) {
   );
 }
 
+// the topper's portrait beside the name in the dialog's title, the folder card's exam and paper count under it (user 2026-12-09, "add
+// this in modal too"), the folder card's face a size down (user 2026-12-09, "add topper image in the
+// modal"; the same placeholder portrait as the cards until the toppers' photos are in the data)
+const DLG_FACE = 'cu:shrink-0 cu:relative cu:size-12 cu:overflow-hidden cu:rounded-full cu:bg-(--hero-beige) cu:shadow-[0_0_0_3px_#FBF3E2,0_0_0_4px_rgba(110,66,18,.22)]';
+
 function SheetsDialog({ open, onClose }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(null);
@@ -199,7 +209,7 @@ function SheetsDialog({ open, onClose }) {
   const files = shown ? filesOf(shown.t, shown.paper) : [];
   return (
     <div ref={el => { ref.current = el?.querySelector('dialog') ?? null; }} className="cu:contents">
-      <Dialog id="sheetsDlg" titleId="sheetsDlgH" closeId="sheetsDlgX" title={shown ? P.allTitle(shown.t.n, shown.t.r) : ''}
+      <Dialog id="sheetsDlg" titleId="sheetsDlgH" closeId="sheetsDlgX" title={shown ? <span className="cu:flex cu:items-center cu:gap-3.5"><span className={DLG_FACE}><img className="cu:absolute cu:inset-x-0 cu:bottom-0 cu:w-full cu:h-[92%] cu:object-cover cu:object-top" src={PORTRAIT} alt="" width="112" height="112" decoding="async" /></span><span className="cu:min-w-0"><span className="cu:block">{P.allTitle(shown.t.n, shown.t.r)}</span><span className="cu:block cu:mt-0.5 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]">{EXAM[shown.t.x].label} · {plural(shown.t.sheets.length, P.copy)}</span></span></span> : ''}
         listClass={`${FILES} ${DLG_FILES}`}>
         {shown && files.map(s => <FileTile key={s.href} s={s} name={shown.t.n} />)}
       </Dialog>
@@ -238,7 +248,6 @@ export default function AnswerSheetsPage() {
 
   useEffect(() => {
     import('@/components/ui/accordion').then(m => m.default());
-    import('@/components/ui/reason-cards').then(m => m.initReasonDots('sheetsWhyCards'));
     const m = location.hash.match(/^#exam=([\w-]+)/);
     if (m && EXAM[m[1]]) setTimeout(() => document.getElementById(`exam-${m[1]}`)?.scrollIntoView({ block: 'start' }), 0);
   }, []);
