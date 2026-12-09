@@ -26,13 +26,16 @@ export function HeroArt({ className = '' }) {
 }
 
 // `inner`: classes for the content box (the magazine pages add bottom room for the card hung over the hero's edge)
-export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, inner = '', children }) {
-  return (
-    <SectionWrapper id={id} labelledBy={`${id}H`} compact className={ROOT}>
-      <HeroArt />
-      <div className={`cu:w-full cu:text-center ${inner}`}>
+// `align="left"`: breadcrumb, title and lede from the content column's left edge (the fee structure page, user 2026-12-09, "align
+// everything to the left"); centred by default
+// `media`: a picture beside the text, right of it from 1024px and hidden below (the fee structure page, the About page's building
+// photograph; user 2026-12-09, "on the right side we need to add a image", "use the image in the about section of vajiram building")
+export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', media, inner = '', children }) {
+  const left = align === 'left';
+  const text = (
+      <div className={`cu:w-full ${left ? 'cu:text-left' : 'cu:text-center'} ${inner}`}>
         {crumbs?.length > 0 && (
-          <nav className={`rv ${CRUMB}`} aria-label="Breadcrumb" style={{ '--d': '.02s' }}>
+          <nav className={`rv ${CRUMB} ${left ? 'cu:justify-start!' : ''}`} aria-label="Breadcrumb" style={{ '--d': '.02s' }}>
             {crumbs.map(([href, t], i) => (
               <Fragment key={t}>
                 {i > 0 && <span aria-hidden="true">/</span>}
@@ -44,10 +47,22 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, inne
             ))}
           </nav>
         )}
-        {eyebrow && <SectionLabel align="center" className="cu:mb-(--hd-lbl)">{eyebrow}</SectionLabel>}
+        {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl)">{eyebrow}</SectionLabel>}
         <h1 id={`${id}H`} className={`rv ${TITLE}`} style={{ '--d': '.1s' }}>{title}</h1>
-        {children && <p className={`rv ${LEDE}`} style={{ '--d': '.18s' }}>{children}</p>}
+        {children && <p className={`rv ${LEDE} ${left ? 'cu:mx-0!' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
       </div>
+  );
+  return (
+    <SectionWrapper id={id} labelledBy={`${id}H`} compact className={ROOT}>
+      <HeroArt />
+      {media
+        ? (
+          <div className="cu:w-full cu:grid cu:items-center cu:gap-16 cu:min-[1024px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] cu:max-[1180px]:gap-10">
+            {text}
+            <div className="rv cu:max-[1023px]:hidden cu:overflow-hidden cu:rounded-(--r-card,16px) cu:shadow-[0_14px_32px_-22px_rgba(60,30,5,.35)] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-full cu:[&_img]:object-cover" style={{ '--d': '.24s' }}>{media}</div>
+          </div>
+        )
+        : text}
     </SectionWrapper>
   );
 }

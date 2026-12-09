@@ -172,11 +172,14 @@ function Section({ id, title, children }) {
   );
 }
 
-export function ArticleHero({ a, author }) {
+// `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
+// About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
+export function ArticleHero({ a, author, align, media }) {
+  const left = align === 'left';
   return (
     <>
-      <PageHero id="articleHero" crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
-        <span className={META}>
+      <PageHero id="articleHero" align={align} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
+        <span className={`${META} ${left ? 'cu:justify-start!' : ''}`}>
           {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
               hangs at a line's end (user 2026-12-08, as the disclaimer) */}
           <span className="cu:max-[640px]:basis-full">{P.by} <a className={META_A} href={author.href}>{author.name}</a></span>
@@ -197,13 +200,15 @@ export function ArticleHero({ a, author }) {
   );
 }
 
-export default function ArticlePage({ a }) {
+// `wide`: the grid runs the content column's full width, so the side index starts at the hero's left edge (with ArticleHero's
+// `align="left"`; /accomodation-pg-near-vajiram, user 2026-12-09, "line it up"); otherwise at most 1200px, centred
+export default function ArticlePage({ a, wide = false }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
   return (
     <SectionWrapper id="article" labelledBy="articleHeroH" tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
-      <div className={GRID}>
+      <div className={`${GRID} ${wide ? 'cu:w-full cu:max-w-none!' : ''}`}>
         <div className={`cf-main ${COL}`}>
           <article>
             {intro.map((b, i) => (b.t === 'p'

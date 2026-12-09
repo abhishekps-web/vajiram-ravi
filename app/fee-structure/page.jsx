@@ -6,6 +6,9 @@ import PageHero from '@/components/ui/page-hero';
 import FeeStructurePage from '@/components/sections/fee-structure-page';
 import { Byline } from '@/components/sections/text-page';
 import { FEE_PAGE as P, FEE_FAQ_LIVE as FAQ, feeTables } from '@/lib/data/fee-structure';
+import { ABOUT_HEAD } from '@/lib/data/about';
+
+const HERO_PHOTO = ABOUT_HEAD.photo;
 
 // The fee structure page (user 2026-12-07/08, from vajiramandravi.com/ias-fees-structure): the page head, then the official page's four
 // sections beside its table of contents (components/sections/fee-structure-page.jsx): the fee structure, the offline and online fee tables
@@ -25,8 +28,10 @@ export default function Page() {
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
       <main id="top" className="course-page cu:[&_.sheet]:before:hidden!">
-        {/* the lede, then the /disclaimer byline under it (user 2026-12-09) */}
-        <PageHero id="feeHero" crumbs={P.crumbs} title={P.heading}>{P.intro}<span className="cu:flex cu:justify-center cu:mt-4 cu:max-[640px]:mt-3"><Byline page={P} /></span></PageHero>
+        {/* the lede, then the /disclaimer byline under it (user 2026-12-09); all left aligned (user 2026-12-09, "align everything to the left") */}
+        {/* the About page's photograph of the institute on the right (user 2026-12-09), from 1024px */}
+        <PageHero id="feeHero" align="left" crumbs={P.crumbs} title={P.heading}
+          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}>{P.intro}<span className="cu:flex cu:justify-start cu:mt-4 cu:max-[640px]:mt-3"><Byline page={P} className="cu:justify-start!" /></span></PageHero>
         <FeeStructurePage page={P} tables={feeTables()} faq={FAQ} />
       </main>
       <Footer />
