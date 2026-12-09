@@ -7,7 +7,7 @@ import { ABOUT_WHO } from '@/lib/data/about';
 // page's eyebrow, heading and words. Its figures sit over the page's photograph instead (AboutStats).
 export default function AboutIntro() {
   return (
-    <SectionWrapper id="about-vr" labelledBy="aboutVrH" compact className="hx__intro cu:z-1 cu:text-center cu:[--px:clamp(16px,5.5vw,60px)]">
+    <SectionWrapper id="about-vr" labelledBy="aboutVrH" column className="hx__intro cu:z-1 cu:text-center cu:[--px:clamp(16px,5.5vw,60px)]">
       <div className="cu:mx-auto cu:flex cu:max-w-[1180px] cu:flex-col cu:items-center">
         <SectionLabel align="center">{ABOUT_WHO.label}</SectionLabel>
         <h2 id="aboutVrH" className="h2 h2--sec rv cu:text-balance" style={{ '--d': '.1s' }}>{ABOUT_WHO.title}</h2>

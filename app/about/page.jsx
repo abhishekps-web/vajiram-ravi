@@ -3,6 +3,7 @@ import Footer from '@/components/layout/footer';
 import Stylesheet from '@/components/ui/stylesheet';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
+import { Breadcrumb } from '@/components/ui/page-hero';
 import Faculties from '@/components/sections/home/faculties';
 import ContactUs from '@/components/sections/home/contact-us';
 import AboutStats from '@/components/about/AboutStats';
@@ -29,20 +30,18 @@ export default function AboutPage() {
     <>
       <NavigationBar />
       <Stylesheet href="/css/about.css" />
-      <main id="top" className="ab ab-page">
-        <div className="ab-head">
+      <main id="top" className="ab ab-page course-page">
+        <SectionWrapper id="about-head" labelledBy="aboutH" compact className="ab-head cu:max-[640px]:pt-7!">
           <span className="ab-head__bg ab-head__bg--l" aria-hidden="true" />
           <span className="ab-head__bg" aria-hidden="true" />
-          <nav className="ab-crumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">About us</span>
-          </nav>
+          {/* the shared breadcrumb, the course detail page's (user 2026-12-09, "use the same style as the bread crumb in the course detail
+              page … in all the page"); was .ab-crumb, Home / About us */}
+          <Breadcrumb crumbs={[['/', 'Home'], ['/about', 'About us']]} center />
           <div className="ab-head__tag">
             <SectionLabel align="center" tone="dark">{head.tag}</SectionLabel>
           </div>
-          <h1 className="h2 h2--sec rv ab-head__h" style={{ '--d': '.1s' }}>{head.title}</h1>
-        </div>
+          <h1 id="aboutH" className="h2 h2--sec rv ab-head__h" style={{ '--d': '.1s' }}>{head.title.replace(head.accent, '')}<span className="ab-head__accent">{head.accent}</span></h1>
+        </SectionWrapper>
 
         <figure className="ab-hero-photo">
           <div className="ab-hero-photo__in">
@@ -55,24 +54,27 @@ export default function AboutPage() {
 
         <AboutIntro />
         <AboutStory />
-        <SectionWrapper id="values" labelledBy="valuesH" className="ab-values">
+        <SectionWrapper id="values" labelledBy="valuesH" column className="ab-values">
           <header className="ab-centred">
-            <SectionLabel align="center">{ABOUT_VALUES.label}</SectionLabel>
-            <h2 id="valuesH" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
+            {/* no eyebrow (user 2026-12-09, "remove" on the About page's Faculty, Our values and Since 1976 eyebrows; ABOUT_VALUES.label stays in the data) */}
+            <h2 id="valuesH" className="h2 h2--sec rv cu:mt-0!" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
             <p className="intro rv" style={{ '--d': '.2s' }}>{ABOUT_VALUES.intro}</p>
           </header>
           <ValuesPanels />
         </SectionWrapper>
         <Leaders />
 
-        <Faculties />
+        <Faculties column eyebrow={false} />
         <ContactUs />
-        <section className="ab-sec ab-sec--note" aria-label="Branches">
-          <p className="ab-notice rv">
-            <img src="/assets/img/about/butta.svg" alt="" aria-hidden="true" width={16} height={16} />
-            {ABOUT_NOTICE}
-          </p>
-        </section>
+        <SectionWrapper id="branches" noTop className="ab-notes" aria-label="Branches">
+          {/* the official "Place of functioning" and "Disclaimer" (user 2026-12-09, "make sure the contents are same") */}
+          {/* both in one box, no diamond marks (user 2026-12-09, "merge these as a single container, remove the diamond icon too") */}
+          <div className="ab-notice ab-notice--one rv">
+            {ABOUT_NOTICE.map(([label, text]) => (
+              <p key={label}><b>{label}:</b> {text}</p>
+            ))}
+          </div>
+        </SectionWrapper>
       </main>
       <Footer />
       <AboutBehaviour />

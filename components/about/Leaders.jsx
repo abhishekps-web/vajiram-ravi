@@ -1,3 +1,4 @@
+import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
 import { ABOUT_LEADERS } from '@/lib/data/about';
 
@@ -7,7 +8,9 @@ import { ABOUT_LEADERS } from '@/lib/data/about';
 // On tablets and phones the portraits are a sideways row that swipes. Styles: public/css/about.css (.ab-lp).
 export default function Leaders() {
   return (
-    <section className="ab-sec ab-lp" aria-labelledby="abLeaders">
+    // the shared SectionWrapper (compact, a cream section): --sec-y × .65 above and below, the eyebrow 16px over the title, as
+    // every completed page (user 2026-12-09); it was a hand-written section, 104px on top and 30px under the eyebrow
+    <SectionWrapper id="leaders" labelledBy="abLeaders" column className="ab-lp">
       <div className="ab-head--c">
         <SectionLabel>{ABOUT_LEADERS.label}</SectionLabel>
         <h2 id="abLeaders" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_LEADERS.heading}</h2>
@@ -35,6 +38,6 @@ export default function Leaders() {
           </li>
         ))}
       </ul>
-    </section>
+    </SectionWrapper>
   );
 }

@@ -1,9 +1,10 @@
 import Button from '@/components/ui/button';
 import PageHero from '@/components/ui/page-hero';
-import { T_H2, T_CAPS, T_BODY } from '@/components/ui/type';
+import { T_CAPS, T_BODY } from '@/components/ui/type';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { IssueCover } from '@/components/sections/magazine/magazine-cover';
-import { SHARE_I, DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';
+import { VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';
 
 // The hero is the study-material pages' own (user 2026-12-05, "we followed the same course detail pattern in the magazine pages, it
 // is not good for this, we need a separate feel in the hero"): the shared PageHero that /answer-sheets, /upsc-study-materials/infographics and
@@ -16,23 +17,27 @@ export const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)
 // the latest cover centred, the previous issue peeking out on its right and the one before on its left (user 2026-12-05, "align
 // it in the middle, instead of showing the back books at the right, show one at the right and one at the left"); they spread a
 // little on hover
-// the YouTube mark, as on the course page's topper videos (course-proof.jsx)
-const YT = <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><rect width="40" height="28" rx="7" fill="#FF0000" /><path d="M16 8.5v11l9.5-5.5z" fill="#fff" /></svg>;
 const STACK_R ='cu:[transform:translateX(25%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(29%)_rotate(5deg)]';
 const STACK_L = 'cu:[transform:translateX(-25%)_rotate(-4deg)] cu:fine:group-hover:[transform:translateX(-29%)_rotate(-5deg)]';
-// the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures
+// the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures; top-aligned, so opening
+// Read more only grows the card downward and the label and title stay put (user 2026-12-09, "when I click the read more button the
+// Latest summary and August 2026 changes its position": centred, they rose as the text grew)
 const CARD = [
-  'cu:grid cu:grid-cols-[300px_minmax(0,1fr)_220px] cu:gap-x-12 cu:items-center cu:p-8 cu:pr-10 cu:rounded-(--r-card) cu:bg-white',
+  'cu:grid cu:grid-cols-[300px_minmax(0,1fr)_220px] cu:gap-x-12 cu:items-start cu:p-8 cu:pr-10 cu:rounded-(--r-card) cu:bg-white',
   'cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_32px_-22px_rgba(45,18,4,.22)]',
   'cu:max-[1100px]:grid-cols-[200px_minmax(0,1fr)] cu:max-[1100px]:gap-x-8 cu:max-[760px]:grid-cols-[minmax(0,1fr)] cu:max-[760px]:p-6 cu:max-[640px]:px-5',
 ].join(' ');
 const FIGS = [
-  'cu:m-0 cu:p-0 cu:list-none cu:self-stretch cu:flex cu:flex-col cu:justify-center cu:pl-10 cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4]',
+  'cu:m-0 cu:p-0 cu:list-none cu:flex cu:flex-col cu:border-0 cu:border-solid cu:border-[#EADBC4] cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)]',
   // below 1101px a row of three across the card's foot; on phones one row per figure, label left and value right, hairlines
   // between (user 2026-12-08, "this part needs fix": two by two left the third figure alone on its own row)
   'cu:max-[1100px]:col-span-2 cu:max-[1100px]:grid cu:max-[1100px]:grid-cols-3 cu:max-[1100px]:mt-7 cu:max-[1100px]:pt-6 cu:max-[1100px]:pl-0 cu:max-[1100px]:border-l-0 cu:max-[1100px]:border-t',
   'cu:max-[760px]:col-span-1 cu:max-[640px]:grid-cols-1 cu:max-[640px]:mt-6 cu:max-[640px]:pt-1',
 ].join(' ');
+// the figures' column from 1101px: the full-height hairline and its padding on this wrapper, the figures sticky inside it (user
+// 2026-12-09, "keep the image and the stats at the right and left side sticky when opened readmore"); below 1101px it steps aside
+// (display: contents) and the figures run across the card's foot as before
+const FIGS_COL = 'cu:self-stretch cu:pl-10 cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4] cu:max-[1100px]:contents';
 const FIG = [
   'cu:min-w-0 cu:py-4 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:first:pt-0 cu:last:pb-0',
   'cu:max-[1100px]:py-0 cu:max-[1100px]:border-t-0 cu:max-[1100px]:px-6 cu:max-[1100px]:border-l cu:max-[1100px]:first:pl-0 cu:max-[1100px]:first:border-l-0',
@@ -50,10 +55,10 @@ export default function MagazineHero({ v }) {
   // h1: [before, accent] reads "before: accent" (The Recitals); [before, accent, after] reads as written ("Yojana Magazine Summary
   // PDF for UPSC"); the accent in the brand colour, as on the beige grounds elsewhere
   const [t1, t2, t3] = v.h1;
-  const title = <>{t3 === undefined ? <>{t1}: </> : t1}<span className="cu:text-(--brand)">{t2}</span>{t3}</>;
+  const title = <>{t3 === undefined ? <>{t1}: </> : t1}{t2 && <span className="cu:text-(--brand)">{t2}</span>}{t3}</>;
   return (
     <>
-      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [null, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
+      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
 
       <div className="cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10">
         <article className={`rv ${CARD}${v.strip ? '' : W?.video ? ' cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] cu:max-[1100px]:grid-cols-[minmax(0,1fr)]' : ' cu:min-[1101px]:grid-cols-[300px_minmax(0,1fr)]'}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
@@ -62,19 +67,15 @@ export default function MagazineHero({ v }) {
               no link and does not spread on hover: it would be a mouse-only way in that the keyboard cannot reach */}
           {/* a video series (The Analyst): the official page's embedded video in the cover's place (user 2026-12-08, "use an embedded yt
               video instead of the daily video"); its thumbnail and the YouTube mark until played, then the player in place
-              (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos */}
+              (initMagazineVideo), so YouTube's player loads only when asked for, as on the course page's topper videos. Sticky 24px under
+              the header beside the longer intro from 1101px, as the covers' stack is (user 2026-12-10, "make the yt embedded sticky") */}
           {W?.video && (
-            <div className="cu:self-start cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
-              <div data-mag-video={W.video} data-mag-video-title={W.videoTitle} className="cu:relative cu:aspect-video cu:overflow-hidden cu:rounded-[12px] cu:bg-[#1A0A02] cu:shadow-[0_14px_28px_-20px_rgba(45,18,4,.5)]">
-                <button type="button" aria-label={`${P.play}: ${W.videoTitle}`} className="cu:group cu:absolute cu:inset-0 cu:block cu:size-full cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:focus-visible:outline-3 cu:focus-visible:outline-offset-[-3px] cu:focus-visible:outline-(--brand)">
-                  <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.9s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.03)]" src={`https://i.ytimg.com/vi/${W.video}/maxresdefault.jpg`} alt="" width="1280" height="720" decoding="async" fetchPriority="high" />
-                  <span className="cu:absolute cu:left-1/2 cu:top-1/2 cu:w-[68px] cu:h-12 cu:-translate-x-1/2 cu:-translate-y-1/2 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translate(-50%,-50%)_scale(1.1)] cu:[&>svg]:block cu:[&>svg]:size-full">{YT}</span>
-                </button>
-              </div>
+            <div className="cu:self-start cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:max-[1100px]:col-span-full cu:max-[1100px]:mb-7 cu:max-[640px]:mb-6">
+              <VideoFacade id={W.video} title={W.videoTitle} play={P.play} eager />
             </div>
           )}
           {!W?.video && (
-          <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:self-start cu:max-[760px]:hidden`}>
+          <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:self-start cu:sticky cu:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:max-[760px]:hidden`}>
             <span className="cu:relative cu:block cu:w-[62%] cu:mx-auto">
               {v.issues.slice(1, 3).map((it, k) => (
                 <span key={it.key} className={`cu:absolute cu:inset-0 cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_L : STACK_R}`}>
@@ -89,8 +90,22 @@ export default function MagazineHero({ v }) {
           )}
 
           <div className="cu:min-w-0">
-            <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
-            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{v.heading || v.edition || L.label}</h2>
+            {/* phones: the cover stack is hidden (it would push Read off the first screen), so the latest cover sits as an 88px
+                thumbnail to the left of the label and title (user 2026-12-10, "why there is no image in the mobile view", then
+                "thumbnail by title"); the one cover, no fanned issues; decorative and out of the tab order like the stack, a tap opens
+                the issue as the stack does (a yearly booklet's is no link) */}
+            <div className="cu:max-[760px]:flex cu:max-[760px]:items-center cu:max-[760px]:gap-4">
+              {!W?.video && (
+                <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className="cu:block cu:flex-none cu:w-[88px] cu:min-[761px]:hidden">
+                  <IssueCover issue={v.poster || L} name={v.coverName} eager a4={v.a4} />
+                </Stack>
+              )}
+              <div className="cu:min-w-0">
+                <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
+                {/* the hero card's title stays 30px (the section titles went to 36px, user 2026-12-09, "except the hero section") */}
+                <h2 id="magLatestH" className="cu:mt-2 cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{v.heading || v.edition || L.label}</h2>
+              </div>
+            </div>
             {/* the official intro (verbatim), the first two lines shown and the rest behind Read more (the team's Figma hero;
                 user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
             {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have
@@ -98,10 +113,14 @@ export default function MagazineHero({ v }) {
             {v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>)}
             {!v.introOpen && v.intro?.length > 0 && (
               <div id="magIntro" data-mag-intro="" className="cu:group/intro cu:mt-(--hd-in)">
+                {/* the paragraphs in a box of their own, the one that eases open and shut, so Show less / Read more follows its
+                    edge instead of being clipped by it (user 2026-12-09, "when show less is clicked … the text has bit of a problem") */}
+                <div data-mag-intro-text="">
                 {v.intro.map((p, i) => (
-                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : 'cu:m-0 cu:line-clamp-2 cu:group-data-[open]/intro:line-clamp-none'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
+                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : `cu:m-0 ${v.introLines === 5 ? 'cu:line-clamp-5' : 'cu:line-clamp-2'} cu:group-data-[open]/intro:line-clamp-none`} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
                 ))}
-                <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="magIntro" className="cu:group cu:mt-1 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:transition-transform cu:[&_svg]:duration-300 cu:group-data-[open]/intro:[&_svg]:rotate-180">
+                </div>
+                <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="magIntro" className="cu:group cu:mt-1 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180">
                   <span className={BACK_T}>{P.more}</span>{CHEVRON}
                 </button>
               </div>
@@ -113,15 +132,16 @@ export default function MagazineHero({ v }) {
             {/* a yearly booklet: one specific download per part of the latest edition, under the intro and its Read more (user
                 2026-12-08, "add a download option just above the read more to download the latest version, so the CTA must be
                 specific"; Read more opens the paragraph above it, so it stays right under its text, and the buttons come next, as on
-                the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name */}
+                the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name; no `btn--fit`, so on phones each fills the width, the system's full-width CTA (user
+                2026-12-10, "make this cta fill width, only for this page"; this block draws on GS Mains Probable alone) */}
             {/* one named download in place of the parts (Economic Survey: the official "ECONOMIC SURVEY 2023-24 PDF" link) */}
             {v.download && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
-                <Button discIcons={DL_DISC} className={DL_ROLL} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+                <Button discIcons={DL_DISC} className={`${DL_ROLL} btn--fit`} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
               </div>
             )}
             {v.edition && !v.download && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
                 {v.parts.map((pt, i) => (
                   <Button key={pt.key} variant={i ? 'outline' : 'primary'} shadow={!i}
                     discIcons={DL_DISC} className={DL_ROLL}
@@ -133,20 +153,22 @@ export default function MagazineHero({ v }) {
             )}
             {/* a PDF-less series: its one action, the official playlist (The Analyst) */}
             {W && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
-                <Button href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+                <Button className="btn--fit" href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
               </div>
             )}
-            {L && !v.edition && (
-            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
-              <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
-              <Button variant="outline" shadow={false} discIcons={DL_DISC} className={DL_ROLL} ariaLabel={P.downloadLabel(L.label, L.mb)} data-mag-dl={L.pdf} data-mag-file={fileName(v.coverName, L.label)}>{P.download}</Button>
-              <Button variant="outline" shadow={false} iconOnly iconStart={SHARE_I} ariaLabel={P.share(L.label)} title={P.share(L.label)} data-mag-share={L.key} data-mag-title={`${v.coverName}, ${L.label}`} data-mag-copied={P.copied} />
+            {/* phones: the card's buttons fit their labels, centred in the card (user 2026-12-10, "hero too but make sure the alignment on
+                the hero is center for cards like this"; they were full width, the site-wide phone rule; `.btn--fit` in buttons.css) */}
+            {L && !v.edition && !W && (
+            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+              <Button className="btn--fit" href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
+              {/* Read only: the Download and Share beside it removed (user 2026-12-09, "keep the read cta remove the download and share"); every archive card, the latest included, keeps Download PDF */}
             </div>
             )}
           </div>
 
           {v.strip && (
+          <div className={FIGS_COL}>
           <ul className={FIGS}>
             {v.strip.map(([k, val]) => (
               <li key={k} className={FIG}>
@@ -157,6 +179,7 @@ export default function MagazineHero({ v }) {
               </li>
             ))}
           </ul>
+          </div>
           )}
         </article>
       </div>
@@ -186,6 +209,7 @@ export function initMagazineVideo() {
 }
 
 // Read more / Show less on the hero intro; binds once per box
+const EASE = 'cubic-bezier(.45,0,.2,1)';
 export function initMagazineIntro() {
   document.querySelectorAll('[data-mag-intro]').forEach((box) => {
     if (box.dataset.bound) return;
@@ -195,15 +219,48 @@ export function initMagazineIntro() {
     if (!btn || !label) return;
     // a photograph beside the text (Why monthly) keeps the height it had closed, so opening the rest does not stretch it
     const hold = box.closest('section')?.querySelector('[data-rm-hold]');
+    // the eased box: the paragraphs alone where they have their own wrapper (the hero card), else the whole box
+    const pane = box.querySelector('[data-mag-intro-text]') || box;
+    // the text opens and closes smoothly (user 2026-12-09, "add a smooth transition when opening read more"): the box's height
+    // eases from where it is to the new height (.6s, an even ease-in-out, clipped meanwhile; user 2026-12-09, "readmore and showless
+    // animation transition should be smooth": out-expo put half the height in the first 50ms), the paragraphs it reveals fade up
+    // and fade out again on close, and the chevron turns on the same timing (on aria-expanded, which changes at the click); closing keeps
+    // the full text until the height has eased down, then clamps it, so no line jumps. A click mid-way turns it from where it is.
+    // None of it under reduced motion.
+    let open = box.hasAttribute('data-open');
+    let run = null;
+    let fades = [];
     btn.addEventListener('click', () => {
-      const open = !box.hasAttribute('data-open');
+      open = !open;
       if (hold) {
         if (open) { hold.style.height = hold.offsetHeight + 'px'; hold.setAttribute('data-held', ''); }
         else { hold.style.height = ''; hold.removeAttribute('data-held'); }
       }
-      box.toggleAttribute('data-open', open);
       btn.setAttribute('aria-expanded', String(open));
       label.textContent = open ? btn.dataset.less : btn.dataset.more;
+      const from = pane.getBoundingClientRect().height;
+      if (run) { run.onfinish = null; run.cancel(); }
+      fades.forEach((f) => f.cancel());
+      fades = [];
+      box.toggleAttribute('data-open', open);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pane.style.overflow = ''; return; }
+      const to = pane.getBoundingClientRect().height;
+      if (!open) box.setAttribute('data-open', '');
+      // clipped while it eases, with room for the focus ring of a Read more opened from the keyboard (user 2026-12-09, "Fix the focus
+      // state for the Read More link button": the ring was cut off for the .6s)
+      pane.style.overflow = 'clip';
+      pane.style.overflowClipMargin = '6px';
+      run = pane.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 600, easing: EASE });
+      if (open) box.querySelectorAll('p + p').forEach((q, i) => q.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: 120 + i * 60, easing: EASE, fill: 'backwards' }));
+      else fades = [...box.querySelectorAll('p + p')].map((q) => q.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: EASE, fill: 'forwards' }));
+      run.onfinish = () => {
+        if (!open) box.removeAttribute('data-open');
+        fades.forEach((f) => f.cancel());
+        fades = [];
+        pane.style.overflow = '';
+        pane.style.overflowClipMargin = '';
+        run = null;
+      };
     });
   });
 }

@@ -1,6 +1,5 @@
 import CarouselDots from '@/components/ui/carousel-dots';
 import SectionWrapper from '@/components/ui/section-wrapper';
-import SectionLabel from '@/components/ui/section-label';
 import { photoSrcSet } from '@/lib/photo';
 import '@/app/tailwind-sections.css';
 import { ABOUT_STORY, ABOUT_PHOTOS } from '@/lib/data/about';
@@ -12,7 +11,7 @@ import { ABOUT_STORY, ABOUT_PHOTOS } from '@/lib/data/about';
 // (initStoryPhotos, run by AboutBehaviour). The slides' own styles: public/css/about.css (.ab-slide …).
 export default function AboutStory() {
   return (
-    <SectionWrapper id="started" labelledBy="started-legacyH" compact className="cu:[background:var(--ground-jaali)] cu:overflow-clip">
+    <SectionWrapper id="started" labelledBy="started-legacyH" column className="cu:overflow-clip">
       <div className="cu:grid cu:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] cu:max-[900px]:grid-cols-1 cu:items-center cu:gap-x-[clamp(24px,5vw,72px)] cu:gap-y-[28px] cu:text-left">
         <figure className="rv ab-car cu:m-0 cu:aspect-[3/4] cu:w-[min(100%,calc((100svh-var(--hdr-h)-64px)*.75))] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video cu:overflow-hidden cu:rounded-(--r-card) cu:bg-[#eadbc4] cu:[box-shadow:0_24px_48px_-32px_rgb(80_48_16/.35)]" style={{ '--d': '.05s' }}>
           {ABOUT_PHOTOS.map((p, i) => (
@@ -25,8 +24,8 @@ export default function AboutStory() {
           </div>
         </figure>
         <header id="started-legacy" className="cu:flex cu:flex-col cu:items-start">
-          <SectionLabel>{ABOUT_STORY.label}</SectionLabel>
-          <h2 id="started-legacyH" className="h2 h2--sec rv cu:mt-(--hd-lbl) cu:mb-0 cu:max-w-[22ch] cu:text-balance cu:max-[640px]:max-w-none" style={{ '--d': '.12s' }}>{ABOUT_STORY.title}</h2>
+          {/* no eyebrow (user 2026-12-09, "remove" on the About page's Faculty, Our values and Since 1976 eyebrows; ABOUT_STORY.label stays in the data) */}
+          <h2 id="started-legacyH" className="h2 h2--sec rv cu:mt-0! cu:mb-0 cu:max-w-[22ch] cu:text-balance cu:max-[640px]:max-w-none" style={{ '--d': '.12s' }}>{ABOUT_STORY.title}</h2>
           {ABOUT_STORY.body.map((para, i) => <p key={i} className={`rv cu:mb-0 cu:text-[clamp(16px,1.25vw,18px)] cu:leading-[1.75] cu:text-[#4a3f35] ${i ? 'cu:mt-[1em]' : 'cu:mt-(--hd-in)'}`} style={{ '--d': `${0.2 + 0.08 * i}s` }}>{para}</p>)}
         </header>
       </div>

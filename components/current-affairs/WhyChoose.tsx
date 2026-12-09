@@ -130,7 +130,7 @@ export default function WhyChoose({ id = 'story', legacy = LEGACY, photo = PHOTO
             </li>
           ))}
         </ul>
-        <div className="cu:flex cu:justify-center cu:mt-[16px] cu:min-[641px]:hidden"><CarouselDots className="why__dots" tone="light" label="Choose a reason" labels={reasons.map(r => `Show ${r.t}`)} controls={`${k}whyCards`} /></div>
+        <div className="cu:flex cu:justify-center cu:mt-[16px] cu:min-[641px]:hidden"><CarouselDots className="why__dots" tone="light" label="Choose a reason" labels={reasons.map(r => `Show ${r.t}`)} active={0} controls={`${k}whyCards`} /></div>
       </div>}
     </SectionWrapper>
   );

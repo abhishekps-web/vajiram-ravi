@@ -82,7 +82,7 @@
 .fr-page .kv .fr-band { position: relative; isolation: isolate; margin-top: 0; padding: calc(var(--sec-y) * .65) var(--px); color: var(--ink);
   background: var(--hero-beige, #F3E8D6); }
 /* the words in a reading column on the left, the four sources two by two on the right */
-.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: start; }
+.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: center; }   /* the carousel centred on the copy (user 2026-12-08; was top-aligned) */
 .fr-page .kv .fr-band__copy { padding-top: 4px; }
 .fr-page .kv .fr-band .h2 { color: var(--ink); }
 .fr-page .kv .fr-band__lede { margin: 12px 0 0; font: 400 17px/1.6 var(--f); color: #4A3F35; text-wrap: pretty; }   /* the course page's intro */
@@ -95,10 +95,14 @@
    two at a time: the course detail page's rail (.cd-rail: a track that snaps card by card, room around it for the folders' tilt,
    lift and shadow, no scroll bar), its round white arrows at the track's sides (.cd-arrow), his dots under it. The folders' tabs
    sit level with the heading (each folder has 30px of room on top for its tab) */
-.fr-page .kv .fr-car { position: relative; min-width: 0; margin-top: -26px; }
+/* the track runs 24px out to each side and 72px below (user 2026-12-08, "there is a clip for the shadow"): room for the hover
+   shadow, which reaches about 52px below a card; the sides stay under the 28px card gap so the next card never peeks in; those 24px fade to
+   transparent (mask), so the shadow dies away there instead of stopping at a hard line */
+.fr-page .kv .fr-car { position: relative; min-width: 0; }   /* no pull-up now it is centred (was -26px, the folder tabs level with the heading) */
 .fr-page .kv .fr-srcs.sm__grid--res { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--card-gap)) / 2);
-  margin: -10px -12px -40px; padding: 10px 12px 40px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-  scroll-padding-inline: 12px; scrollbar-width: none; }
+  margin: -10px -24px -72px; padding: 10px 24px 72px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .fr-page .kv .fr-srcs.sm__grid--res::-webkit-scrollbar { display: none; }
 /* snap only at each page's first card: two cards a page here, one on phones (below) */
 .fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: none; }
@@ -114,6 +118,8 @@
 .fr-page .kv .fr-car__arrow:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .fr-page .kv .fr-car__arrow:disabled { opacity: 0; pointer-events: none; }
 .fr-page .kv .fr-car__dots { display: flex; justify-content: center; margin-top: var(--hd-gap); }
+/* the materials' dots belong to the phone swipe row only: from 761px the folders are a grid (user 2026-12-09) */
+@media (min-width: 761px) { .fr-page .kv .fr-mcar__dots { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-car__arrow { transition: none; } }
 
 /* ---------- 4. why it matters: the homepage contact card's frame (a warm edge, a fine orange frame 6px inside), an orange
@@ -165,7 +171,7 @@
 .fr-page .kv .fr-steps { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; background: var(--brand); color: #fff; }
 .fr-page .kv .fr-steps::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14;
   background: url(/assets/img/patterns/jaali.svg); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
-.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.5vw, 36px)/1.15 var(--f-title);   /* 36px on desktop, as the other titles (user 2026-12-09) */ letter-spacing: -.01em; color: #fff; text-wrap: balance; }
 .fr-page .kv .fr-steps__list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
 .fr-page .kv .fr-steps__list li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: baseline; }
 .fr-page .kv .fr-steps__n { font: 400 var(--body-fs)/var(--body-lh) var(--f); font-variant-numeric: tabular-nums; color: rgba(255, 248, 238, .7); transition: transform .45s var(--spring, ease); }
@@ -186,6 +192,15 @@
   .fr-page .kv .fr-srcs.sm__grid--res { grid-auto-columns: 86%; }
   .fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: start; }
   .fr-page .kv .fr-car__arrows { display: none; }
+  /* the materials as a swipe row on phones, as the sources above: one folder and a peek of the next, snapping folder by folder, the
+     same room for the hover shadow and faded sides, the dots under it (user 2026-12-09, "in the mobile … make the card to horizontal
+     scroll"; the markup and dots were there, this track rule was missing, so the nine folders stacked) */
+  .fr-page .kv .fr-mcar .sm__grid--res { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%;
+    margin-inline: -24px; margin-bottom: -72px; padding: 0 24px 72px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .fr-page .kv .fr-mcar .sm__grid--res::-webkit-scrollbar { display: none; }
+  .fr-page .kv .fr-mcar .sm__grid--res > .rf { scroll-snap-align: start; }
 }
 
 /* a button without its glow (the Button's shadow={false}, .btn--flat, as in the site's buttons.css): the sources' card actions
@@ -197,10 +212,20 @@
    every section title as its group titles (course-detail.css .cd-gh .cf-group__t: 400 clamp(32px, 3vw, 42px)/1.08, -.02em), every
    section introduction as their line under it (17px/1.6 in #4A3F35, 12px under the title, 620px at most), Kevin's sections, the
    benefits block and his FAQ alike (were 60px titles and 16.5px intros, 16px under) ---------- */
-.fr-page .kv .h2.h2--sec, .fr-page #benefits .h2, .fr-page #faq .h2 {
-  font: 400 clamp(32px, 3vw, 42px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
+/* (the FAQ title is not in this rule: it keeps the homepage's 60px section title, --h2; user 2026-12-09, "for faq section lets keep it at 60 px") */
+.fr-page .kv .h2.h2--sec, .fr-page #benefits .h2 {
+  /* 36px on desktop, medium (user 2026-12-09, "make it 36px", "update the font weight to medium", as the course page's section titles; was 400 clamp(32px, 3vw, 42px)) */
+  font: 500 clamp(32px, 2.5vw, 36px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
 }
 .fr-page .kv .intro, .fr-page .kv .sm__titles .intro, .fr-page #benefits .intro, .fr-page #faq .intro {
   margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
 }
 .fr-page #materials .intro, .fr-page #benefits .intro { margin-inline: auto; }
+
+/* phones: one section space between light sections, not two (user 2026-12-09, "top and bottom padding should be consistent", on Why
+   free study material and the FAQs): Why, the orange Role box and the FAQs are light sections in a row, each with its own top and
+   bottom padding, so the gap under Why and above the FAQs was 83px against 42px above Why; the second of each pair drops its top
+   padding, so every gap is the one 42px (.65 of --sec-y) */
+@media (max-width: 640px) {
+  .fr-page .kv .fr-role2, .fr-page #faq { padding-top: 0 !important; }
+}

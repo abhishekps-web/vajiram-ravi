@@ -3,7 +3,7 @@ import Footer from '@/components/layout/footer';
 import Stylesheet from '@/components/ui/stylesheet';
 import PageHero from '@/components/ui/page-hero';
 import AnswerSheetsPage from '@/components/sections/answer-sheets-page';
-import { SheetsWhy, SheetsFaq } from '@/components/sections/answer-sheets-info';
+import { SheetsMains, SheetsFaq } from '@/components/sections/answer-sheets-info';
 import { SHEETS_PAGE as P, SHEETS_FAQ as F } from '@/lib/data/answer-sheets';
 import '@/app/tailwind-sections.css';
 
@@ -26,7 +26,7 @@ export default function Page() {
       <main id="top" className="course-page">
         <PageHero id="sheetsHero" crumbs={P.crumbs} title={P.heading}>{P.lede}</PageHero>
         <AnswerSheetsPage />
-        <SheetsWhy />
+        <SheetsMains />
         <SheetsFaq />
       </main>
       <Footer />

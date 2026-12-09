@@ -1,6 +1,7 @@
 import ReasonCards, { initReasonDots } from '@/components/ui/reason-cards';
 import { ICONS as HOME_ICONS } from '@/components/sections/home/why-choose';
 import { ICONS as FIT_ICONS } from '@/components/sections/course/course-fit';
+import SectionHead from '@/components/ui/section-head';
 
 // "Why choose this programme" (client fixes 2026-12-07, point 4): after How we compare, the approved course page's six reasons
 // (claude.ai/artifact/SqALrcEb4oUzYnd17zuFqw). Laid out as the homepage's "Why Vajiram & Ravi" reasons, the shared `ReasonCards`
@@ -61,10 +62,9 @@ export default function CourseWhy({ v }) {
   const w = v.why;
   return (
     <div id="why-choose" className="rv cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="whyChooseH">
-      <h2 id="whyChooseH" className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{w.title}</h2>
-      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{w.lead}</p>
+      <SectionHead id="whyChooseH" title={w.title} lead={w.lead} />
       <div className="cu:mt-(--hd-gap)">
-        <ReasonCards id="whyChooseCards" items={w.items.map(([t, d, icon]) => ({ t, d, icon }))} icons={ICONS} className="cu:min-[641px]:grid-cols-2!" />
+        <ReasonCards id="whyChooseCards" items={w.items.map(([t, d, icon]) => ({ t, d, icon }))} icons={ICONS} className="cu:min-[641px]:grid-cols-1! cu:min-[641px]:[&_article]:grid-cols-[auto_minmax(0,320px)_minmax(0,1fr)]! cu:min-[641px]:[&_article]:gap-x-5! cu:min-[641px]:[&_article_p]:col-span-1! cu:min-[641px]:[&_article_p]:mt-0! cu:min-[641px]:gap-3! cu:min-[641px]:[&_article]:py-4! cu:min-[641px]:[&_article]:px-6! cu:min-[641px]:[&_article>span]:size-11! cu:min-[641px]:[&_article>span_svg]:size-6! cu:min-[641px]:[&_h3]:text-[20px]!" />
       </div>
     </div>
   );

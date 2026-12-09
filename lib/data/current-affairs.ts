@@ -4,7 +4,7 @@ const links = {
   currentAffairsCourse: `${SITE}/courses/upsc-module-courses/current-affairs-course/`,
   dailyCurrentAffairs: `${SITE}/current-affairs/`,
   monthlyMagazine: `${SITE}/upsc-study-materials/monthly-current-affairs-magazine/`,
-  previousYearPapers: `${SITE}/upsc-previous-year-papers/`,
+  previousYearPapers: '/upsc-previous-year-papers',
   studyMaterial: `${SITE}/upsc-exam/free-upsc-study-material-notes/`,
   theRecitals: `${SITE}/upsc-study-materials/monthly-current-affairs-magazine/`,
   yojanaKurukshetra: `${SITE}/upsc-study-materials/yojana-magazine-pdf/`,
@@ -31,6 +31,9 @@ const links = {
  */
 
 const IMG = "/images/free-resources";
+
+/** Phones only: the long hero lede and the sources' further paragraphs fold behind this (user 2026-12-08, mobile pass). */
+export const frReadMore = { more: "Read more", less: "Show less", materials: "Choose a material" };
 
 export const frHero = {
   label: "Free resources",
@@ -149,7 +152,7 @@ export const frSources = {
       cta: "Practise questions",
       href: links.dailyCurrentAffairs,
       tag: "Practice",
-      icon: `${IMG}/icon-answer-writing.svg`,
+      photo: "/assets/img/resources/cutout/previous-year-papers.webp",
     },
     {
       title: "Current Affairs Course for UPSC",
@@ -157,7 +160,7 @@ export const frSources = {
       cta: "View the course",
       href: links.currentAffairsCourse,
       tag: "Course",
-      photo: "/assets/img/resources/cutout/upsc-calendar.webp",
+      photo: "/assets/img/photos/why-6-classroom-online-800.webp",
     },
     {
       title: "Current Affairs of June 2024",

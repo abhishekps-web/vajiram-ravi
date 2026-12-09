@@ -1832,7 +1832,18 @@ body:has([data-mag-years]) .nav-band { position: fixed; z-index: 40; }
    fills the strip above it, header and bar read as one band, as on /answer-sheets, and the band no longer covers the dropdowns' top edge (it
    ended 2px into them at 1440; user 2026-12-08, "top border is cut"). Shortened, never hidden: hidden, a fast scroll up showed the cards in
    the strip under the header for a frame (user 2026-12-08, "hop you noticed this glitches") */
-body:has([data-mag-years] .cf-bar[data-stuck]) .nav-band { height: calc(var(--hdr-h, 68px) + 6px); border-bottom-color: transparent; }
+/* Since user 2026-12-10 ("a jump and a glitch in the top filters while scrolling"): the band shrinking from --hdr-h + --hdr-gap to + 6px
+   as the bar stuck was that jump (its edge and hairline slid over the bar's top 8px, then snapped up). The bar now sticks flush under the
+   band (--cf-top below), so the band never changes size: only its hairline fades once the bar is stuck, and nothing overlaps */
+.course-page:has([data-mag-years]) { --cf-top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+/* phones (user 2026-12-10, "i feel a gap and shake while scrolling"): flush under the full band left 22px between the header and the
+   pills (14px before); here the band itself is 6px under the header, always, and the bar sticks there, so the old 14px is back and still
+   nothing changes size while scrolling */
+@media (max-width: 760px) {
+  .course-page:has([data-mag-years]) { --cf-top: calc(var(--hdr-h, 68px) + 6px); }
+  body:has([data-mag-years]) .nav-band { height: calc(var(--hdr-h, 68px) + 6px); }
+}
+body:has([data-mag-years] .cf-bar[data-stuck]) .nav-band { border-bottom-color: transparent; }
 /* Read alongside (the homepage Resources) on the magazine pages' phones: title and intro left aligned like every other section title there
    (user 2026-12-08, "in mobile view left align can be used"); centred from 641px and on the homepage as before */
 @media (max-width: 640px) {

@@ -1,8 +1,10 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
+import ShareArticle from '@/components/ui/share-article';
 import PageHero from '@/components/ui/page-hero';
 import SideIndex from '@/components/ui/side-index';
 import Button from '@/components/ui/button';
-import { T_META, T_BODY, T_CAPS } from '@/components/ui/type';
+import LatestUpdates, { LATEST_UPDATES_TITLE } from '@/components/ui/latest-updates';
+import { T_BODY, T_CAPS } from '@/components/ui/type';
 import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
 import '@/app/tailwind-sections.css';
 
@@ -18,8 +20,6 @@ const HELP_CTA = FAQ_SECTION.cta;
 const COL = 'cu:max-w-[760px] cu:mx-auto';
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none`;
 const LINK = 'cu:text-(--brand) cu:underline cu:underline-offset-4 cu:decoration-[rgba(194,65,12,.35)] cu:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
-const PANEL = 'cu:mt-8 cu:mb-0 cu:grid cu:grid-cols-[1.1fr_1fr_1.1fr] cu:[background:var(--paper-grain),#F6EDE0] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,16px) cu:max-[760px]:grid-cols-1';
-const CELL = 'cu:px-6 cu:py-5 cu:border-0 cu:border-solid cu:border-l cu:border-[#EADBC4] cu:first:border-l-0 cu:max-[760px]:border-l-0 cu:max-[760px]:border-t cu:max-[760px]:first:border-t-0 cu:max-[760px]:px-5 cu:max-[760px]:py-4';
 const VAL = 'cu:m-0 cu:mt-1.5 cu:[font:600_16px/1.45_var(--f)] cu:text-(--ink) cu:text-pretty cu:break-words';
 
 const d = (s) => ({ '--d': `${s}s` });
@@ -38,24 +38,34 @@ const META = 'cu:[font:500_15.5px/1.5_var(--f)] cu:text-[#5A4434]';
 const DIAMOND = <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand)" aria-hidden="true"></span>;
 const BY_LINK = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:decoration-(--brand) cu:focus-visible:text-(--brand)';
 
-export function TextPageHero({ id, page: P }) {
+// the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
+// their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
+// author is its own line and the date and read time the second, so no diamond is left hanging at a line's end.
+// Exported for the fee structure page, which shows it under its lede (user 2026-12-09); `className` places it there.
+export function Byline({ page: P, className = '' }) {
+  if (!P.by) return null;
   return (
-    <PageHero id={`${id}Hero`} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
-      {/* the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
-          their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
-          author is its own line and the date and read time the second, so no diamond is left hanging at a line's end */}
-      {P.by && (
-        <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META}`}>
-          <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
-          <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
-          {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
-        </span>
-      )}
+    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
+      <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
+      <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
+      {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
+    </span>
+  );
+}
+
+// `align` and `media` pass through to PageHero: the disclaimer has the fee structure page's hero, left aligned with the About page's
+// building photograph at the right (user 2026-12-09, "update the hero of disclaimer as well")
+// `size` passes through too ("course": the course detail page's title and lede sizes, the disclaimer; user 2026-12-09)
+export function TextPageHero({ id, page: P, align, media, size }) {
+  return (
+    <PageHero id={`${id}Hero`} align={align} size={size} media={media} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
+      <Byline page={P} className={align === 'left' ? 'cu:justify-start!' : ''} />
     </PageHero>
   );
 }
 
-export default function TextPage({ id, page: P }) {
+// `share`: the share row after the text, before the Talk to us card (the disclaimer, user 2026-12-09, moved out of the hero)
+export default function TextPage({ id, page: P, share = false, updates = false }) {
   const S = P.sections;
   const text = (
     <div className="rv cu:[&>p:first-child]:mt-0" style={d(0.04)}>
@@ -69,28 +79,34 @@ export default function TextPage({ id, page: P }) {
   // (no section padding above it; user 2026-12-08, "fix the spacing issue")
   if (S) {
     return (
-      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
         <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
           <div className="cf-main">
             <div className="cu:max-w-[820px]">
               <section id={`${id}-text`} className="cf-group cu:mt-0!" aria-labelledby={`${id}h-text`}>
-                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t">{S.text}</h2></header>
+                {/* the title at weight 500, as the article pages' and the fee structure page's (user 2026-12-09, "make the disclaimer title
+                    weight 500"; the shared .cf-group__t is 600) */}
+                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{S.text}</h2></header>
                 <div className="cu:mt-(--hd-gap)">{text}</div>
               </section>
               {P.contact?.length > 0 && (
                 // no visible heading (user 2026-12-08, "remove the Who to contact headline"): the panel follows the text, the label
                 // stays its name for screen readers; not in the contents either (user 2026-12-08, "remove this as well")
                 <section id={`${id}-contact`} className="cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)]" aria-label={S.contact}>
-                  <Facts rows={P.contact} />
+                  <Facts rows={P.contact} caption={S.contact} />
                 </section>
               )}
-              {/* phones and tablets (user 2026-12-08, "optimize the disclaimer for mobile"): the side column is a sticky row of underline
-                  tabs there (.cf-side--tabs, user 2026-12-08, "instead of chip use a tab"), which hides its card, so the Talk to us card
-                  closes the text instead */}
+              {/* phones and tablets (user 2026-12-08, "optimize the disclaimer for mobile"): the side column is the course finder's sticky
+                  chip row there (user 2026-12-08, "update this tab to chip"; underline tabs, .cf-side--tabs, before), which hides its card,
+                  so the Talk to us card closes the text instead */}
+              {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
+              {updates && <LatestUpdates id={`${id}-updates`} headingId={`${id}h-updates`} className="cu:mt-10!" />}
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
-          <SideIndex title={P.sideTitle} items={[{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" className="cf-side--tabs" style={d(0.2)}>
+          {/* the chip row on phones and tablets, as on fee structure (user 2026-12-09, "bring back the chip row"; hidden for a turn
+              the same day as a single chip) */}
+          <SideIndex title={P.sideTitle} items={updates ? [{ id: 'text', label: S.text }, { id: 'updates', label: LATEST_UPDATES_TITLE }] : [{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>
       </SectionWrapper>
@@ -118,21 +134,32 @@ function Help({ className = '' }) {
   );
 }
 
-// the contact lines as a facts strip (user 2026-12-08, "modernize this section"; its ground and lines the course page's What's
-// included box, the paper grain on #F6EDE0 with #EADBC4 lines, user 2026-12-08): a label over its value,
-// in one beige panel, three across with hairlines between, stacked on phones
-function Facts({ rows, first }) {
+// the contact lines as the fee structure page's table (user 2026-12-09, "use table component for this"; a beige facts strip before, user
+// 2026-12-08): white, a #EADBC4 frame with 12px corners, the labels as its caps head row on #FBF6EE, the values in the row under it
+// (TH / TD copied from fee-structure-page.jsx, change both together). On phones the head row is hidden and each cell is a row of its
+// own, its caps label over the value, hairlines between
+const TBL_TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
+const TBL_TD = 'cu:px-5 cu:py-4 cu:align-top cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4] cu:first:border-l-0 cu:max-[640px]:block cu:max-[640px]:border-l-0 cu:max-[640px]:border-t cu:max-[640px]:first:border-t-0';
+function Facts({ rows, first, caption }) {
   return (
-          <dl className={`rv ${PANEL} ${first ? 'cu:mt-(--hd-gap)!' : ''}`} style={d(0.18)}>
+    <div className={`rv cu:mt-8 cu:overflow-hidden cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white ${first ? 'cu:mt-(--hd-gap)!' : ''}`} style={d(0.18)}>
+      <table className="cu:w-full cu:border-collapse">
+        {caption && <caption className="cu:sr-only">{caption}</caption>}
+        <thead className="cu:max-[640px]:hidden">
+          <tr>{rows.map(([k], i) => <th key={k} scope="col" className={`${TBL_TH} ${i ? 'cu:border-l cu:border-l-[#EADBC4]' : ''}`}>{k}</th>)}</tr>
+        </thead>
+        <tbody>
+          <tr className="cu:max-[640px]:block">
             {rows.map(([k, v, href, sub]) => (
-              <div key={k} className={CELL}>
-                <dt className={T_META}>{k}</dt>
-                <dd className={VAL}>
-                  {href ? <a className={LINK} href={href}>{v}</a> : v}
-                  {sub && <span className="cu:block cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{sub}</span>}
-                </dd>
-              </div>
+              <td key={k} className={TBL_TD}>
+                <span className="cu:hidden cu:max-[640px]:block cu:mb-1.5 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A]">{k}</span>
+                <span className={`cu:block ${VAL} cu:mt-0!`}>{href ? <a className={LINK} href={href}>{v}</a> : v}</span>
+                {sub && <span className="cu:block cu:mt-0.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{sub}</span>}
+              </td>
             ))}
-          </dl>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   );
 }

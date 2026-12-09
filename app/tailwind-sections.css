@@ -11,6 +11,8 @@
 @source "../components/sections/home/contact-us.jsx";
 @source "../components/ui/carousel-dots.jsx";
 @source "../components/ui/section-label.tsx";
+@source "../components/ui/pagination.jsx";   /* the numbered pages under a long grid (the magazine archives, user 2026-12-09) */
+@source "../components/ui/section-head.jsx";   /* the 30px section title and its lead, 8px apart (user 2026-12-09) */
 @source "../components/ui/circular-carousel.tsx";
 @source "../components/sections/home/faculties.tsx";
 @source "../components/sections/home/faculty-card.tsx";
@@ -40,8 +42,13 @@
 @source "../components/ui/download-grid.jsx";
 @source "../components/sections/author-page.jsx";
 @source "../components/sections/article-page.jsx";
+@source "../components/sections/related-posts.jsx";   /* the Related articles carousel after an article (/upsc-syllabus) */
 @source "../components/ui/page-hero.jsx";
+@source "../components/ui/back-link.jsx";   /* the phone Back link in place of the breadcrumb (user 2026-12-10) */
+@source "../components/ui/share-article.jsx";   /* the Share article row in the fee structure, disclaimer and accommodation heroes */
 @source "../components/sections/text-page.jsx";   /* the plain text pages (app/disclaimer) */
+@source "../components/sections/pyq-page.jsx";   /* the previous year papers page (app/upsc-previous-year-papers) */
+@source "../app/upsc-previous-year-papers";
 @source "../components/sections/fee-structure-page.jsx";   /* the fee structure page's tables (app/fee-structure) */
 @source "../app/fee-structure";
 @source "../app/courses";
@@ -51,6 +58,8 @@
 @source "../app/upsc-study-materials";
 @source "../components/sections/answer-sheets-page.jsx";
 @source "../components/sections/answer-sheets-info.jsx";
+@source "../components/sections/gs-postal-books-page.jsx";
+@source "../components/sections/gs-postal-books-info.jsx";
 @source "../components/ui/reason-cards.jsx";
 @source "../app/answer-sheets";
 @source "../components/ui/review-form.jsx";

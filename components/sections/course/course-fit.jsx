@@ -1,3 +1,4 @@
+import SectionHead from '@/components/ui/section-head';
 // Who it's for: one warm #FDF1E4 panel of six icon rows, two across (2026-12-03/04). Restored 2026-12-08 (user, "why did you change
 // this section it was not on the requirement", then "Yes, restore it"): the 2026-12-07 ReasonCards version was built off the client
 // PDF's general line, not a numbered point, and was never asked for. Keep this layout unless the user asks for a change.
@@ -62,8 +63,7 @@ export default function CourseFit({ v }) {
   const x = v.fit;
   return (
     <div id="fit" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
-      <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x.lead}</p>
+      <SectionHead title={x.title} lead={x.lead} />
       <ul className="rv cu:grid cu:grid-cols-2 cu:gap-x-10 cu:gap-y-[26px] cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:py-[30px] cu:px-8 cu:list-none cu:rounded-(--r-card,16px) cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgb(194_65_12/.14)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:gap-5 cu:max-[640px]:py-[22px] cu:max-[640px]:px-5" style={{ '--d': '0.12s' }}>
         {x.items.map(([icon, t, p], i) => (
           <li key={t} className="rv cu:group cu:flex cu:items-start cu:gap-4" style={{ '--d': `${0.16 + (i % 2) * 0.06 + Math.floor(i / 2) * 0.06}s` }}>

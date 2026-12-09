@@ -39,12 +39,50 @@ function DrawnCover({ issue, name }) {
   );
 }
 
+// A designed cover for a series whose PDFs have no cover image (user 2026-12-09, "try to add a better cover for pdf", "try to add a
+// cover page design"; `coverArt` on the MAGAZINES entry: The Analyst's handouts, Economic Survey): the top half the band's brown
+// with a faint jaali lattice, the publisher in gold caps, the series' name in the title serif over a short gold rule and its official
+// kicker; the bottom half cream, the day large in the brand orange beside its month and year (a dated handout) or the file's years
+// large (a yearly report), a hairline and the foot label with the diamond. Sized in container units, so it scales as one drawing.
+function SeriesCover({ issue, name }) {
+  const a = issue.art;
+  const d = issue.key.match(/^(\d{4})-\d{2}-(\d{2})$/);
+  return (
+    <span className="cu:@container cu:absolute cu:inset-0 cu:flex cu:flex-col cu:bg-[#FFFBF5]">
+      <span className="cu:relative cu:flex cu:h-[54%] cu:flex-col cu:justify-between cu:overflow-hidden cu:px-[9%] cu:pt-[8%] cu:pb-[8%] cu:bg-[linear-gradient(160deg,#8A300B_0%,#5A1E06_100%)]">
+        <span className="cu:absolute cu:inset-0 cu:opacity-[.1] cu:[background:repeating-linear-gradient(45deg,#FFD48A_0_1px,transparent_1px_7cqi),repeating-linear-gradient(-45deg,#FFD48A_0_1px,transparent_1px_7cqi)]" aria-hidden="true" />
+        <span className="cu:relative cu:flex cu:items-center cu:gap-[2.5cqi] cu:[font:700_max(6px,3.6cqi)/1_var(--f)] cu:tracking-[.16em] cu:uppercase cu:text-[#FFD48A]">
+          <span className="cu:size-[2.2cqi] cu:rotate-45 cu:bg-[#FFD48A]" />Vajiram &amp; Ravi
+        </span>
+        <span className="cu:relative cu:block">
+          <span className="cu:block cu:[font:500_12.5cqi/1_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-[#FFF4E4] cu:text-balance">{name}</span>
+          <span className="cu:block cu:mt-[4cqi] cu:h-px cu:w-[20cqi] cu:bg-[#FFD48A]/70" />
+          {a.kicker && <span className="cu:block cu:mt-[3.5cqi] cu:[font:600_max(6px,4cqi)/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#FFD48A]">{a.kicker}</span>}
+        </span>
+      </span>
+      <span className="cu:flex cu:flex-1 cu:flex-col cu:justify-between cu:px-[9%] cu:pt-[8%] cu:pb-[7%] cu:text-(--ink)">
+        {d ? (
+          <span className="cu:flex cu:items-end cu:gap-[3.5cqi]">
+            <span className="cu:[font:500_27cqi/.78_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.04em] cu:text-(--brand)">{+d[2]}</span>
+            <span className="cu:[font:500_7cqi/1.1_var(--f-title,Newsreader,Georgia,serif)]">{issue.label.split(' ')[1]}<br />{d[1]}</span>
+          </span>
+        ) : (
+          <span className="cu:[font:500_17.5cqi/.9_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.03em] cu:text-(--brand) cu:whitespace-nowrap">{issue.lines?.[0] || issue.label}</span>
+        )}
+        <span className="cu:flex cu:items-center cu:justify-between cu:pt-[3.5cqi] cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.14)] cu:[font:700_max(6px,3.6cqi)/1_var(--f)] cu:tracking-[.16em] cu:uppercase cu:text-[#8A6B55]">
+          <span>{a.foot}</span><span className="cu:size-[2.2cqi] cu:rotate-45 cu:bg-(--brand)" />
+        </span>
+      </span>
+    </span>
+  );
+}
+
 export function IssueCover({ issue, name, eager = false, big = false, back = false, a4 = false }) {
   return (
     <span className={`${FRAME} ${a4 ? SHAPE.a4 : SHAPE.mag}${big ? ` ${BIG}` : ''}${back ? ` ${BACK}` : ''}`}>
       {issue.cover
         ? <img className="cu:block cu:size-full cu:object-cover cu:object-top" src={issue.cover} alt="" width="480" height={a4 ? 679 : 621} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={big ? 'high' : undefined} />
-        : <DrawnCover issue={issue} name={name} />}
+        : issue.art ? <SeriesCover issue={issue} name={name} /> : <DrawnCover issue={issue} name={name} />}
     </span>
   );
 }

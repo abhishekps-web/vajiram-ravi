@@ -1,0 +1,37 @@
+/* GS postal books (/gs-postal-books, components/sections/gs-postal-books-page.jsx; ported from the static page's gsb.css 2026-12-08).
+   Only what the books need on top of course-finder.css: the book card and its Buy on Amazon button. */
+
+/* the book card: the /courses card, the cover standing on a cream plinth in place of the course banner */
+.gsb-card { container-type: inline-size; }
+.gsb-card[hidden], .gsb .cf-group[hidden] { display: none; }
+.gsb-card .cf-card__pic { display: grid; place-items: center; aspect-ratio: 1 / 1; background: #F9F0E4; }
+.gsb-card .cf-card__pic img { width: 62%; height: auto; aspect-ratio: 320 / 430; object-fit: cover; object-position: center;
+  border-radius: 2px 4px 4px 2px; background: #F1E4CF; box-shadow: 0 0 0 1px rgb(77 31 8 / .06), 0 16px 26px -14px rgb(77 31 8 / .5); }
+.gsb-card .cf-card__body { gap: 3px; padding-bottom: 14px; }
+.gsb-card .cf-card__t { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+.gsb-card__ed { font-weight: 400; color: var(--body, #4A4A4A); white-space: nowrap; }
+.gsb-card .cf-card__start { flex: 1 1 0; }
+.gsb-card .gsb-add { position: relative; z-index: 2; margin-left: auto; }
+
+/* narrow cards (about 1000 to 1300px windows): the price on its own line, Buy on Amazon across the card under it */
+@container (max-width: 270px) {
+  .gsb-card .cf-card__ft { flex-direction: column; align-items: stretch; gap: 10px; }
+  .gsb-card .cf-card__start { flex: none; }
+  .gsb-card .gsb-add { display: grid; width: 100%; margin-left: 0; grid-template-columns: var(--btn-disc, 38px) minmax(0, 1fr) var(--btn-disc, 38px); padding: 0 var(--btn-pe, 5px); gap: 0; }
+  .gsb-card .gsb-add > .btn__label { grid-column: 2; justify-self: center; }
+  .gsb-card .gsb-add > .btn__disc { grid-column: 3; grid-row: 1; }
+}
+
+/* the rails: a grid, three across in the column (three from 561 to 860px too); a swipe row with dots on phones (course-finder.css) */
+@media (min-width: 561px) { .gsb .cf-rail__dots { display: none; } }
+@media (min-width: 561px) and (max-width: 860px) { .gsb .cf-rail .cf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 560px) {
+  .gsb-card .cf-card__pic { aspect-ratio: 4 / 3; }
+  .gsb-card .cf-card__pic img { width: 48%; }
+}
+/* phones: 44px touch targets on the subject chips and the search field */
+@media (max-width: 1023px) { .gsb .cf-topic { min-height: 44px; box-sizing: border-box; } }
+@media (max-width: 760px) {
+  .gsb .cf-search input { height: 44px; }
+  .gsb .cf-search__x { right: 0; width: 44px; height: 44px; }
+}
