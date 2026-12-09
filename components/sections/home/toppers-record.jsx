@@ -49,13 +49,6 @@ const ROW = [
   'cu:motion-reduce:transition-none',
 ].join(' ');
 
-const LUCIDE_X = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <path d="M18 6 6 18" />
-    <path d="m6 6 12 12" />
-  </svg>
-);
-
 // `inPage` (the course page, user 2026-12-07): no side padding of its own and the tabs and frame at the column's left, as the
 // course body's other sections. There the frame is sized from the body column in `cqw` (the course section is the `@container`;
 // user 2026-12-07, a 1200px screenshot of the frame running under the fee card): the frame is `w-fit`, so at a fixed shield, meta
@@ -110,7 +103,7 @@ export default function ToppersRecord({ photos = false, inPage = false }) {
       <div className="tp-sheet" data-sheet hidden>
         <div className="tp-sheet__scrim" data-sheet-close />
         <div className="tp-sheet__panel" role="dialog" aria-modal="true" aria-label="Topper details" data-lenis-prevent>
-          <Button variant="ghost" size="sm" iconOnly iconStart={LUCIDE_X} label="Close" className="tp-sheet__x" data-sheet-close />
+          <Button variant="outline" size="xs" iconOnly iconStart="close" label="Close" shadow={false} className="tp-sheet__x" data-sheet-close />
           <div className="tp-pane tp-sheet__body">
             <div className="dr__fig dr__fig--gs" style={{ '--dw': 'min(210px, 54vw)', '--dh': 'calc(min(210px, 54vw) * 1.24089)' }}>
               <span className="dr__gem" aria-hidden="true" />

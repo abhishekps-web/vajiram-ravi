@@ -102,12 +102,13 @@ function EditionCard({ it, name, latest, flash, i, a4, topics }) {
 }
 
 export default function MagazineArchive({ wrap, issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty, filter, topics, search }) {
-  const [year, setYear] = useState('all');
+  // Year and Month hold several values (user 2026-12-10, "what if the user needs to select multiple year"): [] is all
+  const [year, setYear] = useState([]);
   // a typed search where the cards carry topics (Yojana; user 2026-12-10, "add a search option like the course detail page in mob and
   // desktop"): the shared FilterBar's SearchBox, as on /courses, beside the pickers on desktop and beside the Filters button on phones;
   // it matches the topic, the month and the year, every word in any order
   const [query, setQuery] = useState('');
-  const [month, setMonth] = useState('all');
+  const [month, setMonth] = useState([]);
   // a yearly booklet filters by part in place of month (user 2026-12-08, "we could add a filter to filter the year and part")
   const [part, setPart] = useState('all');
   const [sort, setSort] = useState('all');
@@ -121,7 +122,7 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
 
   const list = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const hit = issues.filter((it) => (year === 'all' || it.year === year) && (month === 'all' || it.key.slice(5, 7) === month) && (part === 'all' || it.part === part)
+    const hit = issues.filter((it) => (!year.length || year.includes(it.year)) && (!month.length || month.includes(it.key.slice(5, 7))) && (part === 'all' || it.part === part)
       && (!words.length || words.every((w) => `${it.topic || ''} ${it.title}`.toLowerCase().includes(w))));
     return sort === 'old' ? [...hit].reverse() : hit;
   }, [issues, year, month, part, sort, query]);
@@ -135,10 +136,10 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
       const key = (location.hash.match(/^#issue-([\w-]+)$/) || [])[1];
       const it = key && issues.find((x) => x.key === key);
       if (!it) return;
-      setMonth('all');
+      setMonth([]);
       setPart('all');
       setQuery('');
-      setYear(it.year);
+      setYear([it.year]);
       setFlash(key);
       setTimeout(() => document.getElementById(issueHash(key))?.scrollIntoView({ block: 'center' }), 60);
       setTimeout(() => setFlash(null), 2400);
@@ -148,20 +149,20 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
     return () => window.removeEventListener('hashchange', go);
   }, [issues]);
 
-  const clearAll = () => { setYear('all'); setMonth('all'); setPart('all'); setSort('all'); setQuery(''); };
+  const clearAll = () => { setYear([]); setMonth([]); setPart('all'); setSort('all'); setQuery(''); };
   // a yearly booklet: Year and Part (its parts, read from the data: Part 1, Part 2; the one-part 2021 booklet shows under All parts)
   const partIds = [...new Set(issues.map((it) => it.part).filter(Boolean))].sort();
   // a yearly report (Economic Survey): Year, named as each file is ("2023-24"), and Sort; no month (user 2026-12-09, "the filter is missing")
   const filters = filter === 'year' ? [
-    { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...issues.map((it) => ({ id: it.year, label: it.lines?.[0] || it.year }))] },
-    { label: P.sort, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+    { label: P.year, multi: true, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...issues.map((it) => ({ id: it.year, label: it.lines?.[0] || it.year }))] },
+    { label: P.sort, icon: 'sort', value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ] : edition ? [
-    { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
+    { label: P.year, multi: true, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
     { label: P.partLabel, value: part, onChange: setPart, items: [{ id: 'all', label: P.allParts }, ...partIds.map((n) => ({ id: n, label: P.part(n) }))] },
   ] : [
-    { label: P.year, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
-    { label: P.month, value: month, onChange: setMonth, items: [{ id: 'all', label: P.allMonths }, ...P.months.map((m, i) => ({ id: String(i + 1).padStart(2, '0'), label: m }))] },
-    { label: P.sort, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+    { label: P.year, multi: true, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
+    { label: P.month, multi: true, value: month, onChange: setMonth, items: [{ id: 'all', label: P.allMonths }, ...P.months.map((m, i) => ({ id: String(i + 1).padStart(2, '0'), label: m }))] },
+    { label: P.sort, icon: 'sort', value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ];
 
   return (

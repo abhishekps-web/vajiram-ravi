@@ -122,15 +122,18 @@
 }
 /* the cart window: the bottom sheet below 1024px, a centred window from 1024px (opened from the side column's summary) */
 html:has(.gsb-sheet) .wa { opacity: 0; pointer-events: none; }
-.gsb-sheet__x { position: absolute; z-index: 1; top: 10px; right: 10px; }
+/* the standard close (outline xs), centred on the "Your cart" title and in line with the content's right edge (user 2026-12-10, "the
+   close button is not updated why check all pages"); its height is --btn-h (36px, 40px on touch) */
+.gsb-sheet__x { position: absolute; z-index: 1; top: 43px; right: 20px; margin-top: calc(var(--btn-h) / -2); }
 .gsb-sheet .gsb-cart { margin: 0; padding: 6px 0 10px; background: none; box-shadow: none; }
-.gsb-sheet .gsb-cart__hd { padding-right: 48px; }
+.gsb-sheet .gsb-cart__hd { padding-right: 52px; }
 @media (min-width: 1024px) {
   .gsb-sheet { align-items: center; justify-content: center; padding: 24px; }
   .gsb-sheet .cf-sheet__p { width: min(480px, 100%); max-height: min(720px, 86vh); border-radius: 20px; box-shadow: 0 30px 60px -24px rgba(40, 15, 5, .45);
     animation: gsbWin .32s var(--ease, cubic-bezier(.22, 1, .36, 1)) both; }
   .gsb-sheet .cf-sheet__grab { display: none; }
   .gsb-sheet .cf-sheet__bd { padding: 18px 24px 16px; }
+  .gsb-sheet__x { top: 37px; right: 24px; }
   .gsb-sheet .gsb-cart__list { max-height: 50vh; }
 }
 @keyframes gsbWin { from { opacity: 0; translate: 0 14px; scale: .98; } }

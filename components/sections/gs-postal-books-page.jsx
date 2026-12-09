@@ -196,7 +196,7 @@ export default function GsPostalBooksPage() {
   useEffect(() => {
     if (!sheet) return undefined;
     const p = panel.current;
-    p?.querySelector('.cf-sheet__x')?.focus();
+    p?.querySelector('[data-sheet-x]')?.focus();
     const key = e => {
       if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
       if (e.key !== 'Tab' || !p) return;
@@ -252,7 +252,8 @@ export default function GsPostalBooksPage() {
           <div className="cf-sheet__ov" onClick={closeSheet} />
           <div className="cf-sheet__p" role="dialog" aria-modal="true" aria-label={P.cart.title} ref={panel}>
             <span className="cf-sheet__grab" aria-hidden="true" />
-            <button type="button" className="cf-sheet__x gsb-sheet__x" aria-label={P.cart.close} onClick={closeSheet}>×</button>
+            {/* the standard close (outline xs, no shadow), as every sheet and dialog (user 2026-12-10, "the close button is not updated why check all pages") */}
+            <Button variant="outline" size="xs" iconOnly iconStart="close" label={P.cart.close} shadow={false} className="gsb-sheet__x" data-sheet-x="" onClick={closeSheet} />
             <div className="cf-sheet__bd" data-lenis-prevent>
               <Cart id="gsbSheetCart" cart={cart} onRemove={removeOne} pop={pop} />
             </div>

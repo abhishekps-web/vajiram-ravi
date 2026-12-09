@@ -88,9 +88,22 @@ export default function MagazineHero({ v }) {
           )}
 
           <div className="cu:min-w-0">
-            <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
-            {/* the hero card's title stays 30px (the section titles went to 36px, user 2026-12-09, "except the hero section") */}
-            <h2 id="magLatestH" className="cu:mt-2 cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{v.heading || v.edition || L.label}</h2>
+            {/* phones: the cover stack is hidden (it would push Read off the first screen), so the latest cover sits as an 88px
+                thumbnail to the left of the label and title (user 2026-12-10, "why there is no image in the mobile view", then
+                "thumbnail by title"); the one cover, no fanned issues; decorative and out of the tab order like the stack, a tap opens
+                the issue as the stack does (a yearly booklet's is no link) */}
+            <div className="cu:max-[760px]:flex cu:max-[760px]:items-center cu:max-[760px]:gap-4">
+              {!W?.video && (
+                <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className="cu:block cu:flex-none cu:w-[88px] cu:min-[761px]:hidden">
+                  <IssueCover issue={v.poster || L} name={v.coverName} eager a4={v.a4} />
+                </Stack>
+              )}
+              <div className="cu:min-w-0">
+                <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
+                {/* the hero card's title stays 30px (the section titles went to 36px, user 2026-12-09, "except the hero section") */}
+                <h2 id="magLatestH" className="cu:mt-2 cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{v.heading || v.edition || L.label}</h2>
+              </div>
+            </div>
             {/* the official intro (verbatim), the first two lines shown and the rest behind Read more (the team's Figma hero;
                 user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
             {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have
@@ -116,15 +129,15 @@ export default function MagazineHero({ v }) {
                 the magazines): "Download Part 1" primary, the other parts outline, every one with the download glyph in its disc (the footer's Back to top pattern, user 2026-12-08: "its not our pattern"); the edition and size in each accessible name */}
             {/* one named download in place of the parts (Economic Survey: the official "ECONOMIC SURVEY 2023-24 PDF" link) */}
             {v.download && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
-                <Button discIcons={DL_DISC} className={DL_ROLL} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+                <Button discIcons={DL_DISC} className={`${DL_ROLL} btn--fit`} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
               </div>
             )}
             {v.edition && !v.download && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
                 {v.parts.map((pt, i) => (
                   <Button key={pt.key} variant={i ? 'outline' : 'primary'} shadow={!i}
-                    discIcons={DL_DISC} className={DL_ROLL}
+                    discIcons={DL_DISC} className={`${DL_ROLL} btn--fit`}
                     href={pt.pdf} target="_blank" ariaLabel={P.downloadLabel(pt.label, pt.mb)} data-mag-dl={pt.pdf} data-mag-file={fileName(v.coverName, pt.label)}>
                     {pt.part ? P.downloadPart(pt.part) : P.download}
                   </Button>
@@ -133,13 +146,15 @@ export default function MagazineHero({ v }) {
             )}
             {/* a PDF-less series: its one action, the official playlist (The Analyst) */}
             {W && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
-                <Button href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+                <Button className="btn--fit" href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
               </div>
             )}
+            {/* phones: the card's buttons fit their labels, centred in the card (user 2026-12-10, "hero too but make sure the alignment on
+                the hero is center for cards like this"; they were full width, the site-wide phone rule; `.btn--fit` in buttons.css) */}
             {L && !v.edition && !W && (
-            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6">
-              <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
+            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+              <Button className="btn--fit" href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               {/* Read only: the Download and Share beside it removed (user 2026-12-09, "keep the read cta remove the download and share"); every archive card, the latest included, keeps Download PDF */}
             </div>
             )}
