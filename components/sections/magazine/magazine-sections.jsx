@@ -1,8 +1,10 @@
 import { FaqList } from '@/components/ui/faq';
+import ReasonCards, { initReasonDots } from '@/components/ui/reason-cards';
 import Button from '@/components/ui/button';
+import SectionWrapper from '@/components/ui/section-wrapper';
 import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
-import { BOX, Head, H2, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { SEC, Head, H2, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
 
@@ -19,14 +21,14 @@ const CELL_P = `cu:mt-2 cu:mb-0 cu:text-pretty ${T_SMALL}`;
 
 // What's inside: the course page's "Who it's for" (course-fit.jsx), the title and lead over one warm panel, the five sections two to a
 // row, each a brand line icon beside its title and line; an odd last one sits in the left column (user 2026-12-05: spanning the row it read wider than the rest)
-export function MagazineInside({ v }) {
+export function MagazineInside({ v, wrap }) {
   const s = v.inside;
   return (
-    <section id="inside" aria-labelledby="insideH" className={BOX}>
+    <SectionWrapper id="inside" labelledBy="insideH" {...wrap} className={SEC}>
       <Head id="insideH" title={s.title} lead={s.lead} />
-      <Panel items={s.items} icons={s.icons} />
+      {s.table ? <Compare t={s.table} /> : <Panel items={s.items} icons={s.icons} />}
       <Note note={s.note} />
-    </section>
+    </SectionWrapper>
   );
 }
 
@@ -53,7 +55,9 @@ const USE_4 = 'cu:grid cu:grid-cols-4 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 c
 // shown like the layout I gave"): white, the #EADBC4 border and an inset brand line, the 64px burnt disc (here the clock), the 26px
 // serif title over the body text; no button, there is nothing to do. The summaries' reasons are not a sequence and keep the cards.
 const CLOCK = <svg viewBox="0 0 24 24" width={30} height={30} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3.2 2" /></svg>;
-const HELP_CARD = "rv cu:relative cu:flex cu:w-full cu:max-w-[1040px] cu:items-center cu:gap-7 cu:mt-12 cu:rounded-[8px] cu:border cu:border-solid cu:border-[#eadbc4] cu:bg-white/85 cu:py-7 cu:pr-8 cu:pl-7 cu:shadow-[0_8px_20px_-14px_rgba(77,31,8,.18)] cu:before:pointer-events-none cu:before:absolute cu:before:inset-[6px] cu:before:rounded-[4px] cu:before:border cu:before:border-solid cu:before:border-[rgb(225_120_60/.55)] cu:before:content-[''] cu:max-[900px]:gap-5 cu:max-[900px]:p-6 cu:max-[640px]:flex-col cu:max-[640px]:items-start cu:max-[640px]:mt-10";
+const HELP_CARD = "rv cu:relative cu:flex cu:w-full cu:items-center cu:gap-7 cu:mt-12 cu:rounded-[8px] cu:border cu:border-solid cu:border-[#eadbc4] cu:bg-white/85 cu:py-7 cu:pr-8 cu:pl-7 cu:shadow-[0_8px_20px_-14px_rgba(77,31,8,.18)] cu:before:pointer-events-none cu:before:absolute cu:before:inset-[6px] cu:before:rounded-[4px] cu:before:border cu:before:border-solid cu:before:border-[rgb(225_120_60/.55)] cu:before:content-[''] cu:max-[1100px]:flex-wrap cu:max-[900px]:gap-5 cu:max-[900px]:p-6 cu:max-[640px]:flex-col cu:max-[640px]:items-start cu:max-[640px]:mt-10";
+const BUDGET_FIGS = 'cu:m-0 cu:p-0 cu:list-none cu:grid cu:grid-cols-3 cu:shrink-0 cu:self-stretch cu:items-center cu:pl-8 cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4] cu:max-[1100px]:basis-full cu:max-[1100px]:pl-0 cu:max-[1100px]:pt-5 cu:max-[1100px]:border-l-0 cu:max-[1100px]:border-t cu:max-[640px]:grid-cols-1 cu:max-[640px]:w-full cu:max-[640px]:pt-1';
+const BUDGET_FIG = 'cu:min-w-0 cu:px-6 cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4] cu:first:border-l-0 cu:first:pl-0 cu:last:pr-0 cu:max-[640px]:flex cu:max-[640px]:items-baseline cu:max-[640px]:justify-between cu:max-[640px]:gap-4 cu:max-[640px]:px-0 cu:max-[640px]:py-3 cu:max-[640px]:border-l-0 cu:max-[640px]:border-t cu:max-[640px]:first:border-t-0 cu:max-[640px]:last:pb-0';
 
 function UseSteps({ s }) {
   return (
@@ -76,29 +80,56 @@ function UseSteps({ s }) {
       </div>
       {s.budget && (
         <aside className={HELP_CARD} style={{ '--d': '0.3s' }} aria-labelledby="useBudgetH">
-          <span className="cu:flex cu:size-16 cu:shrink-0 cu:items-center cu:justify-center cu:rounded-full cu:bg-burnt cu:text-white">{CLOCK}</span>
+          <span className="cu:flex cu:size-14 cu:shrink-0 cu:items-center cu:justify-center cu:rounded-full cu:bg-[#FFF1E6] cu:text-(--brand)">{CLOCK}</span>
           <div className="cu:flex cu:min-w-0 cu:flex-1 cu:flex-col cu:gap-1">
             <h3 id="useBudgetH" className="cu:m-0 cu:text-[26px]/[1.2] cu:font-medium cu:tracking-[-.01em] cu:text-ink cu:[font-family:Newsreader,Georgia,serif]">{s.budget.label}</h3>
             <p className="cu:m-0 cu:max-w-[80ch] cu:font-[var(--f)] cu:text-[16.5px]/[1.55] cu:tracking-[-.01em] cu:text-[var(--body)] cu:text-pretty">{s.budget.text}</p>
           </div>
+          {/* the paragraph's totals beside it, the Why monthly strip's quieter pair (13px label over a 24px serif value; user 2026-12-09, "now it is very loud": was the hero card's 30px), so the card's right side
+              carries them and the line stays readable (user 2026-12-09, "lot of empty space in the right side"); under the text from 1100px,
+              label left and value right on phones, as the hero card's */}
+          {s.budget.figures && (
+            <ul className={BUDGET_FIGS}>
+              {s.budget.figures.map(([k, val]) => (
+                <li key={k} className={BUDGET_FIG}>
+                  <span className={`cu:block ${T_META}`}>{k}</span>
+                  <b className={`cu:block cu:mt-1 cu:max-[640px]:mt-0 cu:shrink-0 cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{val}</b>
+                </li>
+              ))}
+            </ul>
+          )}
         </aside>
       )}
     </div>
   );
 }
 
-export function MagazineUse({ v }) {
+export function MagazineUse({ v, wrap }) {
   const s = v.use;
   if (s.steps) {
     return (
-      <section id="use" aria-labelledby="useH" className={BOX}>
+      <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
         <Head id="useH" title={s.title} lead={s.lead} />
         <UseSteps s={s} />
-      </section>
+      </SectionWrapper>
+    );
+  }
+  // the summaries' reasons (user 2026-12-09, Hrishikesh: "this section should follow the layout and card style used for the 'Why choose
+  // this programme' section on the course detail page"): course-why.jsx's shared ReasonCards, two across, each an icon disc beside its
+  // title and the line under both (no caps label: the course cards have none), a swipe row with dots on phones (`initMagazineUse`)
+  if (s.icons) {
+    return (
+      <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
+        <Head id="useH" title={s.title} lead={s.lead} />
+        <div className="rv cu:mt-(--hd-gap)" style={{ '--d': '0.1s' }}>
+          <ReasonCards id="useCards" items={s.items.map(([, t, d], i) => ({ t, d, icon: s.icons[i] }))} icons={ICON} className="cu:min-[641px]:grid-cols-2!" />
+        </div>
+        <Note note={s.budget} />
+      </SectionWrapper>
     );
   }
   return (
-    <section id="use" aria-labelledby="useH" className={BOX}>
+    <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
       <Head id="useH" title={s.title} lead={s.lead} />
       <ol className={s.items.length === 4 ? USE_4 : USE_3}>
         {s.items.map(([when, t, p], i) => (
@@ -113,7 +144,7 @@ export function MagazineUse({ v }) {
         ))}
       </ol>
       <Note note={s.budget} />
-    </section>
+    </SectionWrapper>
   );
 }
 
@@ -133,6 +164,9 @@ const ICON = {
   mcq: <><circle cx="11" cy="12" r="4" /><path d="M20 12h18" /><circle cx="11" cy="25" r="4" /><path d="M9 25l1.6 1.6 3-3.2M20 25h18" /><circle cx="11" cy="38" r="4" /><path d="M20 38h12" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
   bridge: <><path d="M3 31h40" /><path d="M7 31c0-9 7.5-15 16-15s16 6 16 15" /><path d="M15 21.5V31M23 16v15M31 21.5V31" /><path d="M9 31v10M37 31v10" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
   scales: <><path d="M23 8v32M14 42h18M9 14h28" /><circle cx="23" cy="8" r="2.5" /><path d="M9 14 3.5 27M9 14l5.5 13M37 14l-5.5 13M37 14l5.5 13" /><path d="M3 27a6 4 0 0 0 12 0ZM31 27a6 4 0 0 0 12 0Z" /></>,
+  // The Recitals' Ethics case study (user 2026-12-09, "the case study icon is not matching the context"; was `scales`, read as law):
+  // a case folder under a magnifying glass, a case being examined (a decision fork inside the folder was tried: small, it read as share)
+  casefile: <><path d="M23 38H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3h8l3.5 4H32a3 3 0 0 1 3 3v4" /><circle cx="32" cy="31" r="7.5" /><path d="M37.5 36.5 43.5 42.5" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
   device: <><rect x="12" y="5" width="22" height="38" rx="4" /><path d="M20 37h6" /><path d="M17 14h12M17 20h12M17 26h8" /><path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" /></>,
   layers: <><path d="M23 7 4 16.5 23 26l19-9.5Z" /><path d="M4 24.5 23 34l19-9.5" /><path d="M4 32.5 23 42l19-9.5" /></>,
   sprout: <><path d="M24 44V23" /><path d="M24 27C14.5 27 9 21.5 9 13c8.5 0 15 4.5 15 14Z" /><path d="M24 23c0-8.5 5.5-14 15-14 0 8.5-5.5 14-15 14Z" /><path d="M13 44h22" /><path d="M40 4l2.5-2M44 8.5l3-.5" /></>,
@@ -146,7 +180,45 @@ const Icon = ({ name, className }) => (
 
 // The Why section was a full-bleed beige jaali band with orange hairlines (a copy of the course page's 11-month band); removed with
 // that band (user 2026-12-08, "we are not following this section separation design"): it sits in the column on the page's cream as
-// its neighbours do (BOX).
+// its neighbours do (its own column SectionWrapper).
+
+// Yojana vs Kurukshetra (user 2026-12-09, "this can be a table"): the course page's comparison table (course-vs.jsx and
+// course-compare.jsx, Kevin's sx-cmp; change them together): white, the #EADBC4 frame and 12px corners, each column headed by the
+// magazine's icon, a caps kind and its name (the page's own magazine first, tinted #FFF8F0 with the brand line), row labels in the
+// 17px serif, cells in the body type; on phones (860px and under) each row label spans the row above its two answers
+const TH = 'cu:text-left cu:align-bottom cu:px-[26px] cu:pt-[24px] cu:pb-[20px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:border-l cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:max-[860px]:px-4';
+const TD = 'cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:border-l cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:[tr:last-child>&]:border-b-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty cu:max-[860px]:px-4 cu:max-[860px]:py-3.5 cu:max-[860px]:text-[14.5px]';
+function Compare({ t }) {
+  return (
+    <div className="rv cu:mt-(--hd-gap) cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>
+      <table className="cu:w-full cu:border-separate cu:[border-spacing:0] cu:table-fixed cu:max-[860px]:block">
+        <caption className="cu:sr-only">{t.caption}</caption>
+        <thead className="cu:max-[860px]:block">
+          <tr className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <td className="cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:max-[860px]:hidden" />
+            {t.cols.map(([kind, name, icon], i) => (
+              <th key={name} scope="col" className={`${TH} ${i === 0 ? 'cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)]' : ''}`}>
+                <span className="cu:block cu:text-(--brand) cu:[&>svg]:size-8 cu:max-[860px]:[&>svg]:size-7"><Icon name={icon} /></span>
+                <span className={`cu:block cu:mt-3 cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase ${i === 0 ? 'cu:text-(--brand)' : 'cu:text-[#8A776A]'}`}>{kind}</span>
+                <span className="cu:block cu:mt-1.5 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:max-[860px]:text-[16.5px]">{name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="cu:max-[860px]:block">
+          {t.rows.map(([k, ...cells]) => (
+            <tr key={k} className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <th scope="row" className="cu:text-left cu:align-top cu:px-[26px] cu:py-[18px] cu:pl-[30px] cu:w-[22%] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[tr:last-child>&]:border-b-0 cu:[font:500_17px/1.35_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink) cu:max-[860px]:w-auto cu:max-[860px]:col-span-full cu:max-[860px]:px-4 cu:max-[860px]:pt-3.5 cu:max-[860px]:pb-2.5 cu:max-[860px]:border-b! cu:max-[860px]:border-b-[#EADBC4] cu:max-[860px]:bg-[#FCF8F2]">{k}</th>
+              {cells.map((c, i) => (
+                <td key={i} className={`${TD} ${i === 0 ? 'cu:bg-[#FFF8F0] cu:text-(--ink)' : ''}`}><span className="cu:sr-only">{t.cols[i][1]}: </span>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function Panel({ items, icons }) {
   return (
@@ -184,7 +256,7 @@ function FigureRow({ figures, label }) {
 // Why monthly (the artifact's #why): on the beige jaali band, the homepage's "Why Vajiram & Ravi" split (why-choose.jsx) at 5fr / 7fr,
 // the photograph stretched to the text column, its top on the title's capitals (4px under its line box) and its foot on the figures
 // (user 2026-12-05, "the alignment issue"), beside the title, the first paragraph (the rest behind Read more), the actions and the figures in the hero's strip style
-export function MagazineWhy({ v }) {
+export function MagazineWhy({ v, wrap }) {
   const s = v.why;
   const L = v.latest;
   const month = L?.label.split(' ')[0];
@@ -193,7 +265,7 @@ export function MagazineWhy({ v }) {
   // down the longer text, and from 901px it sticks 24px under the header while the text scrolls past (user 2026-12-08, "make the
   // image sticky with some top spacing")
   return (
-    <section id="why-monthly" aria-labelledby="whyH" className={BOX}>
+    <SectionWrapper id="why-monthly" labelledBy="whyH" {...wrap} className={SEC}>
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
         {/* the official page's embedded video in the photograph's place where it has one (Economic Survey's Videos, user 2026-12-09,
             "youtube embedded video is missing"), sticky as the photograph is */}
@@ -228,15 +300,15 @@ export function MagazineWhy({ v }) {
               them; its "Browse all editions" button was removed (user 2026-12-08, "remove this cta") */}
           {L && !v.edition && !v.watch && (
             <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
+              {/* Read alone: "Browse all issues" (a link up to #issues, the archive right under the hero) was removed (user 2026-12-09,
+                  "not needed because it is redirecting to the same page top section") */}
               <Button href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
-              {/* beside Read, a text link down to the archive */}
-              <Button variant="link" href="#issues" iconEnd="arrow" data-local="">{s.browse}</Button>
             </div>
           )}
           {s.figures?.length > 0 && <FigureRow figures={s.figures} label={s.figuresLabel} />}
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }
 
@@ -245,13 +317,13 @@ export function MagazineWhy({ v }) {
 export function MagazineFaq({ v }) {
   const s = v.faq;
   return (
-    <section id="faq" aria-labelledby="faqH" className={`${BOX} cu:[background:none]! cu:text-center`}>
+    <div id="faq" className="cu:[background:none]! cu:text-center">
       {/* a page section after Read alongside (the artifact's order), so the homepage FAQ's own title and intro (the .h2 and .intro
           of faq.jsx), centred, as Resources above it */}
       <h2 id="faqH" className="h2 h2--sec rv cu:mt-0! cu:mx-auto" style={{ '--d': '0.05s' }}>{s.title}</h2>
       {s.lead && <p className="intro rv cu:mx-auto cu:max-w-[420px] cu:text-balance" style={{ '--d': '0.1s' }}>{s.lead}</p>}
       <FaqList items={s.items} reveal className="cu:mt-(--hd-gap)! cu:mx-auto! cu:max-w-[1000px]! cu:w-full cu:text-left" />
-    </section>
+    </div>
   );
 }
 
@@ -261,4 +333,8 @@ export function MagazineRelated({ v }) {
   const s = v.related;
   // our own pages open in place; the official site's in a new tab until ours exist
   return <Resources items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!" />;
+}
+
+export function initMagazineUse() {
+  initReasonDots('useCards');
 }
