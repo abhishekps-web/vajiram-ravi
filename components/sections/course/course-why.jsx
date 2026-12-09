@@ -64,7 +64,7 @@ export default function CourseWhy({ v }) {
     <div id="why-choose" className="rv cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="whyChooseH">
       <SectionHead id="whyChooseH" title={w.title} lead={w.lead} />
       <div className="cu:mt-(--hd-gap)">
-        <ReasonCards id="whyChooseCards" items={w.items.map(([t, d, icon]) => ({ t, d, icon }))} icons={ICONS} className="cu:min-[641px]:grid-cols-2!" />
+        <ReasonCards id="whyChooseCards" items={w.items.map(([t, d, icon]) => ({ t, d, icon }))} icons={ICONS} className="cu:min-[641px]:grid-cols-1! cu:min-[641px]:[&_article]:grid-cols-[auto_minmax(0,320px)_minmax(0,1fr)]! cu:min-[641px]:[&_article]:gap-x-5! cu:min-[641px]:[&_article_p]:col-span-1! cu:min-[641px]:[&_article_p]:mt-0! cu:min-[641px]:gap-3! cu:min-[641px]:[&_article]:py-4! cu:min-[641px]:[&_article]:px-6! cu:min-[641px]:[&_article>span]:size-11! cu:min-[641px]:[&_article>span_svg]:size-6! cu:min-[641px]:[&_h3]:text-[20px]!" />
       </div>
     </div>
   );

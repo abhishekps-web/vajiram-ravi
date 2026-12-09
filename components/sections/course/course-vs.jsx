@@ -12,14 +12,14 @@ export default function CourseVs({ v }) {
           <caption className="cu:sr-only">{x.caption}</caption>
           <thead className="cu:max-[860px]:block">
             <tr className="cu:max-[860px]:grid cu:max-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-              <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:bg-(--brand) cu:max-[860px]:hidden" />
-              <th scope="col" className="cu:text-left cu:align-bottom cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-l cu:border-solid cu:border-l-[rgba(255,255,255,.22)] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:bg-[#A8360A] cu:max-[860px]:px-4">
-                <span className="cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#FFD9A8]">{x.us[0]}</span>
-                <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-white cu:max-[860px]:text-[16.5px]">{x.us[1]}</span>
+              <td className="cu:w-[22%] cu:px-[26px] cu:pl-[30px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:max-[860px]:hidden" />
+              <th scope="col" className="cu:text-left cu:align-bottom cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)] cu:max-[860px]:px-4">
+                <span className="cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--brand)">{x.us[0]}</span>
+                <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:max-[860px]:text-[16.5px]">{x.us[1]}</span>
               </th>
-              <th scope="col" className="cu:text-left cu:align-bottom cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-l cu:border-solid cu:border-l-[rgba(255,255,255,.22)] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:bg-(--brand) cu:max-[860px]:px-4">
-                <span className="cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white/75">{x.them[0]}</span>
-                <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-white cu:max-[860px]:text-[16.5px]">{x.them[1]}</span>
+              <th scope="col" className="cu:text-left cu:align-bottom cu:px-[26px] cu:pt-[26px] cu:pb-[22px] cu:border-0 cu:border-b cu:border-solid cu:border-b-[#EADBC4] cu:border-l cu:border-solid cu:border-l-[#EADBC4] cu:max-[860px]:[&:nth-child(2)]:border-l-0 cu:max-[860px]:px-4">
+                <span className="cu:block cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A776A]">{x.them[0]}</span>
+                <span className="cu:block cu:mt-2 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:max-[860px]:text-[16.5px]">{x.them[1]}</span>
               </th>
             </tr>
           </thead>

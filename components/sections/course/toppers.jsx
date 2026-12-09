@@ -29,7 +29,7 @@ const ROW = 'cu:[&:not([hidden])]:flex cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.45)]
 export default function CourseToppers() {
   const T = P.toppers;
   return (
-    <div id="rank-holders" data-tp-host="" className="rv cu:@container cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH" data-course-ranks>
+    <div id="rank-holders" data-tp-host="" className="rv cu:@container cu:relative cu:isolate cu:mt-8 cu:py-14 cu:max-[640px]:mt-7 cu:max-[640px]:py-10 cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:-left-[100vw] cu:before:-right-[100vw] cu:before:content-[''] cu:before:[background:var(--ground-beige)] cu:before:[background-size:100%_100%,36px_36px,auto] cu:before:[background-attachment:fixed,scroll,scroll] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH" data-course-ranks>
       <Stylesheet href="/css/podium.css" />
       <svg width="0" height="0" aria-hidden="true" focusable="false" className="cu:absolute">
         <clipPath id="pdPhoto" clipPathUnits="objectBoundingBox">
@@ -39,7 +39,7 @@ export default function CourseToppers() {
           <path d="M-.4 0H1.4V.33610H.95555V.72641C.95555 .77699 .77906 .88738 .49904 .96006C.21903 .88738 .04445 .77699 .04445 .72641V.33610H-.4Z" />
         </clipPath>
       </svg>
-      <SectionHead id="rankH" title={T.title} lead={T.lead} />
+      <SectionHead id="rankH" title={T.title} />
       <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={T.years} items={YEARS.map((y) => ({ id: String(y.y), label: String(y.y), domId: `rankT-${y.y}` }))} />
       <div className="dr cu:!mx-0 cu:!mt-2 cu:[--dw:clamp(84px,12.8cqw,120px)]! cu:max-[640px]:[--dw:92px]!">
         {YEARS.map((y, yi) => (

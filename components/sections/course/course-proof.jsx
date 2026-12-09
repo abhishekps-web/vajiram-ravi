@@ -31,7 +31,7 @@ function Rail({ label, note, navBottom, children }) {
 export default function CourseProof() {
   return (
     <div id="proof" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-proof>
-      <SectionHead title={R.title} lead={R.lead} />
+      <SectionHead title={R.title} />
       <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={R.label} items={R.tabs.map((t) => ({ id: t.id, label: t.label, domId: `prfT-${t.id}` }))} />
       {R.tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`prf-${t.id}`} aria-labelledby={`prfT-${t.id}`} hidden={i > 0 || undefined} data-proof-panel={t.id}>

@@ -3,14 +3,13 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 const BOX = 'rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]';
 const TITLE = 'cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
-const HEAD = 'cu:flex cu:flex-wrap cu:items-end cu:justify-between cu:gap-x-6 cu:gap-y-2 cu:mt-(--hd-in)';
-const LEAD = 'cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty';
+const HEAD = 'cu:flex cu:flex-wrap cu:items-baseline cu:justify-between cu:gap-x-6 cu:gap-y-2';
 const ALL = 'cu:group cu:ml-auto cu:inline-flex cu:items-center cu:gap-1.5 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/1.5_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)';
 const ALL_T = 'cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:fine:group-hover:decoration-current';
 const FOLD = 'cu:[transform-box:fill-box] cu:origin-center cu:[transition:transform_.4s_cubic-bezier(.65,0,.35,1)] cu:motion-reduce:transition-none cu:group-aria-expanded:[transform:scaleY(-1)]';
 const FOLD_UP = `${FOLD} cu:fine:group-hover:[transform:translateY(-1px)] cu:fine:group-aria-expanded:group-hover:[transform:translateY(1px)_scaleY(-1)]`;
 const FOLD_DOWN = `${FOLD} cu:fine:group-hover:[transform:translateY(1px)] cu:fine:group-aria-expanded:group-hover:[transform:translateY(-1px)_scaleY(-1)]`;
-const LIST = 'cu:mt-3 cu:border-0 cu:border-y cu:border-solid cu:border-[rgba(45,18,4,.12)] cu:[&>details+details]:[border-top:1px_solid_rgba(45,18,4,.12)]';
+const LIST = 'cu:mt-(--hd-gap) cu:border-0 cu:border-y cu:border-solid cu:border-[rgba(45,18,4,.12)] cu:[&>details+details]:[border-top:1px_solid_rgba(45,18,4,.12)]';
 const SUM = 'cu:group/sum cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const CHEV = 'cu:size-4 cu:shrink-0 cu:text-(--brand) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none';
 const SEC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand)';
@@ -34,12 +33,10 @@ const CHEVRON = (
 
 export default function CourseCurriculum({ v }) {
   if (!v.content.length) return null;
-  const topics = v.content.reduce((n, [, t]) => n + t.length, 0);
   return (
     <div id="content" className={BOX} style={{ '--d': '0.05s' }} data-cc>
-      <h2 className={TITLE}>{P.contentTitle}</h2>
       <div className={HEAD}>
-        <p className={LEAD}>{P.contentLead(v.content.length, topics)}</p>
+        <h2 className={TITLE}>{P.contentTitle}</h2>
         <button type="button" aria-expanded="false" className={ALL} data-cc-all data-expand={P.expandAll} data-collapse={P.collapseAll}>
           <span className={ALL_T} data-cc-all-t>{P.expandAll}</span>
           {UNFOLD}
