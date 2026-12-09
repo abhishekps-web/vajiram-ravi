@@ -57,10 +57,9 @@ const DL_BTN = String.raw`cu:@max-[180px]:[&_.btn\_\_label]:hidden! cu:@max-[180
 // cartouche (it is the eyebrow's own shape, caps and all). The corner tab of streaming and magazine apps (Netflix's "Recently added",
 // the newsstand apps' "New" flag): a solid brand tab set into the cover's top left corner, inside the frame, so the frame's corner
 // clips its outer corner and it lifts with the cover; its inner corner rounded, a 2px page-cream edge on its two inner sides parting
-// it from any cover (The Recitals' red masthead included) and a soft shadow; sentence case "Latest" behind the brand diamond (the
-// list marker), white on #C2410C, 5.2:1. The cover link is hidden from assistive tech, so the month's h3 says it (sr-only).
-const LATEST_TAG = 'cu:absolute cu:left-0 cu:top-0 cu:z-[2] cu:inline-flex cu:items-center cu:gap-2 cu:pl-3.5 cu:pr-4 cu:pt-[9px] cu:pb-[8px] cu:bg-(--brand) cu:text-white cu:[font:600_14px/1_var(--f)] cu:tracking-[.01em] cu:rounded-br-[12px] cu:shadow-[2px_2px_0_#FFFAF3,0_8px_16px_-8px_rgba(45,18,4,.5)] cu:pointer-events-none cu:max-[560px]:pl-2.5 cu:max-[560px]:pr-3 cu:max-[560px]:pt-[7px] cu:max-[560px]:pb-[6px] cu:max-[560px]:text-[12.5px] cu:max-[560px]:gap-1.5';
-const LATEST_DOT = 'cu:block cu:size-[6px] cu:rotate-45 cu:bg-white cu:max-[560px]:size-[5px]';
+// it from any cover (The Recitals' red masthead included) and a soft shadow; sentence case "Latest" alone (the brand diamond in
+// front of it removed, user 2026-12-10, "remove that Dimond icon from the latest tag"), the same padding each side, white on #C2410C, 5.2:1. The cover link is hidden from assistive tech, so the month's h3 says it (sr-only).
+const LATEST_TAG = 'cu:absolute cu:left-0 cu:top-0 cu:z-[2] cu:inline-flex cu:items-center cu:px-4 cu:pt-[9px] cu:pb-[8px] cu:bg-(--brand) cu:text-white cu:[font:600_14px/1_var(--f)] cu:tracking-[.01em] cu:rounded-br-[12px] cu:shadow-[2px_2px_0_#FFFAF3,0_8px_16px_-8px_rgba(45,18,4,.5)] cu:pointer-events-none cu:max-[560px]:px-3 cu:max-[560px]:pt-[7px] cu:max-[560px]:pb-[6px] cu:max-[560px]:text-[12.5px]';
 
 // Every issue's card (all the magazine pages since user 2026-12-08, "we have to make changes we done in this gs mains probable to this
 // pages also", "use the same template"; the monthly magazines had the Figma's white card with Read, Download and Share, now the
@@ -84,7 +83,7 @@ function EditionCard({ it, name, latest, flash, i, a4, topics }) {
               ? <img className={`${G_IMG} cu:object-top`} src={it.cover} alt="" width="480" height={a4 ? 679 : 621} loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
               : <IssueCover issue={it} name={name} a4={a4} />}
             <span className={G_SHADE} />
-            {latest && <span className={LATEST_TAG}><span className={LATEST_DOT} />{P.latestTag}</span>}
+            {latest && <span className={LATEST_TAG}>{P.latestTag}</span>}
           </span>
         </a>
         {/* the tone that parts from the cover under it: dark on the real covers (red and orange at that corner), brand orange on a drawn
