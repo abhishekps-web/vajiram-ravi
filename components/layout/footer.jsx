@@ -99,7 +99,8 @@ function Legal() {
       <nav className="cu:justify-self-end" aria-label="Legal">
         <ul className={`cu:m-0 cu:flex cu:list-none cu:flex-wrap cu:items-center cu:justify-end cu:p-0 cu:text-[14px]/[20px] cu:max-[760px]:justify-center cu:max-[760px]:gap-x-5 cu:max-[760px]:gap-y-1 cu:max-[760px]:[&>*+*]:before:content-none ${SEP}`}>
           {LEGAL.map(({ label, href }) => <li key={label} className="cu:flex cu:items-center"><a className={`${LINK} cu:text-[14px]/[20px]`} href={href} {...NEW_TAB}>{label}</a></li>)}
-          <li className="cu:flex cu:items-center cu:font-medium">Grievance Redressal</li>
+          {/* our own page, in the same tab (user 2026-12-09, "wire this page to the footer and update the route name to Grievance Redressal"; was plain text) */}
+          <li className="cu:flex cu:items-center"><a className={`${LINK} cu:text-[14px]/[20px]`} href="/grievance-redressal">Grievance Redressal</a></li>
         </ul>
       </nav>
     </div>

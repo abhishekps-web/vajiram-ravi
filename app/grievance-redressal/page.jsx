@@ -4,9 +4,6 @@ import '@/app/tailwind-sections.css';
 import Stylesheet from '@/components/ui/stylesheet';
 import TextPage, { TextPageHero } from '@/components/sections/text-page';
 import { DISCLAIMER_PAGE as P } from '@/lib/data/disclaimer';
-import { ABOUT_HEAD } from '@/lib/data/about';
-
-const PHOTO = ABOUT_HEAD.photo;
 
 export const metadata = { title: P.title, description: P.description };
 
@@ -16,10 +13,10 @@ export default function Page() {
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
       <main id="top" className="course-page">
-        {/* the fee structure page's hero: left aligned, the About page's building photograph at the right from 1024px (user 2026-12-09) */}
-        <TextPageHero size="course" id="disclaimer" page={P} align="left" share
-          media={<img src={PHOTO.src} alt={PHOTO.alt} width={PHOTO.width} height={PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />} />
-        <TextPage id="disclaimer" page={P} />
+        {/* the /faqs hero: centred, no photograph (user 2026-12-09, "remove the image, make the content center align as in faq"; it had
+            the fee structure page's left-aligned hero with the About page's building photograph) */}
+        <TextPageHero id="disclaimer" page={P} />
+        <TextPage id="disclaimer" page={P} share />
       </main>
       <Footer />
     </>

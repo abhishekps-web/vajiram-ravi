@@ -176,8 +176,7 @@ function Section({ id, title, children }) {
 // `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
 // About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, /accomodation-pg-near-vajiram; user 2026-12-09)
-// `share`: the Share article row under the read time (/accomodation-pg-near-vajiram, user 2026-12-09)
-export function ArticleHero({ a, author, align, media, size, share }) {
+export function ArticleHero({ a, author, align, media, size }) {
   const left = align === 'left';
   return (
     <>
@@ -191,7 +190,6 @@ export function ArticleHero({ a, author, align, media, size, share }) {
           {DOT}
           <span>{P.read(a.minutes)}</span>
         </span>
-        {share && <ShareArticle className="cu:mt-5 cu:max-[640px]:mt-4" />}
       </PageHero>
       {a.cover && (
         <div className={COVER_WRAP}>
@@ -209,7 +207,8 @@ export function ArticleHero({ a, author, align, media, size, share }) {
 // phone chip row also pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on fee structure
 // and /faqs (user 2026-12-09, "update the mobile for disclaimer and accommodation as well", "bring back the chip row")
 const CHIP_ROW = 'cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!';
-export default function ArticlePage({ a, wide = false }) {
+// `share`: the share row after the text, before any FAQs (/accomodation-pg-near-vajiram, user 2026-12-09, moved out of the hero)
+export default function ArticlePage({ a, wide = false, share = false }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
@@ -232,6 +231,7 @@ export default function ArticlePage({ a, wide = false }) {
                 <LinkGrid items={related.items} />
               </div>
             )}
+            {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
             {faq.length > 0 && (
               <section id="s-faqs" className={SEC} aria-labelledby="faqs">
                 <div id="faq" className="cu:[background:none]! cu:text-left">

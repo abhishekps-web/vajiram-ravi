@@ -3,7 +3,7 @@ import ShareArticle from '@/components/ui/share-article';
 import PageHero from '@/components/ui/page-hero';
 import SideIndex from '@/components/ui/side-index';
 import Button from '@/components/ui/button';
-import { T_META, T_BODY, T_CAPS } from '@/components/ui/type';
+import { T_BODY, T_CAPS } from '@/components/ui/type';
 import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
 import '@/app/tailwind-sections.css';
 
@@ -19,8 +19,6 @@ const HELP_CTA = FAQ_SECTION.cta;
 const COL = 'cu:max-w-[760px] cu:mx-auto';
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none`;
 const LINK = 'cu:text-(--brand) cu:underline cu:underline-offset-4 cu:decoration-[rgba(194,65,12,.35)] cu:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
-const PANEL = 'cu:mt-8 cu:mb-0 cu:grid cu:grid-cols-[1.1fr_1fr_1.1fr] cu:[background:var(--paper-grain),#F6EDE0] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,16px) cu:max-[760px]:grid-cols-1';
-const CELL = 'cu:px-6 cu:py-5 cu:border-0 cu:border-solid cu:border-l cu:border-[#EADBC4] cu:first:border-l-0 cu:max-[760px]:border-l-0 cu:max-[760px]:border-t cu:max-[760px]:first:border-t-0 cu:max-[760px]:px-5 cu:max-[760px]:py-4';
 const VAL = 'cu:m-0 cu:mt-1.5 cu:[font:600_16px/1.45_var(--f)] cu:text-(--ink) cu:text-pretty cu:break-words';
 
 const d = (s) => ({ '--d': `${s}s` });
@@ -57,17 +55,16 @@ export function Byline({ page: P, className = '' }) {
 // `align` and `media` pass through to PageHero: the disclaimer has the fee structure page's hero, left aligned with the About page's
 // building photograph at the right (user 2026-12-09, "update the hero of disclaimer as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, the disclaimer; user 2026-12-09)
-// `share`: the Share article row under the byline (the disclaimer, user 2026-12-09)
-export function TextPageHero({ id, page: P, align, media, size, share }) {
+export function TextPageHero({ id, page: P, align, media, size }) {
   return (
     <PageHero id={`${id}Hero`} align={align} size={size} media={media} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
       <Byline page={P} className={align === 'left' ? 'cu:justify-start!' : ''} />
-      {share && <ShareArticle className="cu:mt-5 cu:max-[640px]:mt-4" />}
     </PageHero>
   );
 }
 
-export default function TextPage({ id, page: P }) {
+// `share`: the share row after the text, before the Talk to us card (the disclaimer, user 2026-12-09, moved out of the hero)
+export default function TextPage({ id, page: P, share = false }) {
   const S = P.sections;
   const text = (
     <div className="rv cu:[&>p:first-child]:mt-0" style={d(0.04)}>
@@ -95,12 +92,13 @@ export default function TextPage({ id, page: P }) {
                 // no visible heading (user 2026-12-08, "remove the Who to contact headline"): the panel follows the text, the label
                 // stays its name for screen readers; not in the contents either (user 2026-12-08, "remove this as well")
                 <section id={`${id}-contact`} className="cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)]" aria-label={S.contact}>
-                  <Facts rows={P.contact} />
+                  <Facts rows={P.contact} caption={S.contact} />
                 </section>
               )}
               {/* phones and tablets (user 2026-12-08, "optimize the disclaimer for mobile"): the side column is the course finder's sticky
                   chip row there (user 2026-12-08, "update this tab to chip"; underline tabs, .cf-side--tabs, before), which hides its card,
                   so the Talk to us card closes the text instead */}
+              {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
@@ -134,21 +132,32 @@ function Help({ className = '' }) {
   );
 }
 
-// the contact lines as a facts strip (user 2026-12-08, "modernize this section"; its ground and lines the course page's What's
-// included box, the paper grain on #F6EDE0 with #EADBC4 lines, user 2026-12-08): a label over its value,
-// in one beige panel, three across with hairlines between, stacked on phones
-function Facts({ rows, first }) {
+// the contact lines as the fee structure page's table (user 2026-12-09, "use table component for this"; a beige facts strip before, user
+// 2026-12-08): white, a #EADBC4 frame with 12px corners, the labels as its caps head row on #FBF6EE, the values in the row under it
+// (TH / TD copied from fee-structure-page.jsx, change both together). On phones the head row is hidden and each cell is a row of its
+// own, its caps label over the value, hairlines between
+const TBL_TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-[#FBF6EE] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A] cu:whitespace-nowrap';
+const TBL_TD = 'cu:px-5 cu:py-4 cu:align-top cu:border-0 cu:border-l cu:border-solid cu:border-[#EADBC4] cu:first:border-l-0 cu:max-[640px]:block cu:max-[640px]:border-l-0 cu:max-[640px]:border-t cu:max-[640px]:first:border-t-0';
+function Facts({ rows, first, caption }) {
   return (
-          <dl className={`rv ${PANEL} ${first ? 'cu:mt-(--hd-gap)!' : ''}`} style={d(0.18)}>
+    <div className={`rv cu:mt-8 cu:overflow-hidden cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white ${first ? 'cu:mt-(--hd-gap)!' : ''}`} style={d(0.18)}>
+      <table className="cu:w-full cu:border-collapse">
+        {caption && <caption className="cu:sr-only">{caption}</caption>}
+        <thead className="cu:max-[640px]:hidden">
+          <tr>{rows.map(([k], i) => <th key={k} scope="col" className={`${TBL_TH} ${i ? 'cu:border-l cu:border-l-[#EADBC4]' : ''}`}>{k}</th>)}</tr>
+        </thead>
+        <tbody>
+          <tr className="cu:max-[640px]:block">
             {rows.map(([k, v, href, sub]) => (
-              <div key={k} className={CELL}>
-                <dt className={T_META}>{k}</dt>
-                <dd className={VAL}>
-                  {href ? <a className={LINK} href={href}>{v}</a> : v}
-                  {sub && <span className="cu:block cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{sub}</span>}
-                </dd>
-              </div>
+              <td key={k} className={TBL_TD}>
+                <span className="cu:hidden cu:max-[640px]:block cu:mb-1.5 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A]">{k}</span>
+                <span className={`cu:block ${VAL} cu:mt-0!`}>{href ? <a className={LINK} href={href}>{v}</a> : v}</span>
+                {sub && <span className="cu:block cu:mt-0.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{sub}</span>}
+              </td>
             ))}
-          </dl>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   );
 }

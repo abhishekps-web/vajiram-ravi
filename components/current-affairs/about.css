@@ -511,3 +511,7 @@ main.ab.ab-page {
   .ab-page .ab-lp__in { font-size: 24px; }
   .ab-page .ab-lp__d { font-size: 14.5px; }
 }
+
+/* no monument drawing in the hero (user 2026-12-09, "remove the bg image from the hero, the same goes for all the pages that use
+   this same bg"), as PageHero's; the beige ground and grain stay */
+.cf-page.ab-page .cf-hero__bg, .ab-page .ab-head__bg { display: none; }

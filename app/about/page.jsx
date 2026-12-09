@@ -56,24 +56,24 @@ export default function AboutPage() {
         <AboutStory />
         <SectionWrapper id="values" labelledBy="valuesH" column className="ab-values">
           <header className="ab-centred">
-            <SectionLabel align="center">{ABOUT_VALUES.label}</SectionLabel>
-            <h2 id="valuesH" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
+            {/* no eyebrow (user 2026-12-09, "remove" on the About page's Faculty, Our values and Since 1976 eyebrows; ABOUT_VALUES.label stays in the data) */}
+            <h2 id="valuesH" className="h2 h2--sec rv cu:mt-0!" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
             <p className="intro rv" style={{ '--d': '.2s' }}>{ABOUT_VALUES.intro}</p>
           </header>
           <ValuesPanels />
         </SectionWrapper>
         <Leaders />
 
-        <Faculties column />
+        <Faculties column eyebrow={false} />
         <ContactUs />
         <SectionWrapper id="branches" noTop className="ab-notes" aria-label="Branches">
           {/* the official "Place of functioning" and "Disclaimer" (user 2026-12-09, "make sure the contents are same") */}
-          {ABOUT_NOTICE.map(([label, text]) => (
-            <p key={label} className="ab-notice rv">
-              <span className="ab-notice__mark" aria-hidden="true" />
-              <span><b>{label}:</b> {text}</span>
-            </p>
-          ))}
+          {/* both in one box, no diamond marks (user 2026-12-09, "merge these as a single container, remove the diamond icon too") */}
+          <div className="ab-notice ab-notice--one rv">
+            {ABOUT_NOTICE.map(([label, text]) => (
+              <p key={label}><b>{label}:</b> {text}</p>
+            ))}
+          </div>
         </SectionWrapper>
       </main>
       <Footer />

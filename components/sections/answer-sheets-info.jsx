@@ -1,6 +1,6 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
 import FaqSection from '@/components/ui/faq';
-import CarouselDots from '@/components/ui/carousel-dots';
+import ReasonCards from '@/components/ui/reason-cards';
 import { SHEETS_FAQ as F, SHEETS_MAINS as M, SHEETS_IMPORTANCE as I } from '@/lib/data/answer-sheets';
 import '@/app/tailwind-sections.css';
 
@@ -24,6 +24,7 @@ const ICON = {
 // one section, the two blocks 64px apart (56px on phones), titles 500 24-36px, the nine benefits as paper cards with an icon,
 // 3 / 2 / 1 across
 const H2 = 'h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-[900px]! cu:text-balance cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!';
+const BODY = 'cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body,#4A4A4A) cu:text-pretty';
 export function SheetsMains() {
   return (
     // noTop: the sheets above already end with one section space (--sec-y) under their last cards; with this section's own top padding
@@ -31,29 +32,26 @@ export function SheetsMains() {
     // no bottom padding on phones (user 2026-12-09, "check for padding issue"): with the FAQ section's own top padding the gap above
     // its heading was 85px against about 44px between the other blocks; now it is the FAQ's 42px alone
     <SectionWrapper id="sheetsMains" labelledBy="sheetsMainsH" compact noTop className="cu:max-[640px]:pb-0!">
-      <h2 id="sheetsMainsH" className={H2} style={{ '--d': '.12s' }}>{M.title}</h2>
-      <div className="cu:mt-(--hd-gap) cu:max-w-[760px] cu:mx-auto cu:grid cu:gap-4">
-        {M.paras.map((p, i) => (
-          <p key={i} className="rv cu:m-0 cu:text-center cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body,#4A4A4A)" style={{ '--d': `${0.2 + i * 0.08}s` }}>{p}</p>
-        ))}
+      {/* the photo at the left, the title and the two paragraphs at the right, the photo the larger share of a 1240px row, 6fr / 5fr ("make the image a bit more bigger", twice; was 5fr / 7fr, then 1fr / 1fr in 1120px), from 900px; stacked, photo first, below
+          (user 2026-12-09, "for this section use a image at the left and content to right, use diamond to address the points"; then "use the same content as this no need for diamond": the official text) */}
+      <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] cu:gap-x-12 cu:items-center cu:max-w-[1240px] cu:mx-auto cu:max-[900px]:grid-cols-1 cu:max-[900px]:gap-y-8">
+        {/* the same height, narrower (user 2026-12-09, "let the height of the image be the same, reduce the width"): 5fr of the row and
+            10:9, about 540 x 490px at 1440 (was 6fr and 4:3, 650 x 490px); 4:3 again once it stacks */}
+        <img className="rv cu:block cu:w-full cu:h-auto cu:aspect-[10/9] cu:object-cover cu:rounded-(--r-card,16px) cu:max-[900px]:aspect-[4/3]" src={M.photo.src} alt={M.photo.alt} width={M.photo.width} height={M.photo.height} loading="lazy" decoding="async" style={{ '--d': '.05s' }} />
+        <div>
+          <h2 id="sheetsMainsH" className={`${H2} cu:text-left! cu:mx-0!`} style={{ '--d': '.12s' }}>{M.title}</h2>
+          {M.paras.map((p, i) => (
+            <p key={i} className={`rv ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in)'} cu:mb-0 ${BODY}`} style={{ '--d': `${0.18 + i * 0.08}s` }}>{p}</p>
+          ))}
+        </div>
       </div>
       <h2 id="sheetsImportanceH" className={`${H2} cu:mt-16! cu:max-[640px]:mt-14!`} style={{ '--d': '.12s' }}>{I.title}</h2>
       <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{I.intro}</p>
-      {/* on phones (640px and under) a swipe row, one card and a peek of the next, with the shared dots under it, as the course page's How it
-          helps (course-method.jsx; user 2026-12-09, "in mobile use horizontal scroll for this section"); bound by bindDots in answer-sheets-page.jsx */}
-      <ol id="sheetsImpRow" data-imp-row className="cu:list-none cu:p-0 cu:m-0 cu:mt-(--hd-gap) cu:grid cu:gap-4 cu:min-[641px]:grid-cols-2 cu:min-[1024px]:grid-cols-3 cu:max-w-[1120px] cu:mx-auto cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:p-3 cu:max-[640px]:-mx-3 cu:max-[640px]:-mb-3 cu:max-[640px]:mt-[calc(var(--hd-gap)-12px)] cu:max-[640px]:scroll-px-3 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden" aria-labelledby="sheetsImportanceH">
-        {I.items.map((it, i) => (
-          <li key={it.t} className="rv cu:group cu:max-[640px]:w-[82%] cu:max-[640px]:shrink-0 cu:max-[640px]:snap-start cu:paper-card cu:rounded-(--r-card,16px) cu:p-6 cu:max-[640px]:p-5 cu:grid cu:content-start cu:gap-2 cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)]" style={{ '--d': `${0.1 + (i % 3) * 0.08}s` }}>
-            <span className="cu:grid cu:place-items-center cu:size-[56px] cu:max-[640px]:size-[44px] cu:mb-2 cu:rounded-full cu:bg-white" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" focusable="false" className="cu:size-[30px] cu:max-[640px]:size-6 cu:text-(--brand) cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:rotate(-6deg)_scale(1.06)]">{ICON[it.icon]}</svg>
-            </span>
-            <h3 className="cu:m-0 cu:[font:500_19px/1.25_var(--f-title)] cu:text-(--ink,#2A2016)">{it.t}</h3>
-            <p className="cu:m-0 cu:[font:400_15px/1.55_var(--f)] cu:text-(--body,#4A4A4A)">{it.d}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="cu:hidden cu:max-[640px]:flex cu:justify-center cu:mt-4">
-        <CarouselDots id="sheetsImpDots" tone="light" label={I.title} labels={I.items.map(it => it.t)} active={0} controls="sheetsImpRow" />
+      {/* the shared ReasonCards, the cards of the magazines' "Why should you read Yojana Magazine?" (user 2026-12-09, "need to update the
+          cards take a look at the cards in the why should read yojana section"): the icon disc beside the title, the line under both, 3 / 2
+          across, a swipe row with its own dots on phones (bound by initReasonDots in answer-sheets-page.jsx) */}
+      <div className="rv cu:mt-(--hd-gap) cu:max-w-[1120px] cu:mx-auto" style={{ '--d': '0.1s' }}>
+        <ReasonCards id="sheetsImpRow" items={I.items} icons={ICON} dotsLabel={I.title} />
       </div>
     </SectionWrapper>
   );

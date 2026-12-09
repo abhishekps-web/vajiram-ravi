@@ -3,13 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 
 // "Share article" (user 2026-12-09, "for these pages fee structure, disclaimer, accommodation we need a option like this to share the
 // article, this can be placed in the hero under the read time", after a "SHARE ARTICLE" box with X, LinkedIn, Facebook and a link icon):
-// a caps label over six 40px icon controls (WhatsApp and Instagram added, user 2026-12-09, "add insta and whats app too"), in a hero's lede line (so every element is phrasing content: spans, links, a button).
+// a caps label over six 40px icon controls (WhatsApp and Instagram added, user 2026-12-09, "add insta and whats app too"); first in the hero, under the read time.
 // The share links are built from the page's own address once it is in the browser (the page knows no host when it is built); before
 // that they point at nothing and are not focusable. X, LinkedIn, Facebook and WhatsApp open their share pages in a new tab; Instagram opens the phone's share sheet (or copies the link); the link icon copies
 // the address and says "Link copied" for 2s (also read out). Hover (fine pointers) and focus: brand, lifting 2px.
-const LABEL = 'cu:block cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-(--ink)';
-const ICON = 'cu:inline-grid cu:place-items-center cu:size-10 cu:rounded-full cu:text-(--ink) cu:no-underline cu:bg-transparent cu:border-0 cu:p-0 cu:cursor-pointer cu:[transition:color_.25s_var(--ease),translate_.35s_var(--ease-out,cubic-bezier(.16,1,.3,1)),background-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:-translate-y-0.5 cu:fine:hover:bg-[rgba(194,65,12,.08)] cu:focus-visible:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:[-webkit-tap-highlight-color:transparent]';
-const SVG = { width: 20, height: 20, viewBox: '0 0 24 24', 'aria-hidden': true, focusable: 'false' };
+// Moved out of the hero to just before the FAQs, as one row (user 2026-12-09, "remove the share article from the hero and move it just
+// before faq", after a reference row: "Send this article to someone who'd like it." with grey LinkedIn, Facebook, Twitter and link
+// icons beside it): the line 600 18px ink, the icons the body grey, no hairlines (user 2026-12-09, "remove the line"); the icons wrap under the line on phones.
+const LABEL = 'cu:m-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:max-[640px]:text-[17px]';
+const ICON = 'cu:inline-grid cu:place-items-center cu:size-11 cu:rounded-full cu:text-[#5A4632] cu:no-underline cu:bg-transparent cu:border-0 cu:p-0 cu:cursor-pointer cu:[transition:color_.25s_var(--ease),translate_.35s_var(--ease-out,cubic-bezier(.16,1,.3,1)),background-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:-translate-y-0.5 cu:fine:hover:bg-[rgba(194,65,12,.08)] cu:focus-visible:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:[-webkit-tap-highlight-color:transparent]';
+const SVG = { width: 22, height: 22, viewBox: '0 0 24 24', 'aria-hidden': true, focusable: 'false' };
 const ICONS = {
   x: <svg {...SVG} fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.57l11.1 14.47Z" /></svg>,
   linkedin: <svg {...SVG} fill="currentColor"><path d="M3 3h18v18H3V3Zm4.3 7.3H5.2v8h2.1v-8ZM6.25 6.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm12.45 6.8c0-2.2-1.2-3.55-3.15-3.55-1 0-1.75.5-2.1 1.1v-.95h-2.05v8h2.1v-4.2c0-1.1.55-1.8 1.45-1.8.85 0 1.35.65 1.35 1.8v4.2h2.4v-4.6Z" /></svg>,
@@ -19,13 +22,13 @@ const ICONS = {
   link: <svg {...SVG} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.36.4l2.8-2.8a4.5 4.5 0 0 0-6.36-6.36l-1.3 1.3" /><path d="M14 10.5a4.5 4.5 0 0 0-6.36-.4l-2.8 2.8a4.5 4.5 0 0 0 6.36 6.36l1.3-1.3" /></svg>,
 };
 const NETS = [
-  ['x', 'Share on X', (u, t) => `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
   ['linkedin', 'Share on LinkedIn', (u) => `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
   ['facebook', 'Share on Facebook', (u) => `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['x', 'Share on X', (u, t) => `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
   ['whatsapp', 'Share on WhatsApp', (u, t) => `https://wa.me/?text=${t}%20${u}`],
 ];
 
-export default function ShareArticle({ label = 'Share article', copied = 'Link copied', copyLabel = 'Copy the link', instaLabel = 'Share on Instagram', className = '' }) {
+export default function ShareArticle({ label = 'Send this article to someone who’d like it.', copied = 'Link copied', copyLabel = 'Copy the link', instaLabel = 'Share on Instagram', groupLabel = 'Share this article', className = '' }) {
   const [page, setPage] = useState(null);
   const [done, setDone] = useState(false);
   const timer = useRef(0);
@@ -51,9 +54,9 @@ export default function ShareArticle({ label = 'Share article', copied = 'Link c
   };
   const u = page ? encodeURIComponent(page.url) : '', t = page ? encodeURIComponent(page.title) : '';
   return (
-    <span className={`cu:flex cu:flex-col cu:items-start cu:gap-2 ${className}`}>
-      <span className={LABEL}>{label}</span>
-      <span className="cu:flex cu:items-center cu:gap-1 cu:-ml-2.5">
+    <div className={`rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-10 cu:gap-y-2 ${className}`}>
+      <p className={LABEL}>{label}</p>
+      <div className="cu:flex cu:items-center cu:gap-1 cu:-mx-2.5" role="group" aria-label={groupLabel}>
         {NETS.map(([k, name, href]) => (
           <a key={k} className={ICON} href={page ? href(u, t) : undefined} tabIndex={page ? undefined : -1} target="_blank" rel="noopener noreferrer"
             aria-label={`${name} (opens in a new tab)`}>{ICONS[k]}</a>
@@ -61,7 +64,7 @@ export default function ShareArticle({ label = 'Share article', copied = 'Link c
         <button type="button" className={ICON} onClick={insta} aria-label={instaLabel}>{ICONS.instagram}</button>
         <button type="button" className={ICON} onClick={copy} aria-label={copyLabel}>{ICONS.link}</button>
         <span role="status" className={`cu:ml-1 cu:[font:600_13px/1.2_var(--f)] cu:text-(--brand) cu:[transition:opacity_.25s_var(--ease)] ${done ? 'cu:opacity-100' : 'cu:opacity-0'}`}>{done ? copied : ''}</span>
-      </span>
-    </span>
+      </div>
+    </div>
   );
 }

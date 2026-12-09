@@ -319,3 +319,20 @@ main.ab.ab-page {
 @media (max-width: 640px) {
   .ab-page #visit { padding-top: 26px !important; }
 }
+
+/* no monument drawing in the hero (user 2026-12-09, "remove the bg image from the hero, the same goes for all the pages that use
+   this same bg"), as PageHero's; the beige ground and grain stay */
+.ab-page .ab-head__bg { display: none; }
+/* the two notes in one box (user 2026-12-09, "merge these as a single container, remove the diamond icon too"): the box as before,
+   the notes as paragraphs 10px apart, no marks */
+.ab-page .ab-notice--one { display: block; }
+.ab-page .ab-notice--one p { margin: 0; }
+.ab-page .ab-notice--one p + p { margin-top: 10px; }
+/* 12px (user 2026-12-09, "update the font size to 12 px"; was 15.5px) */
+.ab-page .ab-notice--one { font-size: 12px; }
+.ab-page .ab-notice--one p + p { margin-top: 8px; }
+/* less space round the box (user 2026-12-09, "reduce the space"): 30px under the Contact us card (was 54px), 56px over the footer (was 90px) */
+.ab-page .ab-notice--one { margin-top: 0; }
+.ab-page #branches { padding-bottom: 56px !important; }
+/* the Contact us card a little lighter here (user 2026-12-09, "reduce the depth of the shadow by a bit"): 0 20px 44px -28px at .24, was 0 28px 56px -32px at .35 (the homepage keeps its own) */
+.ab-page #visit [class*="max-w-[900px]"][class*="rounded-(--r-card)"] { box-shadow: 0 20px 44px -28px rgba(45, 18, 4, .24) !important; }

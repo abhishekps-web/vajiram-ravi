@@ -5,6 +5,7 @@ import SideIndex from '@/components/ui/side-index';
 import { FaqList } from '@/components/ui/faq';
 import { T_BODY } from '@/components/ui/type';
 import Button from '@/components/ui/button';
+import ShareArticle from '@/components/ui/share-article';
 import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
 import { FEE_UPDATES as U } from '@/lib/data/fee-structure';
 import '@/app/tailwind-sections.css';
@@ -181,6 +182,11 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
           </section>
 
           <Updates s={updates} />
+
+          {/* the share row just before the FAQs (user 2026-12-09, moved out of the hero): it closes the content above, 32px under the
+              updates box (28px on phones), and the FAQs keep their section space below it (user 2026-12-09, "fix the spacing issue":
+              it had a section space on both sides and floated between the two) */}
+          <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />
 
           <section id={`fee-${faqs.id}`} className="cf-group" aria-labelledby={`feeh-${faqs.id}`}>
             <Head id={faqs.id} label={faqs.label} />

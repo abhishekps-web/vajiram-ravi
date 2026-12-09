@@ -58,7 +58,12 @@ export function Breadcrumb({ crumbs, center = false, className = '', style }) {
 
 export const HERO_GRAIN = "cu:before:content-[''] cu:before:fixed cu:before:inset-0 cu:before:-z-1 cu:before:pointer-events-none cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:[background-size:220px] cu:before:mix-blend-soft-light cu:before:opacity-40";
 
+// no monument drawing any more (user 2026-12-09, "remove the bg image from the hero, the same goes for all the pages that use this
+// same bg"): the beige ground and its grain stay; every PageHero and the course page hero render this, so they lose it together.
+// Set SHOW_ART to true to bring it back.
+const SHOW_ART = false;
 export function HeroArt({ className = '' }) {
+  if (!SHOW_ART) return null;
   return (
     <>
       <span className={`${BG} ${BG_L} ${className}`} aria-hidden="true"></span>
@@ -75,17 +80,22 @@ export function HeroArt({ className = '' }) {
 // vajiram building"; on phones too since user 2026-12-09, "the image is missing": it was hidden below 1024px)
 // the breadcrumb sits 32px over the title (16px to 760px), as the course page's (user 2026-12-09, "and the spacing between the bread
 // crumb and the title too"; was 18px)
+// with `media`, from 1024px, the text column is as tall as the picture: the breadcrumb level with its top and the title and byline
+// level with its foot, the space between them auto (at least the 32px), so the breadcrumb stays at the top whatever the title's length
+// (user 2026-12-09, "change the spacing to auto so the bread crumb always on top no matter what the content length is"); the space
+// between the title and the byline under it is auto too (at least 16px), so the title sits midway (user 2026-12-09, "add auto in
+// between the title and the by vajiram")
 // (the props' types for TypeScript callers, the study materials page, which otherwise read every prop without a default as required)
 /** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, children?: any }} props */
 export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', children }) {
   const left = align === 'left';
   const course = size === 'course';
   const text = (
-      <div className={`cu:w-full ${left ? 'cu:text-left' : 'cu:text-center'} ${inner}`}>
-        {crumbs?.length > 0 && <Breadcrumb crumbs={crumbs} center={!left} className="rv cu:mb-8 cu:max-[760px]:mb-4" style={{ '--d': '.02s' }} />}
+      <div className={`cu:w-full ${left ? 'cu:text-left' : 'cu:text-center'} ${media ? 'cu:min-[1024px]:flex cu:min-[1024px]:flex-col cu:min-[1024px]:self-stretch' : ''} ${inner}`}>
+        {crumbs?.length > 0 && <Breadcrumb crumbs={crumbs} center={!left} className={`rv cu:mb-8 cu:max-[760px]:mb-4 ${media ? 'cu:min-[1024px]:mb-auto! cu:min-[1024px]:pb-8' : ''}`} style={{ '--d': '.02s' }} />}
         {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl)">{eyebrow}</SectionLabel>}
         <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
-        {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
+        {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : ''} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
       </div>
   );
   return (

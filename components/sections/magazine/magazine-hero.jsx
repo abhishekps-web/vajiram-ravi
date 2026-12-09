@@ -19,9 +19,11 @@ export const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)
 // little on hover
 const STACK_R ='cu:[transform:translateX(25%)_rotate(4deg)] cu:fine:group-hover:[transform:translateX(29%)_rotate(5deg)]';
 const STACK_L = 'cu:[transform:translateX(-25%)_rotate(-4deg)] cu:fine:group-hover:[transform:translateX(-29%)_rotate(-5deg)]';
-// the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures
+// the course fee card's paper (white, the #EADBC4 hairline, its light shadow), three columns: cover, copy, figures; top-aligned, so opening
+// Read more only grows the card downward and the label and title stay put (user 2026-12-09, "when I click the read more button the
+// Latest summary and August 2026 changes its position": centred, they rose as the text grew)
 const CARD = [
-  'cu:grid cu:grid-cols-[300px_minmax(0,1fr)_220px] cu:gap-x-12 cu:items-center cu:p-8 cu:pr-10 cu:rounded-(--r-card) cu:bg-white',
+  'cu:grid cu:grid-cols-[300px_minmax(0,1fr)_220px] cu:gap-x-12 cu:items-start cu:p-8 cu:pr-10 cu:rounded-(--r-card) cu:bg-white',
   'cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_14px_32px_-22px_rgba(45,18,4,.22)]',
   'cu:max-[1100px]:grid-cols-[200px_minmax(0,1fr)] cu:max-[1100px]:gap-x-8 cu:max-[760px]:grid-cols-[minmax(0,1fr)] cu:max-[760px]:p-6 cu:max-[640px]:px-5',
 ].join(' ');
@@ -111,9 +113,13 @@ export default function MagazineHero({ v }) {
             {v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>)}
             {!v.introOpen && v.intro?.length > 0 && (
               <div id="magIntro" data-mag-intro="" className="cu:group/intro cu:mt-(--hd-in)">
+                {/* the paragraphs in a box of their own, the one that eases open and shut, so Show less / Read more follows its
+                    edge instead of being clipped by it (user 2026-12-09, "when show less is clicked … the text has bit of a problem") */}
+                <div data-mag-intro-text="">
                 {v.intro.map((p, i) => (
                   <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : 'cu:m-0 cu:line-clamp-2 cu:group-data-[open]/intro:line-clamp-none'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
                 ))}
+                </div>
                 <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="magIntro" className="cu:group cu:mt-1 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180">
                   <span className={BACK_T}>{P.more}</span>{CHEVRON}
                 </button>
@@ -212,6 +218,8 @@ export function initMagazineIntro() {
     if (!btn || !label) return;
     // a photograph beside the text (Why monthly) keeps the height it had closed, so opening the rest does not stretch it
     const hold = box.closest('section')?.querySelector('[data-rm-hold]');
+    // the eased box: the paragraphs alone where they have their own wrapper (the hero card), else the whole box
+    const pane = box.querySelector('[data-mag-intro-text]') || box;
     // the text opens and closes smoothly (user 2026-12-09, "add a smooth transition when opening read more"): the box's height
     // eases from where it is to the new height (.6s, an even ease-in-out, clipped meanwhile; user 2026-12-09, "readmore and showless
     // animation transition should be smooth": out-expo put half the height in the first 50ms), the paragraphs it reveals fade up
@@ -229,27 +237,27 @@ export function initMagazineIntro() {
       }
       btn.setAttribute('aria-expanded', String(open));
       label.textContent = open ? btn.dataset.less : btn.dataset.more;
-      const from = box.getBoundingClientRect().height;
+      const from = pane.getBoundingClientRect().height;
       if (run) { run.onfinish = null; run.cancel(); }
       fades.forEach((f) => f.cancel());
       fades = [];
       box.toggleAttribute('data-open', open);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.style.overflow = ''; return; }
-      const to = box.getBoundingClientRect().height;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pane.style.overflow = ''; return; }
+      const to = pane.getBoundingClientRect().height;
       if (!open) box.setAttribute('data-open', '');
       // clipped while it eases, with room for the focus ring of a Read more opened from the keyboard (user 2026-12-09, "Fix the focus
       // state for the Read More link button": the ring was cut off for the .6s)
-      box.style.overflow = 'clip';
-      box.style.overflowClipMargin = '6px';
-      run = box.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 600, easing: EASE });
+      pane.style.overflow = 'clip';
+      pane.style.overflowClipMargin = '6px';
+      run = pane.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 600, easing: EASE });
       if (open) box.querySelectorAll('p + p').forEach((q, i) => q.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: 120 + i * 60, easing: EASE, fill: 'backwards' }));
       else fades = [...box.querySelectorAll('p + p')].map((q) => q.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: EASE, fill: 'forwards' }));
       run.onfinish = () => {
         if (!open) box.removeAttribute('data-open');
         fades.forEach((f) => f.cancel());
         fades = [];
-        box.style.overflow = '';
-        box.style.overflowClipMargin = '';
+        pane.style.overflow = '';
+        pane.style.overflowClipMargin = '';
         run = null;
       };
     });
