@@ -13,7 +13,7 @@ export default function CourseSchedule({ v }) {
   const ven = now && alt && s.venue[now.key];
   return (
     <div id="schedule" className="rv cu:relative cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{s.title}</h2>
+      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{s.title}</h2>
       <p className="cu:mt-(--hd-in) cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{s.lead}</p>
       <div className="cu:grid cu:gap-7 cu:mt-(--hd-gap) cu:px-7 cu:py-8 cu:bg-[#F9F0E4] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px] cu:max-[640px]:py-6">
         <div className="cu:relative" data-tl>
