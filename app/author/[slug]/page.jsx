@@ -38,7 +38,8 @@ export default async function Page({ params }) {
     <>
       <NavigationBar />
       <main id="top" className={AUTHOR_MAIN}>
-        <PageHero id="authorHero" crumbs={[['/', 'Home'], [null, P.crumb], [null, a.name]]} title={a.name}>{a.lede}</PageHero>
+        {/* every crumb links to its page (user 2026-12-09); "Authors" is left out: there is no authors page to go to */}
+        <PageHero id="authorHero" crumbs={[['/', 'Home'], [a.href, a.name]]} title={a.name}>{a.lede}</PageHero>
         <AuthorPage author={a} />
       </main>
       <Footer />

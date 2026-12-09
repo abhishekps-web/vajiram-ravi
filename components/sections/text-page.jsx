@@ -38,19 +38,25 @@ const META = 'cu:[font:500_15.5px/1.5_var(--f)] cu:text-[#5A4434]';
 const DIAMOND = <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand)" aria-hidden="true"></span>;
 const BY_LINK = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:decoration-(--brand) cu:focus-visible:text-(--brand)';
 
+// the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
+// their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
+// author is its own line and the date and read time the second, so no diamond is left hanging at a line's end.
+// Exported for the fee structure page, which shows it under its lede (user 2026-12-09); `className` places it there.
+export function Byline({ page: P, className = '' }) {
+  if (!P.by) return null;
+  return (
+    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
+      <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
+      <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
+      {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
+    </span>
+  );
+}
+
 export function TextPageHero({ id, page: P }) {
   return (
     <PageHero id={`${id}Hero`} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
-      {/* the staging accommodation page's line, exactly (user 2026-12-08, "take this as a reference point"): By the author (a link to
-          their page), a diamond, the date written out ("20 October 2026"), a diamond, the read time. On phones (one line needs 393px) the
-          author is its own line and the date and read time the second, so no diamond is left hanging at a line's end */}
-      {P.by && (
-        <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META}`}>
-          <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
-          <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
-          {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
-        </span>
-      )}
+      <Byline page={P} />
     </PageHero>
   );
 }

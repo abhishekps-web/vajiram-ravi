@@ -36,7 +36,9 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, inne
             {crumbs.map(([href, t], i) => (
               <Fragment key={t}>
                 {i > 0 && <span aria-hidden="true">/</span>}
-                {href ? <a className={CRUMB_A} href={href}>{t}</a> : <span className="cu:text-[rgba(42,26,12,.6)]" aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{t}</span>}
+                {/* every crumb is a link to its page, the current one too, marked aria-current (user 2026-12-09, "the bread crumb
+                    should be clickable and should navigate to its respective page"); one without an href stays plain text */}
+                {href ? <a className={CRUMB_A} href={href} aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{t}</a> : <span className="cu:text-[rgba(42,26,12,.6)]" aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{t}</span>}
               </Fragment>
             ))}
           </nav>

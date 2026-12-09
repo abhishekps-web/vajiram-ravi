@@ -63,7 +63,7 @@ function Folder({ item: m, i }: { item: FolderItem; i: number }) {
 }
 
 /** His listing pages' breadcrumb (Courses, FAQs, Upcoming batches): Home, then this page. */
-const CRUMBS = [["/", "Home"], [null, "Study material"]];
+const CRUMBS = [["/", "Home"], ["/study-materials", "Study material"]];   // every crumb a link, the current page too (user 2026-12-09)
 
 /**
  * The Current affairs page (/study-materials, was /current-affairs; built as the Free Resources page in Solomon's repo, /free-resources there, and

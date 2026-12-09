@@ -175,7 +175,7 @@ function Section({ id, title, children }) {
 export function ArticleHero({ a, author }) {
   return (
     <>
-      <PageHero id="articleHero" crumbs={[['/', 'Home'], [null, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
+      <PageHero id="articleHero" crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
         <span className={META}>
           {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
               hangs at a line's end (user 2026-12-08, as the disclaimer) */}

@@ -10,6 +10,9 @@ import Button from '@/components/ui/button';
 import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
 import '@/app/tailwind-sections.css';
 
+// the search box's own magnifier (search-box.jsx), for the phone search button
+const SEARCH_ICON = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>;
+
 // The fee structure page's body (app/fee-structure), reworked to the official page vajiramandravi.com/ias-fees-structure (user
 // 2026-12-08, "use table itself", "this is the table of content"): its four sections, in its order and words, each a section here:
 // the fee structure (its introduction), the offline fees (a table), the online fees (a table) and the FAQs; the side index (/courses'
@@ -108,6 +111,16 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   // one `hidden`. `#toc=online` opens on the online table.
   const [mode, setMode] = useState(offline.id);
   const [q, setQ] = useState('');
+  // phones: the search button opens the field (focused); closing clears it and puts focus back on the button
+  const [open, setOpen] = useState(false);
+  const closeSearch = () => { setQ(''); setOpen(false); requestAnimationFrame(() => document.querySelector('.cf-bar [data-fee-search-open] button, .cf-bar [data-fee-search-open] a')?.focus()); };
+  useEffect(() => {
+    if (!open) return undefined;
+    document.querySelector('.cf-bar input[type=search]')?.focus();
+    const esc = (e) => { if (e.key === 'Escape') closeSearch(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open]);
   useEffect(() => { if (/[#&]toc=online\b/.test(location.hash)) setMode(online.id); }, [online.id]);
   const term = q.trim().toLowerCase();
   const shown = rows => (term ? rows.filter(r => r.name.toLowerCase().includes(term)) : rows);
@@ -126,7 +139,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   // The tabs and search are the course finder's sticky bar (user 2026-12-08, "the tab and search should be sticky, just like in the
   // course finder page"): the same `.cf-bar` (course-finder.css), full width under the hero, pinned under the header, its cream
   // ground and shadow fading in as it reaches the header (`--stick` and `data-stuck`, as FilterBar sets them). On phones the tabs
-  // and the search are two rows, so the bar is taller there (`--cf-bar-h`, which also places the side index's chip bar under it).
+  // and the search share one row too (user 2026-12-09; they were two rows, 118px), and the bar's height below 1024px is set on the wrapper below.
   const sentinel = useRef(null);
   useEffect(() => {
     const el = sentinel.current;
@@ -156,19 +169,38 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   }, []);
 
   return (
-    <div className="cu:max-[640px]:[--cf-bar-h:118px] cu:max-[640px]:data-[away]:[--cf-bar-h:0px]">
+    // below 1024px one 12px step everywhere (user 2026-12-09, "fix the spacing issue use the same spacing as the padding"): 12px above
+    // the tabs, 12px from the tabs to the side index's chips (its own top padding dropped) and 12px under them. The chip list keeps 2px
+    // of padding round the chips for their focus ring, so the bar has 10px under the tabs and the chip row 10px under its list (bar and
+    // chips are one cream band, no line between). The bar is the 48px tabs plus 12px and 10px (`--cf-bar-h`, which also places the chips)
+    <div className="cu:max-[1023px]:[--cf-bar-h:70px] cu:max-[1023px]:data-[away]:[--cf-bar-h:0px] cu:max-[1023px]:[&_.cf-side]:pt-0! cu:max-[1023px]:[&_.cf-side]:pb-2.5!">
       <div ref={sentinel} className="cf-bar-sentinel" aria-hidden="true" />
       <div className={`cf-bar ${AWAY}`}>
-        <div className="cf-bar__in cu:max-[640px]:flex-wrap! cu:max-[640px]:py-2.5!">
-          {/* search, then the tabs 20px after it, as the course finder's search and filters (user 2026-12-08, "use this as a refernce point and fix the gap") */}
-          <SearchBox value={q} onChange={setQ} label={P.searchLabel} className="cu:max-[640px]:basis-full" />
-          <ControlledTabs
-            label={P.modeTabs.label}
-            controls="fee-fees"
-            value={mode}
-            onChange={id => { setMode(id); requestAnimationFrame(() => { const s = document.getElementById(`fee-${id}`); if (s && s.getBoundingClientRect().top < document.querySelector('.cf-bar').getBoundingClientRect().bottom) s.scrollIntoView({ block: 'start' }); }); }}
-            items={panels.map(([s]) => ({ id: s.id, label: P.modeTabs[s.id] }))}
-          />
+        <div className="cf-bar__in cu:flex-nowrap! cu:max-[640px]:gap-2! cu:max-[1023px]:[padding:12px_0_10px]! cu:max-[1023px]:min-h-0!">
+          {/* search, then the tabs 20px after it, as the course finder's search and filters (user 2026-12-08, "use this as a refernce point and fix the gap");
+              one row at every width (user 2026-12-09, "stack these horizontally"). On phones the search is a round icon button left of the tabs
+              (user 2026-12-09, "make search as a button": the field had about 100px there); a tap opens the field across the row in the tabs'
+              place, with a close button that clears the search and brings the tabs back (Esc too) */}
+          <span data-fee-search-open="" className={`cu:hidden cu:max-[640px]:block cu:shrink-0 ${open ? 'cu:max-[640px]:hidden!' : ''}`}>
+            <Button variant="outline" size="sm" iconOnly iconStart={SEARCH_ICON} shadow={false} ariaLabel={P.searchLabel} aria-expanded={false} onClick={() => setOpen(true)} />
+          </span>
+          <SearchBox value={q} onChange={setQ} label={P.searchLabel} className={`cu:max-[640px]:min-w-0 cu:max-[640px]:flex-1 cu:max-[640px]:[&_button]:hidden! cu:max-[640px]:[&_input]:pr-4! ${open ? '' : 'cu:max-[640px]:hidden!'}`} />
+          {open && (
+            <span className="cu:hidden cu:max-[640px]:block cu:shrink-0">
+              <Button variant="outline" size="sm" iconOnly iconStart="close" shadow={false} ariaLabel={P.searchClose} onClick={closeSearch} />
+            </span>
+          )}
+          {/* on phones the tabs fill the rest of the row, each half */}
+          <div className={`cu:min-w-0 cu:max-[640px]:flex-1 ${open ? 'cu:max-[640px]:hidden' : ''}`}>
+            <ControlledTabs
+              className="cu:max-[640px]:w-full! cu:max-[640px]:[&_[role=tablist]]:w-full! cu:max-[640px]:[&_[role=tab]]:flex-1!"
+              label={P.modeTabs.label}
+              controls="fee-fees"
+              value={mode}
+              onChange={id => { setMode(id); requestAnimationFrame(() => { const s = document.getElementById(`fee-${id}`); if (s && s.getBoundingClientRect().top < document.querySelector('.cf-bar').getBoundingClientRect().bottom) s.scrollIntoView({ block: 'start' }); }); }}
+              items={panels.map(([s]) => ({ id: s.id, label: P.modeTabs[s.id] }))}
+            />
+          </div>
         </div>
       </div>
     <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0!">

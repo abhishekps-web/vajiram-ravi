@@ -4,6 +4,7 @@ import '@/app/tailwind-sections.css';
 import Stylesheet from '@/components/ui/stylesheet';
 import PageHero from '@/components/ui/page-hero';
 import FeeStructurePage from '@/components/sections/fee-structure-page';
+import { Byline } from '@/components/sections/text-page';
 import { FEE_PAGE as P, FEE_FAQ_LIVE as FAQ, feeTables } from '@/lib/data/fee-structure';
 
 // The fee structure page (user 2026-12-07/08, from vajiramandravi.com/ias-fees-structure): the page head, then the official page's four
@@ -24,7 +25,8 @@ export default function Page() {
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
       <main id="top" className="course-page cu:[&_.sheet]:before:hidden!">
-        <PageHero id="feeHero" crumbs={P.crumbs} title={P.heading}>{P.intro}</PageHero>
+        {/* the lede, then the /disclaimer byline under it (user 2026-12-09) */}
+        <PageHero id="feeHero" crumbs={P.crumbs} title={P.heading}>{P.intro}<span className="cu:flex cu:justify-center cu:mt-4 cu:max-[640px]:mt-3"><Byline page={P} /></span></PageHero>
         <FeeStructurePage page={P} tables={feeTables()} faq={FAQ} />
       </main>
       <Footer />

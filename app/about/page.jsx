@@ -36,7 +36,7 @@ export default function AboutPage() {
           <nav className="ab-crumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">About us</span>
+            <a href="/about" aria-current="page">About us</a>
           </nav>
           <div className="ab-head__tag">
             <SectionLabel align="center" tone="dark">{head.tag}</SectionLabel>
