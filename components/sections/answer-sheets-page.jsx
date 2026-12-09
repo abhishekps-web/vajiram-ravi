@@ -248,6 +248,7 @@ export default function AnswerSheetsPage() {
 
   useEffect(() => {
     import('@/components/ui/accordion').then(m => m.default());
+    import('@/components/ui/rail').then(m => m.bindDots(document.getElementById('sheetsImpRow'), [...document.querySelectorAll('#sheetsImpDots > button')]));
     const m = location.hash.match(/^#exam=([\w-]+)/);
     if (m && EXAM[m[1]]) setTimeout(() => document.getElementById(`exam-${m[1]}`)?.scrollIntoView({ block: 'start' }), 0);
   }, []);

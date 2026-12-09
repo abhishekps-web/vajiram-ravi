@@ -1,5 +1,6 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
 import FaqSection from '@/components/ui/faq';
+import CarouselDots from '@/components/ui/carousel-dots';
 import { SHEETS_FAQ as F, SHEETS_MAINS as M, SHEETS_IMPORTANCE as I } from '@/lib/data/answer-sheets';
 import '@/app/tailwind-sections.css';
 
@@ -36,9 +37,11 @@ export function SheetsMains() {
       </div>
       <h2 id="sheetsImportanceH" className={`${H2} cu:mt-16! cu:max-[640px]:mt-14!`} style={{ '--d': '.12s' }}>{I.title}</h2>
       <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{I.intro}</p>
-      <ol className="cu:list-none cu:p-0 cu:m-0 cu:mt-(--hd-gap) cu:grid cu:gap-4 cu:min-[641px]:grid-cols-2 cu:min-[1024px]:grid-cols-3 cu:max-w-[1120px] cu:mx-auto" aria-labelledby="sheetsImportanceH">
+      {/* on phones (640px and under) a swipe row, one card and a peek of the next, with the shared dots under it, as the course page's How it
+          helps (course-method.jsx; user 2026-12-09, "in mobile use horizontal scroll for this section"); bound by bindDots in answer-sheets-page.jsx */}
+      <ol id="sheetsImpRow" data-imp-row className="cu:list-none cu:p-0 cu:m-0 cu:mt-(--hd-gap) cu:grid cu:gap-4 cu:min-[641px]:grid-cols-2 cu:min-[1024px]:grid-cols-3 cu:max-w-[1120px] cu:mx-auto cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:p-3 cu:max-[640px]:-mx-3 cu:max-[640px]:-mb-3 cu:max-[640px]:mt-[calc(var(--hd-gap)-12px)] cu:max-[640px]:scroll-px-3 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden" aria-labelledby="sheetsImportanceH">
         {I.items.map((it, i) => (
-          <li key={it.t} className="rv cu:group cu:paper-card cu:rounded-(--r-card,16px) cu:p-6 cu:max-[640px]:p-5 cu:grid cu:content-start cu:gap-2 cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)]" style={{ '--d': `${0.1 + (i % 3) * 0.08}s` }}>
+          <li key={it.t} className="rv cu:group cu:max-[640px]:w-[82%] cu:max-[640px]:shrink-0 cu:max-[640px]:snap-start cu:paper-card cu:rounded-(--r-card,16px) cu:p-6 cu:max-[640px]:p-5 cu:grid cu:content-start cu:gap-2 cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-3px)]" style={{ '--d': `${0.1 + (i % 3) * 0.08}s` }}>
             <span className="cu:grid cu:place-items-center cu:size-[56px] cu:max-[640px]:size-[44px] cu:mb-2 cu:rounded-full cu:bg-white" aria-hidden="true">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" focusable="false" className="cu:size-[30px] cu:max-[640px]:size-6 cu:text-(--brand) cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:rotate(-6deg)_scale(1.06)]">{ICON[it.icon]}</svg>
             </span>
@@ -47,6 +50,9 @@ export function SheetsMains() {
           </li>
         ))}
       </ol>
+      <div className="cu:hidden cu:max-[640px]:flex cu:justify-center cu:mt-4">
+        <CarouselDots id="sheetsImpDots" tone="light" label={I.title} labels={I.items.map(it => it.t)} active={0} controls="sheetsImpRow" />
+      </div>
     </SectionWrapper>
   );
 }

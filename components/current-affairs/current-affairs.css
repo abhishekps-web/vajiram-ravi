@@ -192,6 +192,15 @@
   .fr-page .kv .fr-srcs.sm__grid--res { grid-auto-columns: 86%; }
   .fr-page .kv .fr-srcs.sm__grid--res > .rf { scroll-snap-align: start; }
   .fr-page .kv .fr-car__arrows { display: none; }
+  /* the materials as a swipe row on phones, as the sources above: one folder and a peek of the next, snapping folder by folder, the
+     same room for the hover shadow and faded sides, the dots under it (user 2026-12-09, "in the mobile … make the card to horizontal
+     scroll"; the markup and dots were there, this track rule was missing, so the nine folders stacked) */
+  .fr-page .kv .fr-mcar .sm__grid--res { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%;
+    margin-inline: -24px; margin-bottom: -72px; padding: 0 24px 72px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .fr-page .kv .fr-mcar .sm__grid--res::-webkit-scrollbar { display: none; }
+  .fr-page .kv .fr-mcar .sm__grid--res > .rf { scroll-snap-align: start; }
 }
 
 /* a button without its glow (the Button's shadow={false}, .btn--flat, as in the site's buttons.css): the sources' card actions
