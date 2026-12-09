@@ -346,3 +346,5 @@ main.ab.ab-page {
      rise over the head's foot unchanged */
   .ab-page .ab-head__h { margin-inline: 0; text-align: left; margin-bottom: calc(242px - var(--sec-y) * .65); }
 }
+/* no box round the notes (user 2026-12-10, "remove the container"): no border, fill or inner padding; the text keeps the card's width */
+.ab-page .ab-notice--one { padding: 0; border: 0; border-radius: 0; background: none; }
