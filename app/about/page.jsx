@@ -55,7 +55,7 @@ export default function AboutPage() {
 
         <AboutIntro />
         <AboutStory />
-        <SectionWrapper id="values" labelledBy="valuesH" className="ab-values">
+        <SectionWrapper id="values" labelledBy="valuesH" compact className="ab-values">
           <header className="ab-centred">
             <SectionLabel align="center">{ABOUT_VALUES.label}</SectionLabel>
             <h2 id="valuesH" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_VALUES.title}</h2>
@@ -68,10 +68,13 @@ export default function AboutPage() {
         <Faculties />
         <ContactUs />
         <section className="ab-sec ab-sec--note" aria-label="Branches">
-          <p className="ab-notice rv">
-            <img src="/assets/img/about/butta.svg" alt="" aria-hidden="true" width={16} height={16} />
-            {ABOUT_NOTICE}
-          </p>
+          {/* the official "Place of functioning" and "Disclaimer" (user 2026-12-09, "make sure the contents are same") */}
+          {ABOUT_NOTICE.map(([label, text]) => (
+            <p key={label} className="ab-notice rv">
+              <img src="/assets/img/about/butta.svg" alt="" aria-hidden="true" width={16} height={16} />
+              <span><b>{label}:</b> {text}</span>
+            </p>
+          ))}
         </section>
       </main>
       <Footer />

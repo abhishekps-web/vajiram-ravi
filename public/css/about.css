@@ -28,6 +28,13 @@
 .ab-page .ab-val::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgb(30 10 4 / .35) 0%, rgb(30 10 4 / .2) 35%, rgb(30 10 4 / .88) 100%); transition: background-color .6s; }
 .ab-page .ab-val:not([data-on])::after { background-color: rgb(60 18 6 / .35); }
+/* the open panel's reading wash (user 2026-12-09, "accessibility issues in the text below, not readable"): the official
+   sentences run to six lines, so the words climb into the photograph's light middle, where the wash above is only .2. A
+   second wash fades in under the words when a panel opens: .55 by 22% down, .85 by 45%, so even a white patch of photograph
+   behind the words' top line leaves white text over 4.5:1 (the words start about 30% down on the longest value) */
+.ab-page .ab-val::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
+  background: linear-gradient(180deg, rgb(30 10 4 / .1) 0%, rgb(30 10 4 / .55) 22%, rgb(30 10 4 / .85) 45%, rgb(30 10 4 / .92) 100%); }
+.ab-page .ab-val[data-on]::before { opacity: 1; }
 /* a closed panel: its number at the top, its title running up the side; the whole panel is its button */
 .ab-page .ab-val__btn { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
 .ab-page .ab-val[data-on] .ab-val__btn { cursor: default; }
@@ -40,10 +47,12 @@
 .ab-page .ab-val__body { position: absolute; left: 34px; bottom: 32px; z-index: 1; width: 470px; pointer-events: none; opacity: 0; translate: 0 16px;
   transition: opacity .3s, translate .3s; }
 .ab-page .ab-val[data-on] .ab-val__body { opacity: 1; translate: none; transition: opacity .6s var(--ease) .3s, translate .6s var(--ease) .3s; }
-.ab-page .ab-val__big { margin: 0; font: 400 76px/.9 var(--f-title); letter-spacing: -.03em; color: #FFF3E1; font-variant-numeric: lining-nums; }
+/* the open panel's number (user 2026-12-09, "the number 02 is taking lot of attention … make it small"): a quiet 22px
+   marker in the page's gold over the title, so the title and its sentence lead; it was 76px, twice the title */
+.ab-page .ab-val__big { margin: 0; font: 400 22px/1 var(--f-title); letter-spacing: .02em; color: #FFD48A; font-variant-numeric: lining-nums; }
 .ab-page .ab-val__big small { margin-left: 8px; font: 600 13px/1 var(--f); letter-spacing: .14em; color: #fff; vertical-align: top; position: relative; top: 10px; }
-.ab-page .ab-val__t { margin: 18px 0 0; padding-bottom: 16px; border-bottom: 1px solid rgb(255 255 255 / .5); font: 400 36px/1.08 var(--f-title); letter-spacing: -.01em; color: #fff; }
-.ab-page .ab-val__d { margin: 16px 0 0; max-width: 430px; font: 400 16.5px/1.6 var(--f); color: rgb(255 255 255 / .92); }
+.ab-page .ab-val__t { margin: 10px 0 0; padding-bottom: 16px; border-bottom: 1px solid rgb(255 255 255 / .5); font: 400 36px/1.08 var(--f-title); letter-spacing: -.01em; color: #fff; }
+.ab-page .ab-val__d { margin: 16px 0 0; max-width: 430px; font: 400 16.5px/1.6 var(--f); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .ab-page .ab-val, .ab-page .ab-val > img, .ab-page .ab-val__body { transition: none; }
 }
@@ -52,13 +61,24 @@
   background: rgb(255 255 255 / .6); font: 400 15.5px/1.5 var(--f); color: var(--body);
 }
 .ab-page .ab-notice img { flex: none; width: 16px; height: 16px; }
+/* two notes now, the official "Place of functioning" and "Disclaimer" (user 2026-12-09): 12px apart, the mark on the first line
+   when a note runs to two, the label in the ink */
+.ab-page .ab-notice + .ab-notice { margin-top: 12px; }
+.ab-page .ab-notice { align-items: flex-start; }
+.ab-page .ab-notice img { margin-top: 4px; }
+.ab-page .ab-notice b { font-weight: 600; color: var(--ink); }
 /* the team site's faculty carousel and "Contact us" card (src/team, 26 Nov 2026) sit on this page's ground; the note on
    branches follows the card closely */
-.ab-page .ab-sec--note { padding-top: 0; }
+/* (user 2026-12-09, "bottom padding is missing") the last section before the footer: the full --sec-y under it, as the
+   completed pages end (Upcoming batches, Courses, Infographics: 90px at 1440); .ab-sec.ab-sec--note so the phone rule's 64px
+   top doesn't reach it */
+.ab-page .ab-sec.ab-sec--note { padding-top: 0; padding-bottom: var(--sec-y); }
 /* ---------- 4. the people who lead Vajiram & Ravi, as portraits (Leaders; kept 30 Nov 2026 of the three layouts compared): the
    story rising over the photograph under the pointer ---------- */
-.ab-page .ab-lp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 0; list-style: none; }
-.ab-page .ab-lp__card { position: relative; display: block; height: 540px; overflow: hidden; border-radius: 16px; background: var(--sand); outline: none;
+/* each portrait at most 340px wide, the three centred (user 2026-12-09, "this section card is too big": they filled the column, 424 x 540 at
+   1440 and larger on wider screens), 4:5, near the faculty cards' 300px below */
+.ab-page .ab-lp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; gap: 24px; margin: var(--hd-gap) 0 0; padding: 0; list-style: none; }
+.ab-page .ab-lp__card { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: var(--sand); outline: none;
   box-shadow: 0 30px 60px -44px rgb(43 18 6 / .6); transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
 .ab-page .ab-lp__card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 /* at rest, as the homepage's faculty cards: the name in white and the role in gold over a dark fade at the photograph's foot */
@@ -66,7 +86,7 @@
   background: linear-gradient(180deg, transparent 52%, rgb(30 14 6 / .55) 76%, rgb(30 14 6 / .88) 100%); transition: opacity .4s cubic-bezier(.22, 1, .36, 1); }
 .ab-page .ab-lp__plate { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 0 26px 26px;
   transition: opacity .35s cubic-bezier(.22, 1, .36, 1); }
-.ab-page .ab-lp__n { font: 500 32px/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 12px rgb(20 8 2 / .35); }
+.ab-page .ab-lp__n { font: 500 28px/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 12px rgb(20 8 2 / .35); }
 .ab-page .ab-lp__role { font: 600 14px/1.3 var(--f); letter-spacing: .02em; color: #FFD9A8; }
 /* under the pointer, as on those cards: the card lifts, the photograph blurs under a manila wash rising from its foot (a thin white
    edge inside), and the name, role, a gold rule and the story rise 8px into place on it */
@@ -134,22 +154,29 @@ main.ab.ab-page {
 .ab-page .ab-centred .h2 { margin-inline: auto; }
 .ab-page .ab-centred .intro { max-width: 760px; margin-inline: auto; }
 .ab-page .ab-centred .intro + .intro { margin-top: 12px; }
-/* How it started (Since 1976) on its beige band (--ground-beige: the hero's beige, the jaali faint, fading at the sides; 26 Nov
-   2026, the user: the treatment our values had), with the full --sec-y above and below, as the homepage's coloured bands */
-.ab-page #started { background: var(--ground-beige) !important; background-size: 100% 100%, 36px 36px, auto !important;
-  padding-top: var(--sec-y) !important; padding-bottom: var(--sec-y) !important; }
+/* How it started sits on the page ground, separated by space like every other section (user 2026-12-09, "we are not doing this
+   section separation method", as the course page's Schedule lost its band on 2026-12-08: "in the overall pages in the website we
+   are not using this separation"); it was a full-bleed beige band (--ground-beige) with the full --sec-y. Now a compact
+   SectionWrapper, --sec-y × .65 above and below, as Who we are, Values and Leaders around it */
+.ab-page #started { background: transparent !important; }
 /* the head's tag (Figma: "tag – est. 1976"), its dark cartouche, between the crumb and the intro */
-.ab-page .ab-head__tag { display: flex; justify-content: center; margin-top: 22px; }
+.ab-page .ab-head__tag { display: flex; justify-content: center; margin-top: 18px; }
 .ab-page .ab-head__tag + #about-vr { padding-top: 18px !important; }
 /* (26 Nov 2026) the head band now holds the crumb, the tag and the title only, as the team site's course page head (its intro
    block follows the photograph as "Who we are") */
 .ab-page .ab-head { padding-bottom: 64px; }
-.ab-page .ab-head__h { margin: 18px auto 0; max-width: 15em; text-align: center; font-size: clamp(44px, 5vw, 72px); }
+/* the title as every page head's (PageHero; user 2026-12-09, "are we following the spacing and typography" of the completed
+   pages): 64px at 1440, tracking -.025em, the eyebrow 16px above it and the crumb 18px above that */
+.ab-page .ab-head__h { margin: var(--hd-lbl) auto 0; max-width: 15em; text-align: center; font: 400 clamp(40px, 4.6vw, 64px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; }
+@media (max-width: 640px) { .ab-page .ab-head__h { font-size: 36px; } }
 .ab-page #about-vr { background: transparent; }
 /* How it started (26 Nov 2026, the user: the text too wide to read, the section centred): its photograph and story as one
    centred pair, the story's lines held to about 62 characters, rather than the story running to the page's edge */
 @media (min-width: 901px) {
-  .ab-page #started > .cu\:grid { grid-template-columns: minmax(0, 400px) minmax(0, 600px); justify-content: center; }
+  /* 48px between photograph and story (user 2026-12-09, "a lot of gap in between the image and text"): the homepage's 72px
+     suits its 829px story column, not this centred 400 + 600 pair; 48px is the system's image-beside-text gap in a narrow
+     block (the magazine hero card's cover to its words, the course page's column to its side card) */
+  .ab-page #started > .cu\:grid { grid-template-columns: minmax(0, 400px) minmax(0, 600px); justify-content: center; column-gap: 48px; }
   .ab-page #started header .h2 { max-width: none; }
 }
 /* (26 Nov 2026) the photograph in its white frame again, rising over the head's foot so the head's beige and its drawing run
@@ -173,7 +200,8 @@ main.ab.ab-page {
 /* our values (26 Nov 2026): its centred head, then the values as photograph panels that open under the pointer
    (ValuesPanels, .ab-val above; Abhishek: "keep the hover expand option you did first"), 44px under the introduction as
    the homepage's heads */
-.ab-page #values .ab-vals__row { margin-top: 44px; }
+/* 9 Dec 2026: head to content is --hd-gap (24px) on every completed page now (the homepage moved off 44px on 27 Nov) */
+.ab-page #values .ab-vals__row { margin-top: var(--hd-gap); }
 /* ---------- phones and tablets (30 Nov 2026, the user: "now let's make this about page responsive"; /about is no longer zoomed,
    lib/canvas FLUID_PAGES). The team's own sections (the nav, who we are, how it started, the educators, Contact us, the footer)
    bring their own phone layouts; these are ours. ---------- */
@@ -186,8 +214,8 @@ main.ab.ab-page {
   .ab-page .ab-vals__row { height: 440px; gap: 10px; }
   .ab-page .ab-val[data-on] { flex-grow: 5; }
   .ab-page .ab-val__body { left: 24px; bottom: 26px; width: min(320px, calc(100% - 48px)); }
-  .ab-page .ab-val__big { font-size: 58px; }
-  .ab-page .ab-val__t { margin-top: 14px; padding-bottom: 12px; font-size: 28px; }
+  .ab-page .ab-val__big { font-size: 20px; }
+  .ab-page .ab-val__t { margin-top: 8px; padding-bottom: 12px; font-size: 28px; }
   .ab-page .ab-val__d { margin-top: 12px; font-size: 15px; }
   .ab-page .ab-val__no { left: 50%; translate: -50% 0; font-size: 24px; }
   .ab-page .ab-val__side { left: 50%; translate: -50% 0; font-size: 21px; }
@@ -196,9 +224,11 @@ main.ab.ab-page {
    tall, its photograph with its number, title and sentence; a tap opens another (ValuesPanels) */
 @media (max-width: 760px) {
   .ab-page .ab-vals__row { flex-direction: column; height: auto; gap: 10px; }
-  .ab-page #values .ab-vals__row { margin-top: 32px; }
+  .ab-page #values .ab-vals__row { margin-top: var(--hd-gap); }
   .ab-page .ab-val { flex: none; height: 76px; border-radius: 14px; transition: height .6s var(--ease); }
   .ab-page .ab-val[data-on] { flex-grow: 0; height: 400px; }
+  /* the reading wash starts higher here: the longest value's words begin about 21% down a phone's open panel */
+  .ab-page .ab-val::before { background: linear-gradient(180deg, rgb(30 10 4 / .1) 0%, rgb(30 10 4 / .6) 15%, rgb(30 10 4 / .85) 40%, rgb(30 10 4 / .92) 100%); }
   .ab-page .ab-val:not([data-on]) > img { object-position: 50% 30%; }
   .ab-page .ab-val:not([data-on])::after { background: linear-gradient(90deg, rgb(30 10 4 / .78), rgb(30 10 4 / .45)); }
   .ab-page .ab-val__btn:focus-visible { border-radius: 14px; }
@@ -207,19 +237,19 @@ main.ab.ab-page {
       font-size: 20px; line-height: 1.15; white-space: normal; text-wrap: balance; }
   /* (two lines at most, as "A stimulating learning environment") */
   .ab-page .ab-val__body { left: 20px; right: 20px; bottom: 22px; width: auto; }
-  .ab-page .ab-val__big { font-size: 52px; }
-  .ab-page .ab-val__t { margin-top: 12px; padding-bottom: 12px; font-size: 26px; }
+  .ab-page .ab-val__big { font-size: 18px; }
+  .ab-page .ab-val__t { margin-top: 8px; padding-bottom: 12px; font-size: 26px; }
   .ab-page .ab-val__d { margin-top: 12px; max-width: none; font-size: 15px; line-height: 1.55; }
 }
 /* the leaders on tablets and phones: the portraits as a sideways row that swipes, the next one peeking in (two to a screen on
    tablets, one on phones), as the course rows; a tap shows the person's story, as the pointer does */
 @media (max-width: 1100px) {
-  .ab-page .ab-lp__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.2); gap: 16px;
-      margin: 40px calc(var(--px) * -1) 0; padding: 12px var(--px) 20px; overflow-x: auto; overscroll-behavior-x: contain;
+  .ab-page .ab-lp__row { grid-template-columns: none; justify-content: start; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.2); gap: 16px;
+      margin: calc(var(--hd-gap) - 12px) calc(var(--px) * -1) 0; padding: 12px var(--px) 20px; overflow-x: auto; overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); scrollbar-width: none; }
   .ab-page .ab-lp__row::-webkit-scrollbar { display: none; }
   .ab-page .ab-lp__item { scroll-snap-align: start; }
-  .ab-page .ab-lp__card { height: 500px; }
+  .ab-page .ab-lp__card { aspect-ratio: auto; height: 500px; }
   .ab-page .ab-lp__card:focus { translate: 0 -10px; }
   .ab-page .ab-lp__card:focus::before { opacity: 1; }
   .ab-page .ab-lp__card:focus .ab-lp__plate { opacity: 0; }
@@ -227,7 +257,7 @@ main.ab.ab-page {
   .ab-page .ab-lp__card:focus .ab-lp__body { translate: 0 0; }
 }
 @media (max-width: 760px) {
-  .ab-page .ab-lp__row { grid-auto-columns: 82%; margin-top: 32px; }
+  .ab-page .ab-lp__row { grid-auto-columns: 82%; margin-top: calc(var(--hd-gap) - 12px); }
   .ab-page .ab-lp__card { height: 440px; }
   .ab-page .ab-lp__plate { padding: 0 20px 20px; }
   .ab-page .ab-lp__n { font-size: 27px; }
