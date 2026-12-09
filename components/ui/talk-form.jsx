@@ -32,8 +32,9 @@ const BLANK = 'cu:relative cu:flex cu:flex-[1_1_9em] cu:min-w-0 cu:items-baselin
 const FIELD = [
   'cu:min-w-0 cu:max-w-none cu:h-[1.5em] cu:px-[6px] cu:py-0 cu:border-0 cu:[border-bottom:2px_dashed_rgba(194,65,12,.6)] cu:rounded-[2px_2px_0_0] cu:[box-shadow:none]',
   'cu:[font:600_1.18em/1.5_Caveat,"Segoe_Script",cursive] cu:tracking-[0] cu:text-[#1B2A52] cu:text-ellipsis cu:outline-none',
-  'cu:[transition:background-color_.2s,border-color_.2s]',
-  'cu:focus:[border-bottom:2px_solid_var(--brand)] cu:focus:bg-[rgba(254,170,28,.14)]',
+  'cu:[transition:background-color_.2s_var(--ease),border-color_.2s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:bg-[rgba(254,170,28,.1)]',
+  'cu:focus:[border-bottom:2px_solid_var(--brand)] cu:focus:bg-[rgba(254,170,28,.14)] cu:focus-visible:outline-none! cu:focus-visible:rounded-[2px_2px_0_0]!',
   'cu:aria-invalid:not-focus:[border-bottom:2px_solid_#C0362C] cu:aria-invalid:not-focus:bg-[rgba(192,54,44,.08)]',
 ].join(' ');
 const INPUT = `${FIELD} cu:w-full cu:bg-transparent cu:placeholder:text-[rgba(27,42,82,.38)] cu:placeholder:font-medium`;
