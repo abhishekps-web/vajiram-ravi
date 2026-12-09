@@ -75,6 +75,8 @@ export function HeroArt({ className = '' }) {
 // vajiram building"; on phones too since user 2026-12-09, "the image is missing": it was hidden below 1024px)
 // the breadcrumb sits 32px over the title (16px to 760px), as the course page's (user 2026-12-09, "and the spacing between the bread
 // crumb and the title too"; was 18px)
+// (the props' types for TypeScript callers, the study materials page, which otherwise read every prop without a default as required)
+/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, children?: any }} props */
 export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', children }) {
   const left = align === 'left';
   const course = size === 'course';
