@@ -41,7 +41,7 @@ export function SheetsWhy() {
     // the title on one line from 641px and the intro in two balanced lines, 600px wide (user 2026-12-05, "make the heading a single line and the subhead as 2 lines")
     // the three cards held to 1000px from 1001px, so each is narrower and taller (user 2026-12-05, "reduce the width of the card a increase the height"; they ran the full 1320px column)
     <SectionWrapper id="sheetsWhy" labelledBy="sheetsWhyH" compact className="cu:bg-(--hero-beige)">
-      <h2 id="sheetsWhyH" className="h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-none! cu:text-balance cu:min-[641px]:whitespace-nowrap cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!" style={{ '--d': '.12s' }}>{W.title}</h2>
+      <h2 id="sheetsWhyH" className="h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-none! cu:text-balance cu:min-[641px]:whitespace-nowrap cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!" style={{ '--d': '.12s' }}>{W.title}</h2>
       <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{W.intro}</p>
       <div className="cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:[&_h3]:text-[18px]! cu:min-[1001px]:max-w-[1000px] cu:mx-auto">
         <ReasonCards id="sheetsWhyCards" items={W.points} icons={SHEET_ICONS} dotsLabel={W.dots} />

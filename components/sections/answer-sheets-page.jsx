@@ -254,7 +254,7 @@ export default function AnswerSheetsPage() {
 
           {!filtering && firsts.length > 0 && (
             <section className="cf-feat" aria-labelledby="sheetsFeatH">
-              <h2 id="sheetsFeatH" className="cf-feat__t cf-rise">{P.featured}</h2>
+              <h2 id="sheetsFeatH" className="cf-feat__t cf-rise cu:[font-size:clamp(26px,2.5vw,36px)]!">{P.featured}</h2>
               <div className="cf-feat__car">
                 <div className="cf-feat__grid" tabIndex={0} role="region" aria-label={P.featured}>
                   {firsts.map(t => <SheetCard key={keyOf(t)} t={t} paper="all" featured onMore={onMore} />)}
@@ -267,7 +267,7 @@ export default function AnswerSheetsPage() {
             {groups.map(g => (
               <section key={g.id} id={`exam-${g.id}`} className="cf-group" aria-labelledby={`shg-${g.id}`}>
                 <header className="cf-group__head cf-rise">
-                  <h2 id={`shg-${g.id}`} className="cf-group__t">{g.label}</h2>
+                  <h2 id={`shg-${g.id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{g.label}</h2>
                   <p className="cf-group__sub">{g.exam} · {plural(g.items.length, P.noun)} · {plural(g.copies, P.copy)}</p>
                 </header>
                 <CardRail items={g.items} getKey={keyOf} noun={P.noun} renderItem={t => <SheetCard t={t} paper={paper} onMore={onMore} />} />

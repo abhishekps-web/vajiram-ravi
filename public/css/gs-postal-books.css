@@ -35,7 +35,7 @@
 .gsb-cart { flex: none; display: grid; gap: 14px; margin-top: 32px; padding: 22px 22px 20px; border-radius: var(--r-box, 16px); background: #FDF1E4;
   box-shadow: 0 0 0 1px rgba(194, 65, 12, .14); }
 .gsb-cart__hd { display: flex; align-items: center; gap: 10px; color: var(--brand, #C2410C); }
-.gsb-cart__t { margin: 0; font: 600 22px/1.2 var(--f-title, "Newsreader"), Georgia, serif; color: var(--ink, #1E1A17); outline: 0; }
+.gsb-cart__t { margin: 0; font: 500 22px/1.2 var(--f-title, "Newsreader"), Georgia, serif; color: var(--ink, #1E1A17); outline: 0; }
 .gsb-cart__n { margin-left: auto; min-width: 26px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 13px; background: var(--brand, #C2410C);
   color: #fff; font: 700 13px/26px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
 .gsb-cart__n.is-zero { background: rgba(194, 65, 12, .12); color: var(--brand, #C2410C); }
@@ -78,9 +78,12 @@
 @media (max-width: 1023px) {
   .gsb .cf-side .gsb-cart { display: none; }
   .gsb-mbar { display: block; position: fixed; z-index: 90; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  /* (the site's grained paper, --paper-grain over the hero beige #F3E8D6, with a warm hairline and ink text; user 2026-12-09, "change
+     the colour of the view cart container to a dark beige", then "can we use this colour" with a swatch of it; sand #D2B98F was
+     picked first; was the ink #1E1A17 with white text) */
   .gsb-mbar__btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 7px 7px 7px 16px; border: 0; border-radius: 999px;
-    background: var(--ink, #1E1A17); color: #fff; font: inherit; text-align: left; cursor: pointer;
-    box-shadow: 0 16px 32px -14px rgba(40, 15, 5, .6); animation: gsbUp .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both;
+    background: var(--paper-grain), var(--hero-beige, #F3E8D6); color: var(--ink, #1E1A17); font: inherit; text-align: left; cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(110, 66, 18, .18), 0 16px 32px -14px rgba(60, 30, 5, .45); animation: gsbUp .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both;
     transition: translate .3s var(--ease, ease); }
   .gsb-mbar__btn:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 3px; }
   .gsb-mbar__ic { position: relative; display: grid; place-items: center; }
@@ -88,7 +91,7 @@
     background: var(--brand, #C2410C); color: #fff; font: 700 11px/18px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
   .gsb-mbar__tx { display: grid; gap: 1px; flex: 1; min-width: 0; }
   .gsb-mbar__tx b { font: 600 15px/1.25 var(--f); }
-  .gsb-mbar__tx span { font: 400 13px/1.25 var(--f); color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; }
+  .gsb-mbar__tx span { font: 400 13px/1.25 var(--f); color: rgba(30, 26, 23, .72); font-variant-numeric: tabular-nums; }
   .gsb-mbar__go { flex: none; padding: 8px 18px; border-radius: 999px; background: var(--btn-brand-grad, linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%));
     font: 700 16px/1.25 var(--f); color: #fff; transition: scale .25s var(--spring, ease); }
   body:has(.gsb-mbar) { padding-bottom: 84px; }

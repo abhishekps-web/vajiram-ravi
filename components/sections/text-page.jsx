@@ -74,7 +74,9 @@ export default function TextPage({ id, page: P }) {
           <div className="cf-main">
             <div className="cu:max-w-[820px]">
               <section id={`${id}-text`} className="cf-group cu:mt-0!" aria-labelledby={`${id}h-text`}>
-                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t">{S.text}</h2></header>
+                {/* the title at weight 500, as the article pages' and the fee structure page's (user 2026-12-09, "make the disclaimer title
+                    weight 500"; the shared .cf-group__t is 600) */}
+                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t cu:font-medium!">{S.text}</h2></header>
                 <div className="cu:mt-(--hd-gap)">{text}</div>
               </section>
               {P.contact?.length > 0 && (

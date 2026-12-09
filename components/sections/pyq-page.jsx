@@ -147,7 +147,7 @@ function Rich({ p }) {
 function Head({ id, label }) {
   return (
     <header className="cf-group__head">
-      <h2 id={`pyqh-${id}`} className="cf-group__t">{label}</h2>
+      <h2 id={`pyqh-${id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{label}</h2>
     </header>
   );
 }

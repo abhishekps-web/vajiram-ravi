@@ -88,10 +88,14 @@ function Rich({ p }) {
     : <b key={i} className="cu:font-semibold cu:text-(--ink)">{r.b}</b>));
 }
 
+// the section titles at weight 500, as the article pages' titles (user 2026-12-09, "make the fee structure title weight 500"; the
+// shared .cf-group__t is 600 on /courses, /faqs and the disclaimer, unchanged)
+const TITLE = 'cf-group__t cu:font-medium!';
+
 function Head({ id, label, d = '0s' }) {
   return (
     <header className="cf-group__head rv" style={{ '--d': d }}>
-      <h2 id={`feeh-${id}`} className="cf-group__t">{label}</h2>
+      <h2 id={`feeh-${id}`} className={TITLE}>{label}</h2>
     </header>
   );
 }
@@ -175,7 +179,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
               const list = shown(rows);
               return (
                 <section key={s.id} id={`fee-${s.id}`} hidden={mode !== s.id} role="tabpanel" className="cf-group cu:mt-0! cu:[&[hidden]]:hidden!" aria-labelledby={`feeh-${s.id}`}>
-                  <header className="cf-group__head"><h2 id={`feeh-${s.id}`} className="cf-group__t">{s.label}</h2></header>
+                  <header className="cf-group__head"><h2 id={`feeh-${s.id}`} className={TITLE}>{s.label}</h2></header>
                   <p className={P_TXT}>{copy.lead}</p>
                   {copy.note && <p className="cu:mt-3 cu:mb-0 cu:[font:600_14px/1.5_var(--f)] cu:text-[#6B5A4E]">{copy.note}</p>}
                   {list.length
