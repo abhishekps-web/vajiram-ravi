@@ -1,5 +1,5 @@
 /* GS postal books (/gs-postal-books, components/sections/gs-postal-books-page.jsx; ported from the static page's gsb.css 2026-12-08).
-   Only what the books need on top of course-finder.css: the book card, the cart, the phone cart bar and sheet. */
+   Only what the books need on top of course-finder.css: the book card and its Buy on Amazon button. */
 
 /* the book card: the /courses card, the cover standing on a cream plinth in place of the course banner */
 .gsb-card { container-type: inline-size; }
@@ -11,10 +11,9 @@
 .gsb-card .cf-card__t { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
 .gsb-card__ed { font-weight: 400; color: var(--body, #4A4A4A); white-space: nowrap; }
 .gsb-card .cf-card__start { flex: 1 1 0; }
-.gsb-card[data-in] { border-color: rgba(194, 65, 12, .45); }
 .gsb-card .gsb-add { position: relative; z-index: 2; margin-left: auto; }
 
-/* narrow cards (about 1000 to 1300px windows): the price on its own line, Add to cart across the card under it */
+/* narrow cards (about 1000 to 1300px windows): the price on its own line, Buy on Amazon across the card under it */
 @container (max-width: 270px) {
   .gsb-card .cf-card__ft { flex-direction: column; align-items: stretch; gap: 10px; }
   .gsb-card .cf-card__start { flex: none; }
@@ -30,128 +29,9 @@
   .gsb-card .cf-card__pic { aspect-ratio: 4 / 3; }
   .gsb-card .cf-card__pic img { width: 48%; }
 }
-
-/* the cart: in the side column under the subjects from 1024px (the help card's peach box), in the bottom sheet below */
-.gsb-cart { flex: none; display: grid; gap: 14px; margin-top: 32px; padding: 22px 22px 20px; border-radius: var(--r-box, 16px); background: #FDF1E4;
-  box-shadow: 0 0 0 1px rgba(194, 65, 12, .14); }
-.gsb-cart__hd { display: flex; align-items: center; gap: 10px; color: var(--brand, #C2410C); }
-.gsb-cart__t { margin: 0; font: 500 22px/1.2 var(--f-title, "Newsreader"), Georgia, serif; color: var(--ink, #1E1A17); outline: 0; }
-.gsb-cart__n { margin-left: auto; min-width: 26px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 13px; background: var(--brand, #C2410C);
-  color: #fff; font: 700 13px/26px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
-.gsb-cart__n.is-zero { background: rgba(194, 65, 12, .12); color: var(--brand, #C2410C); }
-.gsb-cart__n.is-pop, .gsb-mbar__n.is-pop { animation: gsbPop .45s var(--spring, cubic-bezier(.34, 1.4, .5, 1)); }
-@keyframes gsbPop { 40% { scale: 1.3; } }
-.gsb-cart__empty { margin: 0; font: 400 var(--small-fs, 14.5px)/1.5 var(--f); color: var(--body, #4A4A4A); }
-/* room between the books and the scrollbar (user 2026-12-09, Hrishikesh, "fix the spacing between the cart item and the scroll bar":
-   the thin bar sat on the cards' right edge): the gutter is kept and the list pads 8px before it */
-.gsb-cart__list { display: grid; gap: 8px; max-height: 236px; margin: 0; padding: 0 8px 0 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; list-style: none;
-  scrollbar-width: thin; scrollbar-color: rgba(122, 42, 10, .25) transparent; }
-.gsb-ci { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 10px;
-  background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .08); animation: gsbIn .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both; }
-@keyframes gsbIn { from { opacity: 0; translate: 0 6px; } }
-.gsb-ci__cv { display: block; width: 30px; height: 40px; object-fit: cover; border-radius: 1px 3px 3px 1px; box-shadow: 0 2px 6px -2px rgb(77 31 8 / .45); }
-.gsb-ci__t { display: block; font: 600 14px/1.3 var(--f); color: var(--ink, #1E1A17); }
-.gsb-ci__p { display: block; margin-top: 2px; font: 400 13px/1.3 var(--f); color: var(--body, #4A4A4A); font-variant-numeric: tabular-nums; }
-.gsb-ci__x { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent;
-  color: var(--body, #4A4A4A); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease), scale .2s var(--ease, ease); }
-.gsb-ci__x:hover { background: #FDF1E4; color: var(--brand, #C2410C); scale: 1.08; }
-.gsb-ci__x:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 1px; }
-.gsb-ci__x svg { width: 18px; height: 18px; stroke-width: 1.8; }
-.gsb-cart__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin: 0; padding-top: 12px; border-top: 1px solid rgba(122, 42, 10, .14); }
-.gsb-cart__sum dt { font: 500 var(--small-fs, 14.5px)/1.5 var(--f); color: var(--body, #4A4A4A); }
-.gsb-cart__sum dd { margin: 0; font: 600 18px/1.35 var(--f); color: var(--ink, #1E1A17); text-align: right; font-variant-numeric: tabular-nums; }
-/* the side column's summary: the count, the subtotal and View cart, one button opening the cart window (user 2026-12-09, Hrishikesh,
-   "hide this list of books and instead show the number of items, the price, and an indication that it can be opened in a modal") */
-.gsb-cart__open { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: #fff;
-  box-shadow: 0 0 0 1px rgba(122, 42, 10, .1); font: inherit; color: var(--ink, #1E1A17); text-align: left; cursor: pointer;
-  transition: box-shadow .25s var(--ease, ease), translate .25s var(--ease, ease); }
-.gsb-cart__open:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 2px; }
-.gsb-cart__covers { display: flex; flex: none; padding-left: 8px; }
-.gsb-cart__covers img { display: block; width: 26px; height: 35px; margin-left: -8px; object-fit: cover; border-radius: 1px 3px 3px 1px;
-  box-shadow: 0 0 0 1.5px #fff, 0 2px 6px -2px rgb(77 31 8 / .45); }
-.gsb-cart__info { display: grid; gap: 1px; flex: 1; min-width: 0; }
-.gsb-cart__info b { font: 600 15px/1.3 var(--f); }
-.gsb-cart__info span { font: 400 13.5px/1.3 var(--f); color: var(--body, #4A4A4A); font-variant-numeric: tabular-nums; }
-/* no icon (user 2026-12-09, "remove the icon from view cart"; was an expand mark) */
-.gsb-cart__view { flex: none; font: 600 14px/1 var(--f); color: var(--brand, #C2410C); }
-@media (hover: hover) and (pointer: fine) {
-  .gsb-cart__open:hover { translate: 0 -2px; box-shadow: 0 0 0 1px rgba(194, 65, 12, .4), 0 10px 20px -14px rgba(60, 30, 5, .4); }
-}
-.gsb-cart__note { margin: -4px 0 0; font: 400 13px/1.45 var(--f); color: var(--muted, #6B6B6B); }
-
-/* the side column: the subject list never shrinks; the cart's book list does (one book always in view), and tightens on short screens */
-@media (min-width: 1024px) {
-  .gsb .cf-side .cf-side__list { flex: none; }
-  .gsb .cf-side .gsb-cart { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
-  .gsb .cf-side .gsb-cart > * { flex: none; }
-  .gsb .cf-side .gsb-cart__list { flex: 0 1 auto; min-height: 64px; }
-}
-@media (min-width: 1024px) and (max-height: 820px) {
-  .gsb .cf-side .gsb-cart { margin-top: 20px; padding: 16px 18px; gap: 10px; }
-  .gsb .cf-side .gsb-cart__note { display: none; }
-}
-@media (min-width: 1024px) and (max-height: 760px) { .gsb .cf-side .cf-side__list { flex: 0 1 auto; min-height: 176px; } }
-
-/* phones and tablets: a bar fixed at the foot of the screen once a book is in (count, subtotal, View cart) opens the cart in a bottom sheet */
-.gsb-mbar { display: none; }
-@media (max-width: 1023px) {
-  .gsb .cf-side .gsb-cart { display: none; }
-  /* a full-width bar at the foot of the screen, as the course pages' phone enrol dock (CourseDock, fee-card.jsx; user 2026-12-09, "make
-     this as bottom bar same as we done on the course details page"; was a floating pill 12px in from the edges): white, the dock's top
-     hairline and soft upward shadow, 12px inside plus the safe area, the cart summary and View cart sharing the width half and half */
-  .gsb-mbar { display: block; position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
-    background: #fff; box-shadow: 0 -1px 0 rgba(45, 18, 4, .1), 0 -10px 28px -16px rgba(40, 15, 0, .35); animation: gsbUp .5s cubic-bezier(.22, .8, .24, 1) both; }
-  /* (the site's grained paper, --paper-grain over the hero beige #F3E8D6, with a warm hairline and ink text; user 2026-12-09, "change
-     the colour of the view cart container to a dark beige", then "can we use this colour" with a swatch of it; sand #D2B98F was
-     picked first; was the ink #1E1A17 with white text) */
-  .gsb-mbar__btn { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; width: 100%; padding: 0 0 0 6px;
-    border: 0; border-radius: 0; background: none; color: var(--ink, #1E1A17); font: inherit; text-align: left; cursor: pointer; }
-  .gsb-mbar__btn:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 3px; }
-  .gsb-mbar__ic { position: relative; display: grid; place-items: center; }
-  .gsb-mbar__n { position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px;
-    background: var(--brand, #C2410C); color: #fff; font: 700 11px/18px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
-  .gsb-mbar__tx { display: grid; gap: 1px; flex: 1; min-width: 0; }
-  .gsb-mbar__tx b { font: 600 15px/1.25 var(--f); }
-  .gsb-mbar__tx span { font: 400 13px/1.25 var(--f); color: rgba(30, 26, 23, .72); font-variant-numeric: tabular-nums; }
-  .gsb-mbar__go { display: grid; place-items: center; height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap; background: var(--btn-brand-grad, linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%));
-    font: 700 16px/1.25 var(--f); color: #fff; transition: scale .25s var(--spring, ease); }
-  body:has(.gsb-mbar) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-  html:has(.gsb-mbar) .wa { translate: 0 -68px; transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .5s cubic-bezier(.22, .8, .24, 1); }
-  .gsb-sheet .cf-sheet__p { padding-bottom: env(safe-area-inset-bottom); }
-  .gsb-sheet .gsb-cart__list { max-height: 46vh; }
-}
-/* the cart window: the bottom sheet below 1024px, a centred window from 1024px (opened from the side column's summary) */
-html:has(.gsb-sheet) .wa { opacity: 0; pointer-events: none; }
-/* the standard close (outline xs), centred on the "Your cart" title and in line with the content's right edge (user 2026-12-10, "the
-   close button is not updated why check all pages"); its height is --btn-h (36px, 40px on touch) */
-.gsb-sheet__x { position: absolute; z-index: 1; top: 43px; right: 20px; margin-top: calc(var(--btn-h) / -2); }
-.gsb-sheet .gsb-cart { margin: 0; padding: 6px 0 10px; background: none; box-shadow: none; }
-.gsb-sheet .gsb-cart__hd { padding-right: 52px; }
-@media (min-width: 1024px) {
-  .gsb-sheet { align-items: center; justify-content: center; padding: 24px; }
-  .gsb-sheet .cf-sheet__p { width: min(480px, 100%); max-height: min(720px, 86vh); border-radius: 20px; box-shadow: 0 30px 60px -24px rgba(40, 15, 5, .45);
-    animation: gsbWin .32s var(--ease, cubic-bezier(.22, 1, .36, 1)) both; }
-  .gsb-sheet .cf-sheet__grab { display: none; }
-  .gsb-sheet .cf-sheet__bd { padding: 18px 24px 16px; }
-  .gsb-sheet__x { top: 37px; right: 24px; }
-  .gsb-sheet .gsb-cart__list { max-height: 50vh; }
-}
-@keyframes gsbWin { from { opacity: 0; translate: 0 14px; scale: .98; } }
-@media (hover: hover) and (pointer: fine) { .gsb-mbar__btn:hover .gsb-mbar__go { scale: 1.05; } }
-@keyframes gsbUp { from { opacity: 0; translate: 0 100%; } }
-@media (min-width: 641px) and (max-width: 1023px) {
-  .gsb-sheet .cf-sheet__p { max-width: 560px; margin: 0 auto; border-radius: 20px 20px 0 0; }
-}
-
 /* phones: 44px touch targets on the subject chips and the search field */
 @media (max-width: 1023px) { .gsb .cf-topic { min-height: 44px; box-sizing: border-box; } }
 @media (max-width: 760px) {
   .gsb .cf-search input { height: 44px; }
   .gsb .cf-search__x { right: 0; width: 44px; height: 44px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gsb-cart__n.is-pop, .gsb-mbar__n.is-pop, .gsb-ci, .gsb-mbar__btn { animation: none; }
-  .gsb-ci__x, .gsb-mbar__go, .gsb-cart__open { transition: none; }
-  .gsb-sheet .cf-sheet__p { animation: none; }
 }
