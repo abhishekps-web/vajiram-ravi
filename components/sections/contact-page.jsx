@@ -47,13 +47,13 @@ function Reach() {
 function Forms() {
   const F = P.forms;
   return (
-    <div className="rv cu:w-full cu:min-w-0" style={{ '--d': '.28s' }} data-contact-forms="">
+    <div className="rv cu:w-full cu:min-w-0 cu:max-[1100px]:max-w-[720px] cu:max-[1100px]:justify-self-center" style={{ '--d': '.28s' }} data-contact-forms="">
       <Tabs items={F.tabs.map((t) => ({ id: t.id, label: t.label, domId: `cf-tab-${t.id}` }))} value="counsel" label={F.label} variant="fill" className="cu:mb-4 cu:[&_.tabs__list]:isolate" />
       <div role="tabpanel" id="cf-panel-counsel" aria-labelledby="cf-tab-counsel" data-panel="counsel">
-        <TalkForm p={FORM_ID} source="contact-page" className="cu:w-full" />
+        <TalkForm p={FORM_ID} source="contact-page" className="cu:w-full cu:max-w-none!" />
       </div>
       <div role="tabpanel" id="cf-panel-support" aria-labelledby="cf-tab-support" data-panel="support" hidden>
-        <SupportForm p={SUPPORT_ID} className="cu:w-full" />
+        <SupportForm p={SUPPORT_ID} className="cu:w-full cu:max-w-none!" />
       </div>
     </div>
   );

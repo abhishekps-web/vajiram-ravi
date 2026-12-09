@@ -2,7 +2,7 @@ import Button, { setButtonLoading } from '@/components/ui/button';
 import { $, $$, esc, PHONE, SITE } from '@/lib/site';
 import { CATS } from '@/lib/data/courses';
 import { BATCHES } from '@/lib/data/batches';
-import { TIMES, MSG, SUPPORT_TOPICS, SUPPORT_MSG } from '@/lib/data/talk-to-us';
+import { TIMES, MSG, SUPPORT_FORM, SUPPORT_MSG } from '@/lib/data/talk-to-us';
 import '@/app/tailwind-sections.css';
 
 const FORM = [
@@ -110,36 +110,30 @@ export default function TalkForm({ p = '', className = '', style, source = 'home
   );
 }
 
-const TEXTAREA = `${FIELD} cu:block cu:w-full cu:h-auto! cu:min-h-[3.2em] cu:mt-[6px] cu:resize-none cu:bg-transparent cu:leading-[1.6]! cu:placeholder:text-[rgba(27,42,82,.38)] cu:placeholder:font-medium`;
+const S_AREA = `${INPUT} cu:h-auto! cu:min-h-[1.5em] cu:resize-none cu:overflow-hidden cu:[field-sizing:content] cu:whitespace-normal`;
 
 export function SupportForm({ p = 's-', className = '', style, source = 'contact-support' }) {
+  const F = SUPPORT_FORM.fields;
   return (
     <form className={`${FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source}>
-      <h3 className={EYEBROW} id={`${p}formH`}>Help &amp; support</h3>
+      <h3 className={EYEBROW} id={`${p}formH`}>{SUPPORT_FORM.title}</h3>
       <p className={SENT}>
-        <Clause say="Hi, I'm " label="Full name" htmlFor={`${p}sName`}>
-          <input id={`${p}sName`} className={INPUT} name="name" autoComplete="name" required placeholder="your full name" aria-label="Your full name" />
+        <Clause say={F.sName.say} label={F.sName.label} htmlFor={`${p}sName`}>
+          <input id={`${p}sName`} className={INPUT} name="name" autoComplete="name" required placeholder={F.sName.placeholder} aria-label={F.sName.label} />
         </Clause>
-        <Clause say="and I need help with " label="Topic" htmlFor={`${p}sTopic`}>
-          <select id={`${p}sTopic`} className={SELECT} name="topic" required aria-label="What you need help with">
-            <option value="">pick a topic</option>
-            {SUPPORT_TOPICS.map(t => <option key={t}>{t}</option>)}
-          </select>
+        <Clause say={F.sQuery.say} label={F.sQuery.label} htmlFor={`${p}sQuery`}>
+          <textarea id={`${p}sQuery`} className={S_AREA} name="query" rows="1" required minLength="5" placeholder={F.sQuery.placeholder} aria-label={F.sQuery.label} />
         </Clause>
-        <Clause say="Please call me on " label="Mobile number" htmlFor={`${p}sPhone`} tel>
+        <Clause say={F.sPhone.say} label={F.sPhone.label} htmlFor={`${p}sPhone`} tel>
           <span className="cu:[font:600_1.05em_Caveat,cursive] cu:text-[rgba(27,42,82,.6)]" aria-hidden="true">+91</span>
-          <input id={`${p}sPhone`} className={`${INPUT} cu:flex-[1_1_0%] cu:w-auto!`} name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength="10" autoComplete="tel-national" required placeholder="10-digit mobile" aria-label="Your 10-digit mobile number" />
+          <input id={`${p}sPhone`} className={`${INPUT} cu:flex-[1_1_0%] cu:w-auto!`} name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength="10" autoComplete="tel-national" required placeholder={F.sPhone.placeholder} aria-label={F.sPhone.label} />
         </Clause>
-        <Clause say="or email me on " label="Email (optional)" htmlFor={`${p}sEmail`}>
-          <input id={`${p}sEmail`} className={INPUT} name="email" type="email" autoComplete="email" placeholder="you@email.com" aria-label="Your email, optional" />
+        <Clause say={F.sEmail.say} label={F.sEmail.label} htmlFor={`${p}sEmail`}>
+          <input id={`${p}sEmail`} className={INPUT} name="email" type="email" autoComplete="email" required placeholder={F.sEmail.placeholder} aria-label={F.sEmail.label} />
         </Clause>
-        <span className="cu:block cu:mt-[4px]">
-          <label htmlFor={`${p}sQuery`}>My query is </label>
-          <textarea id={`${p}sQuery`} className={TEXTAREA} name="query" rows="2" required minLength="5" placeholder="tell us in a few words" />
-        </span>
       </p>
       <p className={ERR} id={`${p}formErr`} role="alert" />
-      <Button type="submit" id={`${p}formBtn`} fullWidth iconEnd="arrow" className="cu:mt-[18px]">Send my query</Button>
+      <Button type="submit" id={`${p}formBtn`} fullWidth iconEnd="arrow" className="cu:mt-[18px]">{SUPPORT_FORM.submit}</Button>
       <p className={CONSENT}>
         By submitting, you agree that Vajiram &amp; Ravi may contact you by phone, WhatsApp, SMS or email about your query. See our{" "}
         <a className={CONSENT_LINK} href={`${SITE}privacy-policy/`} target="_blank" rel="noopener">Privacy Policy</a> for details.
@@ -157,9 +151,8 @@ export function bindSupportForm(p = 's-') {
   if (!form || form._bound) return form;
   form._bound = true;
   const field = Object.fromEntries(Object.keys(SUPPORT_MSG).map(id => [id, $(`#${p}${id}`)]));
-  const { sName, sPhone, sTopic, sQuery } = field;
+  const { sName, sPhone, sQuery } = field;
   const err = $(`#${p}formErr`), btn = $(`#${p}formBtn`);
-  if (window.enhanceSelect) window.enhanceSelect(sTopic);
   sPhone.addEventListener('input', () => { sPhone.value = sPhone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10})/, '').slice(0, 10); });
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -174,7 +167,7 @@ export function bindSupportForm(p = 's-') {
     const data = { ...Object.fromEntries(new FormData(form)), phone: '+91' + sPhone.value, source: form.dataset.source, page: location.pathname };
     try {
       await send(form.dataset.endpoint, data);
-      $(`#${p}okMsg`).textContent = `Our support team will call +91 ${sPhone.value} about ${sTopic.value.toLowerCase()}.`;
+      $(`#${p}okMsg`).textContent = `Our support team will get back to you on +91 ${sPhone.value}.`;
       form.classList.add('done');
       $(`#${p}formOk`).focus();
     } catch (ex) {
