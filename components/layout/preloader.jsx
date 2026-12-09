@@ -43,6 +43,8 @@ export default function Preloader() {
 // A reload (or back / forward) from the middle of the page keeps its place (user 2026-11-21): the scroll position is saved when the page is left
 // and put back by hand while the page settles. The intro still plays; html.vrv-restore lets the page scroll under the overlay (app/tailwind-sections.css),
 // so the page is already in place when the curtain lifts.
+// The position is kept per page (`vr-scroll:<path>`; user 2026-12-10, the phone Back link "should be professional"): one shared key
+// held the last page left, so Back to a page opened it at the position of the page just left (Infographics at the top after FAQs).
 // No intro under prefers-reduced-motion, none when the page was reached from another page of the site (a link or back / forward;
 // user 2026-11-26: "no page to page preloader"; a reload or an arrival from outside still plays it), and with oncePerSession only
 // on the first page of a browser session.
@@ -51,8 +53,9 @@ const PLAY = 2500, LIFT = 850, SAFETY = 8000;
 export function preloaderBoot({ oncePerSession = false } = {}) {
   return `(function(r){r.classList.add('js');
 var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],again=nav&&(nav.type==='reload'||nav.type==='back_forward'),y=0;
-try{if(again&&!location.hash)y=+sessionStorage.getItem('vr-scroll')||0}catch(e){}
-addEventListener('pagehide',function(){try{sessionStorage.setItem('vr-scroll',String(Math.round(scrollY)))}catch(e){}});
+var sk='vr-scroll:'+location.pathname+location.search;
+try{if(again&&!location.hash)y=+sessionStorage.getItem(sk)||0}catch(e){}
+addEventListener('pagehide',function(){try{sessionStorage.setItem(sk,String(Math.round(scrollY)))}catch(e){}});
 if(y>0){var stop=0;try{history.scrollRestoration='manual'}catch(e){}
 var put=function(){if(!stop&&Math.abs(scrollY-y)>2)scrollTo({top:y,left:0,behavior:'instant'})},halt=function(){if(!r.classList.contains('vrv-lock'))stop=1};
 addEventListener('wheel',halt,{passive:true});addEventListener('touchmove',halt,{passive:true});addEventListener('keydown',halt);

@@ -34,10 +34,14 @@ const FILE = [
 // (VAR audit 2026-12-05) icon and arrow in the warm label colour (§4.1 #8A776A; were #9A6B4F and #B9A595), the icon well ringed with the hairline (§4.3);
 // the copy name is the Meta value (§2: Mukta 600 16px/1.15; was 600 14px/1.25), the line under it Fine print (§2, §4.1: Mukta 400 12.5px/1.4 #6B5A4E
 // on every width; was 500 12.5px muted, 11.5px on phones, under the 12px floor)
-const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 cu:rounded-md cu:bg-white cu:text-[#8A776A] cu:shadow-[0_0_0_1px_rgba(45,18,4,.08)] cu:[&_svg]:size-[22px] cu:max-[560px]:[&_svg]:size-5 cu:text-(--brand)! cu:[transition:background-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:group-hover/file:bg-(--brand) cu:fine:group-hover/file:text-white! cu:fine:group-hover/file:[--pdf-ink:var(--brand)]';
+// no fill on hover (user 2026-12-10, "the icon fill while hovering is not needed keep the download icon the same"; it turned brand with a white
+// glyph): the PDF icon stays as at rest, the row's lift and the download arrow's nudge (FILE_GO) are the hover
+const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 cu:rounded-md cu:bg-white cu:text-[#8A776A] cu:shadow-[0_0_0_1px_rgba(45,18,4,.08)] cu:[&_svg]:size-[22px] cu:max-[560px]:[&_svg]:size-5 cu:text-(--brand)!';
 const FILE_T = 'cu:block cu:[font:600_16px/1.15_var(--f)] cu:text-(--ink) cu:truncate';
 const FILE_S = 'cu:block cu:mt-0.5 cu:[font:400_12.5px/1.4_var(--f)] cu:text-[#6B5A4E] cu:truncate';
-const FILE_GO = 'cu:size-4 cu:text-[#8A776A] cu:[transition:color_.25s_var(--ease),transform_.3s_var(--ease)] cu:fine:group-hover/file:text-(--brand) cu:fine:group-hover/file:[transform:translateY(2px)] cu:max-[560px]:hidden';
+// the download arrow keeps its colour on hover (user 2026-12-10, "i can still see download icon color changing while hovering, that is not
+// needed"; it turned brand): only its 2px nudge down
+const FILE_GO = 'cu:size-4 cu:text-[#8A776A] cu:[transition:transform_.3s_var(--ease)] cu:fine:group-hover/file:[transform:translateY(2px)] cu:max-[560px]:hidden';
 // a download mark (arrow into a tray), nudging down on hover (user 2026-12-09, "change the arrow to download icon"; was a north-east arrow)
 const GO = <svg className={FILE_GO} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7.5M4.8 6.8 8 10l3.2-3.2M2.5 11v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V11" /></svg>;
 const copyLabel = s => (s.t.includes(' · ') ? s.t.split(' · ').slice(1).join(' · ') : SHEET_SINGLE);
@@ -158,6 +162,10 @@ function SheetCard({ t, featured = false, onMore }) {
 // modal"; the same placeholder portrait as the cards until the toppers' photos are in the data)
 const DLG_FACE = 'cu:shrink-0 cu:relative cu:size-12 cu:overflow-hidden cu:rounded-full cu:bg-(--hero-beige) cu:shadow-[0_0_0_3px_#FBF3E2,0_0_0_4px_rgba(110,66,18,.22)]';
 
+// the page dimmed and blurred behind the open folder (user 2026-12-10, "i need the background a dim and blur now blur is missing"): the
+// site's modal backdrop, the Let's talk modal's (talk-modal.jsx: rgba(26,10,2,.42) and a 6px blur), over the shared .dlg's plain dim
+// (v25.css, which wins without the !)
+const SHEETS_DLG = 'dlg cu:backdrop:bg-[rgba(26,10,2,.42)]! cu:backdrop:backdrop-blur-[6px]';
 function SheetsDialog({ open, onClose }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(null);
@@ -209,7 +217,7 @@ function SheetsDialog({ open, onClose }) {
   const files = shown ? filesOf(shown.t, shown.paper) : [];
   return (
     <div ref={el => { ref.current = el?.querySelector('dialog') ?? null; }} className="cu:contents">
-      <Dialog id="sheetsDlg" titleId="sheetsDlgH" closeId="sheetsDlgX" title={shown ? <span className="cu:flex cu:items-center cu:gap-3.5"><span className={DLG_FACE}><img className="cu:absolute cu:inset-x-0 cu:bottom-0 cu:w-full cu:h-[92%] cu:object-cover cu:object-top" src={PORTRAIT} alt="" width="112" height="112" decoding="async" /></span><span className="cu:min-w-0"><span className="cu:block">{P.allTitle(shown.t.n, shown.t.r)}</span><span className="cu:block cu:mt-0.5 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]">{EXAM[shown.t.x].label} · {plural(shown.t.sheets.length, P.copy)}</span></span></span> : ''}
+      <Dialog id="sheetsDlg" className={SHEETS_DLG} titleId="sheetsDlgH" closeId="sheetsDlgX" title={shown ? <span className="cu:flex cu:items-center cu:gap-3.5"><span className={DLG_FACE}><img className="cu:absolute cu:inset-x-0 cu:bottom-0 cu:w-full cu:h-[92%] cu:object-cover cu:object-top" src={PORTRAIT} alt="" width="112" height="112" decoding="async" /></span><span className="cu:min-w-0"><span className="cu:block">{P.allTitle(shown.t.n, shown.t.r)}</span><span className="cu:block cu:mt-0.5 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]">{EXAM[shown.t.x].label} · {plural(shown.t.sheets.length, P.copy)}</span></span></span> : ''}
         listClass={`${FILES} ${DLG_FILES}`}>
         {shown && files.map(s => <FileTile key={s.href} s={s} name={shown.t.n} />)}
       </Dialog>

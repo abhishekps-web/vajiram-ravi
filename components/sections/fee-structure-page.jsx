@@ -29,7 +29,9 @@ const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-(--brand) cu:border-0 cu:[font:60
 const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:max-[640px]:p-0 cu:max-[640px]:block';
 const SR = 'cu:sr-only';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
-const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-[72ch]`;
+// the text runs the column's full width, to the tables' right edge (user 2026-12-10, "make the content fill in the right side there is
+// space"; was 72ch, 683px, beside 956px tables at 1440): about 125 characters a line at 1440
+const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none!`;
 
 // On phones (640px and under) a table shows its first PHONE_ROWS courses and a full-width outline button for the rest (user 2026-12-09,
 // "optimize this page for mobile": the two tables, 39 and 40 courses as cards, made the page about 14,000px tall there); "Show fewer"

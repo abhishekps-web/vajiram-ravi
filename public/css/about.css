@@ -336,3 +336,13 @@ main.ab.ab-page {
 .ab-page #branches { padding-bottom: 56px !important; }
 /* the Contact us card a little lighter here (user 2026-12-09, "reduce the depth of the shadow by a bit"): 0 20px 44px -28px at .24, was 0 28px 56px -32px at .35 (the homepage keeps its own) */
 .ab-page #visit [class*="max-w-[900px]"][class*="rounded-(--r-card)"] { box-shadow: 0 20px 44px -28px rgba(45, 18, 4, .24) !important; }
+/* phones: the head's tag and title start at the left, under the Back link (user 2026-12-10, "make the hero content left aligned … all the
+   pages"; components/ui/page-hero.jsx does the same for every PageHero) */
+@media (max-width: 760px) {
+  .ab-page .ab-head__tag { justify-content: flex-start; }
+  .ab-page .ab-head__tag .lbl { justify-content: flex-start; margin-inline: 0; }
+  /* the photograph's white frame 32px under the title, as the magazine pages' latest-issue card under their hero text (user 2026-12-10,
+     "the spacing after the about vajiram and image is not consistent … more space"; was 50px, measured with the reveals settled): 18px less title margin, the photograph's
+     rise over the head's foot unchanged */
+  .ab-page .ab-head__h { margin-inline: 0; text-align: left; margin-bottom: calc(242px - var(--sec-y) * .65); }
+}

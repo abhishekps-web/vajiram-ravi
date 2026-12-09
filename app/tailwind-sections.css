@@ -44,6 +44,7 @@
 @source "../components/sections/article-page.jsx";
 @source "../components/sections/related-posts.jsx";   /* the Related articles carousel after an article (/upsc-syllabus) */
 @source "../components/ui/page-hero.jsx";
+@source "../components/ui/back-link.jsx";   /* the phone Back link in place of the breadcrumb (user 2026-12-10) */
 @source "../components/ui/share-article.jsx";   /* the Share article row in the fee structure, disclaimer and accommodation heroes */
 @source "../components/sections/text-page.jsx";   /* the plain text pages (app/disclaimer) */
 @source "../components/sections/pyq-page.jsx";   /* the previous year papers page (app/upsc-previous-year-papers) */

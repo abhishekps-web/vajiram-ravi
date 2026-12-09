@@ -285,13 +285,15 @@
    phones each filter is its own pill (FilterBar `.cf-pills`), named for its filter ("Year", "Month") until a value is chosen, then that
    value with a brand ring; Sort an icon-only circle; each opens its own sheet, a tap there applies and closes it */
 .cf-pills { display: none; }
-.cf-pill { position: relative; display: inline-flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: 8px; height: 44px; padding: 2px 14px 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16);
-  font: 600 15px/1 var(--f); color: var(--ink); white-space: nowrap; cursor: pointer; transition: box-shadow .25s var(--ease, ease); }
+/* the /courses category chip's size and type (`.cf-topic` on phones; user 2026-12-10, "the size is too heavy use the same gs foundation
+   pill size"): 37px, Mukta 500 14.5px in the body grey, its 12% ring; was 44px, 600 15px ink */
+.cf-pill { position: relative; display: inline-flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: 6px; height: 37px; padding: 0 12px 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .12);
+  font: 500 14.5px/1.3 var(--f); color: var(--body); white-space: nowrap; cursor: pointer; transition: box-shadow .25s var(--ease, ease); }
 .cf-pill__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.cf-pill svg { flex: none; margin-top: -2px; color: var(--brand); transition: rotate .25s var(--ease, ease); }
-.cf-pill--icon { flex: none; width: 44px; margin-left: auto; padding: 0; justify-content: center; }   /* Sort at the bar's right end (user 2026-12-10, "keep the sort option on the right side") */
-.cf-pill--icon svg { margin-top: 0; }
-.cf-pill[data-on] { box-shadow: 0 0 0 1.5px var(--brand); }
+.cf-pill svg { flex: none; width: 12px; height: 12px; color: var(--brand); transition: rotate .25s var(--ease, ease); }
+.cf-pill--icon { flex: none; width: 37px; margin-left: auto; padding: 0; justify-content: center; }   /* Sort at the bar's right end (user 2026-12-10, "keep the sort option on the right side") */
+.cf-pill--icon svg { width: 16px; height: 16px; }
+.cf-pill[data-on] { box-shadow: 0 0 0 1.5px var(--brand); color: var(--ink); }
 .cf-pill[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--brand); }
 .cf-pill:not(.cf-pill--icon)[aria-expanded="true"] svg { rotate: 180deg; }
 .cf-pill:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

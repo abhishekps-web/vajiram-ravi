@@ -25,7 +25,7 @@ export function MagazineInside({ v, wrap }) {
   const s = v.inside;
   return (
     <SectionWrapper id="inside" labelledBy="insideH" {...wrap} className={SEC}>
-      <Head id="insideH" title={s.title} lead={s.lead} />
+      <Head id="insideH" title={s.title} lead={s.lead} width={s.leadWidth} />
       {s.table ? <Compare t={s.table} /> : <Panel items={s.items} icons={s.icons} />}
       <Note note={s.note} />
     </SectionWrapper>
@@ -33,10 +33,11 @@ export function MagazineInside({ v, wrap }) {
 }
 
 // a closing line under a block, its bold lead-in first (The Recitals' time budget, the summaries' "Or both" and "The summary")
+// `note.full`: the column's width, not 48em (user 2026-12-10, Kurukshetra's "Or both", "this also" full width)
 function Note({ note }) {
   if (!note) return null;
   return (
-    <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-[48em] cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
+    <p className={`rv cu:mt-6 cu:mb-0 ${note.full ? 'cu:max-w-none' : 'cu:max-w-[48em]'} cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
       <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.text}
     </p>
   );
@@ -109,7 +110,7 @@ export function MagazineUse({ v, wrap }) {
   if (s.steps) {
     return (
       <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
-        <Head id="useH" title={s.title} lead={s.lead} />
+        <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} />
         <UseSteps s={s} />
       </SectionWrapper>
     );
@@ -123,7 +124,7 @@ export function MagazineUse({ v, wrap }) {
   if (s.icons) {
     return (
       <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
-        <Head id="useH" title={s.title} lead={s.lead} />
+        <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} />
         <div className="rv cu:mt-(--hd-gap)" style={{ '--d': '0.1s' }}>
           <ReasonCards id="useCards" items={s.items.map(([, t, d], i) => ({ t, d, icon: s.icons[i] }))} icons={ICON} className={s.items.length % 2 ? '' : 'cu:min-[641px]:grid-cols-2!'} />
         </div>
@@ -134,7 +135,7 @@ export function MagazineUse({ v, wrap }) {
   }
   return (
     <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
-      <Head id="useH" title={s.title} lead={s.lead} />
+      <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} />
       <ol className={s.items.length === 4 ? USE_4 : USE_3}>
         {s.items.map(([when, t, p], i) => (
           <li key={t} className="rv cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }}>
@@ -240,17 +241,18 @@ function Panel({ items, icons }) {
   );
 }
 
-// the hero's figures strip (magazine-hero.jsx; user 2026-12-05, "use this style"), on the light band: each a label over its serif
-// figure, a hairline between them, all four on one line, each label on one line (user 2026-12-05, "make it single line"; 24px each
+// the hero's figures strip (magazine-hero.jsx; user 2026-12-05, "use this style"), on the light band: each a serif figure over its words,
+// read as one line ("50%+ of the syllabus is current affairs"; user 2026-12-10, Hrishikesh's "move the large text" comment, the same
+// layout inverted, was each label over its figure), a hairline between them, all four on one line, each label on one line (user 2026-12-05, "make it single line"; 24px each
 // side of a hairline, so they fit the text column from 1280px and the full width below 901px); two by two where they cannot
 // (901 to 1279px, beside the photo, and phones)
 function FigureRow({ figures, label }) {
   return (
     <ul aria-label={label} className="rv cu:mt-9 cu:flex cu:flex-nowrap cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:mt-8 cu:min-[901px]:max-[1279px]:grid cu:min-[901px]:max-[1279px]:grid-cols-2 cu:min-[901px]:max-[1279px]:gap-y-6 cu:min-[901px]:max-[1279px]:max-w-[420px] cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6" style={{ '--d': '0.28s' }}>
       {figures.map(([n, lines]) => (
-        <li key={n + lines[0]} className="cu:flex cu:flex-col cu:justify-end cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
-          <span className={`cu:block cu:text-balance cu:min-[641px]:whitespace-nowrap ${T_META}`}>{lines.join(' ')}</span>
-          <b className={`cu:block cu:mt-1 cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{n}</b>
+        <li key={n + lines[0]} className="cu:flex cu:flex-col cu:justify-start cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
+          <b className={`cu:block cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{n}</b>
+          <span className={`cu:block cu:mt-1 cu:text-balance cu:min-[641px]:whitespace-nowrap ${T_META}`}>{lines.join(' ')}</span>
         </li>
       ))}
     </ul>

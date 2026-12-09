@@ -1218,3 +1218,27 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
 
 /* the rule lines on the middle of the capitals, not of the line box, which sits lower (user 2026-12-08, "eye ball the lines to the center optically") */
 .tp-rule::before, .tp-rule::after { translate: 0 -.12em; }
+
+/* phones: the Back link in place of the breadcrumb (user 2026-12-10, "moving to a back button idea like the course detail page";
+   components/ui/back-link.jsx's look: brand 600 16px/24px Mukta, a 24px brand disc that turns dark on hover, the underline sweeping in),
+   at the start of the line; the breadcrumb from 761px */
+.tp-back { display: none; }
+@media (max-width: 760px) {
+  .tp-crumb { display: none; }
+  .tp-back { display: flex; width: fit-content; align-self: flex-start; align-items: center; gap: 8px; height: 24px; margin: 0 auto 18px 0; font: 600 16px/24px Mukta, "Nirmala UI", sans-serif; color: var(--tp-brand); text-decoration: none; border-radius: 2px; }
+  .tp-back:focus-visible { outline: 2px solid var(--tp-brand); outline-offset: 4px; }
+  .tp-back__disc { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tp-brand); color: #FFF8EE; transition: background-color .3s ease; }
+  .tp-back__disc svg { width: 14px; height: 14px; }
+  .tp-back:hover .tp-back__disc, .tp-back:focus-visible .tp-back__disc { background: #2A1A0C; }
+  .tp-back__t { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
+  .tp-back:hover .tp-back__t, .tp-back:focus-visible .tp-back__t { background-size: 100% 1px; }
+}
+@media (prefers-reduced-motion: reduce) { .tp-back__disc, .tp-back__t { transition: none; } }
+
+/* phones: the hero's heading and subheading start at the left, under the Back link (user 2026-12-10, "make the hero content left aligned
+   … all the pages"; components/ui/page-hero.jsx does the same for the site's heroes) */
+@media (max-width: 760px) {
+  .tp-hero__in { align-items: flex-start; }
+  .tp-h { margin-inline: 0; text-align: left; }
+  .tp-sub { margin-inline: 0; padding: 0; text-align: left; }
+}

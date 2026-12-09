@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
+import BackLink from '@/components/ui/back-link';
 import '@/app/tailwind-sections.css';
 
 const ROOT = "cu:relative cu:isolate cu:overflow-hidden cu:box-border cu:flex cu:items-center cu:min-h-[calc(var(--sec-y)*1.3_+_14px_+_18px_+_30px_+_var(--hd-lbl)_+_clamp(40px,4.6vw,64px)*1.02_+_16px_+_28px)] cu:max-[768px]:min-h-[calc(var(--sec-y)*1.3_+_32px_+_clamp(40px,4.6vw,64px)*2.04_+_16px_+_84px)] cu:max-[640px]:min-h-0 cu:max-[640px]:pt-7! cu:max-[640px]:pb-8! cu:bg-[var(--hero-beige,#F3E8D6)] cu:before:content-[''] cu:before:absolute cu:before:inset-0 cu:before:-z-1 cu:before:pointer-events-none cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:[background-size:220px] cu:before:mix-blend-soft-light cu:before:opacity-40";
@@ -28,10 +29,16 @@ const TITLE_COURSE = 'cu:m-0 cu:max-w-[820px] cu:[font:500_clamp(32px,3.4vw,48px
 const LEDE_COURSE = 'cu:mt-3 cu:mx-auto cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[#3A2410] cu:text-pretty cu:max-[640px]:text-[17px]';
 
 // crumbs: [[href, label], …]; a crumb without an href stays plain text; the first, when it is Home ('/'), is the home icon
+// phones (up to 760px) get the course page's Back link in its place (user 2026-12-10, "we are removing the breadcrumbs idea and moving
+// to a back button idea like the course detail page", phones only as there): `BackLink`, at the start of the line on every hero, to
+// the last linked crumb before the page (Home when there is none); the breadcrumb itself shows from 761px
 export function Breadcrumb({ crumbs, center = false, className = '', style }) {
   const last = crumbs.length - 1;
+  const up = crumbs.slice(0, last).filter(([href]) => href).pop()?.[0] || '/';
   return (
-    <nav className={className} aria-label="Breadcrumb" style={style}>
+    <>
+    <BackLink href={up} className={className} style={style} />
+    <nav className={`${className} cu:max-[760px]:hidden`} aria-label="Breadcrumb" style={style}>
       <ol className={`${CRUMB_OL} ${center ? 'cu:justify-center' : ''}`}>
         {crumbs.map(([href, t], i) => (
           <Fragment key={t}>
@@ -53,6 +60,7 @@ export function Breadcrumb({ crumbs, center = false, className = '', style }) {
         ))}
       </ol>
     </nav>
+    </>
   );
 }
 
@@ -90,12 +98,15 @@ export function HeroArt({ className = '' }) {
 export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', children }) {
   const left = align === 'left';
   const course = size === 'course';
+  // phones (up to 760px) start every hero's text at the left edge, under the Back link, centred or not on desktop (user 2026-12-10, "when
+  // we added the back button the text on the hero section is centre aligned … make the hero content left aligned"): the box, the eyebrow,
+  // the title and the lede
   const text = (
-      <div className={`cu:w-full ${left ? 'cu:text-left' : 'cu:text-center'} ${media ? 'cu:min-[1024px]:flex cu:min-[1024px]:flex-col cu:min-[1024px]:self-stretch' : ''} ${inner}`}>
+      <div className={`cu:w-full ${left ? 'cu:text-left' : 'cu:text-center cu:max-[760px]:text-left'} ${media ? 'cu:min-[1024px]:flex cu:min-[1024px]:flex-col cu:min-[1024px]:self-stretch' : ''} ${inner}`}>
         {crumbs?.length > 0 && <Breadcrumb crumbs={crumbs} center={!left} className={`rv cu:mb-8 cu:max-[760px]:mb-4 ${media ? 'cu:min-[1024px]:mb-auto! cu:min-[1024px]:pb-8' : ''}`} style={{ '--d': '.02s' }} />}
-        {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl)">{eyebrow}</SectionLabel>}
-        <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
-        {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : ''} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
+        {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl) cu:max-[760px]:justify-start!">{eyebrow}</SectionLabel>}
+        <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto cu:max-[760px]:mx-0' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
+        {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : 'cu:max-[760px]:mx-0!'} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
       </div>
   );
   return (

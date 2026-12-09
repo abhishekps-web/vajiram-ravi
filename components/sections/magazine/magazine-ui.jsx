@@ -34,6 +34,9 @@ export function VideoFacade({ id, title, play, eager = false, className = '' }) 
 
 // the section heading is the shared SectionHead (components/ui/section-head.jsx; user 2026-12-09, "apply ... an overall heading": the
 // 36px title (Kevin's T_H2) and its lead 16px apart, `--hd-in`, on the course page too; user 2026-12-09, "Kevin's 16px"); a lead of more than one paragraph is a list of them
-export function Head({ id, title, lead, d = 0.05 }) {
-  return <SectionHead id={id} title={title} lead={lead} reveal d={d} />;
+// `width`: a section's own lead width (`leadWidth` in its data; user 2026-12-10, Kurukshetra): 'wide' 72ch and balanced, so a long lead
+// breaks into two lines at 1440, 'full' the column's width; else the system's 62ch
+const LEAD_W = { wide: 'cu:max-w-[72ch] cu:text-balance', full: 'cu:max-w-none' };
+export function Head({ id, title, lead, width, d = 0.05 }) {
+  return <SectionHead id={id} title={title} lead={lead} reveal d={d} {...(LEAD_W[width] ? { leadWidth: LEAD_W[width] } : {})} />;
 }
