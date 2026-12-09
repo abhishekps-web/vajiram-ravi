@@ -1,3 +1,4 @@
+import SectionLabel from '@/components/ui/section-label';
 import CarouselDots from '@/components/ui/carousel-dots';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { photoSrcSet } from '@/lib/photo';
@@ -24,8 +25,8 @@ export default function AboutStory() {
           </div>
         </figure>
         <header id="started-legacy" className="cu:flex cu:flex-col cu:items-start">
-          {/* no eyebrow (user 2026-12-09, "remove" on the About page's Faculty, Our values and Since 1976 eyebrows; ABOUT_STORY.label stays in the data) */}
-          <h2 id="started-legacyH" className="h2 h2--sec rv cu:mt-0! cu:mb-0 cu:max-w-[22ch] cu:text-balance cu:max-[640px]:max-w-none" style={{ '--d': '.12s' }}>{ABOUT_STORY.title}</h2>
+          <SectionLabel>{ABOUT_STORY.label}</SectionLabel>
+          <h2 id="started-legacyH" className="h2 h2--sec rv cu:mb-0 cu:max-w-[22ch] cu:text-balance cu:max-[640px]:max-w-none" style={{ '--d': '.12s' }}>{ABOUT_STORY.title}</h2>
           {ABOUT_STORY.body.map((para, i) => <p key={i} className={`rv cu:mb-0 cu:text-[clamp(16px,1.25vw,18px)] cu:leading-[1.75] cu:text-[#4a3f35] ${i ? 'cu:mt-[1em]' : 'cu:mt-(--hd-in)'}`} style={{ '--d': `${0.2 + 0.08 * i}s` }}>{para}</p>)}
         </header>
       </div>
