@@ -4,7 +4,7 @@ const links = {
   currentAffairsCourse: `${SITE}/courses/upsc-module-courses/current-affairs-course/`,
   dailyCurrentAffairs: `${SITE}/current-affairs/`,
   monthlyMagazine: `${SITE}/upsc-study-materials/monthly-current-affairs-magazine/`,
-  previousYearPapers: `${SITE}/upsc-previous-year-papers/`,
+  previousYearPapers: '/upsc-previous-year-papers',
   studyMaterial: `${SITE}/upsc-exam/free-upsc-study-material-notes/`,
   theRecitals: `${SITE}/upsc-study-materials/monthly-current-affairs-magazine/`,
   yojanaKurukshetra: `${SITE}/upsc-study-materials/yojana-magazine-pdf/`,
@@ -31,6 +31,9 @@ const links = {
  */
 
 const IMG = "/images/free-resources";
+
+/** Phones only: the long hero lede and the sources' further paragraphs fold behind this (user 2026-12-08, mobile pass). */
+export const frReadMore = { more: "Read more", less: "Show less", materials: "Choose a material" };
 
 export const frHero = {
   label: "Free resources",

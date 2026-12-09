@@ -1,6 +1,6 @@
 import Button from '@/components/ui/button';
 import PageHero from '@/components/ui/page-hero';
-import { T_H2, T_CAPS, T_BODY } from '@/components/ui/type';
+import { T_CAPS, T_BODY } from '@/components/ui/type';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { IssueCover } from '@/components/sections/magazine/magazine-cover';
 import { VideoFacade } from '@/components/sections/magazine/magazine-ui';
@@ -84,7 +84,8 @@ export default function MagazineHero({ v }) {
 
           <div className="cu:min-w-0">
             <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
-            <h2 id="magLatestH" className={`cu:mt-2 cu:mb-0 ${T_H2}`}>{v.heading || v.edition || L.label}</h2>
+            {/* the hero card's title stays 30px (the section titles went to 36px, user 2026-12-09, "except the hero section") */}
+            <h2 id="magLatestH" className="cu:mt-2 cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{v.heading || v.edition || L.label}</h2>
             {/* the official intro (verbatim), the first two lines shown and the rest behind Read more (the team's Figma hero;
                 user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
             {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have

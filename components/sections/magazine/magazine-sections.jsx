@@ -260,5 +260,5 @@ export function MagazineFaq({ v }) {
 export function MagazineRelated({ v }) {
   const s = v.related;
   // our own pages open in place; the official site's in a new tab until ours exist
-  return <Resources items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} />;
+  return <Resources items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!" />;
 }

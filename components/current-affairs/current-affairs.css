@@ -118,6 +118,8 @@
 .fr-page .kv .fr-car__arrow:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .fr-page .kv .fr-car__arrow:disabled { opacity: 0; pointer-events: none; }
 .fr-page .kv .fr-car__dots { display: flex; justify-content: center; margin-top: var(--hd-gap); }
+/* the materials' dots belong to the phone swipe row only: from 761px the folders are a grid (user 2026-12-09) */
+@media (min-width: 761px) { .fr-page .kv .fr-mcar__dots { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-car__arrow { transition: none; } }
 
 /* ---------- 4. why it matters: the homepage contact card's frame (a warm edge, a fine orange frame 6px inside), an orange
@@ -169,7 +171,7 @@
 .fr-page .kv .fr-steps { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; background: var(--brand); color: #fff; }
 .fr-page .kv .fr-steps::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14;
   background: url(/assets/img/patterns/jaali.svg); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
-.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--f-title); letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.5vw, 36px)/1.15 var(--f-title);   /* 36px on desktop, as the other titles (user 2026-12-09) */ letter-spacing: -.01em; color: #fff; text-wrap: balance; }
 .fr-page .kv .fr-steps__list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
 .fr-page .kv .fr-steps__list li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: baseline; }
 .fr-page .kv .fr-steps__n { font: 400 var(--body-fs)/var(--body-lh) var(--f); font-variant-numeric: tabular-nums; color: rgba(255, 248, 238, .7); transition: transform .45s var(--spring, ease); }
@@ -201,8 +203,10 @@
    every section title as its group titles (course-detail.css .cd-gh .cf-group__t: 400 clamp(32px, 3vw, 42px)/1.08, -.02em), every
    section introduction as their line under it (17px/1.6 in #4A3F35, 12px under the title, 620px at most), Kevin's sections, the
    benefits block and his FAQ alike (were 60px titles and 16.5px intros, 16px under) ---------- */
-.fr-page .kv .h2.h2--sec, .fr-page #benefits .h2, .fr-page #faq .h2 {
-  font: 400 clamp(32px, 3vw, 42px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
+/* (the FAQ title is not in this rule: it keeps the homepage's 60px section title, --h2; user 2026-12-09, "for faq section lets keep it at 60 px") */
+.fr-page .kv .h2.h2--sec, .fr-page #benefits .h2 {
+  /* 36px on desktop, medium (user 2026-12-09, "make it 36px", "update the font weight to medium", as the course page's section titles; was 400 clamp(32px, 3vw, 42px)) */
+  font: 500 clamp(32px, 2.5vw, 36px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
 }
 .fr-page .kv .intro, .fr-page .kv .sm__titles .intro, .fr-page #benefits .intro, .fr-page #faq .intro {
   margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
