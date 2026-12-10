@@ -1,5 +1,4 @@
 'use client';
-import { useId, useRef, useState } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
 import { FaqList } from '@/components/ui/faq';
@@ -20,70 +19,62 @@ import '@/app/tailwind-sections.css';
 // (A search and Offline / Online tabs bar came back on 2026-12-08 and was removed again on 2026-12-09.)
 // The tables take the course pages' comparison-table look (course-compare.jsx: white, a #EADBC4 border, 12px corners, hairlines),
 // the head row in the brand orange with white caps; a course with a page of ours links to it (no arrow, user 2026-12-08, "remove
-// the arrow mark"; the name turns brand on hover, and its underline sweeps in as the link Button's does, user 2026-12-08). On phones each row stacks: the course over its duration, the fee under them
-// (the head row hidden, each value labelled for screen readers), the price in the brand's dark orange there (user 2026-12-08, "in mobile
-// view update the colour of the price to a dark orange").
+// the arrow mark"; the name turns brand on hover, and its underline sweeps in as the link Button's does, user 2026-12-08). On phones the
+// table is the desktop one, at least 600px wide, scrolling sideways in its frame (user 2026-12-10, "change table to a inline scroll
+// table use the same table as in the desktop"; each row stacked into a card before, the price in dark orange).
 // the head row as the article pages' tables (article-page.jsx, the syllabus page; user 2026-12-08, "use a colour like this for the heading
 // of table"): #FBF6EE ground, a #EADBC4 rule under it, warm-grey 600 12px caps (was white caps on the brand orange)
-const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
-const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body) cu:max-[640px]:p-0 cu:max-[640px]:block';
+const TH = 'cu:max-[640px]:sticky cu:max-[640px]:top-0 cu:max-[640px]:z-1 cu:px-5 cu:py-3 cu:text-left cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
+const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body)';
 const SR = 'cu:sr-only';
+const LBL = 'cu:sr-only cu:max-[640px]:not-sr-only cu:max-[640px]:block cu:max-[640px]:mb-1 cu:max-[640px]:[font:600_11px/1.2_var(--f)] cu:max-[640px]:tracking-[.1em] cu:max-[640px]:uppercase cu:max-[640px]:text-[#8A776A]';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
 // the text runs the column's full width, to the tables' right edge (user 2026-12-10, "make the content fill in the right side there is
 // space"; was 72ch, 683px, beside 956px tables at 1440): about 125 characters a line at 1440
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none!`;
 
-// On phones (640px and under) a table shows its first PHONE_ROWS courses and a full-width outline button for the rest (user 2026-12-09,
-// "optimize this page for mobile": the two tables, 39 and 40 courses as cards, made the page about 14,000px tall there); "Show fewer"
-// folds them again and brings the table's top back into view. Wider screens always show every row.
-const PHONE_ROWS = 8;
+// On phones (640px and under) the table scrolls inside its frame both ways: sideways (it is at least 600px wide) and down, at most
+// 560px or 70% of the screen tall, the head row pinned at its top (user 2026-12-10, "we can remove the button and add a scroll inside
+// the table it self"; it showed its first 8 courses and a Show all button before). Wider screens show every row.
+// the table's scrollbars are the Toppers record list's (podium.css, user 2026-11-21 / 2026-11-23; the site's one designed in-box scrollbar):
+// a slim rounded brand thumb, no track, darker on hover and while held; Firefox the thin bar in the same colour. On phones the rows stack
+// and the head row is hidden (user 2026-12-10), so the vertical one runs from 6px under the top, with no brand gutter beside a head row.
+const SCROLL = 'cu:[scrollbar-width:thin] cu:[scrollbar-color:rgba(194,65,12,.55)_transparent] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto] cu:[&::-webkit-scrollbar]:w-[10px] cu:[&::-webkit-scrollbar]:h-[10px] cu:[&::-webkit-scrollbar-track]:bg-transparent cu:[&::-webkit-scrollbar-track]:[margin:6px] cu:[&::-webkit-scrollbar-corner]:bg-transparent cu:[&::-webkit-scrollbar-thumb]:min-h-10 cu:[&::-webkit-scrollbar-thumb]:min-w-10 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.55)] cu:[&::-webkit-scrollbar-thumb]:[border:3px_solid_transparent] cu:[&::-webkit-scrollbar-thumb]:bg-clip-padding cu:[&::-webkit-scrollbar-thumb:hover]:bg-[rgba(194,65,12,.8)] cu:[&::-webkit-scrollbar-thumb:active]:bg-(--brand)';
 function FeeTable({ rows, T, caption }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  const box = useRef(null);
-  const more = rows.length > PHONE_ROWS;
-  const toggle = () => {
-    setOpen(!open);
-    if (open && box.current) {
-      const top = box.current.getBoundingClientRect().top;
-      if (top < 0) (window.__lenis ? window.__lenis.scrollTo(box.current, { offset: -140, immediate: true }) : box.current.scrollIntoView());
-    }
-  };
   return (
-    <>
-    <div ref={box} className="cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white" style={{ '--d': '.08s' }}>
-      <table className="cu:w-full cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
+    <div role="region" aria-label={caption} tabIndex={0} data-lenis-prevent="" className={`cu:mt-(--hd-gap) cu:overflow-x-auto cu:overscroll-x-contain cu:max-[640px]:overflow-y-auto cu:max-[640px]:max-h-[min(560px,70svh)] cu:[-webkit-overflow-scrolling:touch] ${SCROLL} cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white`} style={{ '--d': '.08s' }}>
+      <table className="cu:w-full cu:max-[640px]:block cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
         <caption className={SR}>{caption}</caption>
-        <thead className="cu:max-[640px]:hidden">
+        <thead className="cu:max-[640px]:sr-only">
           <tr>
             <th scope="col" className={`${TH} cu:w-[58%]`}>{T.course}</th>
             <th scope="col" className={TH}>{T.fee}</th>
             <th scope="col" className={TH}>{T.duration}</th>
           </tr>
         </thead>
-        <tbody id={id}>
-          {rows.map((c, i) => {
+        <tbody className="cu:max-[640px]:block">
+          {rows.map((c) => {
             const [[n]] = c.fees;
             return (
-              <tr key={c.name} className={`${more && !open && i >= PHONE_ROWS ? 'cu:max-[640px]:hidden ' : ''}cu:group/row cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:[transition:background-color_.25s] cu:fine:hover:bg-[#FFF8F0] cu:max-[640px]:grid cu:max-[640px]:grid-cols-[minmax(0,1fr)_auto] cu:max-[640px]:gap-x-4 cu:max-[640px]:gap-y-1.5 cu:max-[640px]:px-4 cu:max-[640px]:py-4`}>
-                <th scope="row" className={`${TD} cu:text-left cu:font-normal cu:max-[640px]:col-span-2`}>
+              <tr key={c.name} className={`cu:group/row cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:max-[640px]:grid cu:max-[640px]:grid-cols-[minmax(0,1fr)_auto] cu:max-[640px]:gap-x-6 cu:max-[640px]:px-5 cu:max-[640px]:py-4 cu:[transition:background-color_.25s] cu:fine:hover:bg-[#FFF8F0]`}>
+                <th scope="row" className={`${TD} cu:text-left cu:font-normal cu:max-[640px]:col-span-2 cu:max-[640px]:p-0 cu:max-[640px]:pb-3`}>
                   {c.href
                     ? <a href={c.href} lang={c.lang} className={`${NAME} cu:no-underline cu:pb-[2px] cu:[box-decoration-break:clone] cu:[background:linear-gradient(currentColor,currentColor)_0_calc(100%_-_5px)/0_1.5px_no-repeat] cu:[&:lang(hi)]:[background-position:0_100%] cu:[transition:color_.25s,background-size_.4s_var(--btn-pop)] cu:hover:bg-size-[100%_1.5px] cu:focus-visible:bg-size-[100%_1.5px] cu:group-hover/row:text-(--brand) cu:focus-visible:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-sm`}>{c.name}</a>
                     : <span lang={c.lang} className={NAME}>{c.name}</span>}
                 </th>
-                <td className={`${TD} cu:max-[640px]:col-start-1`}>
-                  <span className={SR}>{T.fee}: </span>
+                <td className={`${TD} cu:max-[640px]:p-0`}>
+                  <span className={LBL}>{T.fee}<span className={SR}>: </span></span>
                   {n
                     ? c.fees.map(([m, l]) => (
-                      <span key={m} className="cu:block cu:whitespace-nowrap cu:max-[640px]:inline-block cu:max-[640px]:mr-4">
-                        <b className="cu:[font:600_17px/1.4_var(--f)] cu:text-(--ink) cu:max-[640px]:text-(--brand)">₹{m}</b>
+                      <span key={m} className="cu:block cu:whitespace-nowrap">
+                        <b className="cu:[font:600_17px/1.4_var(--f)] cu:text-(--ink)">₹{m}</b>
                         {l && <span className="cu:ml-1.5 cu:[font:400_13px/1.4_var(--f)] cu:text-[#6B5A4E]">{l}</span>}
                       </span>
                     ))
                     : <span className="cu:text-[#8A776A]">{T.noFee}</span>}
                 </td>
-                <td className={`${TD} cu:whitespace-nowrap cu:max-[640px]:col-start-2 cu:max-[640px]:row-start-2 cu:max-[640px]:text-right cu:max-[640px]:text-[14px] cu:max-[640px]:text-[#6B5A4E] cu:max-[640px]:self-center`}>
-                  <span className={SR}>{T.duration}: </span>
+                <td className={`${TD} cu:whitespace-nowrap cu:max-[640px]:p-0`}>
+                  <span className={LBL}>{T.duration}<span className={SR}>: </span></span>
                   {c.dur || <><span aria-hidden="true" className="cu:text-[#8A776A]">{T.none}</span><span className={SR}>{T.noneSr}</span></>}
                 </td>
               </tr>
@@ -92,12 +83,6 @@ function FeeTable({ rows, T, caption }) {
         </tbody>
       </table>
     </div>
-    {more && (
-      <div className="cu:mt-4 cu:min-[641px]:hidden">
-        <Button variant="outline" size="sm" fullWidth shadow={false} aria-expanded={open} aria-controls={id} onClick={toggle}>{open ? T.showLess : T.showAll.replace('{n}', rows.length)}</Button>
-      </div>
-    )}
-    </>
   );
 }
 
@@ -178,22 +163,32 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
 
           <section id={`fee-${structure.id}`} className="cf-group" aria-labelledby={`feeh-${structure.id}`}>
             <Head id={structure.id} label={structure.label} />
-            <div className="rv" style={{ '--d': '.04s' }}>
-              {P.structure.map((p, i) => <p key={i} className={P_TXT}><Rich p={p} /></p>)}
+            {/* the first three lines shown and the rest behind Read more (user 2026-12-10, "for this section we could add a read more
+                link button"): the magazine hero intro's Read more / Show less, its markup and `initMagazineIntro` (site-wide), which eases
+                the text open and shut and turns the chevron */}
+            <div id="feeAbout" data-mag-intro="" className="rv cu:group/intro" style={{ '--d': '.04s' }}>
+              <div data-mag-intro-text="">
+                {P.structure.map((p, i) => (
+                  <p key={i} className={`${P_TXT} ${i ? 'cu:hidden cu:group-data-[open]/intro:block' : 'cu:line-clamp-3 cu:group-data-[open]/intro:line-clamp-none'}`}><Rich p={p} /></p>
+                ))}
+              </div>
+              <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="feeAbout" className="cu:group cu:mt-2 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180">
+                <span className="cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]">{P.more}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
             </div>
           </section>
 
-          {/* the share row just before the FAQs (user 2026-12-09, moved out of the hero): it closes the content above, 32px under the
-              updates box (28px on phones), and the FAQs keep their section space below it (user 2026-12-09, "fix the spacing issue":
-              it had a section space on both sides and floated between the two) */}
+          {/* the share row right under the FAQs (user 2026-12-10, "move this below the faq"; it closed the page under the updates
+              box): 32px under the last question (28px on phones), the updates section keeps its section space below it */}
 
           <section id={`fee-${faqs.id}`} className="cf-group" aria-labelledby={`feeh-${faqs.id}`}>
             <Head id={faqs.id} label={faqs.label} />
             <FaqList items={faq.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
           </section>
+          <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />
 
           <Updates s={updates} />
-          <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />
           {/* (the chip row pins at the foot of the header's cream band, 11px + the list's 2px above and below the chips, as on /faqs;
               user 2026-12-09, "fix the spacing issue the padding on top of the chip": it pinned 8px higher, 4px under the band) */}
           {/* phones and tablets, as the disclaimer (user 2026-12-08, "optimize accommodation and fees structure page for mobile"): the

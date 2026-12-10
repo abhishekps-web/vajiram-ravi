@@ -45,7 +45,7 @@ const BY_LINK = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rg
 export function Byline({ page: P, className = '' }) {
   if (!P.by) return null;
   return (
-    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
+    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:max-[760px]:justify-start cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
       <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
       <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
       {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}
@@ -57,10 +57,21 @@ export function Byline({ page: P, className = '' }) {
 // building photograph at the right (user 2026-12-09, "update the hero of disclaimer as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, the disclaimer; user 2026-12-09)
 export function TextPageHero({ id, page: P, align, media, size }) {
+  const left = align === 'left';
   return (
     <PageHero id={`${id}Hero`} align={align} size={size} media={media} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
-      <Byline page={P} className={align === 'left' ? 'cu:justify-start!' : ''} />
+      {P.by && <HeroRule centred={!left} />}
+      <Byline page={P} className={left ? 'cu:justify-start!' : 'cu:max-[760px]:justify-start!'} />
     </PageHero>
+  );
+}
+
+// the hairline between a hero's title and its byline, drawn in from the left once the hero reveals (the fee structure page's, user
+// 2026-12-09; on the disclaimer / grievance redressal hero too, user 2026-12-10, "apply the same line and layout in disclaimer page
+// too"). `centred`: in a centred hero (from 761px; heroes are left aligned below) it sits in the middle and fades out at both ends.
+export function HeroRule({ centred = false }) {
+  return (
+    <span aria-hidden="true" className={`cu:relative cu:flex cu:items-center cu:h-2 cu:mb-5 cu:max-w-[640px] cu:after:content-[''] cu:after:h-px cu:after:flex-1 cu:after:bg-[linear-gradient(90deg,rgba(194,65,12,.45),rgba(194,65,12,0))] cu:after:origin-left cu:[html.js_.rv:not(.in)_&]:after:[transform:scaleX(0)] cu:[.in_&]:after:[transition:transform_.9s_cubic-bezier(.7,0,.2,1)_.35s] cu:motion-reduce:after:transition-none! ${centred ? "cu:min-[761px]:mx-auto cu:min-[761px]:after:bg-[linear-gradient(90deg,rgba(194,65,12,0),rgba(194,65,12,.45)_50%,rgba(194,65,12,0))] cu:min-[761px]:after:origin-center" : ''}`}></span>
   );
 }
 
