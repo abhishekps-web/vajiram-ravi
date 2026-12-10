@@ -1,5 +1,5 @@
 import Button from '@/components/ui/button';
-import Cover from '@/components/sections/CourseFinder/Cover';
+import Cover, { coverLook } from '@/components/sections/CourseFinder/Cover';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
 
@@ -7,7 +7,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
   const [day, mon] = course.start?.label === 'Batch starts' ? course.start.val.split(' ') : [];
   const startsOn = mon && P.card.starts(`${mon} ${day}`);
   return (
-    <aside className={`rv cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
+    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
       {course.photo?.src && (
         <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
           <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
@@ -24,8 +24,10 @@ export default function CourseFeeCard({ course, className = '', style }) {
       {course.title && (
         <div className="cu:hidden cu:min-[1101px]:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:grid-rows-[1fr]" data-course-sum inert>
           <div className="cu:min-h-0 cu:overflow-hidden">
-            <div className="cu:flex cu:items-center cu:gap-3 cu:px-5 cu:pt-4 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:opacity-0 cu:[transform:translateY(-6px)] cu:[transition:opacity_.4s_var(--ease),transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:opacity-100 cu:in-data-[scrolled]:[transform:none]">
-              <div className="cu:min-w-0 cu:flex-1">
+            <div className="cu:flex cu:items-stretch cu:gap-3 cu:pl-8 cu:pr-[22px] cu:pt-7 cu:pb-[18px] cu:box-border cu:min-h-[calc(12px+(100cqw-24px)*312/820)] cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:opacity-0 cu:[transform:translateY(-6px)] cu:[transition:opacity_.4s_var(--ease),transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:in-data-[scrolled]:opacity-100 cu:in-data-[scrolled]:[transform:none]">
+              <div className="cu:min-w-0 cu:flex-1 cu:flex cu:flex-col cu:justify-between cu:gap-2">
+                {course.cover && <p className="cu:m-0 cu:[font:600_11.5px/1.35_var(--f)] cu:uppercase cu:tracking-[.06em]" style={{ color: coverLook(course.cover)[0] }} aria-hidden="true">{coverLook(course.cover)[1]}</p>}
+                <div>
                 <p className="cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2" lang={course.lang} aria-hidden="true">{course.title}</p>
                 {course.rating && (
                   <p className="cu:flex cu:items-center cu:gap-1.5 cu:whitespace-nowrap cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.3_var(--f)] cu:text-(--body)">
@@ -37,8 +39,9 @@ export default function CourseFeeCard({ course, className = '', style }) {
                     </a>
                   </p>
                 )}
+                </div>
               </div>
-              <span className="cu:relative cu:shrink-0 cu:self-center">
+              <span className="cu:relative cu:shrink-0 cu:self-start cu:-mt-1.5">
                 <span className="cu:absolute cu:right-full cu:top-1/2 cu:mr-2 cu:-translate-y-1/2 cu:whitespace-nowrap cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-8px_rgba(60,25,5,.35)] cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100" role="status" data-course-share-note>{''}</span>
                 <Button variant="ghost" size="sm" iconOnly iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" /></svg>} shadow={false} className="cu:[--btn-h:34px]! cu:[--btn-ic:16px]! cu:[--btn-fg:var(--body)]! cu:[--btn-edge:inset_0_0_0_1px_rgba(45,18,4,.14)]!" ariaLabel={P.card.share} data-course-share={`/courses/${course.slug}`} data-copied={P.card.copied} />
               </span>
