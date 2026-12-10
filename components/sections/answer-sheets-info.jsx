@@ -31,21 +31,37 @@ export function SheetsMains() {
     // too there were 149px between the cards and the title (user 2026-12-09, "fix the spacing between the card and the upsc toppers answersheet")
     // no bottom padding on phones (user 2026-12-09, "check for padding issue"): with the FAQ section's own top padding the gap above
     // its heading was 85px against about 44px between the other blocks; now it is the FAQ's 42px alone
-    <SectionWrapper id="sheetsMains" labelledBy="sheetsMainsH" compact noTop className="cu:max-[640px]:pb-0!">
+    <SectionWrapper id="sheetsMains" labelledBy="sheetsMainsH" compact noTop noBottom className="cu:overflow-x-clip">
+      {/* on the darker beige (user 2026-12-10, "add a dark beige bg for this section"): the study materials page's Sources band, --hero-beige
+          #F3E8D6, full bleed behind this block only; the Importance block stays on
+          the cream. Every gap the study materials page's one compact space, .65 of --sec-y (user 2026-12-10, "make the padding consistent
+          refer the current affairs 2026 study materials page"; were 90px): inside the band above and below, and from it to Importance; no
+          bottom padding at any width (was phones only), so the FAQs' own top padding is the one space over them (117px before) */}
+      <div className="cu:relative cu:isolate cu:py-[calc(var(--sec-y)*.65)] cu:before:absolute cu:before:inset-y-0 cu:before:left-[calc(50%-50vw)] cu:before:w-screen cu:before:-z-1 cu:before:bg-(--hero-beige,#F3E8D6)">
       {/* the photo at the left, the title and the two paragraphs at the right, the photo the larger share of a 1240px row, 6fr / 5fr ("make the image a bit more bigger", twice; was 5fr / 7fr, then 1fr / 1fr in 1120px), from 900px; stacked, photo first, below
           (user 2026-12-09, "for this section use a image at the left and content to right, use diamond to address the points"; then "use the same content as this no need for diamond": the official text) */}
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] cu:gap-x-12 cu:items-center cu:max-w-[1240px] cu:mx-auto cu:max-[900px]:grid-cols-1 cu:max-[900px]:gap-y-8">
         {/* the same height, narrower (user 2026-12-09, "let the height of the image be the same, reduce the width"): 5fr of the row and
             10:9, about 540 x 490px at 1440 (was 6fr and 4:3, 650 x 490px); 4:3 again once it stacks */}
         <img className="rv cu:block cu:w-full cu:h-auto cu:aspect-[10/9] cu:object-cover cu:rounded-(--r-card,16px) cu:max-[900px]:aspect-[4/3]" src={M.photo.src} alt={M.photo.alt} width={M.photo.width} height={M.photo.height} loading="lazy" decoding="async" style={{ '--d': '.05s' }} />
-        <div>
+        {/* on phones the first three lines, the rest behind Read more (user 2026-12-10, "add a read more button in mobile"): the fee
+            structure page's Read more, its markup and initMagazineIntro (site-wide), which eases the text open and turns the chevron.
+            From 761px both paragraphs show and the button is hidden */}
+        <div id="sheetsMainsText" data-mag-intro="" className="cu:group/intro">
           <h2 id="sheetsMainsH" className={`${H2} cu:text-left! cu:mx-0!`} style={{ '--d': '.12s' }}>{M.title}</h2>
-          {M.paras.map((p, i) => (
-            <p key={i} className={`rv ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in)'} cu:mb-0 ${BODY}`} style={{ '--d': `${0.18 + i * 0.08}s` }}>{p}</p>
-          ))}
+          <div data-mag-intro-text="">
+            {M.paras.map((p, i) => (
+              <p key={i} className={`rv ${i ? 'cu:mt-4 cu:max-[760px]:hidden cu:group-data-[open]/intro:block' : 'cu:mt-(--hd-in) cu:max-[760px]:line-clamp-3 cu:group-data-[open]/intro:line-clamp-none'} cu:mb-0 ${BODY}`} style={{ '--d': `${0.18 + i * 0.08}s` }}>{p}</p>
+            ))}
+          </div>
+          <button type="button" data-mag-intro-btn="" data-more={M.more} data-less={M.less} aria-expanded="false" aria-controls="sheetsMainsText" className="cu:group cu:hidden cu:max-[760px]:inline-flex cu:mt-2 cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180">
+            <span className="cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]">{M.more}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
         </div>
       </div>
-      <h2 id="sheetsImportanceH" className={`${H2} cu:mt-16! cu:max-[640px]:mt-14!`} style={{ '--d': '.12s' }}>{I.title}</h2>
+      </div>
+      <h2 id="sheetsImportanceH" className={`${H2} cu:pt-[calc(var(--sec-y)*.65)]`} style={{ '--d': '.12s' }}>{I.title}</h2>
       <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{I.intro}</p>
       {/* the shared ReasonCards, the cards of the magazines' "Why should you read Yojana Magazine?" (user 2026-12-09, "need to update the
           cards take a look at the cards in the why should read yojana section"): the icon disc beside the title, the line under both, 3 / 2

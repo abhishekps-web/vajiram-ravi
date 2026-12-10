@@ -345,7 +345,9 @@ export default function PyqPage({ page: P, sets, text: X }) {
       {/* the official text, under the papers' column (an empty first column keeps it there): a block of its own, so the index's
           sticky run ends with the last card and it scrolls up with it (user 2026-12-08, "the Question papers can also be scrolled
           with the parent after the last card") */}
-      <div className="cf-cols cu:pt-0!">
+      {/* its bottom padding the site's one compact section space, .65 of --sec-y (user 2026-12-10, "apply the same padding for all
+          the pages"; was the full --sec-y, 90px at 1440) */}
+      <div className="cf-cols cu:pt-0! cu:pb-[calc(var(--sec-y)*.65)]!">
         <div className="cf-main">
             <section id={`pyq-${X.intro.id}`} className="cf-group" aria-labelledby={`pyqh-${X.intro.id}`}>
               <Head id={X.intro.id} label={X.intro.title} />

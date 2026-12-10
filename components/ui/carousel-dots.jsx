@@ -21,14 +21,16 @@ const TIMED = [
   'cu:motion-reduce:[[aria-current=true]>&]:animate-none cu:motion-reduce:[[aria-current=true]>&]:[transform:none]',
 ].join(' ');
 
+const WINDOWED = 'cu:data-[dw-on]:[overflow-x:clip] cu:[&>[data-dw=out]]:hidden cu:[&>[data-dw=edge]]:[scale:.6]';
+
 export default function CarouselDots({
   labels, label, active, onSelect, tone = 'dark', timed = false, duration = undefined, fillRef, fillProps, activeClass = undefined,
   controls = undefined, as: Tag = 'div', id = undefined, className,
 }) {
-  const cls = [ROW, TONE[tone] || TONE.dark, className].filter(Boolean).join(' ');
+  const cls = [ROW, WINDOWED, TONE[tone] || TONE.dark, className].filter(Boolean).join(' ');
   const fillCls = timed ? `${FILL} ${TIMED}` : FILL;
   return (
-    <Tag id={id} className={cls} role="group" aria-label={label} style={duration ? { '--dot-t': duration } : undefined}>
+    <Tag id={id} className={cls} role="group" aria-label={label} data-dots="" style={duration ? { '--dot-t': duration } : undefined}>
       {labels.map((name, i) => {
         const on = i === active;
         const { key: fillKey, ...fill } = (fillProps && fillProps(i, on)) || {};
@@ -41,6 +43,61 @@ export default function CarouselDots({
       })}
     </Tag>
   );
+}
+
+const DW_SIZE = 5;
+const DW_OVER = 8;
+const DW_SLOT = 18;
+
+export function initDotWindows() {
+  if (window.__dotWindows) return;
+  window.__dotWindows = true;
+  const mq = matchMedia('(max-width: 640px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const last = new WeakMap();
+  const sync = g => {
+    const all = [...g.querySelectorAll(':scope > button')];
+    const btns = all.filter(b => !b.hidden);
+    if (!mq.matches || btns.length <= DW_OVER) {
+      if (g.hasAttribute('data-dw-on')) { g.removeAttribute('data-dw-on'); all.forEach(b => { b.removeAttribute('data-dw'); b.removeAttribute('tabindex'); }); }
+      last.delete(g);
+      return;
+    }
+    g.setAttribute('data-dw-on', '');
+    const n = btns.length;
+    const a = Math.max(0, btns.findIndex(b => b.getAttribute('aria-current') === 'true'));
+    const from = Math.max(0, Math.min(a - Math.floor(DW_SIZE / 2), n - DW_SIZE));
+    const to = from + DW_SIZE - 1;
+    btns.forEach((b, i) => {
+      const v = i < from || i > to ? 'out' : (i === from && from > 0) || (i === to && to < n - 1) ? 'edge' : 'in';
+      if (b.dataset.dw !== v) b.dataset.dw = v;
+      if (v === 'out') b.setAttribute('tabindex', '-1'); else b.removeAttribute('tabindex');
+    });
+    const prev = last.get(g);
+    last.set(g, from);
+    if (prev === undefined || prev === from || reduce.matches) return;
+    const dx = Math.max(-DW_SIZE, Math.min(DW_SIZE, from - prev)) * DW_SLOT;
+    btns.slice(from, to + 1).forEach(b => b.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], { duration: 350, easing: 'cubic-bezier(.65,0,.35,1)' }));
+  };
+  const queued = new Set();
+  let raf = 0;
+  const queue = g => {
+    if (!g) return;
+    queued.add(g);
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; queued.forEach(sync); queued.clear(); });
+  };
+  const all = () => document.querySelectorAll('[data-dots]').forEach(queue);
+  new MutationObserver(list => {
+    for (const m of list) {
+      const t = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+      if (!t) continue;
+      const g = t.closest('[data-dots]');
+      if (g) queue(g);
+      else if (m.type === 'childList') m.addedNodes.forEach(nd => { if (nd.nodeType === 1) (nd.matches('[data-dots]') ? [nd] : nd.querySelectorAll('[data-dots]')).forEach(queue); });
+    }
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+  mq.addEventListener('change', all);
+  all();
 }
 
 export function bindCarouselDots(track, group, dotLabel, max = 7) {

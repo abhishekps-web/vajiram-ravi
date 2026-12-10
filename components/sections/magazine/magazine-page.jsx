@@ -16,10 +16,11 @@ export default function MagazinePage({ v }) {
     <>
       <MagazineHero v={v} />
       {/* Every section is its own SectionWrapper (user 2026-12-09, "use section wrapper for all sections in this page"; they were
-          sections in one #read wrapper). `column` by place: 64px between them (56px on phones), as on the course page; the first
-          keeps the full --sec-y under the hero card (90px to its title at 1440), the last the full --sec-y before the footer, or none
-          (noBottom) where Read alongside follows: its own top (58.5px + its title's 18px) is the space there, 77px (user 2026-12-05,
-          "is this space … correct": 167px with both).
+          sections in one #read wrapper). `column` by place. Every gap the site's one compact section space, .65 of --sec-y, 58.5px at
+          1440 and 42px on phones (user 2026-12-10, "apply the same padding for all the pages", after /answer-sheets matched the study
+          materials page; were 64px between them, 56px on phones, 90px under the hero card and before the footer): Read alongside, a
+          band, has that space outside it; without it the FAQs have no top padding (noTop), so the section above them gives the one
+          space (119px before, 151px on Economic Survey).
           The Analyst's archive has its daily handouts; How to use and What's inside only where the magazine has copy for them (GS
           Mains Probable has none, user 2026-12-07); What's inside first where the official page has it so (`insideFirst`: Economic
           Survey). */}
@@ -41,7 +42,7 @@ export default function MagazinePage({ v }) {
           it the column keeps its own bottom space */}
       {v.related && <MagazineRelated v={v} />}
       {v.faq && (
-        <SectionWrapper id="questions" labelledBy="faqH" compact={!v.related} className="cu:[--hd-in:var(--hd-in-sm)]">
+        <SectionWrapper id="questions" labelledBy="faqH" compact noTop={!v.related} className="cu:[--hd-in:var(--hd-in-sm)]">
           <MagazineFaq v={v} />
         </SectionWrapper>
       )}

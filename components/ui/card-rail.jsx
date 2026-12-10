@@ -44,7 +44,7 @@ const CardRail = memo(function CardRail({ items: every, renderItem, getKey = it 
   const car = !more && all.length > SHOWN;
   const [edge, setEdge] = useState({ prev: false, next: true });
   const n = items.length;
-  const dots = Math.min(pos.stops || n, 7);
+  const dots = pos.stops || n;
   const perOf = (el, step, gap) => Math.max(1, Math.floor((el.clientWidth - 20 + gap + 1) / step));
   const upd = () => {
     const el = tr.current;
@@ -53,7 +53,7 @@ const CardRail = memo(function CardRail({ items: every, renderItem, getKey = it 
     const max = el.scrollWidth - el.clientWidth;
     const stops = Math.max(1, n - perOf(el, step, step - (kids[0]?.getBoundingClientRect().width || 0)) + 1);
     const card = el.scrollLeft >= max - 2 ? stops - 1 : Math.min(stops - 1, Math.max(0, Math.round(el.scrollLeft / (step || 1))));
-    const d = Math.min(stops, 7);
+    const d = stops;
     setPos(q => { const i = stops > 1 ? Math.round(card / (stops - 1) * (d - 1)) : 0; return q.i === i && q.stops === stops ? q : { i, stops }; });
     setEdge(e => { const prev = el.scrollLeft > 2, next = el.scrollLeft < max - 2; return e.prev === prev && e.next === next ? e : { prev, next }; });
   };
