@@ -515,3 +515,7 @@ main.ab.ab-page {
    the carousel's dots now end inside the section, so the 24px added under them (above) only widened the gap, 83px at 1440 against
    the page's 58.5; the padding is the plain column half again */
 .ab-page #educators, .ab-page #educators:is(*) { padding-bottom: calc(var(--sec-y) * .325) !important; }
+
+/* Back on phones where every page has it: 46px under the header, 16px over what follows (user 2026-12-11, "make the back btn consistent
+   for every page from the fee structure page"; it sat 18px higher here) */
+@media (max-width: 760px) { .ab-page #about-head [data-back] { margin-top: 18px; } }

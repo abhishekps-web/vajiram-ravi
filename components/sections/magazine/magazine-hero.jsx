@@ -67,7 +67,7 @@ export default function MagazineHero({ v }) {
   const title = <>{t3 === undefined ? <>{t1}: </> : t1}{t2 && <span className="cu:text-(--brand)">{t2}</span>}{t3}</>;
   return (
     <>
-      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
+      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10 cu:min-[641px]:[&_h1]:text-[clamp(40px,4.2vw,60px)]!">{v.lede}</PageHero>
 
       {/* on phones the card sits Kevin's compact space (.65 --sec-y, 42px) under the hero text, the same as from the card to the next title
           (user 2026-12-11, "make sure the top and bottom padding is consistent"; was 32px over, 42px under): the hero's 32px bottom
