@@ -40,9 +40,16 @@ function Note({ note }) {
   if (!note) return null;
   return (
     <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
-      <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.text}
+      <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.link ? <NoteText note={note} /> : note.text}
     </p>
   );
+}
+
+// a note's linked words (Kurukshetra's "Yojana summaries", user 2026-12-11), in the article pages' inline link (article-page.jsx LINK)
+const NOTE_LINK = 'cu:text-(--brand) cu:font-semibold cu:underline cu:decoration-[rgba(194,65,12,.3)] cu:decoration-1 cu:underline-offset-[3px] cu:[transition:text-decoration-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:focus-visible:rounded-[2px]';
+function NoteText({ note }) {
+  const [a, b] = note.text.split(note.link.text);
+  return <>{a}<a className={NOTE_LINK} href={note.link.href}>{note.link.text}</a>{b}</>;
 }
 
 // three passes (The Recitals) or four reasons (the summaries): four take the course method's four-up grid, two up from 1280px
@@ -356,7 +363,7 @@ export function MagazineFaq({ v }) {
 export function MagazineRelated({ v }) {
   const s = v.related;
   // our own pages open in place; the official site's in a new tab until ours exist
-  return <Resources items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
+  return <Resources rail={s.items.length > 3} items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
     // on the beige #F3E8D6 (--hero-beige), plain, no jaali (user 2026-12-10, "add a background colour in here", then "pattern no needed"; ! over v49.css's transparent main #resources)
     className="cu:bg-(--hero-beige)! cu:[--hd-in:var(--hd-in-sm)]" />;
 }

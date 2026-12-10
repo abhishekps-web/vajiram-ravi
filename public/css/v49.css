@@ -1050,6 +1050,32 @@ section#toppers.vrnp { padding-left: var(--px); padding-right: var(--px); }   /*
 /* the magazine pages’ Read alongside lead fills its lines (user 2026-12-10, "there is place to show counterpart in the top line"); the
    homepage’s Free resources keeps balance (not our page, user 2026-12-11) */
 body:has([data-mag-years]) #resources .sm__titles .intro { text-wrap: pretty; }
+/* Read alongside with more than three cards (Kurukshetra’s four, the client artifact’s; user 2026-12-11, "if there are more cards we are
+   using a carousel approach", the course page’s Related courses row): Resources `rail`, the phone swipe row at every width, three
+   cards in view from 1001px and two from 641px, room round the row for the folders’ tab, lift and shadow; under it the prev / next
+   arrows with a dot per scroll position between them (initResourceRail); on phones the swipe row and its dots as before, no arrows */
+@media (min-width: 641px) {
+  #resources .sm__grid.sm__grid--res[data-rail] { display: flex; gap: var(--card-gap); grid-template-columns: none; grid-auto-rows: auto; align-items: stretch;
+    margin-inline: calc(var(--px) * -1); margin-top: calc(var(--hd-gap) - 38px) !important; padding: 38px var(--px) 56px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); overscroll-behavior-x: contain; scrollbar-width: none; }
+  #resources .sm__grid--res[data-rail]::-webkit-scrollbar { display: none; }
+  #resources .sm__grid--res[data-rail] > .rf { flex: 0 0 calc((100% - var(--card-gap)) / 2); width: auto; scroll-snap-align: start; }
+}
+@media (min-width: 1001px) { #resources .sm__grid--res[data-rail] > .rf { flex-basis: calc((100% - 2 * var(--card-gap)) / 3); } }
+@media (max-width: 640px) { #resources .sm__nav .sm__arw { display: none; } }
+#resources .sm__dots > [hidden] { display: none; }
+/* the arrows on the row’s edges, half over the first and last card in view, vertically on the cards: the course card rows’ arrows
+   (.cf-arw in course-finder.css, CardRail; user 2026-12-11, "the controlling arrow position should be in the edge", "like the course
+   detail"): the site’s outline icon button on white, 22px out, from 641px; each fades out at its end. Phones keep the swipe row and
+   its dots, no arrows */
+#resources .sm__rail { position: relative; }
+@media (min-width: 641px) {
+  #resources .sm__rail .sm__nav { position: absolute; inset: 38px -22px 56px; z-index: 3; display: flex; align-items: center; justify-content: space-between; margin: 0; pointer-events: none; }
+  #resources .sm__rail .sm__nav > * { pointer-events: auto; }
+  #resources .sm__rail .sm__nav .sm__dots { display: none; }
+  #resources .sm__rail .sm__arw { --btn-bg: #fff; transition: opacity .3s var(--ease); }
+  #resources .sm__rail .sm__arw:disabled { opacity: 0; pointer-events: none; }
+}
 .sm__tabs { justify-content: center; }
 .sm__foot { justify-content: center; text-align: center; }
 
