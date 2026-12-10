@@ -92,6 +92,7 @@ export default function GsPostalBooksPage() {
   useEffect(() => {
     const m = location.hash.match(/^#sub[=-]([\w-]+)$/);
     if (m) setTimeout(() => document.getElementById(`sub-${m[1]}`)?.scrollIntoView({ block: 'start' }), 0);
+    import('@/components/ui/reason-cards').then(r => r.initReasonDots('gsbInsideCards'));
   }, []);
 
   return (
