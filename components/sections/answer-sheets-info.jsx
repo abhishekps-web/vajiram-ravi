@@ -59,5 +59,5 @@ export function SheetsMains() {
 
 export function SheetsFaq() {
   // no intro line under the title (user 2026-12-05, "remove this": "Still unsure how to use these? …")
-  return <FaqSection title={F.title} intro={null} items={F.items} cta={false} />;
+  return <FaqSection title={F.title} intro={null} items={F.items} cta={false} small />;
 }

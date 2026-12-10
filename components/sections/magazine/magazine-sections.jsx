@@ -1,4 +1,4 @@
-import { FaqList } from '@/components/ui/faq';
+import { FaqList, FAQ_TITLE_36 } from '@/components/ui/faq';
 import ReasonCards, { initReasonDots } from '@/components/ui/reason-cards';
 import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
@@ -329,7 +329,7 @@ export function MagazineFaq({ v }) {
     <div id="faq" className="cu:[background:none]! cu:text-center">
       {/* a page section after Read alongside (the artifact's order), so the homepage FAQ's own title and intro (the .h2 and .intro
           of faq.jsx), centred, as Resources above it */}
-      <h2 id="faqH" className="h2 h2--sec rv cu:mt-0! cu:mx-auto" style={{ '--d': '0.05s' }}>{s.title}</h2>
+      <h2 id="faqH" className={`h2 h2--sec rv cu:mt-0! cu:mx-auto ${FAQ_TITLE_36}`} style={{ '--d': '0.05s' }}>{s.title}</h2>
       {s.lead && <p className="intro rv cu:mx-auto cu:max-w-[420px] cu:text-balance" style={{ '--d': '0.1s' }}>{s.lead}</p>}
       <FaqList items={s.items} reveal className="cu:mt-(--hd-gap)! cu:mx-auto! cu:max-w-[1000px]! cu:w-full cu:text-left" />
     </div>
