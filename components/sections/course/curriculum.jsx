@@ -12,13 +12,13 @@ const FOLD_DOWN = `${FOLD} cu:fine:group-hover:[transform:translateY(1px)] cu:fi
 const LIST = 'cu:mt-(--hd-gap)';
 const SEC = "cu:group/sec cu:relative cu:-mx-5 cu:px-5 cu:rounded-[4px] cu:[transition:background-color_.3s,box-shadow_.3s] cu:motion-reduce:transition-none cu:after:content-[''] cu:after:absolute cu:after:inset-x-5 cu:after:bottom-0 cu:after:h-px cu:after:bg-[rgba(45,18,4,.12)] cu:first:before:content-[''] cu:first:before:absolute cu:first:before:inset-x-5 cu:first:before:top-0 cu:first:before:h-px cu:first:before:bg-[rgba(45,18,4,.12)] cu:open:bg-[#FFF4E8] cu:open:shadow-[inset_0_0_0_1px_rgba(45,18,4,.08),0_10px_22px_-18px_rgba(120,50,10,.22)] cu:open:after:opacity-0 cu:open:before:opacity-0 cu:[&:has(+[open])]:after:opacity-0 cu:[&.is-closing]:bg-transparent! cu:[&.is-closing]:shadow-none!";
 const SUM = 'cu:group/sum cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
-const CHEV = 'cu:size-[26px] cu:box-border cu:p-[5px] cu:shrink-0 cu:rounded-full cu:border cu:border-solid cu:border-(--brand) cu:text-(--brand) cu:[transition:transform_.3s_var(--ease),background-color_.3s,color_.3s] cu:group-open/sec:[transform:rotate(180deg)] cu:group-open/sec:bg-(--brand) cu:group-open/sec:text-white cu:group-[.is-closing]/sec:[transform:none]! cu:group-[.is-closing]/sec:bg-transparent! cu:group-[.is-closing]/sec:text-(--brand)! cu:motion-reduce:transition-none';
+const CHEV = 'cu:size-4 cu:shrink-0 cu:text-(--brand) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none';
 const SEC_I = 'cu:shrink-0 cu:w-6 cu:[font:600_18px/1.35_var(--f)] cu:text-(--brand) cu:[font-variant-numeric:tabular-nums]';
 const SEC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand) cu:group-open/sec:text-(--brand) cu:group-[.is-closing]/sec:text-(--ink)';
 const SEC_N = 'cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
 // two columns in every section (user 2026-12-08, "make it two column in all curriculum"; was three, two from 900px): topics like
 // "Constitutional framework and evolution" wrapped in the third-width columns. Phones keep one.
-const TOPICS = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-9 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[640px]:grid-cols-1';
+const TOPICS = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:ml-9 cu:pl-0 cu:pr-0 cu:pt-4 cu:pb-5 cu:border-0 cu:border-t cu:border-dashed cu:border-[rgba(194,65,12,.3)] cu:list-none cu:max-[640px]:grid-cols-1';
 const TOPIC = "cu:relative cu:pl-5 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-['']";
 
 const UNFOLD = (
