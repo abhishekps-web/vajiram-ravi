@@ -72,7 +72,7 @@ function FileTile({ s, name }) {
 // button (the cards' onDark primary with the arrow disc). On hover the front tips forward a little and the sheets rise out; a click anywhere on
 // the folder opens the dialog with every copy to download. Earlier versions: scratchpad answer-sheets-page.v2.jsx (paper card, file tiles),
 // .v3.jsx (folder-tab card), .v4.jsx (glass folder).
-const F_CARD = 'cf-card cu:group cu:relative cu:h-[318px] cu:max-[560px]:h-[324px] cu:p-0! cu:gap-0! cu:border-0! cu:bg-transparent! cu:shadow-none! cu:cursor-pointer cu:[perspective:1100px] cu:fine:hover:[translate:0_-4px]!';
+const F_CARD = 'cf-card cu:group cu:relative cu:h-[318px] cu:max-[560px]:h-[324px] cu:p-0! cu:gap-0! cu:border-0! cu:bg-transparent! cu:shadow-none! cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[perspective:1100px] cu:fine:hover:[translate:0_-4px]!';
 const F_GRAIN = 'cu:before:absolute cu:before:inset-0 cu:before:rounded-[inherit] cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:bg-[length:200px_auto] cu:before:opacity-45 cu:before:mix-blend-soft-light cu:before:pointer-events-none';
 const F_BACK = [
   'cu:absolute cu:inset-x-0 cu:top-[22px] cu:bottom-0 cu:rounded-[6px] cu:rounded-tl-none cu:[background:linear-gradient(#ECDABA,#E3CDA6_70%)]',
