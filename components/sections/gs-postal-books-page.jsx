@@ -5,11 +5,9 @@ import CarouselDots from '@/components/ui/carousel-dots';
 import FilterBar from '@/components/ui/filter-bar';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SideIndex from '@/components/ui/side-index';
-import { FAQ_PAGE, FAQ_SECTION } from '@/lib/data/faq';
 import { GS_BOOKS_PAGE as P, GS_BOOK_GROUPS, GS_BOOKS, amazonHref } from '@/lib/data/gs-postal-books';
 import '@/app/tailwind-sections.css';
 
-const rupees = n => `₹${n.toLocaleString('en-IN')}`;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GROUP_T = Object.fromEntries(GS_BOOK_GROUPS.map(g => [g.id, g.t]));
 const haystack = b => `${b.title} ${GROUP_T[b.group]} ${b.edition}`.toLowerCase();
@@ -20,24 +18,14 @@ function BookCard({ b, i, hidden }) {
       <a className="cf-card__a" href={amazonHref(b.asin)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" />
       <span className="cf-card__pic gsb-card__pic"><img src={b.cover} alt="" width="320" height="430" loading="lazy" decoding="async" /></span>
       <div className="cf-card__body">
-        <h3 className="cf-card__t">{b.title}<span className="gsb-card__ed"><span aria-hidden="true"> · </span><span className="vh">, </span>{P.edition.replace('{y}', b.edition)}</span></h3>
+        {/* the title on one line, the edition under it, and no price (user 2026-12-11, "lets remove the price and make the title in one line
+            and the edition in another line"; was "Title · 2027 edition" over "On Amazon ₹350") */}
+        <h3 className="cf-card__t"><span className="gsb-card__name">{b.title}</span><span className="vh">, </span><span className="gsb-card__ed">{P.edition.replace('{y}', b.edition)}</span></h3>
       </div>
       <div className="cf-card__ft">
-        <div className="cf-card__start"><span><small>{P.onAmazon}</small><b>{rupees(b.price)}</b></span></div>
-        <Button variant="outline" size="sm" className="gsb-add" href={amazonHref(b.asin)} target="_blank" rel="noopener" iconEnd="arrow" ariaLabel={P.buyLabel(b.title)}>{P.buy}</Button>
+        <Button variant="outline" size="sm" fullWidth className="gsb-add" href={amazonHref(b.asin)} target="_blank" rel="noopener" ariaLabel={P.buyLabel(b.title)}>{P.buy}</Button>
       </div>
     </article>
-  );
-}
-
-function Help({ className = '' }) {
-  return (
-    <div className={`cf-help rv ${className}`}>
-      <p className="cf-help__k">{FAQ_PAGE.help.k}</p>
-      <p className="cf-help__t">{FAQ_PAGE.help.t}</p>
-      <p className="cf-help__p">{FAQ_PAGE.help.p}</p>
-      <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{FAQ_SECTION.cta}</Button>
-    </div>
   );
 }
 
@@ -104,7 +92,6 @@ export default function GsPostalBooksPage() {
   useEffect(() => {
     const m = location.hash.match(/^#sub[=-]([\w-]+)$/);
     if (m) setTimeout(() => document.getElementById(`sub-${m[1]}`)?.scrollIntoView({ block: 'start' }), 0);
-    import('@/components/ui/reason-cards').then(r => r.initReasonDots('gsbInsideCards'));
   }, []);
 
   return (
@@ -125,11 +112,10 @@ export default function GsPostalBooksPage() {
               ))}
             </div>
             {shown.size === 0 && <p className="cf-none">{P.empty} <button type="button" className="cf-clear" onClick={() => setQuery('')}>{P.clearSearch}</button></p>}
-            <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
           </div>
-          <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" style={{ '--d': '.2s' }}>
-            <Help />
-          </SideIndex>
+          {/* the subjects alone in the side rail: the "Talk to us" box under them (and under the books on phones) removed (user 2026-12-11,
+              "remove the banner") */}
+          <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" style={{ '--d': '.2s' }} />
         </div>
       </SectionWrapper>
     </>

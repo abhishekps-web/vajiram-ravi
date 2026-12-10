@@ -18,14 +18,14 @@ export default function CourseReader({ v }) {
   return (
     <div id="reader" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-0 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
-      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:@container cu:flex cu:flex-col cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:[background:var(--paper-grain),#E6D6C3] cu:shadow-[inset_0_0_0_1px_rgb(120_95_55/.16),0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:rounded-none cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
-        <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:pt-6 cu:max-[640px]:px-4 cu:max-[640px]:pt-4">
+      <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:@container cu:flex cu:flex-col cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:bg-[#E6D6C3] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:border-0 cu:data-[full]:border-0 cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:rounded-none cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
+        <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:py-4 cu:bg-white cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:max-[640px]:px-4 cu:max-[640px]:py-3">
           <span className="cu:min-w-0">
-            <span className="cu:block cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.005em] cu:text-(--ink) cu:text-balance cu:max-[640px]:text-[18px]">{x.name}</span>
+            <span className="cu:block cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:text-balance cu:max-[640px]:text-[16px]">{x.name}</span>
           </span>
           <span className="cu:inline-flex cu:flex-none cu:items-center cu:gap-2.5 cu:[&_.btn[hidden]]:hidden cu:max-[640px]:gap-2">
-            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]! cu:[--btn-edge:0_0_0_0_transparent]! cu:[--btn-edge-hover:0_0_0_0_transparent]! cu:@max-[620px]:w-(--btn-h)! cu:@max-[620px]:px-0! cu:@max-[620px]:gap-0! cu:@max-[620px]:justify-center cu:@max-[620px]:[&_.btn\_\_label]:hidden!" label={x.download} ariaLabel={x.downloadLabel} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>} data-rd-dl="" />
-            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]! cu:[--btn-edge:0_0_0_0_transparent]! cu:[--btn-edge-hover:0_0_0_0_transparent]! cu:@max-[620px]:w-(--btn-h)! cu:@max-[620px]:px-0! cu:@max-[620px]:gap-0! cu:@max-[620px]:justify-center cu:@max-[620px]:[&_.btn\_\_label]:hidden!" label={x.full} ariaLabel={x.full} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></svg>} data-rd-full="" />
+            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]! cu:@max-[620px]:w-(--btn-h)! cu:@max-[620px]:px-0! cu:@max-[620px]:gap-0! cu:@max-[620px]:justify-center cu:@max-[620px]:[&_.btn\_\_label]:hidden!" label={x.download} ariaLabel={x.downloadLabel} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>} data-rd-dl="" />
+            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]! cu:@max-[620px]:w-(--btn-h)! cu:@max-[620px]:px-0! cu:@max-[620px]:gap-0! cu:@max-[620px]:justify-center cu:@max-[620px]:[&_.btn\_\_label]:hidden!" label={x.full} ariaLabel={x.full} iconStart={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></svg>} data-rd-full="" />
           </span>
         </figcaption>
         <div className="cu:flex cu:items-center cu:justify-center cu:px-7 cu:pt-6 cu:pb-2 cu:max-[640px]:px-4 cu:max-[640px]:pt-5 cu:[:is(:fullscreen,[data-full])>&]:flex-auto cu:[:is(:fullscreen,[data-full])>&]:min-h-0">
@@ -37,10 +37,10 @@ export default function CourseReader({ v }) {
           </div>
         </div>
         <div className="cu:flex cu:justify-center cu:px-4 cu:pt-5 cu:pb-6 cu:max-[640px]:pb-4">
-          <span className="cu:inline-flex cu:items-center cu:gap-1 cu:p-1 cu:rounded-full cu:bg-white cu:shadow-[0_6px_16px_-10px_rgb(40_20_0/.45)]">
-            <Button variant="ghost" size="sm" iconOnly iconStart="arrow-left" label={x.prev} disabled data-rd-prev="" />
-            <span className="cu:min-w-[104px] cu:px-1 cu:text-center cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:tabular-nums" aria-live="polite"><b data-rd-label="" className="cu:font-semibold cu:text-(--ink)">{n > 1 ? '1–2' : '1'}</b> {x.of} {n}</span>
-            <Button variant="ghost" size="sm" iconOnly iconStart="arrow" label={x.next} disabled={n <= 2} data-rd-next="" />
+          <span className="cu:inline-flex cu:items-center cu:gap-3">
+            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]!" iconOnly iconStart="arrow-left" label={x.prev} disabled data-rd-prev="" />
+            <span className="cu:min-w-[72px] cu:text-center cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:tabular-nums" aria-live="polite"><b data-rd-label="" className="cu:font-semibold cu:text-(--ink)">{n > 1 ? '1–2' : '1'}</b> {x.of} {n}</span>
+            <Button variant="outline" size="sm" className="cu:[--btn-bg:#fff]! cu:[--btn-bg-hover:var(--sand)]!" iconOnly iconStart="arrow" label={x.next} disabled={n <= 2} data-rd-next="" />
           </span>
         </div>
       </figure>

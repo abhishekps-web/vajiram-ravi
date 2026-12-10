@@ -38,7 +38,7 @@ function Socials() {
       <ul className="cu:m-0 cu:ml-[-8px] cu:flex cu:list-none cu:items-center cu:gap-0 cu:p-0 cu:max-[760px]:ml-0 cu:max-[760px]:justify-center" aria-label="Vajiram & Ravi on social media">
         {SOCIALS.map(({ label, icon }) => (
           <li key={icon}>
-            <a className={`cu:flex cu:size-9 cu:items-center cu:justify-center cu:rounded-full cu:text-taupe cu:[transition:color_.2s_ease,background-color_.2s_ease] cu:hover:bg-[rgba(204,85,0,.1)] cu:hover:text-burnt cu:focus-visible:bg-[rgba(204,85,0,.1)] cu:focus-visible:text-burnt cu:max-[760px]:size-11 ${FOCUS}`} href={SITE} {...NEW_TAB} aria-label={label}>
+            <a className={`cu:flex cu:size-9 cu:items-center cu:justify-center cu:rounded-full cu:text-taupe cu:[transition:color_.2s_ease,background-color_.2s_ease] cu:hover:bg-[rgba(204,85,0,.1)] cu:hover:text-burnt cu:focus-visible:bg-[rgba(204,85,0,.1)] cu:focus-visible:text-burnt cu:max-[760px]:size-11 cu:max-[380px]:size-[38px] ${FOCUS}`} href={SITE} {...NEW_TAB} aria-label={label}>
               <span className="cu:block cu:size-5 cu:bg-current cu:[-webkit-mask:var(--m)_center/contain_no-repeat] cu:[mask:var(--m)_center/contain_no-repeat] cu:max-[760px]:size-[22px]" style={{ '--m': `url(/assets/img/footer/social-${icon}.svg)` }} aria-hidden="true" />
             </a>
           </li>
@@ -55,7 +55,7 @@ function AppLinks() {
       <ul className="cu:m-0 cu:mt-3.5 cu:flex cu:list-none cu:flex-col cu:gap-2.5 cu:p-0 cu:stacked:flex-row cu:stacked:flex-wrap cu:max-[760px]:justify-center">
         {STORES.map(({ kicker, name, href, icon, font, upper }) => (
           <li key={name}>
-            <a className={`cu:group cu:flex cu:h-[46px] cu:w-[156px] cu:items-center cu:gap-2.5 cu:rounded-[10px] cu:bg-espresso cu:px-3.5 cu:text-cream cu:no-underline cu:shadow-[0_6px_14px_-8px_rgba(26,23,20,.5)] cu:[transition:background-color_.2s_ease,translate_.3s_cubic-bezier(.22,1,.36,1),box-shadow_.3s_ease] cu:hover:-translate-y-0.5 cu:hover:bg-burnt cu:hover:shadow-[0_12px_20px_-10px_rgba(204,85,0,.6)] cu:focus-visible:bg-burnt cu:motion-reduce:transition-none ${FOCUS}`} href={href} {...NEW_TAB} aria-label={`${APP}: ${kicker} ${name}`}>
+            <a className={`cu:group cu:flex cu:h-[46px] cu:w-[156px] cu:items-center cu:gap-2.5 cu:rounded-[10px] cu:bg-espresso cu:px-3.5 cu:text-cream cu:no-underline cu:shadow-[0_6px_14px_-8px_rgba(26,23,20,.5)] cu:[transition:background-color_.2s_ease] cu:focus-visible:bg-burnt cu:motion-reduce:transition-none ${FOCUS}`} href={href} {...NEW_TAB} aria-label={`${APP}: ${kicker} ${name}`}>
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="cu:flex-none cu:fill-current"><path d={icon} /></svg>
               <span className="cu:flex cu:flex-col cu:text-left cu:leading-none" style={{ fontFamily: font }}>
                 <span className={`cu:text-[10px] cu:font-normal cu:opacity-90 ${upper ? 'cu:uppercase cu:tracking-[.04em]' : 'cu:tracking-[.01em]'}`}>{kicker}</span>

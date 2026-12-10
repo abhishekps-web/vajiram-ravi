@@ -9,17 +9,20 @@
   border-radius: 2px 4px 4px 2px; background: #F1E4CF; box-shadow: 0 0 0 1px rgb(77 31 8 / .06), 0 16px 26px -14px rgb(77 31 8 / .5); }
 .gsb-card .cf-card__body { gap: 3px; padding-bottom: 14px; }
 .gsb-card .cf-card__t { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
-.gsb-card__ed { font-weight: 400; color: var(--body, #4A4A4A); white-space: nowrap; }
-.gsb-card .cf-card__start { flex: 1 1 0; }
-.gsb-card .gsb-add { position: relative; z-index: 2; margin-left: auto; }
-
-/* narrow cards (about 1000 to 1300px windows): the price on its own line, Buy on Amazon across the card under it */
-@container (max-width: 270px) {
-  .gsb-card .cf-card__ft { flex-direction: column; align-items: stretch; gap: 10px; }
-  .gsb-card .cf-card__start { flex: none; }
-  .gsb-card .gsb-add { display: grid; width: 100%; margin-left: 0; grid-template-columns: var(--btn-disc, 38px) minmax(0, 1fr) var(--btn-disc, 38px); padding: 0 var(--btn-pe, 5px); gap: 0; }
-  .gsb-card .gsb-add > .btn__label { grid-column: 2; justify-self: center; }
-  .gsb-card .gsb-add > .btn__disc { grid-column: 3; grid-row: 1; }
+/* the title on one line (cut with an ellipsis if a card is too narrow), the edition on the line under it, lighter (user 2026-12-11) */
+.gsb-card__name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gsb-card__ed { display: block; font-weight: 400; color: var(--body, #4A4A4A); white-space: nowrap; }
+/* with no price beside it (user 2026-12-11), Buy on Amazon across the card, its label centred and the arrow disc at the end, at every
+   width (it had been so only in narrow cards, under the price) */
+.gsb-card .cf-card__ft { flex-direction: column; align-items: stretch; }
+.gsb-card .gsb-add { position: relative; z-index: 2; margin-left: 0; }
+/* Buy on Amazon in Amazon's own "Add to cart" look (user 2026-12-11, "use a button style like this for the buy on amazon button"): a
+   flat #FFD814 yellow pill, near-black #0F1111 text, no edge, shadow or arrow disc; Amazon's #F7CA00 on hover. Only the button's
+   colour tokens are set here (the Button stays the shared one, buttons.css) */
+.gsb-card .gsb-add {
+  --btn-bg: #FFD814; --btn-bg-hover: #F7CA00; --btn-fg: #0F1111; --btn-fg-hover: #0F1111; --btn-text-shadow: none;
+  --btn-edge: inset 0 0 0 1px #FCD200; --btn-edge-hover: inset 0 0 0 1px #F2C200;
+  --btn-shadow: 0 0 0 0 transparent; --btn-shadow-hover: 0 0 0 0 transparent; --btn-weight: 500;
 }
 
 /* the rails: a grid, three across in the column (three from 561 to 860px too); a swipe row with dots on phones (course-finder.css) */

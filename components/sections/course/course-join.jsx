@@ -42,11 +42,11 @@ export default function CourseJoin({ v }) {
       <div className={`cu:relative cu:isolate cu:overflow-hidden cu:p-[clamp(28px,3.4vw,44px)] cu:rounded-[20px] cu:text-white cu:max-[560px]:px-5 cu:max-[560px]:py-7 cu:bg-(--brand) cu:before:content-[''] cu:before:absolute cu:before:-inset-11 cu:before:-z-1 cu:before:pointer-events-none cu:before:opacity-[.14] cu:before:bg-[url(/assets/img/patterns/jaali.svg)] cu:before:[mask:radial-gradient(78%_70%_at_50%_55%,transparent_40%,#000_100%)]${fees ? ' rv cu:mt-8' : ''}`} style={fees ? { '--d': '0.12s' } : undefined}>
         <Title className="cu:m-0 cu:[font:500_clamp(26px,2.6vw,34px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-white cu:text-balance">{x.title}</Title>
         {!fees && <p className="cu:mt-3 cu:mb-0 cu:max-w-[62ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-white/85 cu:text-pretty">{x.lead}</p>}
-        <ol className="cu:grid cu:gap-[22px] cu:mt-[26px] cu:mb-0 cu:p-0 cu:list-none">
+        <ol className="cu:grid cu:gap-[22px] cu:mt-[26px] cu:mb-0 cu:p-0 cu:list-none" data-join-steps="">
           {x.steps.map(([t, p], i) => (
-            <li key={t} className="rv cu:group cu:grid cu:grid-cols-[50px_minmax(0,1fr)] cu:items-baseline cu:max-[560px]:grid-cols-[40px_minmax(0,1fr)]" style={{ '--d': `${0.14 + i * 0.07}s` }}>
-              <span className="cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:tabular-nums cu:text-[rgba(255,248,238,.7)] cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(3px)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
+            <li key={t} className="rv cu:relative cu:grid cu:grid-cols-[52px_minmax(0,1fr)] cu:items-start cu:max-[560px]:grid-cols-[44px_minmax(0,1fr)] cu:before:content-[''] cu:last:before:hidden cu:before:absolute cu:before:left-[17.5px] cu:before:top-[40px] cu:before:-bottom-[18px] cu:before:w-px cu:before:bg-[rgba(255,248,238,.35)] cu:max-[560px]:before:left-[15.5px] cu:max-[560px]:before:top-9" style={{ '--d': `${0.14 + i * 0.07}s` }}>
+              <span className="cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:box-border cu:border cu:border-solid cu:border-[rgba(255,248,238,.55)] cu:bg-(--brand) cu:[font:600_14px/1_var(--f)] cu:tabular-nums cu:text-white cu:max-[560px]:size-8 cu:max-[560px]:text-[13px]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div className="cu:pt-1.5 cu:max-[560px]:pt-1">
                 {/* the curriculum's section titles, Mukta (the secondary font) 600 18px (user 2026-12-04, "use the same size as the headings
                     ... for the Indian Polity & Governance under Curriculum and also use secondary font"; was Newsreader 500 20px) */}
                 <h4 className="cu:m-0 cu:[font:600_18px/1.35_var(--f)] cu:text-white">{t}</h4>

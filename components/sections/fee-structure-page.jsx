@@ -24,46 +24,47 @@ import '@/app/tailwind-sections.css';
 // table use the same table as in the desktop"; each row stacked into a card before, the price in dark orange).
 // the head row as the article pages' tables (article-page.jsx, the syllabus page; user 2026-12-08, "use a colour like this for the heading
 // of table"): #FBF6EE ground, a #EADBC4 rule under it, warm-grey 600 12px caps (was white caps on the brand orange)
-const TH = 'cu:max-[640px]:sticky cu:max-[640px]:top-0 cu:max-[640px]:z-1 cu:px-5 cu:py-3 cu:text-left cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
+const TH = 'cu:px-5 cu:py-3 cu:text-left cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
 const TD = 'cu:px-5 cu:py-4 cu:align-top cu:[font:400_15.5px/1.45_var(--f)] cu:text-(--body)';
 const SR = 'cu:sr-only';
-const LBL = 'cu:sr-only cu:max-[640px]:not-sr-only cu:max-[640px]:block cu:max-[640px]:mb-1 cu:max-[640px]:[font:600_11px/1.2_var(--f)] cu:max-[640px]:tracking-[.1em] cu:max-[640px]:uppercase cu:max-[640px]:text-[#8A776A]';
 const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:text-(--ink) cu:[&:lang(hi)]:[font-family:var(--f-hi,var(--f))]';
 // the text runs the column's full width, to the tables' right edge (user 2026-12-10, "make the content fill in the right side there is
 // space"; was 72ch, 683px, beside 956px tables at 1440): about 125 characters a line at 1440
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none!`;
 
-// On phones (640px and under) the table scrolls inside its frame both ways: sideways (it is at least 600px wide) and down, at most
-// 560px or 70% of the screen tall, the head row pinned at its top (user 2026-12-10, "we can remove the button and add a scroll inside
-// the table it self"; it showed its first 8 courses and a Show all button before). Wider screens show every row.
+// On phones (640px and under) the table shows every row at full height and scrolls only sideways (it is at least 600px wide; user
+// 2026-12-10, "no vertical scroll show full table"; it scrolled down inside a 70svh frame with a pinned head row before, and showed its
+// first 8 courses and a Show all button before that).
 // the table's scrollbars are the Toppers record list's (podium.css, user 2026-11-21 / 2026-11-23; the site's one designed in-box scrollbar):
-// a slim rounded brand thumb, no track, darker on hover and while held; Firefox the thin bar in the same colour. On phones the rows stack
-// and the head row is hidden (user 2026-12-10), so the vertical one runs from 6px under the top, with no brand gutter beside a head row.
-const SCROLL = 'cu:[scrollbar-width:thin] cu:[scrollbar-color:rgba(194,65,12,.55)_transparent] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto] cu:[&::-webkit-scrollbar]:w-[10px] cu:[&::-webkit-scrollbar]:h-[10px] cu:[&::-webkit-scrollbar-track]:bg-transparent cu:[&::-webkit-scrollbar-track]:[margin:6px] cu:[&::-webkit-scrollbar-corner]:bg-transparent cu:[&::-webkit-scrollbar-thumb]:min-h-10 cu:[&::-webkit-scrollbar-thumb]:min-w-10 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.55)] cu:[&::-webkit-scrollbar-thumb]:[border:3px_solid_transparent] cu:[&::-webkit-scrollbar-thumb]:bg-clip-padding cu:[&::-webkit-scrollbar-thumb:hover]:bg-[rgba(194,65,12,.8)] cu:[&::-webkit-scrollbar-thumb:active]:bg-(--brand)';
+// a slim rounded brand thumb, no track, darker on hover and while held; Firefox the thin bar in the same colour. The vertical one starts
+// under the pinned head row (user 2026-12-10, "the scroll bar looks undesigned fix it"), and the vertical bar's gutter beside that row is
+// painted the row's brand orange (38.4px: 12px caps at 1.2 plus 12px above and below), so the head runs to the frame's edge and its
+// corner (user 2026-12-10, "there looks like there is a clipping fix it": it stopped 10px short, a white notch in the corner).
+const SCROLL = 'cu:[scrollbar-width:thin] cu:[scrollbar-color:rgba(194,65,12,.55)_transparent] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto] cu:[&::-webkit-scrollbar]:w-[10px] cu:[&::-webkit-scrollbar]:h-[10px] cu:[&::-webkit-scrollbar-track]:bg-transparent cu:[&::-webkit-scrollbar-track]:[margin:44px_6px_6px] cu:[&::-webkit-scrollbar-corner]:bg-transparent cu:[&::-webkit-scrollbar:vertical]:[background:linear-gradient(var(--brand)_0_38.4px,transparent_0)] cu:[&::-webkit-scrollbar-thumb]:min-h-10 cu:[&::-webkit-scrollbar-thumb]:min-w-10 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.55)] cu:[&::-webkit-scrollbar-thumb]:[border:3px_solid_transparent] cu:[&::-webkit-scrollbar-thumb]:bg-clip-padding cu:[&::-webkit-scrollbar-thumb:hover]:bg-[rgba(194,65,12,.8)] cu:[&::-webkit-scrollbar-thumb:active]:bg-(--brand)';
 function FeeTable({ rows, T, caption }) {
   return (
-    <div role="region" aria-label={caption} tabIndex={0} data-lenis-prevent="" className={`cu:mt-(--hd-gap) cu:overflow-x-auto cu:overscroll-x-contain cu:max-[640px]:overflow-y-auto cu:max-[640px]:max-h-[min(560px,70svh)] cu:[-webkit-overflow-scrolling:touch] ${SCROLL} cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white`} style={{ '--d': '.08s' }}>
-      <table className="cu:w-full cu:max-[640px]:block cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
+    <div role="region" aria-label={caption} tabIndex={0} data-lenis-prevent="" className={`cu:mt-(--hd-gap) cu:overflow-x-auto cu:overscroll-x-contain cu:[-webkit-overflow-scrolling:touch] ${SCROLL} cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white`} style={{ '--d': '.08s' }}>
+      <table className="cu:w-full cu:max-[640px]:min-w-[600px] cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
         <caption className={SR}>{caption}</caption>
-        <thead className="cu:max-[640px]:sr-only">
+        <thead>
           <tr>
             <th scope="col" className={`${TH} cu:w-[58%]`}>{T.course}</th>
             <th scope="col" className={TH}>{T.fee}</th>
             <th scope="col" className={TH}>{T.duration}</th>
           </tr>
         </thead>
-        <tbody className="cu:max-[640px]:block">
+        <tbody>
           {rows.map((c) => {
             const [[n]] = c.fees;
             return (
-              <tr key={c.name} className={`cu:group/row cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:max-[640px]:grid cu:max-[640px]:grid-cols-[minmax(0,1fr)_auto] cu:max-[640px]:gap-x-6 cu:max-[640px]:px-5 cu:max-[640px]:py-4 cu:[transition:background-color_.25s] cu:fine:hover:bg-[#FFF8F0]`}>
-                <th scope="row" className={`${TD} cu:text-left cu:font-normal cu:max-[640px]:col-span-2 cu:max-[640px]:p-0 cu:max-[640px]:pb-3`}>
+              <tr key={c.name} className={`cu:group/row cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4] cu:first:border-t-0 cu:[transition:background-color_.25s] cu:fine:hover:bg-[#FFF8F0]`}>
+                <th scope="row" className={`${TD} cu:text-left cu:font-normal`}>
                   {c.href
                     ? <a href={c.href} lang={c.lang} className={`${NAME} cu:no-underline cu:pb-[2px] cu:[box-decoration-break:clone] cu:[background:linear-gradient(currentColor,currentColor)_0_calc(100%_-_5px)/0_1.5px_no-repeat] cu:[&:lang(hi)]:[background-position:0_100%] cu:[transition:color_.25s,background-size_.4s_var(--btn-pop)] cu:hover:bg-size-[100%_1.5px] cu:focus-visible:bg-size-[100%_1.5px] cu:group-hover/row:text-(--brand) cu:focus-visible:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-sm`}>{c.name}</a>
                     : <span lang={c.lang} className={NAME}>{c.name}</span>}
                 </th>
-                <td className={`${TD} cu:max-[640px]:p-0`}>
-                  <span className={LBL}>{T.fee}<span className={SR}>: </span></span>
+                <td className={TD}>
+                  <span className={SR}>{T.fee}: </span>
                   {n
                     ? c.fees.map(([m, l]) => (
                       <span key={m} className="cu:block cu:whitespace-nowrap">
@@ -73,8 +74,8 @@ function FeeTable({ rows, T, caption }) {
                     ))
                     : <span className="cu:text-[#8A776A]">{T.noFee}</span>}
                 </td>
-                <td className={`${TD} cu:whitespace-nowrap cu:max-[640px]:p-0`}>
-                  <span className={LBL}>{T.duration}<span className={SR}>: </span></span>
+                <td className={`${TD} cu:whitespace-nowrap`}>
+                  <span className={SR}>{T.duration}: </span>
                   {c.dur || <><span aria-hidden="true" className="cu:text-[#8A776A]">{T.none}</span><span className={SR}>{T.noneSr}</span></>}
                 </td>
               </tr>

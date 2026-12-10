@@ -16,15 +16,16 @@ export default function MagazinePage({ v }) {
     <>
       <MagazineHero v={v} />
       {/* Every section is its own SectionWrapper (user 2026-12-09, "use section wrapper for all sections in this page"; they were
-          sections in one #read wrapper). `column` by place: 64px between them (56px on phones), as on the course page; the first
-          keeps the full --sec-y under the hero card (90px to its title at 1440), the last the full --sec-y before the footer, or none
-          (noBottom) where Read alongside follows: its own top (58.5px + its title's 18px) is the space there, 77px (user 2026-12-05,
-          "is this space … correct": 167px with both).
+          sections in one #read wrapper). `column` by place. Every gap the site's one compact section space, .65 of --sec-y, 58.5px at
+          1440 and 42px on phones (user 2026-12-10, "apply the same padding for all the pages", after /answer-sheets matched the study
+          materials page; were 64px between them, 56px on phones, 90px under the hero card and before the footer): Read alongside, a
+          band, has that space outside it; without it the FAQs have no top padding (noTop), so the section above them gives the one
+          space (119px before, 151px on Economic Survey).
           The Analyst's archive has its daily handouts; How to use and What's inside only where the magazine has copy for them (GS
           Mains Probable has none, user 2026-12-07); What's inside first where the official page has it so (`insideFirst`: Economic
           Survey). */}
       {[
-        v.archive && ((wrap) => <MagazineArchive key="issues" wrap={wrap} issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} topics={!!v.archive.topics} search={!!v.archive.search} />),
+        v.archive && ((wrap) => <MagazineArchive key="issues" wrap={wrap} issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} topics={!!v.archive.topics} search={!!v.archive.search} compact={v.archive.sheet === 'compact'} />),
         v.insideFirst && v.inside && ((wrap) => <MagazineInside key="inside" v={v} wrap={wrap} />),
         v.use && ((wrap) => <MagazineUse key="use" v={v} wrap={wrap} />),
         !v.insideFirst && v.inside && ((wrap) => <MagazineInside key="inside" v={v} wrap={wrap} />),
@@ -33,13 +34,15 @@ export default function MagazinePage({ v }) {
       ].filter(Boolean).map((section, i, all) => {
         const first = i === 0;
         const last = i === all.length - 1;
-        return section({ column: first && last ? 'only' : first ? 'first' : last ? 'last' : true, noBottom: last && !!v.related });
+        // Read alongside is a beige band now (user 2026-12-10, "add a background colour in here"), so the column keeps its bottom space
+        // before it (it was noBottom while the two shared the cream)
+        return section({ column: first && last ? 'only' : first ? 'first' : last ? 'last' : true });
       })}
       {/* Read alongside only where the entry has one (GS Mains Probable has none: official information only, user 2026-12-08); without
           it the column keeps its own bottom space */}
       {v.related && <MagazineRelated v={v} />}
       {v.faq && (
-        <SectionWrapper id="questions" labelledBy="faqH" compact>
+        <SectionWrapper id="questions" labelledBy="faqH" compact noTop={!v.related} className="cu:[--hd-in:var(--hd-in-sm)]">
           <MagazineFaq v={v} />
         </SectionWrapper>
       )}

@@ -4,8 +4,11 @@ import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
-import { SEC, Head, H2, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { SEC, Head, H2, LEAD_K, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
+// the shared 36px FAQ title (FAQ_TITLE_36) at Kevin's 1.08 line height, as his /study-materials FAQ (user 2026-12-11)
+const FAQ_TITLE_MAG = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
+import { ReadMoreButton } from '@/components/sections/magazine/magazine-hero';
 import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
 
 // The body sections after the archive, in the client artifact's IA (9soKXEEPHSmZGgv66aMChA; user 2026-12-05, "follow this exact
@@ -39,9 +42,16 @@ function Note({ note }) {
   if (!note) return null;
   return (
     <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
-      <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.text}
+      <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.link ? <NoteText note={note} /> : note.text}
     </p>
   );
+}
+
+// a note's linked words (Kurukshetra's "Yojana summaries", user 2026-12-11), in the article pages' inline link (article-page.jsx LINK)
+const NOTE_LINK = 'cu:text-(--brand) cu:font-semibold cu:underline cu:decoration-[rgba(194,65,12,.3)] cu:decoration-1 cu:underline-offset-[3px] cu:[transition:text-decoration-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:focus-visible:rounded-[2px]';
+function NoteText({ note }) {
+  const [a, b] = note.text.split(note.link.text);
+  return <>{a}<a className={NOTE_LINK} href={note.link.href}>{note.link.text}</a>{b}</>;
 }
 
 // three passes (The Recitals) or four reasons (the summaries): four take the course method's four-up grid, two up from 1280px
@@ -73,7 +83,7 @@ function UseSteps({ s }) {
           {s.items.map(([w, h, x], i) => (
             <li key={h} className="rv cu:relative cu:pb-10 cu:last:pb-0 cu:after:absolute cu:after:left-[-24px] cu:after:top-[9px] cu:after:-bottom-[9px] cu:after:w-px cu:after:bg-[rgba(45,18,4,.12)] cu:after:content-[''] cu:last:after:hidden cu:before:absolute cu:before:z-2 cu:before:left-[-29px] cu:before:top-[3.5px] cu:before:size-[11px] cu:before:box-border cu:before:rounded-full cu:before:bg-[#F9F0E4] cu:before:border-[1.5px] cu:before:border-solid cu:before:border-[rgba(45,18,4,.22)] cu:before:content-[''] cu:before:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:data-[on]:before:bg-(--brand) cu:data-[on]:before:border-(--brand) cu:motion-reduce:before:transition-none" style={{ '--d': `${0.1 + i * 0.06}s` }}>
               {w && <p className="cu:m-0 cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]">{w}</p>}
-              <h3 className={`${w ? 'cu:mt-1' : 'cu:mt-0'} cu:mb-0 cu:[font:400_25px/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-[22px]`}>{h}</h3>
+              <h3 className={`${w ? 'cu:mt-1' : 'cu:mt-0'} cu:mb-0 cu:[font:500_25px/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-[22px]`}>{h}</h3>
               <p className="cu:mt-2 cu:mb-0 cu:max-w-[58ch] cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{x}</p>
             </li>
           ))}
@@ -271,6 +281,13 @@ export function MagazineWhy({ v, wrap }) {
   // more when you have enough space"); the photograph keeps its own shape at the top of the column (data-held) instead of stretching
   // down the longer text, and from 901px it sticks 24px under the header while the text scrolls past (user 2026-12-08, "make the
   // image sticky with some top spacing")
+  // `more` (Yojana; user 2026-12-10, "add readmore to the text to fit with the container"): the first paragraph and Read more, the rest
+  // behind it (the hero intro's box, `initMagazineIntro`). A number shows that many paragraphs first; Yojana shows two (user 2026-12-10,
+  // "when i told you to add readmore the image size was perfect only the bottom text needed readmore we can show the 2 paragraphs and
+  // add read more"); closed, the photograph stretches to the text column, its foot level with the Read button (user 2026-12-10, "if we
+  // increase the image height then we could align it with the read aug cta"), and opened it keeps that height (data-rm-hold)
+  const shown = s.more === true ? 1 : s.more || 0;
+  const more = shown > 0 && s.body.length > shown;
   return (
     <SectionWrapper id="why-monthly" labelledBy="whyH" {...wrap} className={SEC}>
       <div className="cu:grid cu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] cu:items-stretch cu:gap-x-[clamp(32px,4.5vw,64px)] cu:gap-y-7 cu:max-[900px]:grid-cols-1">
@@ -281,14 +298,21 @@ export function MagazineWhy({ v, wrap }) {
             <VideoFacade id={s.watch.video} title={s.watch.videoTitle} play={P.play} />
           </div>
         ) : (
-        <figure data-rm-hold="" data-held="" className="rv cu:m-0 cu:mt-1 cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
+        <figure data-rm-hold="" data-held={more ? undefined : ''} className="rv cu:m-0 cu:mt-1 cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)] cu:min-h-[260px] cu:w-full cu:data-[held]:self-start cu:max-[900px]:mt-0 cu:max-[900px]:h-auto cu:max-[900px]:min-h-0 cu:max-[900px]:aspect-[4/5] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-[#eadbc4] cu:[box-shadow:0_14px_32px_-22px_rgb(80_48_16/.22)] cu:max-[900px]:w-[min(100%,360px)] cu:max-[640px]:w-full cu:max-[640px]:aspect-video" style={{ '--d': '0.05s' }}>
           <img src={s.photo.src} srcSet={photoSrcSet(s.photo.src, s.photo.w)} sizes="(max-width: 900px) 92vw, 38vw" alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" decoding="async" className="cu:block cu:size-full cu:object-cover" style={{ objectPosition: s.photo.pos }} />
         </figure>
         )}
         <div>
           <h2 id="whyH" className={`rv ${H2}`} style={{ '--d': '0.1s' }}>{s.title}</h2>
           <div className="rv" style={{ '--d': '0.14s' }}>
-            {s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in)' : 'cu:mt-4'} ${P_BODY}`}>{p}</p>)}
+            {more ? (
+              <div id="whyBody" data-mag-intro="" className="cu:group/intro">
+                <div data-mag-intro-text="">
+                  {s.body.map((p, i) => <p key={i} data-rm-extra={i >= shown ? '' : undefined} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in-sm)' : 'cu:mt-4'}${i >= shown ? ' cu:hidden cu:group-data-[open]/intro:block' : ''} ${P_BODY}`}>{p}</p>)}
+                </div>
+                <ReadMoreButton controls="whyBody" className="cu:mt-2" />
+              </div>
+            ) : s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in-sm)' : 'cu:mt-4'} ${P_BODY}`}>{p}</p>)}
             {/* a list in the body (The Analyst's four benefits), with the brand diamond, then its closing line */}
             {s.points?.length > 0 && (
               <ul className="cu:m-0 cu:mt-4 cu:p-0 cu:list-none cu:flex cu:flex-col cu:gap-3">
@@ -299,16 +323,16 @@ export function MagazineWhy({ v, wrap }) {
           </div>
           {/* a video series' playlist (Economic Survey's Videos), the section's one action */}
           {s.watch && (
-            <div className="rv cu:mt-7 cu:flex cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
-              {/* on phones the button keeps its own width, centred (user 2026-12-10, Hrishikesh, "make the btn content fit in mobile";
-                  the user, "for mobile you can keep the cta in centre aligned") */}
+            <div className="rv cu:mt-7 cu:flex" style={{ '--d': '0.22s' }}>
+              {/* on phones the button keeps its own width (user 2026-12-10, Hrishikesh, "make the btn content fit in mobile"), left
+                  aligned with the text (user 2026-12-10, "cta left aligned"; it was centred) */}
               <Button className="btn--fit" href={s.watch.href} target="_blank" iconEnd="arrow" ariaLabel={`${s.watch.label}: ${s.watch.title} (${P.newTab})`}>{s.watch.label}</Button>
             </div>
           )}
           {/* a yearly booklet (GS Mains Probable) has no actions here: two parts, not one issue to read, and the archive's cards carry
               them; its "Browse all editions" button was removed (user 2026-12-08, "remove this cta") */}
           {L && !v.edition && !v.watch && (
-            <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
+            <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3" style={{ '--d': '0.22s' }}>
               {/* Read alone: "Browse all issues" (a link up to #issues, the archive right under the hero) was removed (user 2026-12-09,
                   "not needed because it is redirecting to the same page top section") */}
               <Button className="btn--fit" href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
@@ -329,8 +353,8 @@ export function MagazineFaq({ v }) {
     <div id="faq" className="cu:[background:none]! cu:text-center">
       {/* a page section after Read alongside (the artifact's order), so the homepage FAQ's own title and intro (the .h2 and .intro
           of faq.jsx), centred, as Resources above it */}
-      <h2 id="faqH" className="h2 h2--sec rv cu:mt-0! cu:mx-auto" style={{ '--d': '0.05s' }}>{s.title}</h2>
-      {s.lead && <p className="intro rv cu:mx-auto cu:max-w-[420px] cu:text-balance" style={{ '--d': '0.1s' }}>{s.lead}</p>}
+      <h2 id="faqH" className={`h2 h2--sec rv cu:mt-0! cu:mx-auto ${FAQ_TITLE_MAG}`} style={{ '--d': '0.05s' }}>{s.title}</h2>
+      {s.lead && <p className={`intro rv cu:mx-auto cu:max-w-[620px]! cu:text-pretty ${LEAD_K}`} style={{ '--d': '0.1s' }}>{s.lead}</p>}
       <FaqList items={s.items} reveal className="cu:mt-(--hd-gap)! cu:mx-auto! cu:max-w-[1000px]! cu:w-full cu:text-left" />
     </div>
   );
@@ -341,7 +365,9 @@ export function MagazineFaq({ v }) {
 export function MagazineRelated({ v }) {
   const s = v.related;
   // our own pages open in place; the official site's in a new tab until ours exist
-  return <Resources items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!" />;
+  return <Resources rail={s.items.length > 3} items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
+    // on the beige #F3E8D6 (--hero-beige), plain, no jaali (user 2026-12-10, "add a background colour in here", then "pattern no needed"; ! over v49.css's transparent main #resources)
+    className="cu:bg-(--hero-beige)! cu:[--hd-in:var(--hd-in-sm)]" />;
 }
 
 export function initMagazineUse() {

@@ -29,7 +29,7 @@ const ROW = 'cu:[&:not([hidden])]:flex cu:m-0 cu:p-0 cu:pt-[calc(var(--dh)*.45)]
 export default function CourseToppers() {
   const T = P.toppers;
   return (
-    <div id="rank-holders" data-tp-host="" className="rv cu:@container cu:relative cu:isolate cu:mt-8 cu:py-14 cu:max-[640px]:mt-7 cu:max-[640px]:py-10 cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:-left-[100vw] cu:before:-right-[100vw] cu:before:content-[''] cu:before:[background:var(--ground-beige)] cu:before:[background-size:100%_100%,36px_36px,auto] cu:before:[background-attachment:fixed,scroll,scroll] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH" data-course-ranks>
+    <div id="rank-holders" data-tp-host="" className="rv cu:@container cu:relative cu:isolate cu:mt-8 cu:py-14 cu:max-[640px]:mt-7 cu:max-[640px]:py-10 cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:-left-[100vw] cu:before:-right-[100vw] cu:before:content-[''] cu:before:[background:var(--ground-beige)] cu:before:[background-size:100%_100%,36px_36px,auto]! cu:before:[background-attachment:fixed,scroll,scroll]! cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="rankH" data-course-ranks>
       <Stylesheet href="/css/podium.css" />
       <svg width="0" height="0" aria-hidden="true" focusable="false" className="cu:absolute">
         <clipPath id="pdPhoto" clipPathUnits="objectBoundingBox">

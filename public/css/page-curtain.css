@@ -1,0 +1,70 @@
+/* Page-to-page curtain (components/layout/page-curtain.jsx; user 2026-12-10, "implement a curtain page to page transition").
+   The brand orange of the logo intro, with its kinari border on both edges, sweeps up over the page on an internal link
+   (html.vrc-cover, set by initPageCurtain), the next page opens under it (html.vrc-on, set by the boot script before paint)
+   and it carries on upward off the screen (html.vrc-lift). Hidden (display: none) at every other time, so it costs nothing
+   and its mandala is only fetched the first time it shows. Never under reduced motion. */
+#page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: none;
+  overflow: visible;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, #E85020 0%, var(--brand, #C2410C) 55%, var(--brand-d, #A8380A) 100%);
+  transform: translateY(calc(100% + 30px));
+  will-change: transform;
+}
+#page-curtain::before,
+#page-curtain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: url(/assets/img/patterns/kinari.svg) 0 0 / 40px 30px repeat-x;
+}
+#page-curtain::before { bottom: 100%; transform: scaleY(-1); }
+#page-curtain::after { top: 100%; }
+.page-curtain__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(620px, 110vw, 80svh);
+  aspect-ratio: 1;
+  background: url(/assets/img/patterns/mandala.svg) center / contain no-repeat;
+  filter: brightness(0) invert(1);
+  opacity: .16;
+  transform: translate(-50%, -50%);
+}
+
+html.vrc-cover #page-curtain {
+  display: block;
+  pointer-events: auto;
+  animation: vrc-cover .56s cubic-bezier(.7, 0, .2, 1) both;
+}
+html.vrc-cover .page-curtain__ring { animation: vrc-ring-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+html.vrc-on #page-curtain {
+  display: block;
+  pointer-events: auto;
+  transform: none;
+}
+html.vrc-lift #page-curtain {
+  pointer-events: none;
+  animation: vrc-lift .82s cubic-bezier(.7, 0, .2, 1) both;
+}
+html.vrc-lift .page-curtain__ring { animation: vrc-ring-out .82s cubic-bezier(.7, 0, .2, 1) both; }
+
+@keyframes vrc-cover { from { transform: translateY(calc(100% + 30px)); } to { transform: none; } }
+@keyframes vrc-lift { from { transform: none; } to { transform: translateY(calc(-100% - 30px)); } }
+@keyframes vrc-ring-in {
+  from { opacity: 0; transform: translate(-50%, -38%) rotate(-30deg) scale(.86); }
+  to { opacity: .16; transform: translate(-50%, -50%) rotate(0) scale(1); }
+}
+@keyframes vrc-ring-out {
+  from { opacity: .16; transform: translate(-50%, -50%) rotate(0) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -30%) rotate(24deg) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-curtain { display: none !important; }
+}

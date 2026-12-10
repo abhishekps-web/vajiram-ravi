@@ -88,22 +88,14 @@ export default function CurrentAffairsPage() {
         <main id="top" className="ab fr course-page">
           {/* 1. the head: the course index's */}
           {/* (no Read more under the introduction: user 2026-12-09, "remove this from study materials hero section") */}
-          <PageHero id="frHero" crumbs={CRUMBS} eyebrow={null} title={frHero.title}>{frHero.intro}</PageHero>
+          {/* the materials section's introduction joins the hero lede, and that section has no heading of its own (user 2026-12-10, "can we
+              merge this to the sub heading in the hero and remove it from here"; "Free collections, all in one place" and its line) */}
+          <PageHero id="frHero" crumbs={CRUMBS} eyebrow={null} title={frHero.title}>{frHero.intro} {frMaterials.intro}</PageHero>
 
           <div className="kv">
             {/* 2. all study materials: Kevin's Free resources section */}
-            <section className="sm kv-res fr-mats" id="materials" aria-labelledby="frMat">
+            <section className="sm kv-res fr-mats" id="materials" aria-label={frMaterials.label}>
               <div className="sm__in">
-                <div className="sm__head">
-                  <div className="sm__titles">
-                    <h2 id="frMat" className="h2 h2--sec rv" style={d(0.12)}>
-                      {frMaterials.heading}
-                    </h2>
-                    <p className="intro rv" style={d(0.2)}>
-                      {frMaterials.intro}
-                    </p>
-                  </div>
-                </div>
                 {/* on phones a swipe row with the homepage Resources' dots (user 2026-12-08, mobile pass; was nine folders stacked,
                     about 4,400px); from 761px the grid as before, the dots hidden */}
                 <div className="fr-mcar" data-car data-car-name="Materials">
@@ -124,15 +116,26 @@ export default function CurrentAffairsPage() {
                 <h2 id="frSrc" className="h2 h2--sec rv" style={d(0.12)}>
                   {frSources.heading}
                 </h2>
-                <p className="fr-band__lede rv" style={d(0.2)}>
-                  {frSources.paragraphs[0]}
-                </p>
-                <div className="fr-band__more rv" style={d(0.26)}>
-                  {frSources.paragraphs.slice(1).map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
+                {/* on phones the first three lines (the first sentence), the rest behind Read more (user 2026-12-10, "after the first sentence we can
+                    add a read more link button"; it had been removed on 2026-12-09, "remove the read more"): the magazine hero intro's Read more,
+                    its markup and initMagazineIntro (site-wide), which eases the text open and turns the chevron. From 761px all of it shows and
+                    the button is hidden (current-affairs.css) */}
+                <div id="frSrcText" className="fr-band__rmbox" data-mag-intro="">
+                  <div data-mag-intro-text="">
+                    <p className="fr-band__lede rv" style={d(0.2)}>
+                      {frSources.paragraphs[0]}
+                    </p>
+                    <div className="fr-band__more rv" style={d(0.26)}>
+                      {frSources.paragraphs.slice(1).map((p) => (
+                        <p key={p.slice(0, 24)}>{p}</p>
+                      ))}
+                    </div>
+                  </div>
+                  <button type="button" className="fr-band__rm" data-mag-intro-btn="" data-more={frReadMore.more} data-less={frReadMore.less} aria-expanded="false" aria-controls="frSrcText">
+                    <span>{frReadMore.more}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
                 </div>
-                {/* (no Read more under the paragraphs: user 2026-12-09, "remove the read more") */}
               </div>
               {/* the four sources beside it as folder cards like the materials' (7 Dec 2026, the user), in a carousel a page of two at a time
                   (one and a part on phones): the course detail page's rail, a track that snaps card by card, with his round arrows at

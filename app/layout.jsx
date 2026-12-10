@@ -1,10 +1,11 @@
 import Script from 'next/script';
 import Preloader, { preloaderBoot } from '@/components/layout/preloader';
 import SiteBehaviour from '@/components/layout/site-behaviour';
+import PageCurtain, { curtainBoot } from '@/components/layout/page-curtain';
 import WhatsAppButton from '@/components/layout/whatsapp-button';
 import DevCssReload from '@/components/layout/dev-css-reload';
 import DevReveal from '@/components/layout/dev-reveal';
-import { ENABLE_PRELOADER, INTRO_ONCE_PER_SESSION } from '@/lib/config';
+import { ENABLE_PRELOADER, INTRO_ONCE_PER_SESSION, ENABLE_PAGE_CURTAIN } from '@/lib/config';
 import { BASE_CSS } from '@/lib/css-layers.mjs';
 import { cssVersion } from '@/lib/css-version.mjs';
 
@@ -42,7 +43,7 @@ const BASE_HREFS = process.env.NODE_ENV === 'development'
 // preloader off only html.js is set.
 const BOOT = (ENABLE_PRELOADER
   ? preloaderBoot({ oncePerSession: INTRO_ONCE_PER_SESSION })
-  : "document.documentElement.classList.add('js')");
+  : "document.documentElement.classList.add('js')") + (ENABLE_PAGE_CURTAIN ? ';' + curtainBoot() : '');
 
 export default function RootLayout({ children }) {
   return (
@@ -62,6 +63,7 @@ export default function RootLayout({ children }) {
       </head>
       <body suppressHydrationWarning>
         {ENABLE_PRELOADER && <Preloader />}
+        {ENABLE_PAGE_CURTAIN && <PageCurtain />}
         {children}
         <WhatsAppButton />
         <SiteBehaviour />

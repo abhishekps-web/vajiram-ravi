@@ -4,6 +4,7 @@ import FilterBar from '@/components/ui/filter-bar';
 import CardRail from '@/components/ui/card-rail';
 import Dialog from '@/components/ui/dialog';
 import Button from '@/components/ui/button';
+import CarouselDots from '@/components/ui/carousel-dots';
 import { SHEET_TOPPERS, SHEET_EXAMS, SHEETS_PAGE as P, PAPERS, EXAM_FILTER, SHEET_PAPERS, SHEET_SINGLE } from '@/lib/data/answer-sheets';
 
 const PORTRAIT = '/assets/img/toppers/portrait/placeholder-topper.webp';
@@ -27,7 +28,7 @@ const DLG_FILES = 'cu:p-5! cu:pt-4! cu:max-[560px]:grid-cols-1';
 // warm hover shadow with the card lift (§7, §9: -3px, 0 14px 30px -22px rgba(60,25,5,.45); was -2px and an unlisted shadow)
 // (user 2026-12-05, "fix the colour") on the paper card the beige tile read muddy, so it is a soft white wash with the paper card's hairline ring
 const FILE = [
-  'cu:group/file cu:relative cu:z-[2] cu:grid cu:grid-cols-[32px_minmax(0,1fr)_auto] cu:items-center cu:gap-2.5 cu:h-full cu:p-2 cu:pr-2.5 cu:rounded-lg cu:no-underline cu:border-0 cu:max-[560px]:grid-cols-[28px_minmax(0,1fr)] cu:max-[560px]:gap-1.5 cu:max-[560px]:px-1.5',
+  'cu:group/file cu:relative cu:z-[2] cu:grid cu:grid-cols-[32px_minmax(0,1fr)_auto] cu:items-center cu:gap-2.5 cu:h-full cu:p-2 cu:pr-2.5 cu:rounded-lg cu:no-underline cu:border-0 cu:max-[560px]:grid-cols-[28px_minmax(0,1fr)_auto] cu:max-[560px]:gap-1.5 cu:max-[560px]:pl-1.5',
   'cu:bg-[rgba(255,255,255,.62)] cu:shadow-[0_0_0_1px_rgba(120,95,55,.12)] cu:[transition:background-color_.25s_var(--ease),box-shadow_.3s_var(--ease),transform_.3s_var(--ease)]',
   'cu:fine:hover:bg-white cu:fine:hover:shadow-[0_0_0_1px_rgba(194,65,12,.14),0_14px_30px_-22px_rgba(60,25,5,.45)] cu:fine:hover:[transform:translateY(-3px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:motion-reduce:transition-none',
 ].join(' ');
@@ -40,8 +41,8 @@ const FILE_IC = 'cu:grid cu:place-items-center cu:size-8 cu:max-[560px]:size-7 c
 const FILE_T = 'cu:block cu:[font:600_16px/1.15_var(--f)] cu:text-(--ink) cu:truncate';
 const FILE_S = 'cu:block cu:mt-0.5 cu:[font:400_12.5px/1.4_var(--f)] cu:text-[#6B5A4E] cu:truncate';
 // the download arrow keeps its colour on hover (user 2026-12-10, "i can still see download icon color changing while hovering, that is not
-// needed"; it turned brand): only its 2px nudge down
-const FILE_GO = 'cu:size-4 cu:text-[#8A776A] cu:[transition:transform_.3s_var(--ease)] cu:fine:group-hover/file:[transform:translateY(2px)] cu:max-[560px]:hidden';
+// needed"; it turned brand): only its 2px nudge down. Shown on phones too (user 2026-12-10, "download icon is missing": it was hidden up to 560px)
+const FILE_GO = 'cu:size-4 cu:text-[#8A776A] cu:[transition:transform_.3s_var(--ease)] cu:fine:group-hover/file:[transform:translateY(2px)]';
 // a download mark (arrow into a tray), nudging down on hover (user 2026-12-09, "change the arrow to download icon"; was a north-east arrow)
 const GO = <svg className={FILE_GO} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7.5M4.8 6.8 8 10l3.2-3.2M2.5 11v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V11" /></svg>;
 const copyLabel = s => (s.t.includes(' · ') ? s.t.split(' · ').slice(1).join(' · ') : SHEET_SINGLE);
@@ -71,7 +72,7 @@ function FileTile({ s, name }) {
 // button (the cards' onDark primary with the arrow disc). On hover the front tips forward a little and the sheets rise out; a click anywhere on
 // the folder opens the dialog with every copy to download. Earlier versions: scratchpad answer-sheets-page.v2.jsx (paper card, file tiles),
 // .v3.jsx (folder-tab card), .v4.jsx (glass folder).
-const F_CARD = 'cf-card cu:group cu:relative cu:h-[298px] cu:max-[560px]:h-[312px] cu:p-0! cu:gap-0! cu:border-0! cu:bg-transparent! cu:shadow-none! cu:cursor-pointer cu:[perspective:1100px] cu:fine:hover:[translate:0_-4px]!';
+const F_CARD = 'cf-card cu:group cu:relative cu:h-[318px] cu:max-[560px]:h-[324px] cu:p-0! cu:gap-0! cu:border-0! cu:bg-transparent! cu:shadow-none! cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[perspective:1100px] cu:fine:hover:[translate:0_-4px]!';
 const F_GRAIN = 'cu:before:absolute cu:before:inset-0 cu:before:rounded-[inherit] cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:bg-[length:200px_auto] cu:before:opacity-45 cu:before:mix-blend-soft-light cu:before:pointer-events-none';
 const F_BACK = [
   'cu:absolute cu:inset-x-0 cu:top-[22px] cu:bottom-0 cu:rounded-[6px] cu:rounded-tl-none cu:[background:linear-gradient(#ECDABA,#E3CDA6_70%)]',
@@ -101,7 +102,7 @@ const Q_SEC = 'cu:relative cu:justify-self-center cu:mt-[5px] cu:px-[5px] cu:py-
 const Q_Q = 'cu:relative cu:flex cu:items-end cu:gap-[4px] cu:mt-[6px] cu:[font:600_5.5px/1_var(--f-title)] cu:text-[#2A2016]';
 const Q_LINE = 'cu:flex-1 cu:h-0 cu:[border-bottom:1px_solid_rgba(42,32,22,.35)]';
 const F_FRONT = [
-  'cu:absolute cu:inset-x-0 cu:bottom-0 cu:top-[96px] cu:flex cu:flex-col cu:p-[22px] cu:max-[560px]:p-[18px] cu:rounded-[6px] cu:rounded-t-[2px]',
+  'cu:absolute cu:inset-x-0 cu:bottom-0 cu:top-[96px] cu:flex cu:flex-col cu:p-[26px] cu:max-[560px]:py-[22px] cu:max-[560px]:px-5 cu:rounded-[6px] cu:rounded-t-[2px]',
   'cu:[background:linear-gradient(178deg,#F9EFDA,#F5E8CE_30%,#EFDFC0)]',
   'cu:shadow-[inset_0_1px_0_rgba(255,250,235,.9),inset_0_2px_0_rgba(110,66,18,.12),inset_0_0_0_1px_rgba(110,66,18,.2),0_-8px_12px_-8px_rgba(60,30,5,.45),0_2px_3px_rgba(60,30,5,.18),0_24px_34px_-22px_rgba(60,30,5,.5)]',
   F_GRAIN,
@@ -115,7 +116,10 @@ const F_FACE = 'cu:shrink-0 cu:relative cu:size-16 cu:max-[560px]:size-14 cu:ove
 const F_TAG = 'cu:relative cu:block cu:[font:700_12px/1.2_var(--f)] cu:uppercase cu:tracking-[.06em] cu:text-[#E57512]';
 const F_NAME = 'cu:relative cu:mt-1.5 cu:mb-0 cu:line-clamp-2 cu:min-[561px]:line-clamp-1 cu:[font:600_22px/1.2_var(--f-title)] cu:tracking-[-.015em] cu:text-[#2A2016] cu:text-pretty';
 const F_DESC = 'cu:relative cu:mt-1 cu:mb-0 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]';
-const F_STUB = 'cu:relative cu:mt-auto cu:pt-[16px] cu:mb-2 cu:[border-top:1px_dashed_#C9A98C]';
+// the homepage Free resources card's spacing (user 2026-12-10, "use the same card spacing", after two passes the same day at an even
+// 18px and 24px step): the front's 26px padding (22px 20px on phones), the 1.5px dashed rule, 18px from it to the button, 26px under the
+// button; the card 318px from 561px (was 298), so the text sits 31px over the rule as on the resource card; 324px on phones (was 312), so a two-line name keeps 18px over the rule (it had 6)
+const F_STUB = 'cu:relative cu:mt-auto cu:pt-[18px] cu:[border-top:1.5px_dashed_#C9A98C]';
 const Sheet = ({ cls, title, sub }) => (
   <span className={`${F_SHEET} ${cls}`} aria-hidden="true">
     <span className={Q_FRAME} />
@@ -157,6 +161,46 @@ function SheetCard({ t, featured = false, onMore }) {
   );
 }
 
+// the AIR 1 folders' row with the /courses featured row's dots under it (user 2026-12-10, "carousel indicator missing", on phones): one dot
+// per page of cards in view (CourseFinder.jsx's metrics), the current one following the scroll, a dot scrolling to its page; no dots while
+// every card is in view
+function FeatRail({ children }) {
+  const row = useRef(null);
+  const [pos, setPos] = useState({ n: 1, i: 0 });
+  const metrics = tr => {
+    const cs = getComputedStyle(tr);
+    const gap = parseFloat(cs.columnGap) || 0;
+    const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const step = (tr.firstElementChild?.getBoundingClientRect().width || tr.clientWidth) + gap;
+    const per = Math.max(1, Math.floor((tr.clientWidth - pad + gap + 1) / step));
+    return { page: per * step, n: Math.max(1, Math.ceil(tr.children.length / per)), max: tr.scrollWidth - tr.clientWidth };
+  };
+  const upd = useCallback(() => {
+    const tr = row.current;
+    if (!tr) return;
+    const { page, n, max } = metrics(tr);
+    const i = tr.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, Math.max(0, Math.round(tr.scrollLeft / page)));
+    setPos(p => (p.n === n && p.i === i ? p : { n, i }));
+  }, []);
+  useEffect(() => {
+    upd();
+    window.addEventListener('resize', upd);
+    return () => window.removeEventListener('resize', upd);
+  }, [upd]);
+  const go = i => {
+    const tr = row.current;
+    if (tr) tr.scrollTo({ left: i * metrics(tr).page, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  return (
+    <>
+      <div className="cf-feat__car">
+        <div className="cf-feat__grid" ref={row} onScroll={upd} tabIndex={0} role="region" aria-label={P.featured}>{children}</div>
+      </div>
+      {pos.n > 1 && <div className="cf-feat__dots"><CarouselDots tone="hero" label={P.featured} labels={Array.from({ length: pos.n }, (_, k) => `${P.featured}, ${k + 1} of ${pos.n}`)} active={pos.i} onSelect={go} /></div>}
+    </>
+  );
+}
+
 // the topper's portrait beside the name in the dialog's title, the folder card's exam and paper count under it (user 2026-12-09, "add
 // this in modal too"), the folder card's face a size down (user 2026-12-09, "add topper image in the
 // modal"; the same placeholder portrait as the cards until the toppers' photos are in the data)
@@ -165,7 +209,10 @@ const DLG_FACE = 'cu:shrink-0 cu:relative cu:size-12 cu:overflow-hidden cu:round
 // the page dimmed and blurred behind the open folder (user 2026-12-10, "i need the background a dim and blur now blur is missing"): the
 // site's modal backdrop, the Let's talk modal's (talk-modal.jsx: rgba(26,10,2,.42) and a 6px blur), over the shared .dlg's plain dim
 // (v25.css, which wins without the !)
-const SHEETS_DLG = 'dlg cu:backdrop:bg-[rgba(26,10,2,.42)]! cu:backdrop:backdrop-blur-[6px]';
+// No focus ring on the dialog box itself (user 2026-12-10, "remove the dark orange stroke outline, it appears some times"): it takes focus on
+// open so screen readers start inside it, and the site-wide :focus-visible ring (v25.css) drew round it whenever the browser counted that as
+// keyboard focus; the close button and the PDF rows keep their own rings
+const SHEETS_DLG = 'dlg cu:backdrop:bg-[rgba(26,10,2,.42)]! cu:backdrop:backdrop-blur-[6px] cu:focus-visible:outline-none!';
 function SheetsDialog({ open, onClose }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(null);
@@ -217,7 +264,7 @@ function SheetsDialog({ open, onClose }) {
   const files = shown ? filesOf(shown.t, shown.paper) : [];
   return (
     <div ref={el => { ref.current = el?.querySelector('dialog') ?? null; }} className="cu:contents">
-      <Dialog id="sheetsDlg" className={SHEETS_DLG} titleId="sheetsDlgH" closeId="sheetsDlgX" title={shown ? <span className="cu:flex cu:items-center cu:gap-3.5"><span className={DLG_FACE}><img className="cu:absolute cu:inset-x-0 cu:bottom-0 cu:w-full cu:h-[92%] cu:object-cover cu:object-top" src={PORTRAIT} alt="" width="112" height="112" decoding="async" /></span><span className="cu:min-w-0"><span className="cu:block">{P.allTitle(shown.t.n, shown.t.r)}</span><span className="cu:block cu:mt-0.5 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]">{EXAM[shown.t.x].label} · {plural(shown.t.sheets.length, P.copy)}</span></span></span> : ''}
+      <Dialog id="sheetsDlg" className={SHEETS_DLG} titleId="sheetsDlgH" closeId="sheetsDlgX" title={shown ? <span className="cu:flex cu:items-center cu:gap-3.5"><span className={DLG_FACE}><img className="cu:absolute cu:inset-x-0 cu:bottom-0 cu:w-full cu:h-[92%] cu:object-cover cu:object-top" src={PORTRAIT} alt="" width="112" height="112" decoding="async" /></span><span className="cu:min-w-0"><span className={`${F_TAG} cu:mb-1`}>AIR {shown.t.r}</span><span className="cu:block">{shown.t.n}</span><span className="cu:block cu:mt-0.5 cu:truncate cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5A4632]">{EXAM[shown.t.x].label} · {plural(shown.t.sheets.length, P.copy)}</span></span></span> : ''}
         listClass={`${FILES} ${DLG_FILES}`}>
         {shown && files.map(s => <FileTile key={s.href} s={s} name={shown.t.n} />)}
       </Dialog>
@@ -266,28 +313,34 @@ export default function AnswerSheetsPage() {
       <FilterBar query={query} onQuery={setQuery} searchLabel={P.search} count={toppers} noun={P.noun}
         filters={[{ label: P.exam, value: exam, onChange: setExam, items: EXAM_FILTER }, { label: P.paper, value: paper, onChange: setPaper, items: PAPERS }]} />
 
-      <section className="cf-cols cu:grid-cols-[minmax(0,1fr)]! cu:gap-0!" aria-label={P.catalogue}>
+      {/* rows of folders 40px apart (user 2026-12-10, "the spacing issue in the row of cards"): at the grid's 18px the next folder's tab
+          nearly touched the pocket above it, its shadow included; the columns stay 18px apart. Show all's rows the same 40px under the first.
+          Their clipping box (.cf-extra__in, hidden so it can ease open) has 40px under the cards, not the shared 14px, so the folders' shadow
+          (about 36px deep) is not cut off (user 2026-12-10, "the shadow is clipped"); once open it is pulled 26px back up, so the gap to
+          Show fewer stays as it was. Its bottom padding the page's one compact space (its top stays 40px, the filter bar to the count, as on the magazine archives), .65 of --sec-y (user 2026-12-10, "make
+          the padding consistent refer the current affairs 2026 study materials page"; was 90px) */}
+      <section className="cf-cols cu:grid-cols-[minmax(0,1fr)]! cu:gap-0! cu:pb-[calc(var(--sec-y)*.65)]! cu:[&_.cf-grid]:gap-y-10 cu:[&_.cf-extra\_\_in_.cf-grid]:mt-10! cu:[&_.cf-extra\_\_in_.cf-grid]:pb-10! cu:[&_.cf-extra[data-open]_.cf-extra\_\_in]:-mb-[26px]" aria-label={P.catalogue}>
         <div className="cf-main">
           <p className={STATUS} role="status">{P.showing} {plural(toppers, P.noun)} · {plural(copies, P.copy)}</p>
 
           {!filtering && firsts.length > 0 && (
-            <section className="cf-feat" aria-labelledby="sheetsFeatH">
+            <section className="cf-feat cu:mb-10! cu:max-[560px]:mb-8!" aria-labelledby="sheetsFeatH">
               <h2 id="sheetsFeatH" className="cf-feat__t cf-rise cu:[font-size:clamp(26px,2.5vw,36px)]!">{P.featured}</h2>
-              <div className="cf-feat__car">
-                <div className="cf-feat__grid" tabIndex={0} role="region" aria-label={P.featured}>
-                  {firsts.map(t => <SheetCard key={keyOf(t)} t={t} paper="all" featured onMore={onMore} />)}
-                </div>
-              </div>
+              <FeatRail>{firsts.map(t => <SheetCard key={keyOf(t)} t={t} paper="all" featured onMore={onMore} />)}</FeatRail>
             </section>
           )}
 
-          <div id="sheetGroups">
+          {/* the exam sections 40px apart, 32px on phones (user 2026-12-10, "reduce the spacing between sections": were 56px and 44px), the
+              same as the rows of folders; the AIR 1 band the same distance over the first */}
+          <div id="sheetGroups" className="cu:[&>.cf-group]:mt-10! cu:max-[560px]:[&>.cf-group]:mt-8!">
             {groups.map(g => (
               <section key={g.id} id={`exam-${g.id}`} className="cf-group" aria-labelledby={`shg-${g.id}`}>
                 <header className="cf-group__head cf-rise">
                   <h2 id={`shg-${g.id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{g.label}</h2>
                   <p className="cf-group__sub">{g.exam} · {plural(g.items.length, P.noun)} · {plural(g.copies, P.copy)}</p>
                 </header>
+                {/* phone dots, one per folder (user 2026-12-10, "in order to show more than 65 cards we need to tweak the carousel indicator"):
+                    more than eight dots slide in a window of five on phones, initDotWindows in carousel-dots.jsx */}
                 <CardRail items={g.items} getKey={keyOf} noun={P.noun} renderItem={t => <SheetCard t={t} paper={paper} onMore={onMore} />} />
               </section>
             ))}

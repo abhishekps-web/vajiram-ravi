@@ -59,7 +59,7 @@ const BOX_H = `cu:m-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,ser
 
 const COVER_WRAP = 'cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10';
 const COVER = 'cu:block cu:max-w-[880px] cu:mx-auto cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-[#EADBC4] cu:shadow-[0_24px_48px_-30px_rgba(45,18,4,.55)] cu:[&_img]:block cu:[&_img]:w-full cu:[&_img]:h-auto';
-const META = 'cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 cu:[font:500_15.5px/1.5_var(--f)] cu:text-[#5A4434]';
+const META = 'cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:max-[760px]:justify-start cu:gap-x-2.5 cu:gap-y-1 cu:[font:500_15.5px/1.5_var(--f)] cu:text-[#5A4434]';
 const META_A = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:fine:hover:text-(--brand) cu:fine:hover:decoration-(--brand) cu:focus-visible:text-(--brand)';
 const DOT = <span aria-hidden="true" className="cu:size-1 cu:rotate-45 cu:bg-(--brand)" />;
 

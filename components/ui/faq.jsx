@@ -83,11 +83,13 @@ export function initFaqTabs() {
   });
 }
 
-export default function FaqSection({ id = 'faq', headingId = 'faqH', title = FAQ_SECTION.title, intro = FAQ_SECTION.intro, items, cta = true, more = false, contact }) {
+export const FAQ_TITLE_36 = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
+
+export default function FaqSection({ id = 'faq', headingId = 'faqH', title = FAQ_SECTION.title, intro = FAQ_SECTION.intro, items, cta = true, more = false, contact, small = false }) {
   return (
     <SectionWrapper id={id} labelledBy={headingId} compact className="sheet sheet--pad sheet--gap faq">
       <div className="faq__l">
-        <h2 id={headingId} className="h2 h2--sec rv cu:mt-0!" style={{ '--d': '.12s' }}>{title}</h2>
+        <h2 id={headingId} className={`h2 h2--sec rv cu:mt-0! ${small ? FAQ_TITLE_36 : ''}`} style={{ '--d': '.12s' }}>{title}</h2>
         {intro && <p className="intro rv" style={{ '--d': '.2s' }}>{intro}</p>}
         {cta && <FaqCta more={more} contact={contact} />}
       </div>

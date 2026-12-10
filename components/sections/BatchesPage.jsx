@@ -29,12 +29,12 @@ function BatchRail({ id, n, open, onToggle, P, children }) {
     const max = el.scrollWidth - el.clientWidth;
     const stops = Math.max(1, n - per() + 1);
     const card = el.scrollLeft >= max - 2 ? stops - 1 : Math.min(stops - 1, Math.max(0, Math.round(el.scrollLeft / (step() || 1))));
-    const d = Math.min(stops, 7);
+    const d = stops;
     setPos(q => { const i = stops > 1 ? Math.round(card / (stops - 1) * (d - 1)) : 0; return q.i === i && q.stops === stops ? q : { i, stops }; });
     setEdge(e => { const prev = el.scrollLeft > 2, next = el.scrollLeft < max - 2; return e.prev === prev && e.next === next ? e : { prev, next }; });
   };
   const slide = dir => tr.current?.scrollBy({ left: dir * per() * step(), behavior: reduced() ? 'auto' : 'smooth' });
-  const dots = Math.min(pos.stops, 7);
+  const dots = pos.stops;
   const go = d => tr.current?.scrollTo({ left: Math.round(d / (dots - 1) * (pos.stops - 1)) * step(), behavior: reduced() ? 'auto' : 'smooth' });
   useEffect(() => {
     const mq = matchMedia('(max-width: 560px)');

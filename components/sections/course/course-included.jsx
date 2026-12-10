@@ -8,10 +8,12 @@ import Tabs, { initTabs } from '@/components/ui/tabs';
 // Over it the How it helps cards' paper stock without their colour (`--paper-grain`, app/tailwind-sections.css: a soft white sheen and a
 // fine fibre grain; user 2026-12-08, "use the texture of How will the ... help you? cards but not the same colour"; it replaced the jaali
 // lattice tried first). The schedule's box (course-schedule.jsx) has no texture: it takes the toggle sand #F9F0E4.
+// No fill or texture since user 2026-12-10 ("remove the bg color"): the box is its #EADBC4 border on the page ground.
 // The box runs the body column's full width, edge to edge with How it helps above and Curriculum below (user 2026-12-08, "there is
 // also an alignment issue with the What's included section"; it was capped at 920px, as the Overview's text, from 2026-12-04).
 // Sub-points take the brand check (user 2026-12-04: what the fee includes or unlocks is the one exception to the diamond list
-// marker; 01d245f swapped them for diamonds by mistake, restored user 2026-12-08, "the bullet points should be check marks like early").
+// marker; 01d245f swapped them for diamonds by mistake, restored user 2026-12-08, "the bullet points should be check marks like early"). Since user 2026-12-10 ("use the same icon used in the table")
+// each is How we compare's tick (course-vs.jsx): a 20px disc in the Enrol now gradient with a white tick; change both together.
 export default function CourseIncluded({ v }) {
   const inc = v.included;
   if (!inc) return null;
@@ -20,7 +22,7 @@ export default function CourseIncluded({ v }) {
       <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{inc.title}</h2>
       <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
       {inc.tabs.map((t, ti) => (
-        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:px-7 cu:py-0 cu:list-none cu:[background:var(--paper-grain),#F6EDE0] cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px]">
+        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:px-7 cu:py-0 cu:list-none cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px]">
           {t.items.map(([n, unit, title, text, points]) => (
             <li key={title} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-3.5 cu:py-6 cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
               <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1">
@@ -32,10 +34,10 @@ export default function CourseIncluded({ v }) {
                 <h3 className="cu:m-0 cu:[font:700_16px/1.35_var(--f)] cu:text-(--ink)">{title}</h3>
                 <p className="cu:mt-1.5 cu:mb-0 cu:text-pretty cu:[font:400_14.5px/1.6_var(--f)] cu:text-(--body)">{text}</p>
                 {points && (
-                  <ul className="cu:grid cu:gap-1.5 cu:mt-2.5 cu:mb-0 cu:p-0 cu:list-none">
+                  <ul className="cu:grid cu:gap-2.5 cu:mt-3 cu:mb-0 cu:p-0 cu:list-none">
                     {points.map((q) => (
                       <li key={q} className="cu:flex cu:items-start cu:gap-2.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-4 cu:shrink-0 cu:mt-[.2em] cu:text-(--brand)"><path d="M4.5 12.5l5 5L19.5 7" /></svg>
+                        <span className="cu:grid cu:place-items-center cu:size-5 cu:shrink-0 cu:mt-px cu:rounded-full cu:bg-[linear-gradient(135deg,#F06A2C_0%,#E85020_45%,#C2410C_100%)] cu:text-white cu:shadow-[0_3px_8px_-3px_rgb(194_65_12/.55)]" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-3.5"><path d="M4.5 8.2l2.3 2.3 4.7-5" /></svg></span>
                         <span>{q}</span>
                       </li>
                     ))}

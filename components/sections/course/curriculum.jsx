@@ -9,14 +9,16 @@ const ALL_T = 'cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[
 const FOLD = 'cu:[transform-box:fill-box] cu:origin-center cu:[transition:transform_.4s_cubic-bezier(.65,0,.35,1)] cu:motion-reduce:transition-none cu:group-aria-expanded:[transform:scaleY(-1)]';
 const FOLD_UP = `${FOLD} cu:fine:group-hover:[transform:translateY(-1px)] cu:fine:group-aria-expanded:group-hover:[transform:translateY(1px)_scaleY(-1)]`;
 const FOLD_DOWN = `${FOLD} cu:fine:group-hover:[transform:translateY(1px)] cu:fine:group-aria-expanded:group-hover:[transform:translateY(-1px)_scaleY(-1)]`;
-const LIST = 'cu:mt-(--hd-gap) cu:border-0 cu:border-y cu:border-solid cu:border-[rgba(45,18,4,.12)] cu:[&>details+details]:[border-top:1px_solid_rgba(45,18,4,.12)]';
+const LIST = 'cu:mt-(--hd-gap)';
+const SEC = "cu:group/sec cu:relative cu:-mx-5 cu:px-5 cu:rounded-[4px] cu:[transition:background-color_.3s,box-shadow_.3s] cu:motion-reduce:transition-none cu:after:content-[''] cu:after:absolute cu:after:inset-x-5 cu:after:bottom-0 cu:after:h-px cu:after:bg-[rgba(45,18,4,.12)] cu:first:before:content-[''] cu:first:before:absolute cu:first:before:inset-x-5 cu:first:before:top-0 cu:first:before:h-px cu:first:before:bg-[rgba(45,18,4,.12)] cu:open:bg-[#FFF4E8] cu:open:shadow-[inset_0_0_0_1px_rgba(45,18,4,.08),0_10px_22px_-18px_rgba(120,50,10,.22)] cu:open:after:opacity-0 cu:open:before:opacity-0 cu:[&:has(+[open])]:after:opacity-0 cu:[&.is-closing]:bg-transparent! cu:[&.is-closing]:shadow-none!";
 const SUM = 'cu:group/sum cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const CHEV = 'cu:size-4 cu:shrink-0 cu:text-(--brand) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none';
-const SEC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand)';
+const SEC_I = 'cu:shrink-0 cu:w-6 cu:[font:600_18px/1.35_var(--f)] cu:text-(--brand) cu:[font-variant-numeric:tabular-nums]';
+const SEC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand) cu:group-open/sec:text-(--brand) cu:group-[.is-closing]/sec:text-(--ink)';
 const SEC_N = 'cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
 // two columns in every section (user 2026-12-08, "make it two column in all curriculum"; was three, two from 900px): topics like
 // "Constitutional framework and evolution" wrapped in the third-width columns. Phones keep one.
-const TOPICS = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:pl-7 cu:pr-0 cu:pt-1 cu:pb-5 cu:list-none cu:max-[640px]:grid-cols-1';
+const TOPICS = 'cu:grid cu:grid-cols-2 cu:gap-x-8 cu:gap-y-2.5 cu:m-0 cu:ml-9 cu:pl-0 cu:pr-0 cu:pt-4 cu:pb-5 cu:border-0 cu:border-t cu:border-dashed cu:border-[rgba(194,65,12,.3)] cu:list-none cu:max-[640px]:grid-cols-1';
 const TOPIC = "cu:relative cu:pl-5 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--ink) cu:before:absolute cu:before:left-0.5 cu:before:top-[.5em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand) cu:before:content-['']";
 
 const UNFOLD = (
@@ -43,12 +45,13 @@ export default function CourseCurriculum({ v }) {
         </button>
       </div>
       <div className={LIST}>
-        {v.content.map(([title, items]) => (
-          <details key={title} className="cu:group/sec" data-cc-sec data-acc>
+        {v.content.map(([title, items], i) => (
+          <details key={title} className={SEC} data-cc-sec data-acc>
             <summary className={SUM}>
-              {CHEVRON}
+              <span className={SEC_I} aria-hidden="true">{i + 1}</span>
               <span className={SEC_T}>{title}</span>
               <span className={SEC_N}>{P.topics(items.length)}</span>
+              {CHEVRON}
             </summary>
             <ul className={TOPICS}>
               {items.map((t) => <li key={t} className={TOPIC}>{t}</li>)}

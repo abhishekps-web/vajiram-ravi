@@ -8,6 +8,8 @@ const LOOK = {
   ifos: [MAINS, 'IFoS', 'parl'], postal: [PRE, 'Postal course', 'notes'],
 };
 
+export const coverLook = (it) => LOOK[it?.f] || LOOK['gs-11'];
+
 export default function Cover({ it }) {
   const [c, label, art] = LOOK[it.f] || LOOK['gs-11'];
   return (

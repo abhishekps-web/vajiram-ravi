@@ -32,9 +32,13 @@ function ResourceCard({ title, desc, action, tab, image, href, target }) {
 // The homepage's Free resources; other pages pass their own cards and heading (the magazine pages' Read alongside, user 2026-12-05):
 // `label` null drops the eyebrow. The id stays `resources`, so its styles and behaviours apply (one per page).
 // `titleClass`: extra classes for the title (the magazine pages set it to their 36px section titles, user 2026-12-09).
-export default function Resources({ items = RESOURCES, label = 'Free resources', title = 'Your preparation can begin today.', intro = 'Daily current affairs, a monthly magazine and the official papers, free, from the Vajiram & Ravi editorial desk.', titleClass = '' }) {
+// `className`: extra classes for the section (the magazine pages' beige ground, user 2026-12-10).
+// `rail`: the cards as one sliding row at every width with prev / next arrows and a dot per scroll position (the magazine pages'
+// Read alongside with more than three cards, user 2026-12-11, "if there are more cards we are using a carousel approach", the
+// sliding row of the course page's Related courses); the homepage keeps its grid and phone swipe row.
+export default function Resources({ items = RESOURCES, label = 'Free resources', title = 'Your preparation can begin today.', intro = 'Daily current affairs, a monthly magazine and the official papers, free, from the Vajiram & Ravi editorial desk.', titleClass = '', className = '', rail = false }) {
   return (
-    <SectionWrapper id="resources" labelledBy="resrcH" compact className="sm">
+    <SectionWrapper id="resources" labelledBy="resrcH" compact className={`sm${className ? ` ${className}` : ''}`}>
       <Stylesheet href="/css/resources.css" />
       <div className="sm__in">
         <div className="sm__head">
@@ -44,10 +48,25 @@ export default function Resources({ items = RESOURCES, label = 'Free resources',
             {intro && <p className="intro rv" style={{ '--d': '.2s' }}>{intro}</p>}
           </div>
         </div>
-        <ul className="sm__grid sm__grid--res" id="resGrid">
-          {items.map(r => <ResourceCard key={r.title} {...r} />)}
-        </ul>
-        <CarouselDots className="sm__dots" tone="light" label="Choose a resource" labels={items.map(r => `Show ${r.title}`)} controls="resGrid" />
+        {rail ? (
+          <div className="sm__rail">
+          <ul className="sm__grid sm__grid--res" id="resGrid" data-rail="">
+            {items.map(r => <ResourceCard key={r.title} {...r} />)}
+          </ul>
+          <div className="sm__nav">
+            <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label="Previous resources" className="sm__arw" data-res-prev="" />
+            <CarouselDots className="sm__dots" tone="light" label="Choose a resource" labels={items.map((r, i) => `Show ${i + 1} of ${items.length}`)} controls="resGrid" />
+            <Button variant="outline" size="sm" iconOnly iconStart="arrow" label="Next resources" className="sm__arw" data-res-next="" />
+          </div>
+          </div>
+        ) : (
+          <>
+            <ul className="sm__grid sm__grid--res" id="resGrid">
+              {items.map(r => <ResourceCard key={r.title} {...r} />)}
+            </ul>
+            <CarouselDots className="sm__dots" tone="light" label="Choose a resource" labels={items.map(r => `Show ${r.title}`)} controls="resGrid" />
+          </>
+        )}
       </div>
     </SectionWrapper>
   );
@@ -96,5 +115,32 @@ export function initResourceFloat() {
 }
 
 export function initResourceDots() {
-  bindDots(document.getElementById('resGrid'), $$('#resources .sm__dots > button'));
+  const track = document.getElementById('resGrid');
+  if (track?.hasAttribute('data-rail')) return initResourceRail(track);
+  bindDots(track, $$('#resources .sm__dots > button'));
+}
+
+// the sliding row (`rail`): one step is a card and its gap; a dot per scroll position (the cards that can lead the row), the spare
+// dots hidden; the arrows step one card and turn off at the ends
+function initResourceRail(track) {
+  const dots = $$('#resources .sm__dots > button'), prev = document.querySelector('[data-res-prev]'), next = document.querySelector('[data-res-next]');
+  const cards = [...track.children];
+  const smooth = () => (reduce ? 'auto' : 'smooth');
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+  const stops = () => Math.max(1, cards.length - Math.round((track.clientWidth - parseFloat(getComputedStyle(track).paddingLeft) - parseFloat(getComputedStyle(track).paddingRight) + (step() - cards[0].offsetWidth)) / (step() || 1)) + 1);
+  let tick = 0;
+  const sync = () => {
+    tick = 0;
+    const n = stops(), max = track.scrollWidth - track.clientWidth;
+    const at = track.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, Math.round(track.scrollLeft / (step() || 1)));
+    dots.forEach((d, i) => { d.hidden = i >= n; if (i === at) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max - 2;
+  };
+  dots.forEach((d, i) => d.addEventListener('click', () => track.scrollTo({ left: i * step(), behavior: smooth() })));
+  prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth() }));
+  next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth() }));
+  track.addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(sync); }, { passive: true });
+  addEventListener('resize', sync, { passive: true });
+  sync();
 }

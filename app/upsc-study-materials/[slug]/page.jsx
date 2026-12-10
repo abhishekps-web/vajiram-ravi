@@ -26,7 +26,7 @@ export default async function Page({ params }) {
       {/* the archive's filter bar (the shared FilterBar) is styled there, as on /courses and /answer-sheets */}
       <Stylesheet href="/css/course-finder.css" />
       <NavigationBar />
-      <main id="top" className="course-page">
+      <main id="top" className="course-page" data-mag="">
         <MagazinePage v={v} />
       </main>
       <Footer />
