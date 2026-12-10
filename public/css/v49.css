@@ -2506,6 +2506,11 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
 [data-mag] #resources .rmk--photo { container-type: inline-size; }
 [data-mag] #resources .rmk--photo .rmk__obj { display: flex; align-items: flex-end; width: max-content; height: 172px; }
 [data-mag] #resources .rmk--photo .rmk__obj img { max-width: calc(100cqw - 25px); height: auto; max-height: 172px; }   /* 25px clear on the right, as on the left */
+/* the same on /study-materials' study material cards (user 2026-12-11, "the image is out of the card fix it": GS Mains Probable's
+   picture, 307px wide, ran past its 287px card on phones) */
+#materials .sm__card--res .rmk--photo { container-type: inline-size; }
+#materials .sm__card--res .rmk--photo .rmk__obj { display: flex; align-items: flex-end; width: max-content; height: 172px; }
+#materials .sm__card--res .rmk--photo .rmk__obj img { max-width: calc(100cqw - 25px); height: auto; max-height: 172px; }
 /* the magazine pages' header band on phones as tall as every other page's (user 2026-12-11, "there is a cut in the header due to the bg
    height is less than the header"): the header's white pill (#nav::after) is drawn 8px past the header box, to 62px at 375, and the band
    here ended at --hdr-h + 6px (60px), so the pill's foot sat 2px on the beige hero; now --hdr-h + --hdr-gap (68px) as on About, /faqs
