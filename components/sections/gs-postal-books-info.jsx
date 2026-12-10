@@ -65,8 +65,10 @@ export function GsBooksInside() {
       <p className={`${PARA} cu:mt-(--hd-in) cu:max-w-[820px] cu:mx-auto`} style={{ '--d': '.18s' }}>{rich(W.paras[1])}</p>
       {/* the seven benefits back in cards (user 2026-12-11, "show benefits in card it self"; a day's warm panel of rows between): the shared
           ReasonCards, the icon disc beside the title and the short text under both; three, three, then the seventh centred, from 961px
-          (user 2026-12-11, "use a 3, 3, 1 layout"; was four then three); two by two (the last centred) from 641px; a swipe row with its own dots on phones (bound in gs-postal-books-page.jsx) */}
-      <div className="rv cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:[&_h3]:text-[18px]!" style={{ '--d': '.24s' }}>
+          (user 2026-12-11, "use a 3, 3, 1 layout"; was four then three); two by two (the last centred) from 641px; a swipe row with its own dots on phones (bound in gs-postal-books-page.jsx). The cards are /answer-sheets' Importance cards (user 2026-12-11, "take a look at the cards in
+          this and update the card in the gs postal book"): the shared 22px titles (was 18px) and the row at most 1120px, centred (was the
+          column's full 1316px) */}
+      <div className="rv cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:max-w-[1120px] cu:mx-auto" style={{ '--d': '.24s' }}>
         <ReasonCards id="gsbInsideCards" items={W.points} icons={ICONS} dotsLabel={W.dots}
           className="cu:min-[641px]:flex! cu:min-[641px]:flex-wrap cu:min-[641px]:justify-center cu:min-[641px]:[&>li]:w-[calc((100%_-_var(--card-gap))/2)] cu:min-[961px]:[&>li]:w-[calc((100%_-_2*var(--card-gap))/3)]" />
       </div>
