@@ -6,7 +6,7 @@ import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
 import { SEC, Head, H2, LEAD_K, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
 // the shared 36px FAQ title (FAQ_TITLE_36) at Kevin's 1.08 line height, as his /study-materials FAQ (user 2026-12-11)
-const FAQ_TITLE_MAG = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
+const FAQ_TITLE_MAG = 'cu:[font:500_clamp(26px,2.8vw,40px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { ReadMoreButton } from '@/components/sections/magazine/magazine-hero';
 import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
@@ -378,7 +378,7 @@ export function MagazineFaq({ v }) {
 export function MagazineRelated({ v }) {
   const s = v.related;
   // our own pages open in place; the official site's in a new tab until ours exist
-  return <Resources rail={s.items.length > 3} items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
+  return <Resources rail={s.items.length > 3} items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(26px,2.8vw,40px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
     // on the beige #F3E8D6 (--hero-beige), plain, no jaali (user 2026-12-10, "add a background colour in here", then "pattern no needed"; ! over v49.css's transparent main #resources)
     className="cu:bg-(--hero-beige)! cu:[--hd-in:var(--hd-in-sm)]" />;
 }

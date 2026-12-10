@@ -175,7 +175,7 @@ main.ab.ab-page {
    block follows the photograph as "Who we are") */
 /* the title as every page head's (PageHero; user 2026-12-09, "are we following the spacing and typography" of the completed
    pages): 64px at 1440, tracking -.025em, the eyebrow 16px above it and the crumb 18px above that */
-.ab-page .ab-head__h { margin: var(--hd-lbl) auto 0; max-width: 15em; text-align: center; font: 400 clamp(40px, 4.6vw, 64px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; }
+.ab-page .ab-head__h { margin: var(--hd-lbl) auto 0; max-width: 15em; text-align: center; font: 400 clamp(40px, 4.2vw, 60px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; }
 @media (max-width: 640px) { .ab-page .ab-head__h { font-size: 36px; } }
 /* the accent in brand orange under the dark eyebrow, as the homepage Toppers heading on the same beige (user 2026-12-09) */
 .ab-page .ab-head__accent { color: var(--brand); }
@@ -361,10 +361,10 @@ main.ab.ab-page {
 .ab-page .ab-who__p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; color: #4a3f35; }
 
 /* Section titles in Kevin's type, as on our magazine pages (user 2026-12-11, "this page needs some updates we already done", chose
-   "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(24px, 2.5vw, 36px) / 1.08 Newsreader, -.01em; they were the
+   "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(26px, 2.8vw, 40px) / 1.08 Newsreader, -.01em; they were the
    homepage's 60px / 400 `--h2`. The page title (`.ab-head__h`, PageHero's 64px) is unchanged; leads and gaps are not part of this. */
 .ab-page .h2.h2--sec:not(.ab-head__h) {
-  font: 500 clamp(24px, 2.5vw, 36px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
+  font: 500 clamp(26px, 2.8vw, 40px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
   letter-spacing: -.01em !important;
   max-width: none !important; /* the homepage .h2 cap, 540px, was set for 60px type and broke these into two lines */
 }

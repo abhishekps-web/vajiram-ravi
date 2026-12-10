@@ -200,7 +200,7 @@
 .fr-page .kv .fr-steps { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; background: var(--brand); color: #fff; }
 .fr-page .kv .fr-steps::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14;
   background: url(/assets/img/patterns/jaali.svg); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
-.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.2vw, 32px)/1.15 var(--f-title);   /* 32px on desktop, this title only (user 2026-12-11, "Only for this follow 32"; the other titles are 40px) */ letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title);   /* 32px on desktop, this title only (user 2026-12-11, "Only for this follow 32"; the other titles are 40px) */ letter-spacing: -.01em; color: #fff; text-wrap: balance; }
 .fr-page .kv .fr-steps__list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
 .fr-page .kv .fr-steps__list li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: baseline; }
 .fr-page .kv .fr-steps__n { font: 400 var(--body-fs)/var(--body-lh) var(--f); font-variant-numeric: tabular-nums; color: rgba(255, 248, 238, .7); transition: transform .45s var(--spring, ease); }
@@ -246,10 +246,10 @@
    "for faq section lets keep it at 60 px") */
 .fr-page .kv .h2.h2--sec, .fr-page #benefits .h2, .fr-page #faq .h2 {
   /* 36px on desktop, medium (user 2026-12-09, "make it 36px", "update the font weight to medium", as the course page's section titles; was 400 clamp(32px, 3vw, 42px)) */ /* 40px since user 2026-12-11 ("make it 40px" on the FAQ title, then "for all sub section") */
-  font: 500 clamp(32px, 2.8vw, 40px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
+  font: 500 clamp(26px, 2.8vw, 40px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
 }
 /* "UPSC Study Material Sources" 32px, as the orange band's title (user 2026-12-11, "also for this too") */
-.fr-page .kv .h2.h2--sec#frSrc { font-size: clamp(26px, 2.2vw, 32px); }
+.fr-page .kv .h2.h2--sec#frSrc { font-size: clamp(26px, 2.8vw, 40px); }
 .fr-page .kv .intro, .fr-page .kv .sm__titles .intro, .fr-page #benefits .intro, .fr-page #faq .intro {
   margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
 }

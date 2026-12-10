@@ -105,7 +105,7 @@ export default function GsPostalBooksPage() {
               {groups.map(g => (
                 <section key={g.id} id={`sub-${g.id}`} className="cf-group" aria-labelledby={`gsbg-${g.id}`} hidden={g.n === 0}>
                   <header className="cf-group__head rv">
-                    <h2 id={`gsbg-${g.id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{g.t}</h2>
+                    <h2 id={`gsbg-${g.id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]!">{g.t}</h2>
                     <p className="cf-group__sub">{g.sub}</p>
                   </header>
                   <BookRail g={g} books={g.books} shown={shown} />

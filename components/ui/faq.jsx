@@ -83,7 +83,7 @@ export function initFaqTabs() {
   });
 }
 
-export const FAQ_TITLE_36 = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
+export const FAQ_TITLE_36 = 'cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
 
 export default function FaqSection({ id = 'faq', headingId = 'faqH', title = FAQ_SECTION.title, intro = FAQ_SECTION.intro, items, cta = true, more = false, contact, small = false }) {
   return (

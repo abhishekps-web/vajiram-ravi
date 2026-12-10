@@ -325,7 +325,7 @@ export default function AnswerSheetsPage() {
 
           {!filtering && firsts.length > 0 && (
             <section className="cf-feat cu:mb-10! cu:max-[560px]:mb-8!" aria-labelledby="sheetsFeatH">
-              <h2 id="sheetsFeatH" className="cf-feat__t cf-rise cu:[font-size:clamp(26px,2.5vw,36px)]!">{P.featured}</h2>
+              <h2 id="sheetsFeatH" className="cf-feat__t cf-rise cu:[font-size:clamp(26px,2.8vw,40px)]!">{P.featured}</h2>
               <FeatRail>{firsts.map(t => <SheetCard key={keyOf(t)} t={t} paper="all" featured onMore={onMore} />)}</FeatRail>
             </section>
           )}
@@ -336,7 +336,7 @@ export default function AnswerSheetsPage() {
             {groups.map(g => (
               <section key={g.id} id={`exam-${g.id}`} className="cf-group" aria-labelledby={`shg-${g.id}`}>
                 <header className="cf-group__head cf-rise">
-                  <h2 id={`shg-${g.id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{g.label}</h2>
+                  <h2 id={`shg-${g.id}`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]!">{g.label}</h2>
                   <p className="cf-group__sub">{g.exam} · {plural(g.items.length, P.noun)} · {plural(g.copies, P.copy)}</p>
                 </header>
                 {/* phone dots, one per folder (user 2026-12-10, "in order to show more than 65 cards we need to tweak the carousel indicator"):

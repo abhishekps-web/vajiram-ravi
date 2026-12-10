@@ -42,7 +42,7 @@ export default function FaqPage() {
             {FAQ_GROUPS.map((g, n) => (
               <section key={g.id} id={`faq-${g.id}`} className="cf-group" aria-labelledby={`fqg-${g.id}`}>
                 <header className="cf-group__head rv" style={{ '--d': n ? '0s' : '.1s' }}>
-                  <h2 id={`fqg-${g.id}`} className="cf-group__t cu:[font:500_clamp(26px,2.6vw,36px)/1.15_var(--f-title)]!">{g.t}</h2>{/* 36px, 500, as the other info pages' section titles (user 2026-12-09); /courses keeps course-finder.css' 600 34px */}
+                  <h2 id={`fqg-${g.id}`} className="cf-group__t cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title)]!">{g.t}</h2>{/* 36px, 500, as the other info pages' section titles (user 2026-12-09); /courses keeps course-finder.css' 600 34px */}
                 </header>
                 <FaqList items={g.items} reveal className="cu:[#faq_&]:mt-5! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" itemClassName="cu:scroll-mt-[calc(var(--hdr-h,76px)+24px)] cu:max-[1023px]:scroll-mt-[calc(var(--hdr-h,76px)+90px)]" />
               </section>

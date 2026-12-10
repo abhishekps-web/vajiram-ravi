@@ -182,7 +182,7 @@ main.tp { padding: 0; }   /* (the site's main has 35px side padding; the beige h
 .tp-lbl { display: flex; justify-content: center; margin: 0; }
 .tp-lbl__t { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-style: solid; border-width: 0 13px;
   border-image: url(../assets/img/brand/cartouche.svg) 0 13 fill / 0 13px; font: 600 12px/16px Mukta, "Nirmala UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
-.tp-h { max-width: 900px; margin: 22px auto 0; font-size: clamp(40px, 4.5vw, 64px); line-height: 1.02; letter-spacing: -.02em; text-align: center; }
+.tp-h { max-width: 900px; margin: 22px auto 0; font-size: clamp(40px, 4.2vw, 60px); line-height: 1.02; letter-spacing: -.02em; text-align: center; }
 .tp-h em { display: block; font-style: normal; color: var(--tp-brand); }
 .tp-bar { margin-top: calc(var(--tp-bar-h) * -1); }
 .tp-bar > .tp-wrap { display: flex; justify-content: center; }
@@ -829,8 +829,8 @@ html.foot-curtain main.tp, main.tp { padding-top: var(--tp-band);
 .tp-hero__side { object-position: 50% 40%; }
 
 /* the page heading at the courses page's size (review 2026-11-27, "page heading size seems different, use same size from course page":
-   his .cf-h on localhost:3011/courses, clamp(40px, 4.6vw, 64px), line-height 1.02, -.025em), on every width as there */
-.tp-h { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.025em; }
+   his .cf-h on localhost:3011/courses, clamp(40px, 4.2vw, 60px), line-height 1.02, -.025em), on every width as there */
+.tp-h { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.02; letter-spacing: -.025em; }
 
 /* ---------- phones (user 2026-11-30, "optimize toppers page for mobile") ---------- */
 /* the phone menu's Let's talk in the site's button type, as the bar's (it fell back to an unloaded "IBM Plex Sans") */
@@ -1082,8 +1082,8 @@ main.tp #videos > .tp-wrap .tp-rule { margin-bottom: 28px; }
 
 /* the success stories headline smaller (user 2026-12-01, "use a smaller size headline"): 42px (his heading is 64px), so the longer line
    "How Our Toppers Cracked UPSC, in Their Own Words!" sits on one line on desktop */
-#stories #stH { font-size: 42px; line-height: 1.1; letter-spacing: -.01em; max-width: none; }   /* (his heading's width cap is in em, so it shrank with the size and still wrapped) */
-@media (max-width: 760px) { #stories #stH { font-size: 28px; } }
+#stories #stH { font-size: 40px; line-height: 1.1; letter-spacing: -.01em; max-width: none; }   /* (his heading's width cap is in em, so it shrank with the size and still wrapped) */
+@media (max-width: 760px) { #stories #stH { font-size: 26px; } }
 /* more room between the headline and the postcards (user 2026-12-01, "add a bit more space between the testimonial card and the heading"):
    the tilted, raised cards came within 0-13px of it; 32px more */
 #stories #stH { margin-bottom: 32px; }

@@ -164,7 +164,7 @@ const RULE = 'cu:flex! cu:items-center cu:justify-center cu:gap-5 cu:text-center
 function Head({ id, label, rule }) {
   return (
     <header className="cf-group__head">
-      <h2 id={`pyqh-${id}`} className={`cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]! ${rule ? RULE : ''}`}>{label}</h2>
+      <h2 id={`pyqh-${id}`} className={`cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]! ${rule ? RULE : ''}`}>{label}</h2>
     </header>
   );
 }

@@ -21,7 +21,7 @@ const H1 = 'cu:m-0 cu:min-w-0 cu:text-left cu:text-balance cu:[font:500_clamp(30
 // the bio alone under the line, a 720px block, its text centred (user 2026-12-11, "centre align"; was left aligned); left on phones
 const BIO = 'cu:mt-1 cu:max-w-[720px] cu:mx-auto cu:text-center cu:max-[760px]:text-left cu:max-[760px]:mx-0 cu:max-[640px]:mt-0 cu:[&_p]:m-0 cu:[&_p+p]:mt-3 cu:[&_p]:[font:400_16.5px/1.65_var(--f)] cu:[&_p]:text-[#3A2410] cu:[&_p]:text-pretty cu:max-[640px]:[&_p]:text-[16px]';
 
-const H2 = 'cu:m-0 cu:text-center cu:text-balance cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-left';
+const H2 = 'cu:m-0 cu:text-center cu:text-balance cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:max-[640px]:text-left';
 const LIST = 'cu:grid cu:grid-cols-3 cu:gap-(--card-gap,24px) cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-w-[1200px] cu:mx-auto cu:max-[1023px]:grid-cols-2 cu:max-[640px]:grid-cols-1 cu:max-[640px]:gap-3';
 // the GS postal books band's Read more button, phones only
 const MORE_BTN = 'cu:group cu:hidden cu:max-[760px]:inline-flex cu:mt-2 cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180';

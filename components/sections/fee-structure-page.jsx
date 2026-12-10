@@ -101,7 +101,7 @@ function Rich({ p }) {
 
 // the section titles at weight 500, as the article pages' titles (user 2026-12-09, "make the fee structure title weight 500"; the
 // shared .cf-group__t is 600 on /courses, /faqs and the disclaimer, unchanged)
-const TITLE = 'cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!';   // 36px on desktop (user 2026-12-09)
+const TITLE = 'cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]!';   // 36px on desktop (user 2026-12-09)
 
 function Head({ id, label, d = '0s' }) {
   return (
