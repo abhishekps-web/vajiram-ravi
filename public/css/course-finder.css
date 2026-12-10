@@ -367,3 +367,6 @@
 [data-mag] .cf-fbtn--wide { height: 37px; gap: 8px; padding: 0 14px; font: 500 14.5px/1 var(--f); color: var(--body, #4A4A4A); box-shadow: 0 0 0 1px rgba(122, 42, 10, .12); }
 [data-mag] .cf-fbtn--wide svg { width: 16px; height: 16px; }
 [data-mag] .cf-fbtn--wide > span:not(.cf-fbtn__n) { padding-top: 2px; }
+/* the year's arrows beside it, not at the sheet's edges (user 2026-12-11, "make this arrow marks a little closer"): the three centred
+   as one group, 16px apart; every month / part picker (the magazine pages) */
+.cf-mp__hd { justify-content: center; gap: 16px; }
