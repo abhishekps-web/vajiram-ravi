@@ -2488,3 +2488,30 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
    card titles ended on one word; user 2026-12-10, "body text fills its lines", so `pretty`, which only moves a word when the last line would be one) */
 [data-mag] #resources .sm__d, [data-mag] .why__cards p, [data-mag] #faq p, [data-mag] #use p, [data-mag] #inside p, [data-mag] #magIntro p { text-wrap: pretty; }
 [data-mag] .why__cards h3, [data-mag] #use h3, [data-mag] #inside h3 { text-wrap: balance; }
+/* the sliding row's hover shadow whole (user 2026-12-11, "there is a shadow clipping while hovering"): a folder's hover shadow reaches
+   22px to its side and 52px below, the row cut it 10px out; now 24px of room each side, faded over those 24px so the shadow eases out
+   and the next card shows no hard sliver in the page margin (the reason for the 10px); below, 28px more room (the folder's foot was 25px
+   from the row's edge), taken back in the margin so nothing under it moves */
+@media (min-width: 641px) {
+  #resources .sm__grid.sm__grid--res[data-rail] { margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; padding-bottom: 84px; margin-bottom: -53px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); }
+}
+/* every Read alongside card the same width in the swipe row (user 2026-12-11, "gs mains probable card bigger than rest of the other
+   cards"): a row item cannot shrink under its content, and GS Mains Probable's picture (the booklet and the open notebook) is wider
+   than the others', so on phones its card was 319px against 263; our magazine pages only */
+[data-mag] #resGrid > .rf { min-width: 0; }
+/* …and its picture fits the card: a wide picture (GS Mains Probable's booklet and notebook, 294px at 172 tall) is scaled down to the
+   card's width, its foot kept where the others' is, behind the folder's front flap; the narrower pictures are unchanged */
+[data-mag] #resources .rmk--photo { container-type: inline-size; }
+[data-mag] #resources .rmk--photo .rmk__obj { display: flex; align-items: flex-end; width: max-content; height: 172px; }
+[data-mag] #resources .rmk--photo .rmk__obj img { max-width: calc(100cqw - 25px); height: auto; max-height: 172px; }   /* 25px clear on the right, as on the left */
+/* the magazine pages' header band on phones as tall as every other page's (user 2026-12-11, "there is a cut in the header due to the bg
+   height is less than the header"): the header's white pill (#nav::after) is drawn 8px past the header box, to 62px at 375, and the band
+   here ended at --hdr-h + 6px (60px), so the pill's foot sat 2px on the beige hero; now --hdr-h + --hdr-gap (68px) as on About, /faqs
+   and the other inner pages, with the filter bar's stick point and the hero's start moved with it, so nothing changes size on scroll */
+@media (max-width: 760px) {
+  .course-page:has([data-mag-years]) { --cf-top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+  body:has([data-mag-years]) .nav-band { height: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+  main#top.course-page:has([data-mag-years]) { padding-top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+}

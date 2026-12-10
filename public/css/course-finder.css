@@ -360,3 +360,10 @@
 .cf-dd__list--check li[aria-selected="true"] .cf-dd__box { background: var(--brand); box-shadow: none; }
 .cf-dd__list--check li[aria-selected="true"] .cf-dd__box svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cf-dd__box, .cf-dd__box svg { transition: none; } }
+/* the magazine pages' "Sort and filter" pill in the /courses category chip's size (user 2026-12-11, "the sort and filter tab should
+   follow the same size as the … GS Foundation 4 chip … update in all places"): 37px tall (was 44), 14px each side, Mukta 500 14.5px in
+   the body grey (was 600 15px ink), the chip's 12% ring, a 16px icon; our magazine pages only (`data-mag` on their <main>). The round
+   icon button beside a search box (Yojana, Kurukshetra) keeps the search field's height */
+[data-mag] .cf-fbtn--wide { height: 37px; gap: 8px; padding: 0 14px; font: 500 14.5px/1 var(--f); color: var(--body, #4A4A4A); box-shadow: 0 0 0 1px rgba(122, 42, 10, .12); }
+[data-mag] .cf-fbtn--wide svg { width: 16px; height: 16px; }
+[data-mag] .cf-fbtn--wide > span:not(.cf-fbtn__n) { padding-top: 2px; }

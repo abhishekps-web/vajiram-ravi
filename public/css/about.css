@@ -511,3 +511,7 @@ main.ab.ab-page {
   .ab-page .ab-lp__in { font-size: 21px; }
   .ab-page .ab-lp__d { margin-top: 12px; font-size: 13.5px; line-height: 1.5; }
 }
+/* Faculty to Contact us, the compact space again (user 2026-12-11, "check the padding top of the contact us text … it feels so much"):
+   the carousel's dots now end inside the section, so the 24px added under them (above) only widened the gap, 83px at 1440 against
+   the page's 58.5; the padding is the plain column half again */
+.ab-page #educators, .ab-page #educators:is(*) { padding-bottom: calc(var(--sec-y) * .325) !important; }
