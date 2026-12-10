@@ -83,7 +83,12 @@
 .cf-dd--bare .cf-dd__list li { padding: 14px 16px 12px; text-align: center; }
 .cf-mp__step { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #F9F0E4; color: var(--ink); cursor: pointer; }
 .cf-mp__step--next svg { rotate: 180deg; }
-.cf-mp__step:disabled { color: rgba(42, 32, 22, .3); cursor: default; }
+/* off reads as off (user 2026-12-11, "the disable button does not feel disabled … don't make the active and non active buttons too
+   loud"): the live arrow keeps its sand disc, a little deeper under a mouse; the off one drops the disc and keeps a faint chevron, so
+   filled means it steps and empty means it can't (the sand disc under a faded chevron still looked pressable) */
+.cf-mp__step { transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) { .cf-mp__step:not(:disabled):hover { background: #F1E1CB; } }
+.cf-mp__step:disabled { background: transparent; color: rgba(42, 32, 22, .28); cursor: default; }
 .cf-mp__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
 .cf-mp__m { min-height: 44px; padding: 2px 0 0; border: 0; border-radius: 999px; background: transparent; font: 500 15px/1 var(--f); color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
 .cf-mp__m[aria-checked="true"] { background: var(--brand); color: #fff; }

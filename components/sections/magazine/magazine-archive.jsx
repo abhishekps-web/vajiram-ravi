@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Pagination from '@/components/ui/pagination';
 import FilterBar from '@/components/ui/filter-bar';
 import Button from '@/components/ui/button';
@@ -8,7 +8,7 @@ import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { SEC, Head } from '@/components/sections/magazine/magazine-ui';
 import { IssueCover } from '@/components/sections/magazine/magazine-cover';
 import { issueHash } from '@/components/sections/magazine/magazine-actions';
-import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE, IMG as G_IMG } from '@/components/ui/download-grid';
+import { CARD as G_CARD, FRAME as G_FRAME, GO as G_GO, SHADE as G_SHADE } from '@/components/ui/download-grid';
 
 // The archive (user 2026-12-05, "I am still not seeing download, share and view options, and I am not able to see the filtering
 // and sorting options"; replaces the year tabs and one-link cards): after the team's Figma archive, built from the site's own
@@ -69,6 +69,23 @@ const LATEST_TAG = 'cu:absolute cu:left-0 cu:top-0 cu:z-[2] cu:inline-flex cu:it
 // its foot with a white "View PDF" button over it, the button also shown on keyboard focus; on touch a tap on the cover opens the
 // PDF), with the Latest pill on the cover and the book's name and edition ("GS Mains Probable 2026 Part 1", user 2026-12-10) as the title under it. One action: the size is in the
 // button's name; Download and Share are not on these cards.
+// a cover still loading shows a skeleton, not the frame's plain sand (user 2026-12-11, "while switching the pagination there is a slight
+// loading, add a skeleton for loading in front of the plain colour"): a soft light band sweeps across the sand until the image is in,
+// then the cover fades in over it (.3s) and the sweep goes; a cover already in the cache (or loaded before hydration) shows at once.
+// The sand stays still under reduced motion. Drawn covers have nothing to load and get none.
+const SKEL = 'cu:pointer-events-none cu:absolute cu:inset-0 cu:bg-[linear-gradient(100deg,transparent_30%,rgba(255,250,243,.6)_50%,transparent_70%)] cu:bg-no-repeat cu:[background-size:220%_100%] cu:animate-[magSkel_1.3s_linear_infinite] cu:motion-reduce:animate-none cu:[transition:opacity_.3s_var(--ease)] cu:data-[in]:opacity-0 cu:data-[in]:animate-none';
+function CoverImg({ src, a4, eager }) {
+  const ref = useRef(null);
+  const [inn, setIn] = useState(false);
+  useEffect(() => { const im = ref.current; if (im?.complete && im.naturalWidth) setIn(true); }, [src]);
+  return (
+    <>
+      <span className={SKEL} data-in={inn ? '' : undefined} aria-hidden="true" />
+      <img ref={ref} className="cu:relative cu:block cu:size-full cu:object-cover cu:object-top cu:opacity-0 cu:data-[in]:opacity-100 cu:[transition:opacity_.3s_var(--ease),transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]" data-in={inn ? '' : undefined} src={src} alt="" width="480" height={a4 ? 679 : 621} loading={eager ? 'eager' : 'lazy'} decoding="async" onLoad={() => setIn(true)} onError={() => setIn(true)} />
+    </>
+  );
+}
+
 function EditionCard({ it, name, latest, flash, i, a4, topics }) {
   // the action is View PDF (user 2026-12-09, "change download pdf to view pdf"; Download PDF with the download glyph from 2026-12-08):
   // a plain link to the file in a new tab with the button's own arrow disc; every host these PDFs are on serves them as application/pdf
@@ -80,7 +97,7 @@ function EditionCard({ it, name, latest, flash, i, a4, topics }) {
         <a className={G_CARD} href={it.pdf} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
           <span className={`${G_FRAME} cu:[transition:transform_.4s_var(--ease),box-shadow_.6s_var(--ease)] cu:data-[flash]:shadow-[0_0_0_3px_rgb(194_65_12/.35)]`} data-flash={flash ? '' : undefined} style={{ aspectRatio: a4 ? '480 / 679' : '480 / 621' }}>
             {it.cover
-              ? <img className={`${G_IMG} cu:object-top`} src={it.cover} alt="" width="480" height={a4 ? 679 : 621} loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+              ? <CoverImg key={it.cover} src={it.cover} a4={a4} eager={i < 5} />
               : <IssueCover issue={it} name={name} a4={a4} />}
             <span className={G_SHADE} />
             {latest && <span className={LATEST_TAG}>{P.latestTag}</span>}
