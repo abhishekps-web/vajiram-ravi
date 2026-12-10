@@ -50,6 +50,20 @@
 .cf-sheet__opts { display: flex; flex-wrap: wrap; gap: 10px; }
 .cf-sheet__opt { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16); font: 500 15px/1 var(--f); color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease), box-shadow .2s var(--ease, ease); }
 .cf-sheet__opt[aria-checked="true"] { background: var(--brand); color: #fff; box-shadow: none; }
+/* a long list of options in a box of its own that scrolls (FilterBar `scroll`, the PYQ papers' twelve; user 2026-12-11, "lets add a scroll
+   here"): about four rows tall, the last row cut so it reads as more below; 3px inside so the pills' 1px ring is not clipped */
+.cf-sheet__opts--scroll { max-height: 214px; overflow-y: scroll; overscroll-behavior: contain; padding: 3px 10px 3px 3px; margin: -3px -3px -3px -3px; }
+/* its scrollbar always shown, a 4px brand thumb on a light track (user 2026-12-11, "the scroll bar should be always visible"; phones hide
+   the default overlay bar until a scroll): a styled ::-webkit-scrollbar is a classic bar, drawn at all times (scrollbar-width would
+   override it in Chromium, so it is not set) */
+.cf-sheet__opts--scroll::-webkit-scrollbar { width: 4px; -webkit-appearance: none; }
+.cf-sheet__opts--scroll::-webkit-scrollbar-track { border-radius: 2px; background: rgba(122, 42, 10, .1); }
+.cf-sheet__opts--scroll::-webkit-scrollbar-thumb { border-radius: 2px; background: rgba(194, 65, 12, .55); }
+/* a filter as one full-width dropdown in the sheet (FilterBar `select`, the PYQ year; user 2026-12-11, "make the year as a dropdown"):
+   the bar's dropdown at the sheet's width and 44px tall, its list the same width, opening down over the options under it (the year is
+   the sheet's first filter, user 2026-12-11; up, it would be cut by the sheet's head) */
+.cf-sheet__sel .cf-dd__btn { width: 100%; height: 44px; }
+.cf-sheet__sel .cf-dd__list { left: 0; right: 0; max-height: 240px; }
 /* "Show all 21 years" under a long list's first values (FilterBar `more`, user 2026-12-10): the hero's Read more look, brand 600 with its
    chevron, turned while the list is open; a 44px touch target */
 .cf-sheet__more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; font: 600 15px/1 var(--f); color: var(--brand); cursor: pointer; }

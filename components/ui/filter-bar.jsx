@@ -51,7 +51,16 @@ function MonthPicker({ year, month, has }) {
 }
 const STEP = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>;
 
-function Choice({ label, value, onChange, items, single = false, multi = false, more = 0, noun = '' }) {
+function SheetSelect({ f }) {
+  return (
+    <div className="cf-sheet__grp cf-sheet__sel" role="group" aria-label={f.label}>
+      <p className="cf-sheet__k">{f.label}</p>
+      <Dropdown label={f.label} value={f.value} onChange={f.onChange} items={f.items} />
+    </div>
+  );
+}
+
+function Choice({ label, value, onChange, items, single = false, multi = false, more = 0, noun = '', scroll = false }) {
   const [all, setAll] = useState(false);
   const checked = o => (multi ? (o.id === 'all' ? !value.length : value.includes(o.id)) : o.id === value);
   const tap = o => {
@@ -67,7 +76,7 @@ function Choice({ label, value, onChange, items, single = false, multi = false, 
     <div className="cf-sheet__grp" role={multi ? 'group' : 'radiogroup'} aria-label={label}>
       {!single && <p className="cf-sheet__k">{label}</p>}
       {single && multi && <p className="cf-sheet__hint">Choose one or more</p>}
-      <div className="cf-sheet__opts">
+      <div className={scroll ? 'cf-sheet__opts cf-sheet__opts--scroll' : 'cf-sheet__opts'}>
         {shown.map(o => (
           <button key={o.id} type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={checked(o)} className="cf-sheet__opt" onClick={() => tap(o)}>{o.label}</button>
         ))}
@@ -90,7 +99,7 @@ const CHEVRON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 export { Dropdown };
 
 // `drag`: the phone sheet drags down to close (the magazine pages only; user 2026-12-11, other pages are not ours to change)
-export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters', drag = false }) {
+export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters', drag = false, className = '', away = false }) {
   const [sheet, setSheet] = useState(false);
   const fbtn = useRef(null);
   const pills = useRef([]);
@@ -169,7 +178,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   return (
     <>
       <div ref={sentinel} className="cf-bar-sentinel" aria-hidden="true" />
-      <div className="cf-bar">
+      <div className={className ? `cf-bar ${className}` : 'cf-bar'} data-away={away || undefined} inert={away || undefined}>
         <div className="cf-bar__in">
           {onQuery && <SearchBox value={query} onChange={onQuery} label={searchLabel} />}
           {filters.map(f => <Dropdown key={f.label} label={f.label} value={f.value} onChange={f.onChange} items={f.items} multi={!!f.multi} check={!!f.multi && !onQuery} />)}
@@ -211,7 +220,8 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
                 ? <Choice single multi={!!one.multi} label={one.label} value={one.value} onChange={v => { one.onChange(v); if (!one.multi) closeSheet(); }} items={one.items} more={one.more} noun={one.noun} />
                 : [...filters.filter(f => f.first), ...filters.filter(f => !f.first && !f.sheetHidden)].map(f => (f.picker
                   ? <MonthPicker key={f.label} year={f} month={f.picker} has={f.has} />
-                  : <Choice key={f.label} multi={!!f.multi} label={f.label} value={f.value} onChange={f.onChange} items={f.items} more={f.more} noun={f.noun} />))}
+                  : f.select ? <SheetSelect key={f.label} f={f} />
+                  : <Choice key={f.label} multi={!!f.multi} label={f.label} value={f.value} onChange={f.onChange} items={f.items} more={f.more} noun={f.noun} scroll={!!f.scroll} />))}
             </div>
             {/* a one-choice sheet closes on the tap; the all-filters sheet and a list filter's (Year, Month) stay open, the cards updating
                 behind them, until "Show N issues" */}
