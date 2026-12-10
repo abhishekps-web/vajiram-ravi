@@ -27,12 +27,16 @@ function MonthPicker({ year, month, has }) {
   const [view, setView] = useState(y1 || ys[0]);
   const i = ys.indexOf(view);
   const tap = m => {
-    if (y1 === view && m1 === m) { year.onChange('all'); month.onChange('all'); return; }
+    if (y1 === view && (m === 'all' ? !m1 : m1 === m)) { year.onChange('all'); month.onChange('all'); return; }
     year.onChange(view); month.onChange(m);
   };
-  return (
-    <div className="cf-sheet__grp" role="group" aria-label={`${year.label} and ${month.label.toLowerCase()}`}>
-      <p className="cf-sheet__k">{month.label}</p>
+  // `pickAll` (a yearly booklet's parts, GS Mains Probable; user 2026-12-11, "why gs mains probable is using a different filter and sort"):
+  // the same picker with the paired filter's "All parts" as the first cell (a year's every booklet: 2021 has one, with no part), then its
+  // parts, three across, in place of the twelve months
+  const cells = month.items.filter(o => o.id !== 'all' || year.pickAll);
+  const on = o => y1 === view && (o.id === 'all' ? !m1 : m1 === o.id);
+  const can = o => (o.id === 'all' ? [...has].some(k => k.startsWith(view)) : has.has(`${view}-${o.id}`));
+  const head = (
       <div className="cf-mp__hd">
         <button type="button" className="cf-mp__step" aria-label="Previous year" disabled={i >= ys.length - 1} onClick={() => setView(ys[i + 1])}>{STEP}</button>
         {/* the year opens a list of the years (user 2026-12-10, "can i type on this in mobile", "yes add the year wheel", then "style the
@@ -40,12 +44,35 @@ function MonthPicker({ year, month, has }) {
         <Dropdown bare label={year.label} value={view} onChange={setView} items={ys.map(y => ({ id: y, label: y }))} />
         <button type="button" className="cf-mp__step cf-mp__step--next" aria-label="Next year" disabled={i <= 0} onClick={() => setView(ys[i - 1])}>{STEP}</button>
       </div>
-      <div className="cf-mp__grid" role="radiogroup" aria-label={`Months of ${view}`}>
-        {month.items.filter(o => o.id !== 'all').map(o => (
-          <button key={o.id} type="button" role="radio" aria-checked={y1 === view && m1 === o.id} aria-label={`${o.label} ${view}`}
-            className="cf-mp__m" disabled={!has.has(`${view}-${o.id}`)} onClick={() => tap(o.id)}>{o.short || o.label}</button>
+  );
+  const grid = (
+      <div className="cf-mp__grid" role="radiogroup" aria-label={`${month.label} of ${view}`} style={cells.length < 4 ? { gridTemplateColumns: `repeat(${cells.length}, 1fr)` } : undefined}>
+        {cells.map(o => (
+          <button key={o.id} type="button" role="radio" aria-checked={on(o)} aria-label={`${o.label} ${view}`}
+            className="cf-mp__m" disabled={!can(o)} onClick={() => tap(o.id)}>{o.short || o.label}</button>
         ))}
       </div>
+  );
+  // a year's parts: the year and the parts as two groups of the sheet, each under its own heading, Year then Part (user 2026-12-11,
+  // "do a separation for part and date"; it was one group headed "Year and part", and "Part" before that); the months stay one group
+  // under "Month"
+  if (year.pickAll) return (
+    <>
+      <div className="cf-sheet__grp" role="group" aria-label={year.label}>
+        <p className="cf-sheet__k">{year.label}</p>
+        {head}
+      </div>
+      <div className="cf-sheet__grp" role="group" aria-label={month.label}>
+        <p className="cf-sheet__k">{month.label}</p>
+        {grid}
+      </div>
+    </>
+  );
+  return (
+    <div className="cf-sheet__grp" role="group" aria-label={`${year.label} and ${month.label.toLowerCase()}`}>
+      <p className="cf-sheet__k">{month.label}</p>
+      {head}
+      {grid}
     </div>
   );
 }

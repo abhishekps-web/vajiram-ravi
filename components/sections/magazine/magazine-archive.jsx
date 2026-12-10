@@ -181,6 +181,14 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
     filters[0].has = new Set(issues.map((it) => it.key.slice(0, 7)));
     filters[1].sheetHidden = true;
   }
+  // a yearly booklet: the same picker, its parts in place of the months (user 2026-12-11, "why gs mains probable is using a different
+  // filter and sort": it had the Year and Part chips)
+  if (edition && !filter) {
+    filters[0].picker = filters[1];
+    filters[0].pickAll = true;
+    filters[0].has = new Set(issues.map((it) => it.key));
+    filters[1].sheetHidden = true;
+  }
 
   return (
     <SectionWrapper id="issues" labelledBy="issuesH" {...wrap} className={SEC} data-mag-years>
