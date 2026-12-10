@@ -67,7 +67,7 @@ export default function MagazineHero({ v }) {
   const title = <>{t3 === undefined ? <>{t1}: </> : t1}{t2 && <span className="cu:text-(--brand)">{t2}</span>}{t3}</>;
   return (
     <>
-      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
+      <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10 cu:min-[641px]:[&_h1]:text-[clamp(40px,4.2vw,60px)]!">{v.lede}</PageHero>
 
       {/* on phones the card sits Kevin's compact space (.65 --sec-y, 42px) under the hero text, the same as from the card to the next title
           (user 2026-12-11, "make sure the top and bottom padding is consistent"; was 32px over, 42px under): the hero's 32px bottom
@@ -255,8 +255,30 @@ export function initMagazineIntro() {
     let open = box.hasAttribute('data-open');
     let run = null;
     let fades = [];
+    // Show less brings back the view Read more was clicked in (user 2026-12-11, "after clicking read less i should see the same view
+    // i clicked read more"): where the box sat on screen at Read more is kept, and Show less scrolls the page back there over the
+    // same .6s as the text closes, so the reader is not left further down the page
+    let at = null;
+    let glide = 0;
+    const goTo = (y) => (window.__lenis ? window.__lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y));
+    const glideEase = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     btn.addEventListener('click', () => {
       open = !open;
+      cancelAnimationFrame(glide);
+      if (open) at = box.getBoundingClientRect().top;
+      else if (at !== null) {
+        const y0 = window.scrollY;
+        const y1 = Math.max(0, y0 + box.getBoundingClientRect().top - at);
+        at = null;
+        if (Math.abs(y1 - y0) > 1) {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => goTo(y1));
+          else {
+            const t0 = performance.now();
+            const step = (now) => { const t = Math.min(1, (now - t0) / 600); goTo(y0 + (y1 - y0) * glideEase(t)); if (t < 1) glide = requestAnimationFrame(step); };
+            glide = requestAnimationFrame(step);
+          }
+        }
+      }
       // the photograph is held at its closed height while open; on close it lets go only once the text has eased back down (user
       // 2026-12-10, "when clicking show less the image has an issue": let go at the click, it stretched to the still-open text and
       // shrank with it)

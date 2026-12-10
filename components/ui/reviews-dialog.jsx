@@ -22,10 +22,13 @@ const CHIP = [
 ].join(' ');
 const CHIP_N = 'cu:opacity-70 cu:[font:400_12.5px/1_var(--f)]';
 const LIST = 'cu:grid cu:gap-3 cu:m-0 cu:px-7 cu:py-5 cu:list-none cu:overflow-y-auto cu:overscroll-contain cu:flex-1 cu:min-h-0 cu:max-[560px]:px-5';
-const CARD = 'cu:grid cu:gap-2.5 cu:p-5 cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]';
+const CARD = 'cu:grid cu:gap-2 cu:pt-[18px] cu:px-6 cu:pb-[14px] cu:rounded-(--r-card) cu:paper-card cu:text-[#1B2A52] cu:[&[hidden]]:hidden cu:max-[560px]:px-5';
 const STARS = 'cu:flex cu:gap-0.5 cu:text-[#E8A317] cu:[&_svg]:size-[14px] cu:[&_.off]:text-[#EADBC4]';
-const TEXT = 'cu:m-0 cu:[font:400_15.5px/1.6_var(--f)] cu:text-[#4A4038] cu:text-pretty';
-const BY = 'cu:m-0 cu:flex cu:flex-wrap cu:gap-x-2 cu:[font:400_13.5px/1.45_var(--f)] cu:text-[#6B6158] cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)';
+const TEXT = 'cu:m-0 cu:[font:500_22px/26px_Caveat,"Segoe_Script",cursive] cu:text-[#1B2A52] cu:text-pretty cu:max-[460px]:text-[19px] cu:max-[460px]:leading-[23px]';
+const BY = 'cu:pt-[6px] cu:[border-top:1px_solid_rgba(27,42,82,.25)]';
+const NAME = 'cu:[font:600_15.5px/1.35_var(--f)] cu:text-[#1B2A52]';
+const BATCH = 'cu:not-italic cu:[font:400_14px/1.45_var(--f)] cu:text-[rgba(27,42,82,.75)]';
+const RATE = 'cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-[#1B2A52]';
 const EMPTY = 'cu:m-0 cu:px-7 cu:py-10 cu:text-center cu:[font:400_15px/1.5_var(--f)] cu:text-(--body)';
 const FOOT = 'cu:shrink-0 cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:py-4 cu:bg-white cu:border-0 cu:border-t cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
 const SHOWN = 'cu:m-0 cu:whitespace-nowrap cu:[font:400_14px/1.3_var(--f)] cu:text-(--body)';
@@ -64,9 +67,11 @@ export default function ReviewsDialog({ reviews, rating }) {
       <ul className={LIST} data-rv-list>
         {reviews.map(([n, t, name, mode, y, posted], i) => (
           <li key={name + i} className={CARD} data-rv-item data-star={n} data-posted={posted} data-i={i}>
-            <span className={STARS} role="img" aria-label={R.star(n)}>{stars(n)}</span>
-            <p className={TEXT}>{t}</p>
-            <p className={BY}><b>{name}</b><span>{R.batch(mode, y)}</span></p>
+            <span className={RATE}><span aria-hidden="true">{Number(n).toFixed(1)}</span><span className={STARS} role="img" aria-label={R.star(n)}>{stars(n)}</span></span>
+            <blockquote className={TEXT}>{t}</blockquote>
+            <footer className={BY}>
+              <p className="cu:grid cu:m-0"><b className={NAME}>{name}</b><em className={BATCH}>{R.batch(mode, y)}</em></p>
+            </footer>
           </li>
         ))}
       </ul>

@@ -175,7 +175,7 @@ main.ab.ab-page {
    block follows the photograph as "Who we are") */
 /* the title as every page head's (PageHero; user 2026-12-09, "are we following the spacing and typography" of the completed
    pages): 64px at 1440, tracking -.025em, the eyebrow 16px above it and the crumb 18px above that */
-.ab-page .ab-head__h { margin: var(--hd-lbl) auto 0; max-width: 15em; text-align: center; font: 400 clamp(40px, 4.6vw, 64px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; }
+.ab-page .ab-head__h { margin: var(--hd-lbl) auto 0; max-width: 15em; text-align: center; font: 400 clamp(40px, 4.2vw, 60px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; }
 @media (max-width: 640px) { .ab-page .ab-head__h { font-size: 36px; } }
 /* the accent in brand orange under the dark eyebrow, as the homepage Toppers heading on the same beige (user 2026-12-09) */
 .ab-page .ab-head__accent { color: var(--brand); }
@@ -361,10 +361,10 @@ main.ab.ab-page {
 .ab-page .ab-who__p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; color: #4a3f35; }
 
 /* Section titles in Kevin's type, as on our magazine pages (user 2026-12-11, "this page needs some updates we already done", chose
-   "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(24px, 2.5vw, 36px) / 1.08 Newsreader, -.01em; they were the
+   "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(26px, 2.8vw, 40px) / 1.08 Newsreader, -.01em; they were the
    homepage's 60px / 400 `--h2`. The page title (`.ab-head__h`, PageHero's 64px) is unchanged; leads and gaps are not part of this. */
 .ab-page .h2.h2--sec:not(.ab-head__h) {
-  font: 500 clamp(24px, 2.5vw, 36px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
+  font: 500 clamp(26px, 2.8vw, 40px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
   letter-spacing: -.01em !important;
   max-width: none !important; /* the homepage .h2 cap, 540px, was set for 60px type and broke these into two lines */
 }
@@ -469,3 +469,53 @@ main.ab.ab-page {
 /* the values' number on the phone bars 20px (was 24), the title's size, still Newsreader (user 2026-12-11, "reduce the number size,
    but keep the same font") */
 @media (max-width: 760px) { .ab-page .ab-val__no { font-size: 20px; } }
+/* the head's tag as far under the breadcrumb as PageHero's eyebrow or title (user 2026-12-11, "check the top spacing of the about is
+   correct"): 32px, 16px under the Back link on phones (was 18px at every width); the head's top padding and the crumb's place already
+   match /gs-postal-books, /answer-sheets and the magazines (155px down at 1440, 96px at 375) */
+.ab-page .ab-head__tag { margin-top: 32px; }
+@media (max-width: 760px) { .ab-page .ab-head__tag { margin-top: 16px; } }
+/* the open value's wash fitted to its words (user 2026-12-11, "the gradient is too heavy make it according to the content and add a
+   little bg blur and reduce the gradient colour a bit"): the panel keeps only a light tint (.08 to .3), and the reading wash sits behind
+   the text block itself, from 90px above its first line (clear) to the panel's foot (.62), with a 6px blur of the photograph fading in
+   over those same 90px; it was a .85-.92 wash over all but the panel's top fifth */
+.ab-page .ab-val::before, .ab-page .ab-val[data-on]::before { background: linear-gradient(180deg, rgb(30 10 4 / .08), rgb(30 10 4 / .3)) !important; }
+.ab-page .ab-val__body::before { content: ""; position: absolute; z-index: -1; left: -34px; right: -2000px; top: -90px; bottom: -32px; pointer-events: none;
+  background: linear-gradient(180deg, rgb(30 10 4 / 0) 0, rgb(30 10 4 / .5) 90px, rgb(30 10 4 / .62) 100%);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 90px); mask-image: linear-gradient(180deg, transparent 0, #000 90px); }
+@media (min-width: 761px) and (max-width: 1100px) { .ab-page .ab-val__body::before { left: -24px; bottom: -26px; } }
+@media (max-width: 760px) { .ab-page .ab-val__body::before { left: -20px; right: -20px; bottom: -22px; top: -70px; } }
+/* Who we are's paragraph 920px wide (was 860), so it ends in four lines from 1100px, "Personality Test." no longer alone on a fifth
+   (user 2026-12-11, "if you could accommodate this personality test in the 4 lines it would be better"; 900px is the least that does it) */
+.ab-page #about-vr .ab-who__p { max-width: 920px !important; }
+/* the blur from the first frame (user 2026-12-11, "the blur effect is taking time to apply after opening"): a backdrop blur draws
+   nothing inside a parent that is fading (opacity under 1), so it popped in once the text block's .6s fade ended. The block itself now
+   stays opaque; its words fade and rise as before, and the wash with its blur fades on its own */
+.ab-page .ab-val__body, .ab-page .ab-val[data-on] .ab-val__body { opacity: 1 !important; }
+.ab-page .ab-val__body > * { opacity: 0; transition: opacity .4s var(--ease); }
+.ab-page .ab-val[data-on] .ab-val__body > * { opacity: 1; transition: opacity .6s var(--ease) .3s; }
+.ab-page .ab-val__body::before { opacity: 0; transition: opacity .4s var(--ease); }
+.ab-page .ab-val[data-on] .ab-val__body::before { opacity: 1; transition: opacity .6s var(--ease) .15s; }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-val__body > *, .ab-page .ab-val__body::before { transition: none !important; } }
+/* Leadership's cards smaller on phones too (user 2026-12-11, "reduce the card size in mobile also"): 72% of the row, at most 280px (was 82%) and
+   360px tall (was 440), so the next card shows more at the edge; desktop is 300x360 since the same day */
+@media (max-width: 760px) { .ab-page .ab-lp__row { grid-auto-columns: min(66%, 250px); } .ab-page .ab-lp__card { height: 340px; } }
+/* the leader's name on one line on the smaller phone card: clamp(20px, 6.4vw, 24px) (was 27px; "Prof. P. Velayutham" ran to two) */
+/* (then "a little more reduce": 66% of the row, at most 250px, 340px tall; the name, plate and tap story sized to the smaller card:
+   name clamp(18px, 5.6vw, 22px) on one line at 320-760px, plate inset 16px, story 18px inside, its name 21px, its text 13.5px/1.5;
+   the longest story, 320px at a 320px screen, fits the 340px card) */
+@media (max-width: 760px) {
+  .ab-page .ab-lp__n { font-size: clamp(18px, 5.6vw, 22px); }
+  .ab-page .ab-lp__plate { padding: 0 16px 16px; }
+  .ab-page .ab-lp__body { padding: 18px; }
+  .ab-page .ab-lp__in { font-size: 21px; }
+  .ab-page .ab-lp__d { margin-top: 12px; font-size: 13.5px; line-height: 1.5; }
+}
+/* Faculty to Contact us, the compact space again (user 2026-12-11, "check the padding top of the contact us text … it feels so much"):
+   the carousel's dots now end inside the section, so the 24px added under them (above) only widened the gap, 83px at 1440 against
+   the page's 58.5; the padding is the plain column half again */
+.ab-page #educators, .ab-page #educators:is(*) { padding-bottom: calc(var(--sec-y) * .325) !important; }
+
+/* Back on phones where every page has it: 46px under the header, 16px over what follows (user 2026-12-11, "make the back btn consistent
+   for every page from the fee structure page"; it sat 18px higher here) */
+@media (max-width: 760px) { .ab-page #about-head [data-back] { margin-top: 18px; } }

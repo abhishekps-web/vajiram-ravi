@@ -53,10 +53,10 @@ export function FaqCta({ contact = '#contact', more = false, className = '', d =
   );
 }
 
-export function FaqTabs({ groups, label = FAQ_SECTION.title, className = '' }) {
+export function FaqTabs({ groups, label = FAQ_SECTION.title, className = '', variant }) {
   return (
     <div className={className} data-faq-tabs>
-      <Tabs className="cu:mt-6 cu:max-w-full" label={label} items={groups.map((g) => ({ id: g.id, label: g.tab, domId: `faqT-${g.id}` }))} />
+      <Tabs variant={variant} className="cu:mt-6 cu:max-w-full" label={label} items={groups.map((g) => ({ id: g.id, label: g.tab, domId: `faqT-${g.id}` }))} />
       {groups.map((g, i) => (
         <FaqList key={g.id} items={g.items} role="tabpanel" id={`faqP-${g.id}`} aria-labelledby={`faqT-${g.id}`} hidden={i > 0 || undefined} data-faq-panel={g.id} className="cu:mt-6! cu:mx-0! cu:max-w-none! cu:w-full cu:[&[hidden]]:hidden!" />
       ))}
@@ -83,7 +83,7 @@ export function initFaqTabs() {
   });
 }
 
-export const FAQ_TITLE_36 = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
+export const FAQ_TITLE_36 = 'cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
 
 export default function FaqSection({ id = 'faq', headingId = 'faqH', title = FAQ_SECTION.title, intro = FAQ_SECTION.intro, items, cta = true, more = false, contact, small = false }) {
   return (

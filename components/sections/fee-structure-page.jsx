@@ -41,9 +41,11 @@ const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none!`;
 // painted the row's brand orange (38.4px: 12px caps at 1.2 plus 12px above and below), so the head runs to the frame's edge and its
 // corner (user 2026-12-10, "there looks like there is a clipping fix it": it stopped 10px short, a white notch in the corner).
 const SCROLL = 'cu:[scrollbar-width:thin] cu:[scrollbar-color:rgba(194,65,12,.55)_transparent] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto] cu:[&::-webkit-scrollbar]:w-[10px] cu:[&::-webkit-scrollbar]:h-[10px] cu:[&::-webkit-scrollbar-track]:bg-transparent cu:[&::-webkit-scrollbar-track]:[margin:44px_6px_6px] cu:[&::-webkit-scrollbar-corner]:bg-transparent cu:[&::-webkit-scrollbar:vertical]:[background:linear-gradient(var(--brand)_0_38.4px,transparent_0)] cu:[&::-webkit-scrollbar-thumb]:min-h-10 cu:[&::-webkit-scrollbar-thumb]:min-w-10 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.55)] cu:[&::-webkit-scrollbar-thumb]:[border:3px_solid_transparent] cu:[&::-webkit-scrollbar-thumb]:bg-clip-padding cu:[&::-webkit-scrollbar-thumb:hover]:bg-[rgba(194,65,12,.8)] cu:[&::-webkit-scrollbar-thumb:active]:bg-(--brand)';
+// no sideways bounce (overscroll none, not contain): a swipe past either end on a phone pulled the table off its edge and showed the
+// frame's white behind it (user 2026-12-11, "if i swipe to the right the table shows some white space")
 function FeeTable({ rows, T, caption }) {
   return (
-    <div role="region" aria-label={caption} tabIndex={0} data-lenis-prevent="" className={`cu:mt-(--hd-gap) cu:overflow-x-auto cu:overscroll-x-contain cu:[-webkit-overflow-scrolling:touch] ${SCROLL} cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white`} style={{ '--d': '.08s' }}>
+    <div role="region" aria-label={caption} tabIndex={0} data-lenis-prevent="" className={`cu:mt-(--hd-gap) cu:overflow-x-auto cu:overscroll-x-none cu:[-webkit-overflow-scrolling:touch] ${SCROLL} cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white`} style={{ '--d': '.08s' }}>
       <table className="cu:w-full cu:max-[640px]:min-w-[600px] cu:border-collapse cu:[font-variant-numeric:tabular-nums]">
         <caption className={SR}>{caption}</caption>
         <thead>
@@ -101,7 +103,7 @@ function Rich({ p }) {
 
 // the section titles at weight 500, as the article pages' titles (user 2026-12-09, "make the fee structure title weight 500"; the
 // shared .cf-group__t is 600 on /courses, /faqs and the disclaimer, unchanged)
-const TITLE = 'cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!';   // 36px on desktop (user 2026-12-09)
+const TITLE = 'cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]!';   // 36px on desktop (user 2026-12-09)
 
 function Head({ id, label, d = '0s' }) {
   return (
@@ -150,7 +152,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   const index = [offline, online, structure, faqs, updates].map(chip);
 
   return (
-    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]!">
+    <SectionWrapper id="faq" labelledBy="feeHeroH" compact className="sheet sheet--pad sheet--gap faq cu:bg-transparent! cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]!">
       <div className="cu:w-full cu:text-left cu:grid cu:grid-cols-[300px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[260px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
         <div className="cf-main">
           {panels.map(([s, rows, copy], i) => (
@@ -164,19 +166,10 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
 
           <section id={`fee-${structure.id}`} className="cf-group" aria-labelledby={`feeh-${structure.id}`}>
             <Head id={structure.id} label={structure.label} />
-            {/* the first three lines shown and the rest behind Read more (user 2026-12-10, "for this section we could add a read more
-                link button"): the magazine hero intro's Read more / Show less, its markup and `initMagazineIntro` (site-wide), which eases
-                the text open and shut and turns the chevron */}
-            <div id="feeAbout" data-mag-intro="" className="rv cu:group/intro" style={{ '--d': '.04s' }}>
-              <div data-mag-intro-text="">
-                {P.structure.map((p, i) => (
-                  <p key={i} className={`${P_TXT} ${i ? 'cu:hidden cu:group-data-[open]/intro:block' : 'cu:line-clamp-3 cu:group-data-[open]/intro:line-clamp-none'}`}><Rich p={p} /></p>
-                ))}
-              </div>
-              <button type="button" data-mag-intro-btn="" data-more={P.more} data-less={P.less} aria-expanded="false" aria-controls="feeAbout" className="cu:group cu:mt-2 cu:inline-flex cu:min-h-7 cu:items-center cu:gap-1 cu:py-0 cu:px-1.5 cu:-mx-1.5 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/20px_var(--f)] cu:text-(--brand) cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-0 cu:focus-visible:outline-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:[transition:rotate_.6s_cubic-bezier(.45,0,.2,1)] cu:motion-reduce:[&_svg]:transition-none cu:aria-expanded:[&_svg]:rotate-180">
-                <span className="cu:[background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] cu:[transition:background-size_.3s_var(--ease)] cu:group-hover:[background-size:100%_1px] cu:group-focus-visible:[background-size:100%_1px]">{P.more}</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
-              </button>
+            {/* every paragraph shown, no Read more on any screen (user 2026-12-11, "remove the read more for this page both on desktop and
+                mobile"; it showed the first three lines, user 2026-12-10) */}
+            <div className="rv" style={{ '--d': '.04s' }}>
+              {P.structure.map((p, i) => <p key={i} className={P_TXT}><Rich p={p} /></p>)}
             </div>
           </section>
 
@@ -202,7 +195,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{FAQ_SECTION.cta}</Button>
           </div>
         </div>
-        <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" style={{ '--d': '.2s' }}>
+        <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" tabs style={{ '--d': '.2s' }}>
           {/* the /faqs Talk to us card under the contents, word for word (user 2026-12-08, "add a banner under the table of contents";
               brings back the card removed earlier the same day) */}
           <div className="cf-help">

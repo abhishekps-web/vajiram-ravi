@@ -1,11 +1,14 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { TAB_LINK, TAB_IND } from '@/components/sections/course/course-tabs';
 
 const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
-export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', className = '', style, children }) {
+export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, className = '', style, children }) {
   const [active, setActive] = useState(items[0]?.id);
   const list = useRef(null);
+  const row = useRef(null);
+  const side = useRef(null);
   const jump = useRef(0);
   const ids = items.map(i => i.id).join(',');
 
@@ -29,10 +32,11 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
   }, [ids, prefix]);
 
   useEffect(() => {
-    const el = list.current;
+    const phone = matchMedia('(max-width: 1023px)').matches;
+    const el = tabs && phone ? row.current : list.current;
     const cur = el?.querySelector('[aria-current="true"]');
     if (!el || !cur) return;
-    if (matchMedia('(max-width: 1023px)').matches) {
+    if (phone) {
       const edge = 24, l = cur.offsetLeft, r = l + cur.offsetWidth;
       if (el.scrollWidth > el.clientWidth + 1 && (l - edge < el.scrollLeft || r + edge > el.scrollLeft + el.clientWidth)) el.scrollTo({ left: Math.max(0, l - (el.clientWidth - cur.offsetWidth) / 2), behavior: Date.now() < jump.current ? 'auto' : smooth() });
       return;
@@ -40,6 +44,50 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     if (el.scrollHeight <= el.clientHeight + 1) return;
     el.scrollTo({ top: Math.max(0, cur.offsetTop - (el.clientHeight - cur.offsetHeight) / 2), behavior: smooth() });
   }, [active]);
+
+  // the course page's slider under the current tab (CourseTabs' indicator, placed here as course-bar.jsx places it there)
+  useLayoutEffect(() => {
+    if (!tabs) return undefined;
+    const place = () => {
+      const r = row.current, ind = r?.querySelector('[data-chap-ind]'), cur = r?.querySelector('[aria-current="true"]');
+      if (!ind || !cur || !cur.offsetWidth) return;
+      // under the label's own text, measured on the text itself (user 2026-12-11, "fix the under line", "still look a bit long"): over
+      // the tab's padding it ran 16px past the label and the first tab's, clipped at the text edge, cut its rounded end square
+      const t = document.createRange();
+      t.selectNodeContents(cur);
+      const tr = t.getBoundingClientRect(), rr = r.getBoundingClientRect();
+      ind.style.transform = `translateX(${tr.left - rr.left + r.scrollLeft}px)`;
+      ind.style.width = `${tr.width}px`;
+      ind.setAttribute('data-on', '');
+    };
+    place();
+    // placed again whenever the row or a tab changes size: the row is hidden until the page's sheet applies (and from 1024px), and a
+    // label widens when the web font replaces the fallback
+    const ro = 'ResizeObserver' in window && row.current ? new ResizeObserver(place) : null;
+    if (ro) { ro.observe(row.current); row.current.querySelectorAll('a').forEach(l => ro.observe(l)); }
+    document.fonts?.ready.then(place);
+    return () => ro?.disconnect();
+  }, [tabs, active]);
+
+  // the course page's row once it sticks (course-tabs.jsx `data-stuck`): the hairline gives way to a soft shadow. Stuck while the
+  // aside sits at its sticky top (on phones and tablets, where it is the tab row)
+  useEffect(() => {
+    if (!tabs) return undefined;
+    const el = side.current;
+    if (!el) return undefined;
+    let raf = 0, last = null;
+    const tick = () => {
+      raf = 0;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      const on = matchMedia('(max-width: 1023px)').matches && scrollY > 0 && el.getBoundingClientRect().top <= top + 1;
+      if (on !== last) { last = on; el.toggleAttribute('data-stuck', on); }
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
+  }, [tabs]);
 
   const pick = id => {
     setActive(id);
@@ -50,7 +98,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
   };
 
   return (
-    <aside className={`cf-side rv ${className}`} aria-label={title} style={style}>
+    <aside className={`cf-side rv${tabs ? ' cf-side--ctabs' : ''} ${className}`} aria-label={title} style={style} ref={side}>
       <p className="cf-side__k">{title}</p>
       <ul className="cf-side__list" data-lenis-prevent ref={list}>
         {items.map((i, n) => (
@@ -63,6 +111,15 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
           </li>
         ))}
       </ul>
+      {tabs && (
+        <div className="cf-side__tabs" ref={row}>
+          {items.map(i => (
+            <a key={i.id} href={`#${hashKey}=${i.id}`} className={TAB_LINK} aria-current={active === i.id ? 'true' : undefined}
+              onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
+          ))}
+          <span className={TAB_IND} aria-hidden="true" data-chap-ind />
+        </div>
+      )}
       {children}
     </aside>
   );

@@ -17,7 +17,7 @@ export default function CourseReader({ v }) {
   const copy = { alt: x.alt, full: x.full, exitFull: x.exitFull, preparing: x.preparing, retry: x.retry, download: x.download, file: x.file };
   return (
     <div id="reader" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-0 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
+      <h2 className="cu:m-0 cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{x.title}</h2>
       <figure data-rd="" data-pages={JSON.stringify(x.pages)} data-copy={JSON.stringify(copy)} className="rv cu:@container cu:flex cu:flex-col cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:overflow-hidden cu:rounded-[18px] cu:bg-[#E6D6C3] cu:border cu:border-solid cu:border-[#EADBC4] cu:shadow-[0_10px_28px_-24px_rgb(60_15_0/.22)] cu:[&:fullscreen]:border-0 cu:data-[full]:border-0 cu:[&:fullscreen]:rounded-none cu:data-[full]:fixed cu:data-[full]:inset-0 cu:data-[full]:z-[300] cu:data-[full]:m-0! cu:data-[full]:rounded-none cu:data-[full]:[transform:none]!" style={{ '--d': '0.12s' }}>
         <figcaption className="cu:flex cu:items-center cu:justify-between cu:gap-4 cu:px-7 cu:py-4 cu:bg-white cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:max-[640px]:px-4 cu:max-[640px]:py-3">
           <span className="cu:min-w-0">

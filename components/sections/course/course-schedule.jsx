@@ -1,4 +1,5 @@
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 const VENUE_ARROW = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 
 // How the 11 months are structured (user 2026-12-08, "we are using a section separation with a bg, but in the overall pages in the
@@ -11,7 +12,7 @@ export default function CourseSchedule({ v }) {
   const ven = now && alt && s.venue[now.key];
   return (
     <div id="schedule" className="rv cu:relative cu:isolate cu:mt-8 cu:py-14 cu:max-[640px]:mt-7 cu:max-[640px]:py-10 cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:-left-[100vw] cu:before:-right-[100vw] cu:before:bg-[#F9F0E4] cu:before:content-[''] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <SectionHead title={s.title} lead={s.lead} />
+      <SectionHead titleFont={T_H2_COURSE} title={s.title} lead={s.lead} />
       <div className="cu:grid cu:gap-7 cu:mt-(--hd-gap)">
         <div className="cu:relative" data-tl>
         <span className="cu:absolute cu:z-1 cu:left-[10px] cu:top-[9px] cu:w-px cu:h-0 cu:bg-(--brand) cu:[transition:height_.3s_var(--ease)] cu:motion-reduce:transition-none" aria-hidden="true" data-tl-fill />

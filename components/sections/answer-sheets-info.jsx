@@ -23,7 +23,7 @@ const ICON = {
 // "What a topper's copy teaches that notes can't", written for this page and not on the official one, removed the same day, "remove it"):
 // one section, the two blocks 64px apart (56px on phones), titles 500 24-36px, the nine benefits as paper cards with an icon,
 // 3 / 2 / 1 across
-const H2 = 'h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-[900px]! cu:text-balance cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!';
+const H2 = 'h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-[900px]! cu:text-balance cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!';
 const BODY = 'cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body,#4A4A4A) cu:text-pretty';
 export function SheetsMains() {
   return (

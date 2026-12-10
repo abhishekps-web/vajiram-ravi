@@ -90,14 +90,14 @@ export default function TextPage({ id, page: P, share = false, updates = false }
   // (no section padding above it; user 2026-12-08, "fix the spacing issue")
   if (S) {
     return (
-      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
         <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
           <div className="cf-main">
             <div className="cu:max-w-[820px]">
               <section id={`${id}-text`} className="cf-group cu:mt-0!" aria-labelledby={`${id}h-text`}>
                 {/* the title at weight 500, as the article pages' and the fee structure page's (user 2026-12-09, "make the disclaimer title
                     weight 500"; the shared .cf-group__t is 600) */}
-                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.5vw,36px)]!">{S.text}</h2></header>
+                <header className="cf-group__head rv"><h2 id={`${id}h-text`} className="cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]!">{S.text}</h2></header>
                 <div className="cu:mt-(--hd-gap)">{text}</div>
               </section>
               {P.contact?.length > 0 && (
@@ -117,7 +117,7 @@ export default function TextPage({ id, page: P, share = false, updates = false }
           </div>
           {/* the chip row on phones and tablets, as on fee structure (user 2026-12-09, "bring back the chip row"; hidden for a turn
               the same day as a single chip) */}
-          <SideIndex title={P.sideTitle} items={updates ? [{ id: 'text', label: S.text }, { id: 'updates', label: LATEST_UPDATES_TITLE }] : [{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
+          <SideIndex tabs title={P.sideTitle} items={updates ? [{ id: 'text', label: S.text }, { id: 'updates', label: LATEST_UPDATES_TITLE }] : [{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>
       </SectionWrapper>

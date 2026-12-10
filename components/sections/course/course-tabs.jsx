@@ -1,9 +1,12 @@
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
+export const TAB_LINK = 'cu:relative cu:z-1 cu:shrink-0 cu:inline-flex cu:items-center cu:h-12 cu:px-4 cu:first:-ml-4 cu:no-underline cu:whitespace-nowrap cu:[font:600_15px/1_var(--f)] cu:text-(--ink) cu:[transition:color_.2s_ease] cu:hover:text-(--brand) cu:aria-[current=true]:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-4 cu:focus-visible:outline-(--brand) cu:focus-visible:rounded-md';
+export const TAB_IND = 'cu:absolute cu:z-2 cu:left-0 cu:bottom-0 cu:h-[3px] cu:w-0 cu:rounded-t-[3px] cu:bg-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:data-[on]:opacity-100 cu:data-[on]:[transition:transform_.35s_cubic-bezier(.22,.8,.24,1),width_.35s_cubic-bezier(.22,.8,.24,1),opacity_.2s_ease] cu:motion-reduce:transition-none!';
+
 export default function CourseTabs({ chapters, variant = 'page' }) {
   if (chapters.length <= 1) return null;
-  const links = chapters.map(([, id, label]) => <a key={id} className="cu:relative cu:z-1 cu:shrink-0 cu:inline-flex cu:items-center cu:h-12 cu:px-4 cu:first:-ml-4 cu:no-underline cu:whitespace-nowrap cu:[font:600_15px/1_var(--f)] cu:text-(--ink) cu:[transition:color_.2s_ease] cu:hover:text-(--brand) cu:aria-[current=true]:text-(--brand) cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-4 cu:focus-visible:outline-(--brand) cu:focus-visible:rounded-md" href={`#${id}`} data-local="" data-chap={id}>{label}</a>);
-  const ind = <span className="cu:absolute cu:z-2 cu:left-0 cu:bottom-0 cu:h-[3px] cu:w-0 cu:rounded-t-[3px] cu:bg-(--brand) cu:pointer-events-none cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:data-[on]:opacity-100 cu:data-[on]:[transition:transform_.35s_cubic-bezier(.22,.8,.24,1),width_.35s_cubic-bezier(.22,.8,.24,1),opacity_.2s_ease] cu:motion-reduce:transition-none!" aria-hidden="true" data-chap-ind></span>;
+  const links = chapters.map(([, id, label]) => <a key={id} className={TAB_LINK} href={`#${id}`} data-local="" data-chap={id}>{label}</a>);
+  const ind = <span className={TAB_IND} aria-hidden="true" data-chap-ind></span>;
   // the page row: a full-width hairline under it while it sits in the page, dropped once it sticks (`data-stuck`), when the listing
   // bar's soft shadow (0 10px 24px -18px at .35) takes over and the header band drops its own line (v49.css), so header and tabs are
   // one band (Raiboy, relayed by the user 2026-12-08: "remove line from bottom only when it behaviour change to sticky, but you remove

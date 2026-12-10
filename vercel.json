@@ -8,6 +8,8 @@
     { "source": "/infographics", "destination": "/upsc-study-materials/infographics", "permanent": true },
     { "source": "/infographics/", "destination": "/upsc-study-materials/infographics", "permanent": true },
     { "source": "/disclaimer", "destination": "/grievance-redressal", "permanent": true },
-    { "source": "/disclaimer/", "destination": "/grievance-redressal", "permanent": true }
+    { "source": "/disclaimer/", "destination": "/grievance-redressal", "permanent": true },
+    { "source": "/author/vajiram-content-team", "destination": "/vajiram-content-team/", "permanent": true },
+    { "source": "/author/vajiram-content-team/", "destination": "/vajiram-content-team/", "permanent": true }
   ]
 }

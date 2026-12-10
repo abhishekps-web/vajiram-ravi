@@ -144,8 +144,7 @@ export function initCourseCard() {
     const tabs = document.querySelector('[data-page-chaps]');
     const on = tabs ? tabs.getBoundingClientRect().top - parseFloat(getComputedStyle(tabs).top) <= 1 : scrollY > 8;
     if (tabs && on !== tabs.hasAttribute('data-stuck')) tabs.toggleAttribute('data-stuck', on);
-    if (on !== card.hasAttribute('data-scrolled')) card.toggleAttribute('data-scrolled', on);
-    const folded = on && wide.matches;
+    const folded = false;
     const sum = card.querySelector('[data-course-sum]');
     const photo = card.querySelector('[data-course-photo]');
     if (sum && sum.inert === folded) sum.inert = !folded;

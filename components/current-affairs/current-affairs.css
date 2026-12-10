@@ -85,8 +85,10 @@
 .fr-page .kv .fr-band { position: relative; isolation: isolate; margin-top: 0; padding: calc(var(--sec-y) * .65) var(--px); color: var(--ink);
   background: var(--hero-beige, #F3E8D6); }
 /* the words in a reading column on the left, the four sources two by two on the right */
-.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: center; }   /* the carousel centred on the copy (user 2026-12-08; was top-aligned) */
-.fr-page .kv .fr-band__copy { padding-top: 4px; }
+.fr-page .kv .fr-band { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 56px; align-items: start; }   /* the copy and the carousel from the top, so Read more only grows the band downward (user 2026-12-11, "dont jumb", "fix the balance"; centred since 2026-12-08) */
+.fr-page .kv .fr-band__copy { padding-top: 4px; margin-top: -30px; }   /* the title level with the cards' top, as the carousel is pulled up its 30px of tab room (user 2026-12-11, "fix the balance") */
+/* the hero title 60px on desktop, this page only (user 2026-12-11, "make it 60px"; PageHero's shared 64px elsewhere) */
+.fr-page #frHeroH { font-size: clamp(40px, 4.2vw, 60px); }
 /* the sources carousel without the folders' 30px of tab room above it (as below 1100px), so the cards start the band's padding from
    its top, as the dots end it at its foot (user 2026-12-10, "make all the section have the same padding": 82px above, 52px below) */
 .fr-page .kv .fr-band > .fr-car { margin-top: -30px; }
@@ -101,17 +103,21 @@
    first three lines (about its first sentence) and the rest hidden until it opens; initMagazineIntro sets data-open and eases the
    height. The button is the magazine hero intro's (magazine-hero.jsx): brand 600 14px, its underline sweeping in on hover, the chevron
    turning over once open. From 761px every paragraph shows and there is no button. */
-.fr-page .kv .fr-band__rm { display: none; }
+/* and from 761px too (user 2026-12-11, "add read more"): the first paragraph whole, the other two behind the button; phones keep
+   the first paragraph's three-line cut */
+/* from 761px the first two paragraphs show and only the third waits behind Read more (user 2026-12-11, "show some content": the
+   closed text was half the cards' height) */
+.fr-page .kv .fr-band__rmbox:not([data-open]) .fr-band__more > p + p { display: none; }
+.fr-page .kv .fr-band__rm { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: 6px -6px 0; padding: 0 6px; border: 0; border-radius: 6px;
+  background: transparent; cursor: pointer; font: 600 14px/20px var(--f); color: var(--brand); }
+.fr-page .kv .fr-band__rm span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+.fr-page .kv .fr-band__rm:hover span, .fr-page .kv .fr-band__rm:focus-visible span { background-size: 100% 1px; }
+.fr-page .kv .fr-band__rm:focus-visible { outline: 2px solid var(--brand); outline-offset: 0; }
+.fr-page .kv .fr-band__rm svg { width: 16px; height: 16px; transition: rotate .6s cubic-bezier(.45, 0, .2, 1); }
+.fr-page .kv .fr-band__rm[aria-expanded="true"] svg { rotate: 180deg; }
 @media (max-width: 760px) {
-  .fr-page .kv .fr-band__rmbox:not([data-open]) .fr-band__lede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   .fr-page .kv .fr-band__rmbox:not([data-open]) .fr-band__more { display: none; }
-  .fr-page .kv .fr-band__rm { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: 6px -6px 0; padding: 0 6px; border: 0; border-radius: 6px;
-    background: transparent; cursor: pointer; font: 600 14px/20px var(--f); color: var(--brand); }
-  .fr-page .kv .fr-band__rm span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
-  .fr-page .kv .fr-band__rm:hover span, .fr-page .kv .fr-band__rm:focus-visible span { background-size: 100% 1px; }
-  .fr-page .kv .fr-band__rm:focus-visible { outline: 2px solid var(--brand); outline-offset: 0; }
-  .fr-page .kv .fr-band__rm svg { width: 16px; height: 16px; transition: rotate .6s cubic-bezier(.45, 0, .2, 1); }
-  .fr-page .kv .fr-band__rm[aria-expanded="true"] svg { rotate: 180deg; }
+  .fr-page .kv .fr-band__rmbox:not([data-open]) .fr-band__lede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .fr-page .kv .fr-band__rm svg { transition: none; } }
 /* the sources: the materials' folder cards (7 Dec 2026, the user; were white cards with photographs) in a carousel beside the words,
@@ -194,7 +200,7 @@
 .fr-page .kv .fr-steps { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; background: var(--brand); color: #fff; }
 .fr-page .kv .fr-steps::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14;
   background: url(/assets/img/patterns/jaali.svg); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
-.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.5vw, 36px)/1.15 var(--f-title);   /* 36px on desktop, as the other titles (user 2026-12-09) */ letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.fr-page .kv .fr-steps__t { margin: 0; font: 500 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title);   /* 32px on desktop, this title only (user 2026-12-11, "Only for this follow 32"; the other titles are 40px) */ letter-spacing: -.01em; color: #fff; text-wrap: balance; }
 .fr-page .kv .fr-steps__list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
 .fr-page .kv .fr-steps__list li { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: baseline; }
 .fr-page .kv .fr-steps__n { font: 400 var(--body-fs)/var(--body-lh) var(--f); font-variant-numeric: tabular-nums; color: rgba(255, 248, 238, .7); transition: transform .45s var(--spring, ease); }
@@ -207,7 +213,7 @@
    1440 canvas zoomed to a quarter on phones) ---------- */
 @media (max-width: 1100px) {
   .fr-page .kv .fr-band { grid-template-columns: minmax(0, 1fr); gap: var(--hd-gap); }
-  .fr-page .kv .fr-band__copy { padding-top: 0; }   /* the title the band's padding from its top, as every section (user 2026-12-10) */
+  .fr-page .kv .fr-band__copy { padding-top: 0; margin-top: 0; }   /* the title the band's padding from its top, as every section (user 2026-12-10) */
   .fr-page .kv .sm__grid--res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fr-page .kv .fr-car { margin-top: -30px; }   /* the band's 24px gap, less the folder's 30px of tab room */
 }
@@ -239,9 +245,11 @@
 /* the FAQ title too since user 2026-12-10 ("update the faq font size from 60 to 36"; it kept the homepage's 60px --h2 from user 2026-12-09,
    "for faq section lets keep it at 60 px") */
 .fr-page .kv .h2.h2--sec, .fr-page #benefits .h2, .fr-page #faq .h2 {
-  /* 36px on desktop, medium (user 2026-12-09, "make it 36px", "update the font weight to medium", as the course page's section titles; was 400 clamp(32px, 3vw, 42px)) */
-  font: 500 clamp(32px, 2.5vw, 36px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
+  /* 36px on desktop, medium (user 2026-12-09, "make it 36px", "update the font weight to medium", as the course page's section titles; was 400 clamp(32px, 3vw, 42px)) */ /* 40px since user 2026-12-11 ("make it 40px" on the FAQ title, then "for all sub section") */
+  font: 500 clamp(26px, 2.8vw, 40px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
 }
+/* "UPSC Study Material Sources" 32px, as the orange band's title (user 2026-12-11, "also for this too") */
+.fr-page .kv .h2.h2--sec#frSrc { font-size: clamp(26px, 2.8vw, 40px); }
 .fr-page .kv .intro, .fr-page .kv .sm__titles .intro, .fr-page #benefits .intro, .fr-page #faq .intro {
   margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
 }

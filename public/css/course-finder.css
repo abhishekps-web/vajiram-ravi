@@ -83,7 +83,12 @@
 .cf-dd--bare .cf-dd__list li { padding: 14px 16px 12px; text-align: center; }
 .cf-mp__step { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #F9F0E4; color: var(--ink); cursor: pointer; }
 .cf-mp__step--next svg { rotate: 180deg; }
-.cf-mp__step:disabled { color: rgba(42, 32, 22, .3); cursor: default; }
+/* off reads as off (user 2026-12-11, "the disable button does not feel disabled … don't make the active and non active buttons too
+   loud"): the live arrow keeps its sand disc, a little deeper under a mouse; the off one drops the disc and keeps a faint chevron, so
+   filled means it steps and empty means it can't (the sand disc under a faded chevron still looked pressable) */
+.cf-mp__step { transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) { .cf-mp__step:not(:disabled):hover { background: #F1E1CB; } }
+.cf-mp__step:disabled { background: transparent; color: rgba(42, 32, 22, .28); cursor: default; }
 .cf-mp__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
 .cf-mp__m { min-height: 44px; padding: 2px 0 0; border: 0; border-radius: 999px; background: transparent; font: 500 15px/1 var(--f); color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
 .cf-mp__m[aria-checked="true"] { background: var(--brand); color: #fff; }
@@ -126,7 +131,7 @@
 .cf-main { min-width: 0; }
 .cf-group { scroll-margin-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); margin-top: 56px; }
 .cf-main > div > .cf-group:first-child { margin-top: 0; }
-.cf-group__t { margin: 0; font: 600 clamp(26px, 2.6vw, 34px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
+.cf-group__t { margin: 0; font: 600 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
 .cf-group__sub { margin: 8px 0 0; font: 400 16px/1.5 var(--f); color: var(--body); }
 .cf-none { margin: 40px 0 0; font: 500 16px/1.5 var(--f); color: var(--body); }
 
@@ -158,7 +163,7 @@
   background: radial-gradient(48% 60% at 85% 20%, rgba(255, 190, 130, .3), transparent 70%), radial-gradient(45% 55% at 8% 100%, rgba(170, 70, 30, .25), transparent 70%), linear-gradient(135deg, #E8683A 0%, #D45A2A 55%, #C24E22 100%); }
 .cf-feat::before { content: ""; position: absolute; inset: -44px; z-index: -1; pointer-events: none; opacity: .14; background: url(/assets/img/patterns/jaali.svg) 0 0 / 44px 44px repeat;
   -webkit-mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }   /* the homepage "Talk to us" form section's ground, as it is: the orange gradient with its glows and the faint jaali lattice */
-.cf-feat__t { margin: 0; font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--f-title, 'Newsreader', serif); color: #fff; text-wrap: balance; }
+.cf-feat__t { margin: 0; font: 500 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: #fff; text-wrap: balance; }
 .cf-feat__car { position: relative; margin-top: 20px; }
 .cf-feat__grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 28px) / 3); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 10px 34px; margin: -10px -10px -34px; scroll-padding-inline: 10px; }   /* room inside the scroller for the card's lift and shadow, so hover is not clipped */
 .cf-feat__grid::-webkit-scrollbar { display: none; }
@@ -174,6 +179,7 @@
 /* the category list: sticky, a rule down its left, the group being read marked with a brand bar */
 .cf-side { order: -1; --cf-side-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); position: sticky; top: var(--cf-side-top); display: flex; flex-direction: column; max-height: calc(100vh - var(--cf-side-top) - 16px); }
 .cf-side__k, .cf-help { flex: none; }
+.cf-side__tabs { display: none; }
 .cf-side__list { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(122, 42, 10, .25) transparent; }   /* on a short screen the list scrolls inside, so the Talk to us card always stays in view */
 @media (max-height: 820px) and (min-width: 1025px) { .cf-topic { padding-block: 8px; } .cf-help { margin-top: 20px; padding: 18px 20px; } .cf-help__t { font-size: 20px; } .cf-help__p { margin-bottom: 10px; font-size: 14px; } }
 .cf-side__k { margin: 0 0 12px; font: 500 15px/1.3 var(--f); letter-spacing: 0; text-transform: none; color: var(--body); }   /* the same label style as the Mode / Medium dropdowns */
@@ -242,6 +248,16 @@
   /* .cf-side--tabs (the disclaimer, user 2026-12-08, "instead of chip use a tab like this", the course page's section tabs,
      course-tabs.jsx): on phones the index is a row of underline tabs, not pills: 48px links, Mukta 600 15px ink, brand on hover and
      when current, a 3px brand underline (the desktop marker, turned to sit under the label) on the row's hairline */
+  /* .cf-side--ctabs (SideIndex `tabs`; fee structure, user 2026-12-11, "use the same component as in the mobile of the course detail
+     page"): the list gives way to the course page's own tab links and sliding underline (CourseTabs' TAB_LINK / TAB_IND) */
+  .cf-side--ctabs { padding: 0; }
+  .cf-side--ctabs .cf-side__list { display: none; }
+  /* the course row's hairline at rest; once stuck (data-stuck, SideIndex) no line and the row's soft shadow, eased as there (user 2026-12-11, "when scrolling remove the line and add the shadow") */
+  .cf-side--ctabs { border-bottom-color: rgba(45, 18, 4, .12); box-shadow: 0 10px 24px -18px rgba(60, 25, 5, 0); transition: border-color .3s var(--ease, ease), box-shadow .3s var(--ease, ease); }
+  .cf-side--ctabs[data-stuck] { border-bottom-color: transparent; box-shadow: 0 10px 24px -18px rgba(60, 25, 5, .35); }
+  /* inside the content column, as the course page's row (course-tabs.jsx): it clips the first tab's left padding, so the first label and its underline start on the text edge */
+  .cf-side--ctabs .cf-side__tabs { display: flex; position: relative; overflow-x: auto; overflow-y: hidden; margin: 0 var(--px); padding: 0; scrollbar-width: none; }
+  .cf-side--ctabs .cf-side__tabs::-webkit-scrollbar { display: none; }
   .cf-side--tabs { padding: 0; }
   .cf-side--tabs .cf-side__list { gap: 0; padding: 0 calc(var(--px) - 16px); }
   .cf-side--tabs .cf-topic { height: 48px; padding: 0 16px; border-radius: 0; background: none; box-shadow: none; font: 600 15px/1 var(--f); color: var(--ink); }
@@ -360,3 +376,13 @@
 .cf-dd__list--check li[aria-selected="true"] .cf-dd__box { background: var(--brand); box-shadow: none; }
 .cf-dd__list--check li[aria-selected="true"] .cf-dd__box svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cf-dd__box, .cf-dd__box svg { transition: none; } }
+/* the magazine pages' "Sort and filter" pill in the /courses category chip's size (user 2026-12-11, "the sort and filter tab should
+   follow the same size as the … GS Foundation 4 chip … update in all places"): 37px tall (was 44), 14px each side, Mukta 500 14.5px in
+   the body grey (was 600 15px ink), the chip's 12% ring, a 16px icon; our magazine pages only (`data-mag` on their <main>). The round
+   icon button beside a search box (Yojana, Kurukshetra) keeps the search field's height */
+[data-mag] .cf-fbtn--wide { height: 37px; gap: 8px; padding: 0 14px; font: 500 14.5px/1 var(--f); color: var(--body, #4A4A4A); box-shadow: 0 0 0 1px rgba(122, 42, 10, .12); }
+[data-mag] .cf-fbtn--wide svg { width: 16px; height: 16px; }
+[data-mag] .cf-fbtn--wide > span:not(.cf-fbtn__n) { padding-top: 2px; }
+/* the year's arrows beside it, not at the sheet's edges (user 2026-12-11, "make this arrow marks a little closer"): the three centred
+   as one group, 16px apart; every month / part picker (the magazine pages) */
+.cf-mp__hd { justify-content: center; gap: 16px; }

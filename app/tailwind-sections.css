@@ -384,4 +384,5 @@ html.js #stories:not([data-in]) > .lbl { opacity: 0; }
 @keyframes emblem-turn { to { rotate: 360deg; } }
 @keyframes emblem-draw { from { stroke-dashoffset: 90; } }
 
+@keyframes magSkel { from { background-position: 130% 0; } to { background-position: -30% 0; } }   /* the magazine archive's loading covers (magazine-archive.jsx CoverImg) */
 @keyframes courseStars { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

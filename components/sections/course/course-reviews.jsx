@@ -18,7 +18,7 @@ export default function CourseReviews({ v }) {
     <div id="reviews" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <div className="cu:grid cu:grid-cols-[minmax(0,1fr)] cu:gap-7 cu:min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:min-[901px]:gap-10">
         <div className="rv cu:grid cu:content-start cu:gap-4 cu:min-[901px]:self-start cu:min-[901px]:sticky cu:min-[901px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))]" style={{ '--d': '0.1s' }}>
-          <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:mb-3 cu:text-balance">{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--ink)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
+          <h2 className="cu:m-0 cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:mb-3 cu:text-balance">{v.reviews.title[0]}<em className="cu:not-italic cu:text-(--ink)">{v.reviews.title[1]}</em>{v.reviews.title[2]}</h2>
           <p className="cu:grid cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-3 cu:gap-y-0.5 cu:m-0 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.1)]">
             <span className="cu:sr-only">{v.rating.sr}</span>
             <b className="cu:row-span-2 cu:[font:500_52px/.9_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.02em] cu:text-(--ink)" aria-hidden="true">{v.rating.value}</b>
@@ -45,12 +45,15 @@ export default function CourseReviews({ v }) {
         <div className="cu:min-w-0">
           <ul className="cu:grid cu:gap-4 cu:m-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:-mr-(--px) cu:max-[640px]:pr-(--px) cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:overscroll-x-contain cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden" data-reviews-track data-lenis-prevent-horizontal="">
             {v.reviews.items.map(([n, t, name, mode, y], i) => (
-              <li key={name} className="rv cu:max-[640px]:shrink-0 cu:max-[640px]:basis-full cu:max-[640px]:snap-start cu:flex cu:flex-col cu:gap-3 cu:pt-[22px] cu:px-[22px] cu:pb-[18px] cu:rounded-lg cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
-                <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-(--ink)"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
-                <p className="cu:m-0 cu:flex-1 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-[#4A4038] cu:text-pretty"><span className="cu:inline-block cu:mr-1 cu:align-[-.42em] cu:[font:400_44px/0_var(--f-title,Newsreader,Georgia,serif)] cu:text-[rgba(194,65,12,.45)]" aria-hidden="true">“</span>{t}</p>
-                <div className="cu:flex cu:items-center cu:gap-3 cu:m-0 cu:pt-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#EADBC4]">
-                  <p className="cu:grid cu:gap-0.5 cu:m-0"><b className="cu:[font:600_15px/1.35_var(--f)] cu:text-(--ink)">{name}</b><span className="cu:[font:400_14px/1.45_var(--f)] cu:text-[#6B6158]">{P.reviewsBatch(mode, y)}</span></p>
-                </div>
+              <li key={name} className="rv cu:max-[640px]:shrink-0 cu:max-[640px]:basis-full cu:max-[640px]:snap-start cu:flex cu:flex-col cu:gap-2 cu:pt-[18px] cu:px-[28px] cu:pb-[14px] cu:max-[640px]:px-5 cu:rounded-(--r-card) cu:paper-card cu:text-[#1B2A52] cu:[transition:transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-6px)_rotate(-.8deg)_scale(1.02)]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
+                <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-[#1B2A52]"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
+                <blockquote className='cu:m-0 cu:flex-1 cu:[font:500_22px/26px_Caveat,"Segoe_Script",cursive] cu:text-[#1B2A52] cu:text-pretty cu:max-[460px]:text-[19px] cu:max-[460px]:leading-[23px]'>{t}</blockquote>
+                <footer className="cu:pt-[6px] cu:[border-top:1px_solid_rgba(27,42,82,.25)]">
+                  <p className="cu:grid cu:m-0">
+                    <b className='cu:[font:600_15.5px/1.35_var(--f)] cu:text-[#1B2A52]'>{name}</b>
+                    <em className='cu:not-italic cu:[font:400_14px/1.45_var(--f)] cu:text-[rgba(27,42,82,.75)]'>{P.reviewsBatch(mode, y)}</em>
+                  </p>
+                </footer>
               </li>
             ))}
           </ul>

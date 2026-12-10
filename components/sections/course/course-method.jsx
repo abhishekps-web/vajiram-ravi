@@ -1,5 +1,6 @@
 import CarouselDots from '@/components/ui/carousel-dots';
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 
 // The four cards count the body column, not the screen (user 2026-12-07, a 1366px screenshot of four 185px cards, every line
 // breaking after two words): the fee card takes a fixed 420px beside the column, so from 1281 to 1440 the column is only
@@ -11,11 +12,11 @@ export default function CourseMethod({ v }) {
   if (!m) return null;
   return (
     <div id="method" className="rv cu:@container cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <SectionHead lang={v.lang} title={m.title} lead={m.lead} titleClassName="cu:[text-wrap:pretty]!" leadWidth="" />
+      <SectionHead titleFont={T_H2_COURSE} lang={v.lang} title={m.title} lead={m.lead} titleClassName="cu:[text-wrap:pretty]!" leadWidth="" />
       <ul className="cu:grid cu:grid-cols-2 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:p-3 cu:max-[640px]:-m-3 cu:max-[640px]:mt-4 cu:max-[640px]:scroll-px-3 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden" id="methodRow" data-method-row>
         {m.items.map(([, t, p], i) => (
           <li key={t} className="rv cu:flex cu:max-[640px]:w-[82%] cu:max-[640px]:shrink-0 cu:max-[640px]:snap-start" style={{ '--d': `${0.12 + i * 0.07}s` }}>
-            <div className="cu:relative cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:content-start cu:w-full cu:box-border cu:before:content-[''] cu:before:absolute cu:before:left-0 cu:before:top-4 cu:before:bottom-4 cu:before:w-[3px] cu:before:rounded-full cu:before:bg-(--brand) cu:before:pointer-events-none cu:px-4.5 cu:py-5 cu:rounded-(--r-card,16px) cu:paper-card cu:max-[640px]:p-5">
+            <div className="cu:relative cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:content-start cu:w-full cu:box-border cu:before:content-[''] cu:before:absolute cu:before:left-0 cu:before:top-4 cu:before:bottom-4 cu:before:w-[3px] cu:before:rounded-r-full cu:before:bg-(--brand) cu:before:pointer-events-none cu:px-4.5 cu:py-5 cu:rounded-(--r-card,16px) cu:paper-card cu:max-[640px]:p-5">
             <span className="cu:row-span-2 cu:min-w-[2ch] cu:[font:500_26px/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--brand) cu:[font-variant-numeric:lining-nums_tabular-nums]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3 className="cu:m-0 cu:[font:600_18px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.015em] cu:text-[#2A2016] cu:text-balance">{t}</h3>
             <p className="cu:mt-3 cu:mb-0 cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#5a4632] cu:text-pretty">{p}</p>

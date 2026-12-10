@@ -12,7 +12,7 @@ import '@/app/tailwind-sections.css';
 // from 1024px in the page gutter on either side of the row, centred on the covers; centred under the row from 761 to 1023px; hidden
 // below. A card is one link; another site's opens in a new tab. On the plain beige #F3E8D6 (`--hero-beige`; user 2026-12-09, "add a
 // dark beige bg colour", then "remove the bg pattern"). `items`: [title, href, image].
-const TITLE = 'cu:m-0 cu:[font:500_clamp(26px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance';
+const TITLE = 'cu:m-0 cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance';
 const CARD = 'cu:group cu:flex cu:flex-col cu:gap-4 cu:no-underline cu:text-(--ink) cu:rounded-(--r-card,16px) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)';
 const FRAME = 'cu:block cu:aspect-[5/3] cu:overflow-hidden cu:rounded-(--r-card,16px) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:[transition:translate_.5s_var(--ease-out,cubic-bezier(.16,1,.3,1)),box-shadow_.5s_var(--ease-out,cubic-bezier(.16,1,.3,1))] cu:fine:group-hover:-translate-y-1 cu:fine:group-hover:shadow-[0_18px_34px_-24px_rgba(60,25,5,.45)]';
 const IMG = 'cu:block cu:w-full cu:h-full cu:object-cover cu:[transition:scale_.6s_var(--ease-out,cubic-bezier(.16,1,.3,1))] cu:fine:group-hover:scale-[1.04]';

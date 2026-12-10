@@ -64,7 +64,8 @@ export default function AboutPage() {
         </SectionWrapper>
         <Leaders />
 
-        <Faculties column eyebrow={false} />
+        {/* the Faculty eyebrow back (user 2026-12-11, "add an eyebrow for faculty"; removed 2026-12-09), as Who we are and Leadership */}
+        <Faculties column />
         <ContactUs />
         <SectionWrapper id="branches" noTop className="ab-notes" aria-label="Branches">
           {/* the official "Place of functioning" and "Disclaimer" (user 2026-12-09, "make sure the contents are same") */}

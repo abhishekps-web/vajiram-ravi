@@ -161,7 +161,7 @@ export default function BatchesPage({ items, groups, copy: P }) {
             </div>
             {count === 0 && <p className="cf-none">{P.empty} <button type="button" className="cf-clear" onClick={clearAll}>Clear filters</button></p>}
           </div>
-          <SideIndex title={P.sideTitle} items={index} style={{ '--d': '.2s' }}>
+          <SideIndex title={P.sideTitle} items={index} tabs style={{ '--d': '.2s' }}>
             <div className="cf-help">
               <p className="cf-help__k">{P.help.k}</p>
               <p className="cf-help__t">{P.help.t}</p>

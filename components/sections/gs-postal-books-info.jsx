@@ -26,7 +26,7 @@ function rich(s) {
 const PARA = 'rv cu:m-0 cu:text-center cu:text-pretty cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body,#4A4A4A) cu:max-[640px]:text-left';
 
 const TITLE = 'h2 h2--sec rv cu:mt-0! cu:text-center! cu:mx-auto! cu:max-w-none! cu:text-balance';
-const HEAD = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!';
+const HEAD = 'cu:[font:500_clamp(26px,2.8vw,40px)/1.15_var(--f-title)]! cu:tracking-[-.01em]!';
 
 // The official "Benefits of UPSC General Studies Books" (user 2026-12-09, "these section is missing … add this too"): the title, the
 // official opening paragraph and the benefits' lead, the seven benefits as the reason cards, then the official closing line. Was "What’s

@@ -2,7 +2,7 @@ import { setOpen, isOpen } from '@/components/ui/accordion';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 const BOX = 'rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]';
-const TITLE = 'cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
+const TITLE = 'cu:m-0 cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
 const HEAD = 'cu:flex cu:flex-wrap cu:items-baseline cu:justify-between cu:gap-x-6 cu:gap-y-2';
 const ALL = 'cu:group cu:ml-auto cu:inline-flex cu:items-center cu:gap-1.5 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14px/1.5_var(--f)] cu:text-(--brand) cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)';
 const ALL_T = 'cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:fine:group-hover:decoration-current';
@@ -13,7 +13,7 @@ const LIST = 'cu:mt-(--hd-gap)';
 const SEC = "cu:group/sec cu:relative cu:-mx-5 cu:px-5 cu:rounded-[4px] cu:[transition:background-color_.3s,box-shadow_.3s] cu:motion-reduce:transition-none cu:after:content-[''] cu:after:absolute cu:after:inset-x-5 cu:after:bottom-0 cu:after:h-px cu:after:bg-[rgba(45,18,4,.12)] cu:first:before:content-[''] cu:first:before:absolute cu:first:before:inset-x-5 cu:first:before:top-0 cu:first:before:h-px cu:first:before:bg-[rgba(45,18,4,.12)] cu:open:bg-[#FFF4E8] cu:open:shadow-[inset_0_0_0_1px_rgba(45,18,4,.08),0_10px_22px_-18px_rgba(120,50,10,.22)] cu:open:after:opacity-0 cu:open:before:opacity-0 cu:[&:has(+[open])]:after:opacity-0 cu:[&.is-closing]:bg-transparent! cu:[&.is-closing]:shadow-none!";
 const SUM = 'cu:group/sum cu:flex cu:items-center cu:gap-3 cu:py-4 cu:cursor-pointer cu:list-none cu:[&::-webkit-details-marker]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const CHEV = 'cu:size-4 cu:shrink-0 cu:text-(--brand) cu:[transition:transform_.3s_var(--ease)] cu:group-open/sec:[transform:rotate(180deg)] cu:group-[.is-closing]/sec:[transform:none]! cu:motion-reduce:transition-none';
-const SEC_I = 'cu:shrink-0 cu:w-6 cu:[font:600_18px/1.35_var(--f)] cu:text-(--brand) cu:[font-variant-numeric:tabular-nums]';
+const SEC_I = 'cu:shrink-0 cu:w-6 cu:[font:400_18px/1.35_var(--f)] cu:text-(--brand) cu:[font-variant-numeric:tabular-nums]';
 const SEC_T = 'cu:flex-1 cu:min-w-0 cu:[font:600_18px/1.35_var(--f)] cu:text-(--ink) cu:[transition:color_.25s_var(--ease)] cu:fine:group-hover/sum:text-(--brand) cu:group-open/sec:text-(--brand) cu:group-[.is-closing]/sec:text-(--ink)';
 const SEC_N = 'cu:shrink-0 cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)';
 // two columns in every section (user 2026-12-08, "make it two column in all curriculum"; was three, two from 900px): topics like

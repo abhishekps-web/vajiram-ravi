@@ -19,13 +19,13 @@ export default function CourseIncluded({ v }) {
   if (!inc) return null;
   return (
     <div id="included" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-inc>
-      <h2 className="cu:m-0 cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{inc.title}</h2>
-      <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
+      <h2 className="cu:m-0 cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{inc.title}</h2>
+      <Tabs variant="line" className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
       {inc.tabs.map((t, ti) => (
-        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:px-7 cu:py-0 cu:list-none cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:max-[640px]:px-[18px]">
+        <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:p-0 cu:list-none cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:[background:linear-gradient(90deg,#F9F0E4_0,#F9F0E4_159px,#EADBC4_159px,#EADBC4_160px,#fff_160px)] cu:max-[640px]:[background:linear-gradient(90deg,#F9F0E4_0,#F9F0E4_149px,#EADBC4_149px,#EADBC4_150px,#fff_150px)] cu:max-[560px]:[background:#fff]">
           {t.items.map(([n, unit, title, text, points]) => (
-            <li key={title} className="cu:grid cu:grid-cols-[150px_minmax(0,1fr)] cu:gap-x-6 cu:gap-y-3.5 cu:py-6 cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
-              <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1">
+            <li key={title} className="cu:grid cu:grid-cols-[120px_minmax(0,1fr)] cu:gap-x-9 cu:max-[640px]:gap-x-8 cu:gap-y-3.5 cu:px-7 cu:py-6 cu:max-[640px]:px-[18px] cu:border-0 cu:border-b cu:border-solid cu:border-[#EADBC4] cu:last:border-b-0 cu:max-[640px]:py-5 cu:max-[560px]:grid-cols-1">
+              <p className="cu:m-0 cu:flex cu:flex-col cu:gap-1 cu:self-center cu:items-center cu:text-center cu:-ml-7 cu:w-[159px] cu:max-[640px]:-ml-[18px] cu:max-[640px]:w-[149px] cu:max-[560px]:m-0 cu:max-[560px]:w-auto cu:max-[560px]:self-start cu:max-[560px]:items-start cu:max-[560px]:text-left">
                 {/* the figure in brand orange (user 2026-12-08, "use this color for number", a shot of these figures in the brand rust; was ink): #C2410C on the #F6EDE0 box is about 4.4:1, fine at 30-38px */}
                 <b className="cu:[font:400_clamp(30px,3vw,38px)/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--brand)">{n}</b>
                 <span className="cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-(--body)">{unit}</span>
