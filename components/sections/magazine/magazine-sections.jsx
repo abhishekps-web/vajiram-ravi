@@ -1,10 +1,12 @@
-import { FaqList, FAQ_TITLE_36 } from '@/components/ui/faq';
+import { FaqList } from '@/components/ui/faq';
 import ReasonCards, { initReasonDots } from '@/components/ui/reason-cards';
 import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
-import { SEC, Head, H2, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { SEC, Head, H2, LEAD_K, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
+// the shared 36px FAQ title (FAQ_TITLE_36) at Kevin's 1.08 line height, as his /study-materials FAQ (user 2026-12-11)
+const FAQ_TITLE_MAG = 'cu:[font:500_clamp(24px,2.5vw,36px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { ReadMoreButton } from '@/components/sections/magazine/magazine-hero';
 import { T_BODY, T_H3, T_ITEM, T_SMALL, T_META, T_FIG, T_CAPS } from '@/components/ui/type';
@@ -351,8 +353,8 @@ export function MagazineFaq({ v }) {
     <div id="faq" className="cu:[background:none]! cu:text-center">
       {/* a page section after Read alongside (the artifact's order), so the homepage FAQ's own title and intro (the .h2 and .intro
           of faq.jsx), centred, as Resources above it */}
-      <h2 id="faqH" className={`h2 h2--sec rv cu:mt-0! cu:mx-auto ${FAQ_TITLE_36}`} style={{ '--d': '0.05s' }}>{s.title}</h2>
-      {s.lead && <p className="intro rv cu:mx-auto cu:max-w-[420px] cu:text-pretty" style={{ '--d': '0.1s' }}>{s.lead}</p>}
+      <h2 id="faqH" className={`h2 h2--sec rv cu:mt-0! cu:mx-auto ${FAQ_TITLE_MAG}`} style={{ '--d': '0.05s' }}>{s.title}</h2>
+      {s.lead && <p className={`intro rv cu:mx-auto cu:max-w-[420px] cu:text-pretty ${LEAD_K}`} style={{ '--d': '0.1s' }}>{s.lead}</p>}
       <FaqList items={s.items} reveal className="cu:mt-(--hd-gap)! cu:mx-auto! cu:max-w-[1000px]! cu:w-full cu:text-left" />
     </div>
   );
@@ -363,7 +365,7 @@ export function MagazineFaq({ v }) {
 export function MagazineRelated({ v }) {
   const s = v.related;
   // our own pages open in place; the official site's in a new tab until ours exist
-  return <Resources rail={s.items.length > 3} items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
+  return <Resources rail={s.items.length > 3} items={s.items.map((it) => (/^https?:/.test(it.href) ? { ...it, target: '_blank' } : it))} label={null} title={s.title} intro={s.lead} titleClass="cu:[font:500_clamp(24px,2.5vw,36px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!"
     // on the beige #F3E8D6 (--hero-beige), plain, no jaali (user 2026-12-10, "add a background colour in here", then "pattern no needed"; ! over v49.css's transparent main #resources)
     className="cu:bg-(--hero-beige)! cu:[--hd-in:var(--hd-in-sm)]" />;
 }

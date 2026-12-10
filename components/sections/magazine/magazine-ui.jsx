@@ -5,7 +5,11 @@ import { T_H2 } from '@/components/ui/type';
 import SectionHead from '@/components/ui/section-head';
 
 // the type scale's roles (components/ui/type.js, user 2026-12-05)
-export const H2 = `cu:m-0 ${T_H2}`;
+// Kevin's section title line height, 1.08, as on /study-materials (user 2026-12-11, "follow kevin's recent commit" for type and spacing)
+export const H2 = `cu:m-0 ${T_H2} cu:leading-[1.08]!`;
+// Kevin's section lead on /study-materials (current-affairs.css, "the course page's intro"): 17px/1.6 Mukta in #4A3F35, 12px under
+// the title (`--hd-in-sm`); our leads keep the column's full width (user 2026-12-10) where his stop at 620px
+export const LEAD_K = 'cu:text-[17px]! cu:leading-[1.6]! cu:text-[#4A3F35]!';
 // every section of the page's column is its own SectionWrapper (user 2026-12-09, "use section wrapper for all sections in this page"),
 // `column` sized by its place (magazine-page.jsx); SEC keeps an in-page link (#issues, a shared issue) landing under the header
 export const SEC = 'cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+24px)]';
@@ -39,6 +43,6 @@ export function VideoFacade({ id, title, play, eager = false, className = '' }) 
 // 'wide' 72ch and balanced, Kurukshetra's Why lead in two lines at 1440 (user 2026-12-10, "make this 2 line")
 const LEAD_W = { wide: 'cu:max-w-[72ch] cu:text-pretty', full: 'cu:max-w-none' };
 export function Head({ id, title, lead, width = 'full', d = 0.05 }) {
-  // the lead 10px under the title, 8px on phones (`--hd-in-sm`; user 2026-12-10, "Yes, apply 10px", "apply on mobile and update all pages we did")
-  return <SectionHead id={id} title={title} lead={lead} reveal d={d} leadWidth={LEAD_W[width] || LEAD_W.full} leadGap="cu:mt-(--hd-in-sm)" />;
+  // the lead 12px under the title at every width (`--hd-in-sm`; Kevin's /study-materials, user 2026-12-11; was 10px, 8px on phones)
+  return <SectionHead id={id} title={title} lead={lead} reveal d={d} leadWidth={LEAD_W[width] || LEAD_W.full} leadGap="cu:mt-(--hd-in-sm)" titleClassName="cu:leading-[1.08]!" leadClass={LEAD_K} />;
 }

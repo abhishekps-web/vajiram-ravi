@@ -1050,6 +1050,9 @@ section#toppers.vrnp { padding-left: var(--px); padding-right: var(--px); }   /*
 /* the magazine pages’ Read alongside lead fills its lines (user 2026-12-10, "there is place to show counterpart in the top line"); the
    homepage’s Free resources keeps balance (not our page, user 2026-12-11) */
 body:has([data-mag-years]) #resources .sm__titles .intro { text-wrap: pretty; }
+/* Read alongside's lead in Kevin's section lead on /study-materials (17px/1.6 in #4A3F35; user 2026-12-11, "follow kevin's recent commit"),
+   the magazine pages only (`data-mag` on their <main>) */
+[data-mag] #resources .sm__titles .intro { font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; }
 /* Read alongside with more than three cards (Kurukshetra’s four, the client artifact’s; user 2026-12-11, "if there are more cards we are
    using a carousel approach", the course page’s Related courses row): Resources `rail`, the phone swipe row at every width, three
    cards in view from 1001px and two from 641px, room round the row for the folders’ tab, lift and shadow; under it the prev / next
