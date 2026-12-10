@@ -42,7 +42,7 @@ function Note({ note }) {
   if (!note) return null;
   return (
     <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
-      <b className="cu:font-semibold cu:text-(--ink)">{note.label}.</b> {note.link ? <NoteText note={note} /> : note.text}
+      <b className="cu:font-semibold cu:text-(--ink)">{note.label}{note.sep || '.'}</b> {note.link ? <NoteText note={note} /> : note.text}
     </p>
   );
 }
@@ -51,7 +51,9 @@ function Note({ note }) {
 const NOTE_LINK = 'cu:text-(--brand) cu:font-semibold cu:underline cu:decoration-[rgba(194,65,12,.3)] cu:decoration-1 cu:underline-offset-[3px] cu:[transition:text-decoration-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:focus-visible:rounded-[2px]';
 function NoteText({ note }) {
   const [a, b] = note.text.split(note.link.text);
-  return <>{a}<a className={NOTE_LINK} href={note.link.href}>{note.link.text}</a>{b}</>;
+  // another site's page opens in a new tab, as the article pages' links (Economic Survey's "Also Check" links to vajiramandravi.com)
+  const ext = /^https?:/.test(note.link.href);
+  return <>{a}<a className={NOTE_LINK} href={note.link.href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>{note.link.text}{ext && <span className="cu:sr-only"> (opens in a new tab)</span>}</a>{b}</>;
 }
 
 // three passes (The Recitals) or four reasons (the summaries): four take the course method's four-up grid, two up from 1280px
@@ -121,7 +123,7 @@ export function MagazineUse({ v, wrap }) {
   if (s.steps) {
     return (
       <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
-        <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} />
+        <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} center={!!s.center} />
         <UseSteps s={s} />
       </SectionWrapper>
     );
@@ -135,9 +137,9 @@ export function MagazineUse({ v, wrap }) {
   if (s.icons) {
     return (
       <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
-        <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} />
+        <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} center={!!s.center} />
         <div className="rv cu:mt-(--hd-gap)" style={{ '--d': '0.1s' }}>
-          <ReasonCards id="useCards" items={s.items.map(([, t, d], i) => ({ t, d, icon: s.icons[i] }))} icons={ICON} className={s.items.length % 2 ? '' : 'cu:min-[641px]:grid-cols-2!'} />
+          <ReasonCards id="useCards" items={s.items.map(([, t, d, link], i) => ({ t, d: link ? <NoteText note={{ text: d, link }} /> : d, icon: s.icons[i] }))} icons={ICON} className={s.items.length % 2 ? '' : 'cu:min-[641px]:grid-cols-2!'} />
         </div>
         <Note note={s.budget} />
         {s.closing && <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>{s.closing}</p>}
@@ -146,7 +148,7 @@ export function MagazineUse({ v, wrap }) {
   }
   return (
     <SectionWrapper id="use" labelledBy="useH" {...wrap} className={SEC}>
-      <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} />
+      <Head id="useH" title={s.title} lead={s.lead} width={s.leadWidth} center={!!s.center} />
       <ol className={s.items.length === 4 ? USE_4 : USE_3}>
         {s.items.map(([when, t, p], i) => (
           <li key={t} className="rv cu:flex" style={{ '--d': `${0.1 + i * 0.07}s` }}>
@@ -215,7 +217,7 @@ function Compare({ t }) {
             {t.cols.map(([kind, name, icon], i) => (
               <th key={name} scope="col" className={`${TH} ${i === 0 ? 'cu:bg-[#FFF8F0] cu:shadow-[inset_0_3px_0_var(--brand)]' : ''}`}>
                 <span className="cu:block cu:text-(--brand) cu:[&>svg]:size-8 cu:max-[860px]:[&>svg]:size-7"><Icon name={icon} /></span>
-                <span className={`cu:block cu:mt-3 cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase ${i === 0 ? 'cu:text-(--brand)' : 'cu:text-[#8A776A]'}`}>{kind}</span>
+                <span className={`cu:block cu:mt-3 cu:[font:600_11px/1.3_var(--f)] cu:tracking-[.1em] cu:uppercase ${i === 0 ? 'cu:text-(--brand)' : 'cu:text-[#6B5A4E]'}`}>{kind}</span>
                 <span className="cu:block cu:mt-1.5 cu:[font:600_19px/1.3_var(--f)] cu:text-(--ink) cu:max-[860px]:text-[16.5px]">{name}</span>
               </th>
             ))}
@@ -258,12 +260,23 @@ function Panel({ items, icons }) {
 // side of a hairline, so they fit the text column from 1280px and the full width below 901px); two by two where they cannot
 // (901 to 1279px, beside the photo, and phones)
 function FigureRow({ figures, label }) {
+  // an odd count (three: Yojana and Kurukshetra) cannot go two by two without leaving the last alone on its row (user 2026-12-11, "can we
+  // have a better approach here"), so where the row folds (phones, and 901 to 1279px beside the photo) each figure is one row, its words
+  // left and its value right, hairlines between: the hero card's phone figures (magazine-hero.jsx FIG, user 2026-12-08, "this part needs fix")
+  const odd = figures.length % 2 === 1;
+  const fold = odd
+    ? 'cu:min-[901px]:max-[1279px]:flex-col cu:min-[901px]:max-[1279px]:max-w-[420px] cu:max-[640px]:flex-col'
+    : 'cu:min-[901px]:max-[1279px]:grid cu:min-[901px]:max-[1279px]:grid-cols-2 cu:min-[901px]:max-[1279px]:gap-y-6 cu:min-[901px]:max-[1279px]:max-w-[420px] cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6';
+  const item = odd
+    // written out whole: Tailwind only builds class names it can read in the source
+    ? 'cu:min-[901px]:max-[1279px]:flex-row-reverse cu:min-[901px]:max-[1279px]:items-baseline cu:min-[901px]:max-[1279px]:justify-between cu:min-[901px]:max-[1279px]:gap-4 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-0 cu:min-[901px]:max-[1279px]:py-3 cu:min-[901px]:max-[1279px]:first:pt-0 cu:min-[901px]:max-[1279px]:last:pb-0 cu:min-[901px]:max-[1279px]:border-r-0 cu:min-[901px]:max-[1279px]:border-t cu:min-[901px]:max-[1279px]:first:border-t-0 cu:max-[640px]:flex-row-reverse cu:max-[640px]:items-baseline cu:max-[640px]:justify-between cu:max-[640px]:gap-4 cu:max-[640px]:mr-0 cu:max-[640px]:pr-0 cu:max-[640px]:py-3 cu:max-[640px]:first:pt-0 cu:max-[640px]:last:pb-0 cu:max-[640px]:border-r-0 cu:max-[640px]:border-t cu:max-[640px]:first:border-t-0'
+    : 'cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0';
   return (
-    <ul aria-label={label} className="rv cu:mt-9 cu:flex cu:flex-nowrap cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:mt-8 cu:min-[901px]:max-[1279px]:grid cu:min-[901px]:max-[1279px]:grid-cols-2 cu:min-[901px]:max-[1279px]:gap-y-6 cu:min-[901px]:max-[1279px]:max-w-[420px] cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-y-6" style={{ '--d': '0.28s' }}>
+    <ul aria-label={label} className={`rv cu:mt-9 cu:flex cu:flex-nowrap cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:mt-8 ${fold}`} style={{ '--d': '0.28s' }}>
       {figures.map(([n, lines]) => (
-        <li key={n + lines[0]} className="cu:flex cu:flex-col cu:justify-start cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 cu:min-[901px]:max-[1279px]:mr-0 cu:min-[901px]:max-[1279px]:pr-4 cu:min-[901px]:max-[1279px]:even:pr-0 cu:min-[901px]:max-[1279px]:even:pl-5 cu:min-[901px]:max-[1279px]:even:border-r-0 cu:max-[640px]:mr-0 cu:max-[640px]:pr-4 cu:max-[640px]:even:pr-0 cu:max-[640px]:even:pl-5 cu:max-[640px]:even:border-r-0">
+        <li key={n + lines[0]} className={`cu:flex cu:flex-col cu:justify-start cu:min-w-0 cu:pr-6 cu:mr-6 cu:border-0 cu:border-r cu:border-solid cu:border-[rgba(122,42,10,.16)] cu:last:pr-0 cu:last:mr-0 cu:last:border-r-0 ${item}`}>
           <b className={`cu:block cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{n}</b>
-          <span className={`cu:block cu:mt-1 cu:text-balance cu:min-[641px]:whitespace-nowrap ${T_META}`}>{lines.join(' ')}</span>
+          <span className={`cu:block cu:mt-1 cu:text-balance cu:min-[641px]:whitespace-nowrap ${odd ? 'cu:min-[901px]:max-[1279px]:mt-0 cu:max-[640px]:mt-0' : ''} ${T_META}`}>{lines.join(' ')}</span>
         </li>
       ))}
     </ul>

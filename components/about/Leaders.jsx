@@ -10,7 +10,10 @@ export default function Leaders() {
   return (
     // the shared SectionWrapper (compact, a cream section): --sec-y × .65 above and below, the eyebrow 16px over the title, as
     // every completed page (user 2026-12-09); it was a hand-written section, 104px on top and 30px under the eyebrow
-    <SectionWrapper id="leaders" labelledBy="abLeaders" column className="ab-lp">
+    // on a full-bleed plain beige band (user 2026-12-11, "Leadership section needs a background"), the magazines' Read alongside band:
+    // #F3E8D6 (`--hero-beige`), no jaali; the compact space inside it and, through its margins, the same outside (half from them, half
+    // from the column sections' own padding). Supersedes "No section bands on About" (2026-12-09) for this section only
+    <SectionWrapper id="leaders" labelledBy="abLeaders" compact className="ab-lp ab-lp--band">
       <div className="ab-head--c">
         <SectionLabel>{ABOUT_LEADERS.label}</SectionLabel>
         <h2 id="abLeaders" className="h2 h2--sec rv" style={{ '--d': '.12s' }}>{ABOUT_LEADERS.heading}</h2>
