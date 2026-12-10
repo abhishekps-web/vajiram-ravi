@@ -35,6 +35,11 @@
 .cf-sheet__ov { position: absolute; inset: 0; background: rgba(40, 15, 5, .5); animation: cf-fade .25s ease both; }
 .cf-sheet__p { position: relative; width: 100%; max-height: 86vh; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: #FFFAF3; box-shadow: 0 -20px 40px -20px rgba(40, 15, 5, .4); animation: cf-sheet .32s var(--ease, cubic-bezier(.22, 1, .36, 1)) both; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .cf-sheet__grab { align-self: center; width: 40px; height: 4px; margin: 10px 0 2px; border-radius: 2px; background: rgba(122, 42, 10, .22); }
+/* the handle drags the sheet down to close it (sheet-drag.js, user 2026-12-10, "this is a draggable handle not just a png"): a 32 by
+   120px touch area round the 4px bar; the title row drags too */
+.cf-sheet__grab { position: relative; cursor: grab; touch-action: none; }
+.cf-sheet__grab::before { content: ""; position: absolute; inset: -14px -40px; }
+.cf-sheet__hd { touch-action: none; }
 .cf-sheet__hd { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 4px; }
 .cf-sheet__t { margin: 0; font: 600 22px/1.2 var(--f-title, 'Newsreader', serif); color: var(--ink); }
 .cf-sheet__x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 26px; line-height: 1; cursor: pointer; }
@@ -45,6 +50,32 @@
 .cf-sheet__opts { display: flex; flex-wrap: wrap; gap: 10px; }
 .cf-sheet__opt { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16); font: 500 15px/1 var(--f); color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease), box-shadow .2s var(--ease, ease); }
 .cf-sheet__opt[aria-checked="true"] { background: var(--brand); color: #fff; box-shadow: none; }
+/* "Show all 21 years" under a long list's first values (FilterBar `more`, user 2026-12-10): the hero's Read more look, brand 600 with its
+   chevron, turned while the list is open; a 44px touch target */
+.cf-sheet__more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; font: 600 15px/1 var(--f); color: var(--brand); cursor: pointer; }
+.cf-sheet__more svg { transition: transform .3s var(--ease); }
+.cf-sheet__more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.cf-sheet__more:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+/* Shopee's month picker (Yojana only, a trial, user 2026-12-10; FilterBar MonthPicker): the year between two round step buttons, the
+   months below as plain cells four across, the chosen one the sheet chip's brand fill, a month with no issue greyed (Shopee's look in
+   the site's tokens: the tab bar's sand #F9F0E4 for the buttons) */
+.cf-mp__hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+/* the year: the shared Dropdown, `bare` (FilterBar; user 2026-12-10, "style the drop down"): the value and its chevron as the trigger,
+   Revolut's "April 2025 ⌄", in the picker's 20px serif; the list the site's dropdown list, centred under it, 44px rows for touch,
+   scrolling past five years */
+.cf-dd--bare .cf-dd__btn { min-width: 0; height: 44px; gap: 6px; padding: 2px 12px 0; background: transparent; box-shadow: none; font: 600 17px/1 var(--f); color: var(--ink); }   /* Mukta, not the serif (user 2026-12-10, "no need of this font"): course-fit's 17px item-title size */
+.cf-dd--bare .cf-dd__btn:hover, .cf-dd--bare[data-open] .cf-dd__btn { box-shadow: none; background: #F9F0E4; }
+.cf-dd--bare .cf-dd__list { left: 50%; right: auto; width: 120px; min-width: 0; margin-left: -60px; padding: 4px; max-height: 140px; overflow-y: auto; overscroll-behavior: contain; }   /* three 44px rows (user 2026-12-10, "3 is good because its touching the bottom line": three and a half met the footer's rule), 4px inside, the dropdown's own 6px under the year: 14px clear of the sheet's foot */
+.cf-dd--bare .cf-dd__list li { padding: 14px 16px 12px; text-align: center; }
+.cf-mp__step { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #F9F0E4; color: var(--ink); cursor: pointer; }
+.cf-mp__step--next svg { rotate: 180deg; }
+.cf-mp__step:disabled { color: rgba(42, 32, 22, .3); cursor: default; }
+.cf-mp__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
+.cf-mp__m { min-height: 44px; padding: 2px 0 0; border: 0; border-radius: 999px; background: transparent; font: 500 15px/1 var(--f); color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
+.cf-mp__m[aria-checked="true"] { background: var(--brand); color: #fff; }
+.cf-mp__m:disabled { color: rgba(42, 32, 22, .3); cursor: default; }
+.cf-mp__step:focus-visible, .cf-mp__m:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cf-mp__m { transition: none; } }
 .cf-sheet__ft { display: flex; align-items: center; gap: 12px; padding: 12px 20px 16px; border-top: 1px solid rgba(122, 42, 10, .1); }
 .cf-sheet__ft .btn { flex: 1; }
 .cf-sheet__clear { flex: none; height: 44px; padding: 0 6px; border: 0; background: none; font: 600 14.5px/1 var(--f); color: var(--brand); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }

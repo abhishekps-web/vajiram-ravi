@@ -24,7 +24,7 @@ export default function MagazinePage({ v }) {
           Mains Probable has none, user 2026-12-07); What's inside first where the official page has it so (`insideFirst`: Economic
           Survey). */}
       {[
-        v.archive && ((wrap) => <MagazineArchive key="issues" wrap={wrap} issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} topics={!!v.archive.topics} search={!!v.archive.search} />),
+        v.archive && ((wrap) => <MagazineArchive key="issues" wrap={wrap} issues={v.issues} years={v.archive.years || v.years} latestKeys={v.latestKeys} name={v.coverName} unit={v.unit} title={v.archive.title} lead={v.archive.lead} edition={!!v.edition} a4={!!v.a4} plain={!!v.archive.plain} empty={v.archive.empty} filter={v.archive.filter} topics={!!v.archive.topics} search={!!v.archive.search} compact={v.archive.sheet === 'compact'} />),
         v.insideFirst && v.inside && ((wrap) => <MagazineInside key="inside" v={v} wrap={wrap} />),
         v.use && ((wrap) => <MagazineUse key="use" v={v} wrap={wrap} />),
         !v.insideFirst && v.inside && ((wrap) => <MagazineInside key="inside" v={v} wrap={wrap} />),
@@ -33,13 +33,15 @@ export default function MagazinePage({ v }) {
       ].filter(Boolean).map((section, i, all) => {
         const first = i === 0;
         const last = i === all.length - 1;
-        return section({ column: first && last ? 'only' : first ? 'first' : last ? 'last' : true, noBottom: last && !!v.related });
+        // Read alongside is a beige band now (user 2026-12-10, "add a background colour in here"), so the column keeps its bottom space
+        // before it (it was noBottom while the two shared the cream)
+        return section({ column: first && last ? 'only' : first ? 'first' : last ? 'last' : true });
       })}
       {/* Read alongside only where the entry has one (GS Mains Probable has none: official information only, user 2026-12-08); without
           it the column keeps its own bottom space */}
       {v.related && <MagazineRelated v={v} />}
       {v.faq && (
-        <SectionWrapper id="questions" labelledBy="faqH" compact>
+        <SectionWrapper id="questions" labelledBy="faqH" compact={!v.related} className="cu:[--hd-in:var(--hd-in-sm)]">
           <MagazineFaq v={v} />
         </SectionWrapper>
       )}

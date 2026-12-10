@@ -370,7 +370,7 @@
 .foot__scene {mix-blend-mode: multiply; }
 
 /* hero: every headline and every subline sits on exactly two lines (desktop) */
-.dl__p, .sc__p {text-wrap: balance; }
+.dl__p, .sc__p { text-wrap: pretty; } /* body text fills its lines (pretty), headings stay balanced (user 2026-12-10, "we are not using proper text alignment … there is place to show counterpart in the top line but it is shown in bottom") */
 .dl__h span { display: block; }
 .dl__h span { white-space: nowrap; }
 .sc .vp__h .ln i { white-space: nowrap; }
@@ -1046,7 +1046,7 @@ section#toppers.vrnp { padding-left: var(--px); padding-right: var(--px); }   /*
 .sm__head { justify-content: center; text-align: center; }
 .sm__titles { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .sm__titles .lbl { justify-content: center; }
-.sm__titles .intro { margin-left: auto; margin-right: auto; text-align: center; text-wrap: balance; }
+.sm__titles .intro { margin-left: auto; margin-right: auto; text-align: center; text-wrap: pretty; }
 .sm__tabs { justify-content: center; }
 .sm__foot { justify-content: center; text-align: center; }
 

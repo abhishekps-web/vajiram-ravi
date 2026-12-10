@@ -36,7 +36,7 @@ const INNER_FIT = [
   'cu:min-[1101px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,540px)]! cu:min-[1101px]:gap-x-[clamp(16px,1.6vw,24px)] cu:min-[1101px]:items-stretch! cu:min-[1101px]:[&>form]:self-stretch',
 ].join(' ');
 const HEAD_FIT = [
-  'cu:contents cu:[&>.h2]:mx-auto cu:[&>.h2]:text-center cu:[&>.intro]:mx-auto cu:[&>.intro]:text-center cu:[&>.intro]:text-balance',
+  'cu:contents cu:[&>.h2]:mx-auto cu:[&>.h2]:text-center cu:[&>.intro]:mx-auto cu:[&>.intro]:text-center cu:[&>.intro]:text-pretty',
   'cu:min-[1101px]:[&>*]:col-span-full cu:min-[1101px]:[&>.h2]:text-nowrap',
 ].join(' ');
 const ASIDE = 'cu:mt-(--hd-gap) cu:max-[1100px]:order-2 cu:max-[1100px]:justify-self-center cu:max-[1100px]:w-full cu:max-[1100px]:max-w-[720px] cu:min-[1101px]:col-span-1! cu:min-[1101px]:flex cu:min-[1101px]:*:flex-1';

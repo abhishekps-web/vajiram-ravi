@@ -4,14 +4,55 @@ import { createPortal } from 'react-dom';
 import Button from '@/components/ui/button';
 import Dropdown, { Summary, picked } from '@/components/ui/dropdown';
 import SearchBox from '@/components/ui/search-box';
+import { bindSheetDrag } from '@/components/ui/sheet-drag';
 
 // a filter with `multi` holds a list of ids ([] is its first item, "All years"); the others one id ('all' for the first)
 const isOn = f => (f.multi ? f.value.length > 0 : f.value !== 'all');
 const offValue = f => (f.multi ? [] : 'all');
 const spoken = f => { const sel = picked(f); return sel.length ? sel.map(o => o.label).join(', ') : f.items[0].label; };
 
-// a list filter's options are checkboxes: a tap adds or removes that value, its first option ("All years") clears them all
-function Choice({ label, value, onChange, items, single = false, multi = false }) {
+// a list filter's options are checkboxes: a tap adds or removes that value, its first option ("All years") clears them all.
+// `more` (a list that grows, Year: user 2026-12-10, "imagine years up to 2045 … find a better way"): only the first `more` values show,
+// with "Show all 21 years" right under them, Baymard's truncation (a short list and a link beat every value at once and an inline
+// scroll area in its testing; Amazon and eBay do the same); a chosen value always shows, wherever it is in the list
+// Shopee's month picker (Yojana only, a trial; user 2026-12-10, "so do a better filter and sort", then "follow an existing pattern layout
+// do not invent", choosing Shopee's "Select Month" sheet from three real references): a year stepper, ‹ 2026 ›, over the twelve months
+// in a 4 by 3 grid; a month with no issue in that year is greyed out (Shopee greys the months to come); a tap picks that month of that
+// year (Year and Month each set to one value), a second tap clears both. It never grows: one year shows at a time. `picker` on the
+// Year filter is the Month filter it pairs with, and `has` the 'YYYY-MM' keys of the issues; the Month filter is `sheetHidden`.
+function MonthPicker({ year, month, has }) {
+  const ys = year.items.filter(o => o.id !== 'all').map(o => o.id);
+  const y1 = year.value.length === 1 ? year.value[0] : null;
+  const m1 = month.value.length === 1 ? month.value[0] : null;
+  const [view, setView] = useState(y1 || ys[0]);
+  const i = ys.indexOf(view);
+  const tap = m => {
+    if (y1 === view && m1 === m) { year.onChange([]); month.onChange([]); return; }
+    year.onChange([view]); month.onChange([m]);
+  };
+  return (
+    <div className="cf-sheet__grp" role="group" aria-label={`${year.label} and ${month.label.toLowerCase()}`}>
+      <p className="cf-sheet__k">{month.label}</p>
+      <div className="cf-mp__hd">
+        <button type="button" className="cf-mp__step" aria-label="Previous year" disabled={i >= ys.length - 1} onClick={() => setView(ys[i + 1])}>{STEP}</button>
+        {/* the year opens a list of the years (user 2026-12-10, "can i type on this in mobile", "yes add the year wheel", then "style the
+            drop down" of the browser's own list): the shared Dropdown's list (bare), as Revolut's "April 2025 ⌄"; the arrows still step one year */}
+        <Dropdown bare label={year.label} value={view} onChange={setView} items={ys.map(y => ({ id: y, label: y }))} />
+        <button type="button" className="cf-mp__step cf-mp__step--next" aria-label="Next year" disabled={i <= 0} onClick={() => setView(ys[i - 1])}>{STEP}</button>
+      </div>
+      <div className="cf-mp__grid" role="radiogroup" aria-label={`Months of ${view}`}>
+        {month.items.filter(o => o.id !== 'all').map(o => (
+          <button key={o.id} type="button" role="radio" aria-checked={y1 === view && m1 === o.id} aria-label={`${o.label} ${view}`}
+            className="cf-mp__m" disabled={!has.has(`${view}-${o.id}`)} onClick={() => tap(o.id)}>{o.short || o.label}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+const STEP = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>;
+
+function Choice({ label, value, onChange, items, single = false, multi = false, more = 0, noun = '' }) {
+  const [all, setAll] = useState(false);
   const checked = o => (multi ? (o.id === 'all' ? !value.length : value.includes(o.id)) : o.id === value);
   const tap = o => {
     if (!multi) return onChange(o.id);
@@ -19,15 +60,23 @@ function Choice({ label, value, onChange, items, single = false, multi = false }
     const next = value.includes(o.id) ? value.filter(v => v !== o.id) : [...value, o.id];
     return onChange(items.filter(i => next.includes(i.id)).map(i => i.id));
   };
+  const values = items.filter(o => o.id !== 'all');
+  const cut = more > 0 && values.length > more + 2;
+  const shown = !cut || all ? items : items.filter(o => o.id === 'all' || values.indexOf(o) < more || checked(o));
   return (
     <div className="cf-sheet__grp" role={multi ? 'group' : 'radiogroup'} aria-label={label}>
       {!single && <p className="cf-sheet__k">{label}</p>}
       {single && multi && <p className="cf-sheet__hint">Choose one or more</p>}
       <div className="cf-sheet__opts">
-        {items.map(o => (
+        {shown.map(o => (
           <button key={o.id} type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={checked(o)} className="cf-sheet__opt" onClick={() => tap(o)}>{o.label}</button>
         ))}
       </div>
+      {cut && (
+        <button type="button" className="cf-sheet__more" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? `Show fewer ${noun}` : `Show all ${values.length} ${noun}`}{CHEVRON}
+        </button>
+      )}
     </div>
   );
 }
@@ -45,7 +94,8 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   const fbtn = useRef(null);
   const pills = useRef([]);
   const sentinel = useRef(null);
-  const applied = filters.filter(isOn).length;
+  // a month picker's Year and Month are one choice (October 2018), so they count once
+  const applied = filters.filter(f => !f.sheetHidden && (isOn(f) || (f.picker ? isOn(f.picker) : false))).length;
   const filtering = applied > 0 || (query ?? '').trim() !== '';
   const resetFilters = () => filters.forEach(f => f.onChange(offValue(f)));
   const clearAll = () => { resetFilters(); onQuery?.(''); };
@@ -83,7 +133,8 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
     document.documentElement.style.overflow = 'hidden';
     window.__lenis?.stop();
     document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; window.__lenis?.start(); };
+    const undrag = bindSheetDrag(panel, closeSheet);
+    return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; window.__lenis?.start(); undrag(); };
   }, [sheet]);
 
   useEffect(() => {
@@ -145,15 +196,17 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
           <div className="cf-sheet__p" onAnimationEnd={leaveEnd} role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
             <span className="cf-sheet__grab" aria-hidden="true" />
             <div className="cf-sheet__hd">
-              <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : 'Filters'}</h2>
+              <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : filters.some(f => f.first) ? 'Sort and filter' : 'Filters'}</h2>
               {one
                 ? <Button variant="outline" size="xs" iconOnly iconStart="close" label={`Close ${one.label.toLowerCase()}`} shadow={false} onClick={closeSheet} />
                 : <Button variant="outline" size="xs" iconOnly iconStart="close" label="Close filters" shadow={false} onClick={closeSheet} />}
             </div>
             <div className="cf-sheet__bd" data-lenis-prevent>
               {one
-                ? <Choice single multi={!!one.multi} label={one.label} value={one.value} onChange={v => { one.onChange(v); if (!one.multi) closeSheet(); }} items={one.items} />
-                : filters.map(f => <Choice key={f.label} multi={!!f.multi} label={f.label} value={f.value} onChange={f.onChange} items={f.items} />)}
+                ? <Choice single multi={!!one.multi} label={one.label} value={one.value} onChange={v => { one.onChange(v); if (!one.multi) closeSheet(); }} items={one.items} more={one.more} noun={one.noun} />
+                : [...filters.filter(f => f.first), ...filters.filter(f => !f.first && !f.sheetHidden)].map(f => (f.picker
+                  ? <MonthPicker key={f.label} year={f} month={f.picker} has={f.has} />
+                  : <Choice key={f.label} multi={!!f.multi} label={f.label} value={f.value} onChange={f.onChange} items={f.items} more={f.more} noun={f.noun} />))}
             </div>
             {/* a one-choice sheet closes on the tap; the all-filters sheet and a list filter's (Year, Month) stay open, the cards updating
                 behind them, until "Show N issues" */}

@@ -94,14 +94,15 @@ function EditionCard({ it, name, latest, flash, i, a4, topics }) {
       </div>
       <h3 id={`${issueHash(it.key)}-h`} className="cu:mt-3.5 cu:mb-0 cu:[font:600_16px/1.3_var(--f)] cu:text-(--body) cu:max-[560px]:mt-2.5 cu:max-[560px]:text-[15px]">{topics && it.topic
         /* the issue's topic (Yojana), the month on a quieter line under it: both in the heading, so a screen reader and the search read
-           "Citizen Empowerment, August 2026" (user 2026-12-10); a long topic wraps, never clipped */
-        ? <><span className="cu:block cu:text-(--ink) cu:text-balance">{it.topic}</span><span className="cu:block cu:mt-1 cu:[font:400_14px/1.35_var(--f)] cu:text-(--body) cu:max-[560px]:text-[13px]"><span className="cu:sr-only">, </span>{it.title}</span></>
+           "Citizen Empowerment, August 2026" (user 2026-12-10); a long topic wraps, never clipped; the month 2px under the topic (user
+           2026-12-10, "may be a little in between space can be reduced": was 4px) */
+        ? <><span className="cu:block cu:text-(--ink) cu:text-balance">{it.topic}</span><span className="cu:block cu:mt-0.5 cu:[font:400_14px/1.35_var(--f)] cu:text-(--body) cu:max-[560px]:text-[13px]"><span className="cu:sr-only">, </span>{it.title}</span></>
         : it.title}{latest && <span className="cu:sr-only">, {P.latestTag.toLowerCase()}</span>}</h3>
     </li>
   );
 }
 
-export default function MagazineArchive({ wrap, issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty, filter, topics, search }) {
+export default function MagazineArchive({ wrap, issues, years, latestKeys, name, unit, title, lead, edition, a4, plain, empty, filter, topics, search, compact }) {
   // Year and Month hold several values (user 2026-12-10, "what if the user needs to select multiple year"): [] is all
   const [year, setYear] = useState([]);
   // a typed search where the cards carry topics (Yojana; user 2026-12-10, "add a search option like the course detail page in mob and
@@ -154,16 +155,24 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
   const partIds = [...new Set(issues.map((it) => it.part).filter(Boolean))].sort();
   // a yearly report (Economic Survey): Year, named as each file is ("2023-24"), and Sort; no month (user 2026-12-09, "the filter is missing")
   const filters = filter === 'year' ? [
-    { label: P.year, multi: true, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...issues.map((it) => ({ id: it.year, label: it.lines?.[0] || it.year }))] },
+    { label: P.year, multi: true, more: 7, noun: 'years', value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...issues.map((it) => ({ id: it.year, label: it.lines?.[0] || it.year }))] },
     { label: P.sort, icon: 'sort', value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ] : edition ? [
-    { label: P.year, multi: true, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
+    { label: P.year, multi: true, more: 7, noun: 'years', value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
     { label: P.partLabel, value: part, onChange: setPart, items: [{ id: 'all', label: P.allParts }, ...partIds.map((n) => ({ id: n, label: P.part(n) }))] },
   ] : [
-    { label: P.year, multi: true, value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
-    { label: P.month, multi: true, value: month, onChange: setMonth, items: [{ id: 'all', label: P.allMonths }, ...P.months.map((m, i) => ({ id: String(i + 1).padStart(2, '0'), label: m }))] },
-    { label: P.sort, icon: 'sort', value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+    { label: P.year, multi: true, more: 7, noun: 'years', value: year, onChange: setYear, items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
+    { label: P.month, multi: true, value: month, onChange: setMonth, items: [{ id: 'all', label: P.allMonths }, ...P.months.map((m, i) => ({ id: String(i + 1).padStart(2, '0'), label: m, short: m.slice(0, 3) }))] },
+    { label: P.sort, icon: 'sort', first: !!compact, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ];
+  // `compact` (Yojana only, a trial, user 2026-12-10, "follow an existing pattern layout do not invent"): the phone sheet shows Sort first,
+  // then Shopee's month picker (a year stepper over the month grid, FilterBar's MonthPicker) in place of the Year and Month chips;
+  // the desktop dropdowns are the same filters, unchanged
+  if (compact && !filter && !edition) {
+    filters[0].picker = filters[1];
+    filters[0].has = new Set(issues.map((it) => it.key.slice(0, 7)));
+    filters[1].sheetHidden = true;
+  }
 
   return (
     <SectionWrapper id="issues" labelledBy="issuesH" {...wrap} className={SEC} data-mag-years>

@@ -166,7 +166,7 @@ function Block({ b }) {
 
 function Section({ id, title, children }) {
   return (
-    <section id={`s-${id}`} className={SEC} aria-labelledby={id}>
+    <section id={`s-${id}`} className={`${SEC} cu:[&>h2+*]:mt-(--hd-in-sm)!`} aria-labelledby={id}>
       <h2 id={id} className={`rv ${H2}`} style={{ '--d': '.05s' }}>{title}</h2>
       {children}
     </section>

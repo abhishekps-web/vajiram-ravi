@@ -103,6 +103,11 @@
 :root { --r-form: 4px; }
 :root { --hero-peek: 176px; }
 :root { --sec-y: clamp(64px, 6.25vw, 90px); --py: var(--sec-y); --pb: var(--sec-y); --hd-lbl: 16px; --hd-in: 16px; --hd-gap: 24px; }
+/* heading -> lead under a 36px section title (24px on phones): 10px, 8px up to 640px (user 2026-12-10, "Yes, apply 10px", "apply on mobile and update all pages we did"; measured against Khan Academy,
+   Coursera and Apple, whose 28-44px headings keep about 13-19px of white between the letters; 16px left about 23px under ours, more than
+   under the homepage's 60px titles). --hd-in (16px) stays for the 60px titles and the course page */
+:root { --hd-in-sm: 10px; }
+@media (max-width: 640px) { :root { --hd-in-sm: 8px; } }
 :root { --hx-band: calc(var(--hdr-h) - var(--strip-h) + var(--hdr-gap));
   --hx-grad: radial-gradient(48% 60% at 85% 20%, rgba(255, 170, 90, .45), rgba(0, 0, 0, 0) 70%), radial-gradient(45% 55% at 8% 100%, rgba(150, 40, 8, .5), rgba(0, 0, 0, 0) 70%), linear-gradient(135deg, #E85020 0%, #C2410C 55%, #A8380A 100%); }
 :root { --card-gap: clamp(14px, 2vw, 28px); }

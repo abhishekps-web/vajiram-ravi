@@ -12,7 +12,9 @@ export function Summary({ f, empty }) {
 const TICK = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 const CHEVRON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>;
 
-export default function Dropdown({ label, value, onChange, items, multi = false, check = false }) {
+// `bare` (the month picker's year, user 2026-12-10, "style the drop down" of the browser's own list, after Revolut's "April 2025 ⌄"):
+// the trigger is the value and its chevron alone, the list this same list, centred under it
+export default function Dropdown({ label, value, onChange, items, multi = false, check = false, bare = false }) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const root = useRef(null);
@@ -25,8 +27,13 @@ export default function Dropdown({ label, value, onChange, items, multi = false,
     document.addEventListener('pointerdown', off);
     return () => document.removeEventListener('pointerdown', off);
   }, [open]);
+  // the highlighted option stays in view; the list alone scrolls (scrollIntoView moved the phone sheet behind it too)
   useEffect(() => {
-    if (open) root.current?.querySelector('[data-hi]')?.scrollIntoView({ block: 'nearest' });
+    const ul = open ? root.current?.querySelector('[role=listbox]') : null;
+    const li = ul?.querySelector('[data-hi]');
+    if (!li || ul.scrollHeight <= ul.clientHeight) return;
+    if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop - 6;
+    else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight + 6;
   }, [open, hi]);
   const show = () => { setHi(Math.max(0, items.findIndex(i => isSel(i.id)))); setOpen(true); };
   const choose = i => {
@@ -45,13 +52,14 @@ export default function Dropdown({ label, value, onChange, items, multi = false,
     else if (e.key === 'Home') { e.preventDefault(); setHi(0); }
     else if (e.key === 'End') { e.preventDefault(); setHi(items.length - 1); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(hi); }
-    else if (e.key === 'Escape' || e.key === 'Tab') setOpen(false);
+    else if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); }
+    else if (e.key === 'Tab') setOpen(false);
   };
   return (
-    <div className="cf-dd" ref={root} data-open={open ? 'true' : undefined}>
-      <button type="button" className="cf-dd__btn" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-label={label}
+    <div className={bare ? 'cf-dd cf-dd--bare' : 'cf-dd'} ref={root} data-open={open ? 'true' : undefined}>
+      <button type="button" className="cf-dd__btn" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-label={bare ? `${label}, ${cur.label}` : label}
         onClick={() => (open ? setOpen(false) : show())} onKeyDown={key}>
-        <span className="cf-dd__t">{multi && picked(f).length > 1 ? <Summary f={f} /> : <><span className="cf-dd__k">{label}:</span> {multi ? <Summary f={f} empty={items[0].label} /> : cur.label}</>}</span>
+        <span className="cf-dd__t">{bare ? cur.label : multi && picked(f).length > 1 ? <Summary f={f} /> : <><span className="cf-dd__k">{label}:</span> {multi ? <Summary f={f} empty={items[0].label} /> : cur.label}</>}</span>
         {CHEVRON}
       </button>
       {open && (

@@ -581,7 +581,8 @@ body { font-size: 17px; letter-spacing: 0; background: var(--ivory); }
 #courses .band__in > .lbl, #faculty > .lbl, #why > .lbl, #resources > .lbl, #visit > .lbl, #stories > .lbl { justify-content: center; }
 #courses .band__in > .lbl > i, #courses .band__in > .lbl > .lbl__orn, #faculty > .lbl > i, #faculty > .lbl > .lbl__orn, #why > .lbl > i, #why > .lbl > .lbl__orn, #resources > .lbl > i, #resources > .lbl > .lbl__orn, #visit > .lbl > i, #visit > .lbl > .lbl__orn, #stories > .lbl > i, #stories > .lbl > .lbl__orn { display: none; }
 #courses .band__in > .h2, #courses .band__in > .intro, #faculty > .h2, #faculty > .intro, #why > .h2, #why > .intro, #resources > .h2, #resources > .intro, #stories > .h2 { margin-left: auto; margin-right: auto; text-align: center; }
-#courses .band__in > .intro, #faculty > .intro, #why > .h2, #why > .intro, #resources > .intro { text-wrap: balance; }
+#why > .h2 { text-wrap: balance; }
+#courses .band__in > .intro, #faculty > .intro, #why > .intro, #resources > .intro { text-wrap: pretty; } /* body text fills its lines (pretty), headings stay balanced (user 2026-12-10, "we are not using proper text alignment … there is place to show counterpart in the top line but it is shown in bottom") */
 #resources > .more, #resources > .more ul { justify-content: center; }
 #resources > .h2 { max-width: none; }   /* one line on wide screens (the 728px cap wrapped it at ~1920px) */
 /* visit a centre: the split header stacks, centred; the city switch sits centred above the card */

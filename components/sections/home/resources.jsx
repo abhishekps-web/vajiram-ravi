@@ -32,9 +32,10 @@ function ResourceCard({ title, desc, action, tab, image, href, target }) {
 // The homepage's Free resources; other pages pass their own cards and heading (the magazine pages' Read alongside, user 2026-12-05):
 // `label` null drops the eyebrow. The id stays `resources`, so its styles and behaviours apply (one per page).
 // `titleClass`: extra classes for the title (the magazine pages set it to their 36px section titles, user 2026-12-09).
-export default function Resources({ items = RESOURCES, label = 'Free resources', title = 'Your preparation can begin today.', intro = 'Daily current affairs, a monthly magazine and the official papers, free, from the Vajiram & Ravi editorial desk.', titleClass = '' }) {
+// `className`: extra classes for the section (the magazine pages' beige ground, user 2026-12-10).
+export default function Resources({ items = RESOURCES, label = 'Free resources', title = 'Your preparation can begin today.', intro = 'Daily current affairs, a monthly magazine and the official papers, free, from the Vajiram & Ravi editorial desk.', titleClass = '', className = '' }) {
   return (
-    <SectionWrapper id="resources" labelledBy="resrcH" compact className="sm">
+    <SectionWrapper id="resources" labelledBy="resrcH" compact className={`sm${className ? ` ${className}` : ''}`}>
       <Stylesheet href="/css/resources.css" />
       <div className="sm__in">
         <div className="sm__head">
