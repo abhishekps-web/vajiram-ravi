@@ -22,13 +22,13 @@ const spoken = f => { const sel = picked(f); return sel.length ? sel.map(o => o.
 // Year filter is the Month filter it pairs with, and `has` the 'YYYY-MM' keys of the issues; the Month filter is `sheetHidden`.
 function MonthPicker({ year, month, has }) {
   const ys = year.items.filter(o => o.id !== 'all').map(o => o.id);
-  const y1 = year.value.length === 1 ? year.value[0] : null;
-  const m1 = month.value.length === 1 ? month.value[0] : null;
+  const y1 = year.value !== 'all' ? year.value : null;   // single values since 2026-12-11 (no multi-select)
+  const m1 = month.value !== 'all' ? month.value : null;
   const [view, setView] = useState(y1 || ys[0]);
   const i = ys.indexOf(view);
   const tap = m => {
-    if (y1 === view && m1 === m) { year.onChange([]); month.onChange([]); return; }
-    year.onChange([view]); month.onChange([m]);
+    if (y1 === view && m1 === m) { year.onChange('all'); month.onChange('all'); return; }
+    year.onChange(view); month.onChange(m);
   };
   return (
     <div className="cf-sheet__grp" role="group" aria-label={`${year.label} and ${month.label.toLowerCase()}`}>
@@ -96,6 +96,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   const pills = useRef([]);
   const sentinel = useRef(null);
   // a month picker's Year and Month are one choice (October 2018), so they count once
+  const sheetAll = filters.some(f => f.picker);
   const applied = filters.filter(f => !f.sheetHidden && (isOn(f) || (f.picker ? isOn(f.picker) : false))).length;
   const filtering = applied > 0 || (query ?? '').trim() !== '';
   const resetFilters = () => filters.forEach(f => f.onChange(offValue(f)));
@@ -173,11 +174,14 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
           {onQuery && <SearchBox value={query} onChange={onQuery} label={searchLabel} />}
           {filters.map(f => <Dropdown key={f.label} label={f.label} value={f.value} onChange={f.onChange} items={f.items} multi={!!f.multi} check={!!f.multi && !onQuery} />)}
           {filtering && <button type="button" className="cf-clear" onClick={clearAll}>{clearLabel}</button>}
-          {filters.length > 0 && onQuery && <button type="button" ref={fbtn} className="cf-fbtn" aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet === true} onClick={() => openSheet(true)}>
+          {/* a bar with the month picker and no search (The Recitals; user 2026-12-11, "update the sort and filter with the new one") opens
+              the same Sort and filter sheet as a bar with search, from one labelled pill in place of the per-filter pills */}
+          {filters.length > 0 && (onQuery || sheetAll) && <button type="button" ref={fbtn} className={onQuery ? 'cf-fbtn' : 'cf-fbtn cf-fbtn--wide'} aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet === true} onClick={() => openSheet(true)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
+            {!onQuery && <span>Sort and filter</span>}
             {applied > 0 && <span className="cf-fbtn__n" aria-hidden="true">{applied}</span>}
           </button>}
-          {filters.length > 0 && !onQuery && (
+          {filters.length > 0 && !onQuery && !sheetAll && (
             <div className="cf-pills">
               {filters.map((f, i) => {
                 return (

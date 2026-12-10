@@ -69,7 +69,10 @@ export default function MagazineHero({ v }) {
     <>
       <PageHero id="magHero" crumbs={[['/', P.home], ['/study-materials', P.crumb], [`/upsc-study-materials/${v.slug}`, v.name]]} title={title} inner="cu:pb-14 cu:max-[760px]:pb-10">{v.lede}</PageHero>
 
-      <div className="cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10">
+      {/* on phones the card sits Kevin's compact space (.65 --sec-y, 42px) under the hero text, the same as from the card to the next title
+          (user 2026-12-11, "make sure the top and bottom padding is consistent"; was 32px over, 42px under): the hero's 32px bottom
+          padding plus its 40px room, less this overlap */}
+      <div className="cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10 cu:max-[640px]:mt-[calc(var(--sec-y)*.65-72px)] cu:min-[641px]:max-[760px]:mt-[calc(var(--sec-y)*.65-92px)]">
         <article className={`rv ${CARD}${v.strip ? '' : W?.video ? ' cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] cu:max-[1100px]:grid-cols-[minmax(0,1fr)]' : ' cu:min-[1101px]:grid-cols-[300px_minmax(0,1fr)]'}`} aria-labelledby="magLatestH" style={{ '--d': '0.24s' }}>
           {/* the latest cover, the next two issues fanned behind it (a new one every month, a series); decorative, the button is the link.
               A yearly booklet's hero has no Read (its parts are the archive's first cards, just below; user 2026-12-08), so its stack is
