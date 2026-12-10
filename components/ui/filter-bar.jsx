@@ -89,7 +89,8 @@ const CHEVRON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 // "only in pages without search"; a filter with `icon: 'sort'` is an icon-only pill; a choice there applies and closes the sheet)
 export { Dropdown };
 
-export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters' }) {
+// `drag`: the phone sheet drags down to close (the magazine pages only; user 2026-12-11, other pages are not ours to change)
+export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters', drag = false }) {
   const [sheet, setSheet] = useState(false);
   const fbtn = useRef(null);
   const pills = useRef([]);
@@ -133,7 +134,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
     document.documentElement.style.overflow = 'hidden';
     window.__lenis?.stop();
     document.addEventListener('keydown', key);
-    const undrag = bindSheetDrag(panel, closeSheet);
+    const undrag = drag ? bindSheetDrag(panel, closeSheet) : () => {};
     return () => { document.removeEventListener('keydown', key); document.documentElement.style.overflow = prev; window.__lenis?.start(); undrag(); };
   }, [sheet]);
 
@@ -191,7 +192,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
         </div>
       </div>
       {sheet !== false && createPortal(
-        <div className="cf-sheet" data-leaving={leaving ? '' : undefined}>
+        <div className="cf-sheet" data-leaving={leaving ? '' : undefined} data-drag={drag ? '' : undefined}>
           <div className="cf-sheet__ov" onClick={closeSheet} />
           <div className="cf-sheet__p" onAnimationEnd={leaveEnd} role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
             <span className="cf-sheet__grab" aria-hidden="true" />

@@ -37,9 +37,9 @@
 .cf-sheet__grab { align-self: center; width: 40px; height: 4px; margin: 10px 0 2px; border-radius: 2px; background: rgba(122, 42, 10, .22); }
 /* the handle drags the sheet down to close it (sheet-drag.js, user 2026-12-10, "this is a draggable handle not just a png"): a 32 by
    120px touch area round the 4px bar; the title row drags too */
-.cf-sheet__grab { position: relative; cursor: grab; touch-action: none; }
-.cf-sheet__grab::before { content: ""; position: absolute; inset: -14px -40px; }
-.cf-sheet__hd { touch-action: none; }
+[data-drag] .cf-sheet__grab { position: relative; cursor: grab; touch-action: none; }
+[data-drag] .cf-sheet__grab::before { content: ""; position: absolute; inset: -14px -40px; }
+[data-drag] .cf-sheet__hd { touch-action: none; }
 .cf-sheet__hd { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 4px; }
 .cf-sheet__t { margin: 0; font: 600 22px/1.2 var(--f-title, 'Newsreader', serif); color: var(--ink); }
 .cf-sheet__x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 26px; line-height: 1; cursor: pointer; }

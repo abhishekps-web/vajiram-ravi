@@ -146,7 +146,7 @@ main.tp { display: block; padding-top: 0; background: #fff; }
      the small cards */
 .tp-card .tp-shield, .tp-card--big > .tp-shield { margin-left: auto; margin-right: auto; }
 .tp-card { width: 100%; }
-.tp-prog { max-width: 300px; margin: 8px auto 0; font: 500 13px/1.45 Mukta, "Nirmala UI", sans-serif; color: #6B5D50; text-wrap: pretty; }
+.tp-prog { max-width: 300px; margin: 8px auto 0; font: 500 13px/1.45 Mukta, "Nirmala UI", sans-serif; color: #6B5D50; text-wrap: balance; }
 .tp-prog--clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 210px; font-size: 12px; }
 .tp-card--big .tp-prog { margin-top: 10px; font-size: 14px; }
 @media (max-width: 760px) { .tp-prog--clamp { font-size: 11.5px; } }
@@ -1210,7 +1210,7 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
 /* the subheading under it (user 2026-12-07, "add a sub heading under it like the prevoius one 10 of 10", then "merge both of and
    produce a single, line of sub heading under the h1 text"): one line in Mukta, its claim in bold; it rises in after the
    heading (not under reduced motion). On phones it wraps, balanced */
-.tp-sub { margin: 18px auto 0; max-width: 760px; font: 400 20px/1.4 Mukta, "Nirmala UI", sans-serif; color: #6B5443; text-align: center; text-wrap: pretty; }
+.tp-sub { margin: 18px auto 0; max-width: 760px; font: 400 20px/1.4 Mukta, "Nirmala UI", sans-serif; color: #6B5443; text-align: center; text-wrap: balance; }
 .tp-sub strong { font-weight: 700; color: #2A1A0C; }   /* (in the heading's dark ink, user 2026-12-07 "Top 10 out of 10 can be black"; was the brand orange) */
 @media (max-width: 760px) { .tp-sub { margin-top: 12px; padding: 0 8px; font-size: 16px; } }
 @media (prefers-reduced-motion: no-preference) { .tp-sub { animation: tp-sub-in .7s cubic-bezier(.2, .7, .2, 1) .2s both; } }
@@ -1225,7 +1225,7 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
 .tp-back { display: none; }
 @media (max-width: 760px) {
   .tp-crumb { display: none; }
-  .tp-back { display: flex; width: fit-content; align-self: flex-start; align-items: center; gap: 8px; height: 24px; margin: 0 auto 18px 0; font: 600 16px/24px Mukta, "Nirmala UI", sans-serif; color: var(--tp-ink); text-decoration: none; /* ink, as every page's Back (user 2026-12-10) */ border-radius: 2px; }
+  .tp-back { display: flex; width: fit-content; align-self: flex-start; align-items: center; gap: 8px; height: 24px; margin: 0 auto 18px 0; font: 600 16px/24px Mukta, "Nirmala UI", sans-serif; color: var(--tp-brand); text-decoration: none; border-radius: 2px; }
   .tp-back:focus-visible { outline: 2px solid var(--tp-brand); outline-offset: 4px; }
   .tp-back__disc { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tp-brand); color: #FFF8EE; transition: background-color .3s ease; }
   .tp-back__disc svg { width: 14px; height: 14px; }

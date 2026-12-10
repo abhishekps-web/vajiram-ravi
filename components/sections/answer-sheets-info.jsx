@@ -41,12 +41,12 @@ export function SheetsMains() {
         <div>
           <h2 id="sheetsMainsH" className={`${H2} cu:text-left! cu:mx-0!`} style={{ '--d': '.12s' }}>{M.title}</h2>
           {M.paras.map((p, i) => (
-            <p key={i} className={`rv ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in-sm)'} cu:mb-0 ${BODY}`} style={{ '--d': `${0.18 + i * 0.08}s` }}>{p}</p>
+            <p key={i} className={`rv ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in)'} cu:mb-0 ${BODY}`} style={{ '--d': `${0.18 + i * 0.08}s` }}>{p}</p>
           ))}
         </div>
       </div>
       <h2 id="sheetsImportanceH" className={`${H2} cu:mt-16! cu:max-[640px]:mt-14!`} style={{ '--d': '.12s' }}>{I.title}</h2>
-      <p className="intro rv cu:mt-(--hd-in-sm)! cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-pretty" style={{ '--d': '.2s' }}>{I.intro}</p>
+      <p className="intro rv cu:max-w-[600px]! cu:mx-auto! cu:text-center! cu:text-balance" style={{ '--d': '.2s' }}>{I.intro}</p>
       {/* the shared ReasonCards, the cards of the magazines' "Why should you read Yojana Magazine?" (user 2026-12-09, "need to update the
           cards take a look at the cards in the why should read yojana section"): the icon disc beside the title, the line under both, 3 / 2
           across, a swipe row with its own dots on phones (bound by initReasonDots in answer-sheets-page.jsx) */}

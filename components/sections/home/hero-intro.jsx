@@ -10,7 +10,7 @@ export default function HeroIntro() {
         <h1 id="aboutVrH" className="h2 h2--sec rv cu:mt-0! cu:text-balance" style={{ '--d': '.1s' }}>
           Best IAS Coaching in Delhi, India
         </h1>
-        <p className="intro rv cu:max-w-none! cu:text-pretty" style={{ '--d': '.2s' }}>
+        <p className="intro rv cu:max-w-none! cu:text-balance" style={{ '--d': '.2s' }}>
           With 5+ decades of excellence, Vajiram &amp; Ravi is one of the most trusted names for Best IAS Coaching in Delhi. The institute has served aspirants since 1976, offering experienced faculty, proven teaching methods, and organized preparation strategies centered on achievement.
         </p>
       </div>

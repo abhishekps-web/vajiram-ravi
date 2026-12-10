@@ -186,7 +186,7 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
       {/* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
           grid scrolls past; a yearly booklet's bar has Year and Part */}
       <div className="cu:mt-[calc(var(--hd-gap)-12px)] cu:max-[760px]:mt-[calc(var(--hd-gap)-8px)] cu:mx-[calc(var(--px)*-1)]">
-        <FilterBar filters={filters} count={list.length} noun={noun} {...(search ? { query, onQuery: setQuery, searchLabel: P.searchLabel } : {})} />
+        <FilterBar drag filters={filters} count={list.length} noun={noun} {...(search ? { query, onQuery: setQuery, searchLabel: P.searchLabel } : {})} />
         <div className="cu:px-(--px)">
           {/* the count is read out, never shown (user 2026-12-08, "Showing 20 of 90 issues no need to show"; the booklets' was hidden
               earlier the same day, "11 booklets not needed"): the cards sit under the bar; Show more and the empty line say the rest */}

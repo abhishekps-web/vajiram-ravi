@@ -40,7 +40,7 @@
   /* the library's heading tokens (VAR pass, 5 Dec 2026; were --h2 64px, --hd-gap 48px, --hd-lbl 24px) */
   /* 7 Dec 2026: the section title and section space are his globals' fluid tokens (public/team-staging/css/globals.css), as his
      header, page head and FAQ on this page take them: 60px titles and 90px sections at 1440, 40px and 64px on phones */
-  --card-gap: 28px; --h2: clamp(32px, 3vw, 42px); --hd-gap: 24px; --hd-in: var(--hd-in-sm); --hd-lbl: 16px; /* was 12px (user 2026-12-10, "Yes, apply 10px", "apply on mobile and update all pages we did") */
+  --card-gap: 28px; --h2: clamp(32px, 3vw, 42px); --hd-gap: 24px; --hd-in: 12px; --hd-lbl: 16px;
   --pb: 90px; --sec-y: clamp(64px, 6.25vw, 90px); --sec-gap: 0px; --r-card: 8px;
   color: var(--ink); font-family: var(--f);
 }
@@ -91,7 +91,7 @@
    its top, as the dots end it at its foot (user 2026-12-10, "make all the section have the same padding": 82px above, 52px below) */
 .fr-page .kv .fr-band > .fr-car { margin-top: -30px; }
 .fr-page .kv .fr-band .h2 { color: var(--ink); }
-.fr-page .kv .fr-band__lede { margin: var(--hd-in-sm) 0 0; font: 400 17px/1.6 var(--f); color: #4A3F35; text-wrap: pretty; }   /* the course page's intro */
+.fr-page .kv .fr-band__lede { margin: 12px 0 0; font: 400 17px/1.6 var(--f); color: #4A3F35; text-wrap: pretty; }   /* the course page's intro */
 /* the rest under the lead as plain paragraphs, the same 10px apart as each other (7 Dec 2026, the user: no rule over them) */
 .fr-page .kv .fr-band__more { margin-top: 10px; }
 /* the page's body text on the beige (was the library's Body on brand, cream at .7, on the orange) */
@@ -243,7 +243,7 @@
   font: 500 clamp(32px, 2.5vw, 36px)/1.08 var(--f-title, "Newsreader", Georgia, serif); letter-spacing: -.02em;
 }
 .fr-page .kv .intro, .fr-page .kv .sm__titles .intro, .fr-page #benefits .intro, .fr-page #faq .intro {
-  margin-top: var(--hd-in-sm); max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
+  margin-top: 12px; max-width: 620px; font: 400 17px/1.6 var(--f); letter-spacing: normal; color: #4A3F35; text-wrap: pretty;
 }
 .fr-page #materials .intro, .fr-page #benefits .intro { margin-inline: auto; }
 

@@ -27,14 +27,16 @@ export default function Dropdown({ label, value, onChange, items, multi = false,
     document.addEventListener('pointerdown', off);
     return () => document.removeEventListener('pointerdown', off);
   }, [open]);
-  // the highlighted option stays in view; the list alone scrolls (scrollIntoView moved the phone sheet behind it too)
+  // the highlighted option stays in view; in the bare list (inside the magazines' phone sheet) the list alone scrolls, since
+  // scrollIntoView moved the sheet behind it too; every other dropdown keeps scrollIntoView (not our pages, user 2026-12-11)
   useEffect(() => {
+    if (!bare) { if (open) root.current?.querySelector('[data-hi]')?.scrollIntoView({ block: 'nearest' }); return; }
     const ul = open ? root.current?.querySelector('[role=listbox]') : null;
     const li = ul?.querySelector('[data-hi]');
     if (!li || ul.scrollHeight <= ul.clientHeight) return;
     if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop - 6;
     else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight + 6;
-  }, [open, hi]);
+  }, [open, hi, bare]);
   const show = () => { setHi(Math.max(0, items.findIndex(i => isSel(i.id)))); setOpen(true); };
   const choose = i => {
     const id = items[i].id;
@@ -52,8 +54,8 @@ export default function Dropdown({ label, value, onChange, items, multi = false,
     else if (e.key === 'Home') { e.preventDefault(); setHi(0); }
     else if (e.key === 'End') { e.preventDefault(); setHi(items.length - 1); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(hi); }
-    else if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); }
-    else if (e.key === 'Tab') setOpen(false);
+    else if (e.key === 'Escape' && bare) { e.stopPropagation(); setOpen(false); }
+    else if (e.key === 'Escape' || e.key === 'Tab') setOpen(false);
   };
   return (
     <div className={bare ? 'cf-dd cf-dd--bare' : 'cf-dd'} ref={root} data-open={open ? 'true' : undefined}>

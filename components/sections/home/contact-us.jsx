@@ -94,7 +94,7 @@ export default function ContactUs({ title = 'Contact us', intro = '' }) {
   return (
     <SectionWrapper id="visit" labelledBy="locH" half className="band dots band--gap">
       <h2 id="locH" className="h2 h2--sec rv cu:mt-0!" style={{ "--d": ".12s" }}>{title}</h2>
-      {intro && <p className="intro rv cu:text-pretty" style={{ "--d": ".2s" }}>{intro}</p>}
+      {intro && <p className="intro rv cu:text-balance" style={{ "--d": ".2s" }}>{intro}</p>}
       <VisitCard className="rv" style={{ "--d": ".28s" }} />
     </SectionWrapper>
   );

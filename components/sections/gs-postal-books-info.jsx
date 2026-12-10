@@ -34,7 +34,7 @@ export function GsBooksInside() {
   return (
     <SectionWrapper id="inside" labelledBy="gsbInsideH" compact className="cu:bg-[#FFFAF3]">
       <h2 id="gsbInsideH" className={`${TITLE} cu:[font:500_clamp(24px,2.5vw,36px)/1.15_var(--f-title)]! cu:tracking-[-.01em]! cu:max-[640px]:text-left!`} style={{ '--d': '.12s' }}>{W.title}</h2>
-      <div className="cu:mt-(--hd-in-sm) cu:max-w-[820px] cu:mx-auto cu:grid cu:gap-4">
+      <div className="cu:mt-(--hd-in) cu:max-w-[820px] cu:mx-auto cu:grid cu:gap-4">
         {W.paras.map((p, i) => <p key={i} className={PARA} style={{ '--d': `${0.18 + i * 0.06}s` }}>{rich(p)}</p>)}
       </div>
       {/* seven cards: four, then three centred, from 1181px; two by two (the last centred) from 641px; a swipe row on phones */}
