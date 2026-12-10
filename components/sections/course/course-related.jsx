@@ -16,7 +16,7 @@ export default function CourseRelated({ v }) {
   const R = P.related;
   return (
     <SectionWrapper id="related" labelledBy="relH" compact className="cu:ground-beige" data-related>
-      <h2 id="relH" className="h2 h2--sec rv cu:[font-size:clamp(26px,2.8vw,40px)]! cu:text-center cu:mx-auto cu:text-balance" style={{ '--d': '0.05s' }}>{R.title}</h2>
+      <h2 id="relH" className="h2 h2--sec rv cu:[font-size:clamp(26px,2.8vw,36px)]! cu:text-center cu:mx-auto cu:text-balance" style={{ '--d': '0.05s' }}>{R.title}</h2>
       <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:mx-auto cu:max-w-[62ch] cu:text-center cu:text-balance cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
       <div className="rv cu:relative cu:mt-(--hd-gap) cu:min-[641px]:has-[[data-related-nav]:not([hidden])]:mb-9" style={{ '--d': '0.16s' }}>
         <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-5 cu:px-5 cu:pt-4 cu:pb-8 cu:max-[1023px]:-mx-(--px) cu:max-[1023px]:px-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:snap-x cu:snap-mandatory cu:scroll-px-5 cu:max-[1023px]:scroll-px-(--px) cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>

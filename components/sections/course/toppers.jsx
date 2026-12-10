@@ -3,6 +3,7 @@ import Tabs, { initTabs } from '@/components/ui/tabs';
 import { recordWithPhotos, isCutout } from '@/components/sections/home/toppers-record';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 
 // Rank holders (client fixes 2026-12-07, point 5, "Only CSE 2025 is shown and the first card is cut off at the left. Add year tabs
 // (2025, 2024 and so on) so the record for every year can be seen, and fix the cut card"; user 2026-12-08, a screenshot of the
@@ -39,7 +40,7 @@ export default function CourseToppers() {
         </clipPath>
       </svg>
       <div className="cu:flex cu:flex-wrap cu:items-baseline cu:justify-between cu:gap-x-6 cu:gap-y-2">
-        <SectionHead id="rankH" title={T.title} />
+        <SectionHead titleFont={T_H2_COURSE} id="rankH" title={T.title} />
         <a href={T.allHref} className="cu:group cu:min-[641px]:ml-auto cu:inline-flex cu:items-center cu:gap-1.5 cu:[font:600_14px/1.5_var(--f)] cu:text-(--brand) cu:no-underline cu:rounded-sm cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-(--brand)">
           <span className="cu:underline cu:decoration-transparent cu:underline-offset-4 cu:[transition:text-decoration-color_.25s_var(--ease)] cu:fine:group-hover:decoration-current">{T.all}</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:shrink-0 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(2px)]"><path d="M3 8h10M9 4l4 4-4 4" /></svg>

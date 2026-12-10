@@ -2,6 +2,7 @@ import ReasonCards, { initReasonDots } from '@/components/ui/reason-cards';
 import { ICONS as HOME_ICONS } from '@/components/sections/home/why-choose';
 import { ICONS as FIT_ICONS } from '@/components/sections/course/course-fit';
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 
 // "Why choose this programme" (client fixes 2026-12-07, point 4): after How we compare, the approved course page's six reasons
 // (claude.ai/artifact/SqALrcEb4oUzYnd17zuFqw). Laid out as the homepage's "Why Vajiram & Ravi" reasons, the shared `ReasonCards`
@@ -62,7 +63,7 @@ export default function CourseWhy({ v }) {
   const w = v.why;
   return (
     <div id="why-choose" className="rv cu:pt-8 cu:first:pt-0 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} aria-labelledby="whyChooseH">
-      <SectionHead id="whyChooseH" title={w.title} lead={w.lead} />
+      <SectionHead titleFont={T_H2_COURSE} id="whyChooseH" title={w.title} lead={w.lead} />
       <div className="cu:mt-(--hd-gap)">
         <ReasonCards id="whyChooseCards" items={w.items.map(([t, d, icon]) => ({ t, d, icon }))} icons={ICONS} className="cu:min-[641px]:grid-cols-2! cu:min-[641px]:[&_h3]:text-[20px]! cu:min-[641px]:[&_article]:items-start! cu:min-[641px]:[&_article]:content-center! cu:min-[641px]:[&_article]:gap-x-4! cu:min-[641px]:[&_article>span]:row-span-2 cu:min-[641px]:[&_article>span]:self-start cu:min-[641px]:[&_h3]:pt-1 cu:min-[641px]:[&_article_p]:col-span-1! cu:min-[641px]:[&_article_p]:col-start-2 cu:min-[641px]:[&_article_p]:mt-2!" />
       </div>

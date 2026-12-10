@@ -1,6 +1,7 @@
 import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 
 export default function CourseJoin({ v }) {
   if (!v.join) return null;
@@ -11,7 +12,7 @@ export default function CourseJoin({ v }) {
     <div id="join" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       {fees && (
         <>
-          <SectionHead title={x.heading} lead={x.lead} />
+          <SectionHead titleFont={T_H2_COURSE} title={x.heading} lead={x.lead} />
           {/* The buttons must fit their card (user 2026-12-08, "smaller screens ui issue with cta": "Enroll in LIVE-Online", 211px, ran
               out of cards down to 210px). The grid is the approved one, untouched (a 248px minimum that put two across was undone the same
               day: "this was not our layout"). Instead, only on narrow cards (smaller laptops; user, "reduce the side padding of the cards

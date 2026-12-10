@@ -1,4 +1,5 @@
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 
 const FAN = {
   1: [['none', 'none', 1]],
@@ -15,7 +16,7 @@ export default function YellowBooks({ v }) {
   const rest = b.items.slice(SHOWN);
   return (
     <div id="books" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <SectionHead title={b.title} lead={b.lead} />
+      <SectionHead titleFont={T_H2_COURSE} title={b.title} lead={b.lead} />
       <ul className="cu:grid cu:grid-cols-4 cu:gap-x-6 cu:gap-y-10 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[900px]:grid-cols-2 cu:max-[560px]:gap-x-4">
         {(rest.length > 1 ? b.items.slice(0, SHOWN) : b.items).map(([slug, title, n, line], i) => (
           <li key={slug} className="rv cu:group cu:min-w-0 cu:text-center" style={{ '--d': `${0.08 + (i % 4) * 0.05}s` }}>

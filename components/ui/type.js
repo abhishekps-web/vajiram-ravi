@@ -22,3 +22,4 @@ export const T_SMALL = 'cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)';
 export const T_META = 'cu:[font:500_13px/1.35_var(--f)] cu:text-[#6B5A4E]';
 export const T_FIG = 'cu:[font:500_24px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)';
 export const T_CAPS = 'cu:[font:700_12px/1.2_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-[#E57512]';
+export const T_H2_COURSE = 'cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance';

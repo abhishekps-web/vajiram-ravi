@@ -1,6 +1,7 @@
 import Button from '@/components/ui/button';
 import Tabs, { initTabs } from '@/components/ui/tabs';
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 
 export default function CourseCompare({ v }) {
   if (!v.compare) return null;
@@ -10,7 +11,7 @@ export default function CourseCompare({ v }) {
     : x[k]);
   return (
     <div id="compare" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-compare>
-      <SectionHead title={c.title} lead={c.lead} />
+      <SectionHead titleFont={T_H2_COURSE} title={c.title} lead={c.lead} />
       <Tabs variant="line" className="cu:mt-(--hd-gap) cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />
       {c.groups.map((g) => (
         <div key={g.key} role="tabpanel" id={`cmp-${g.key}`} aria-labelledby={`cmpT-${g.key}`} hidden={g.key !== c.open || undefined} data-compare-panel={g.key} className="rv cu:mt-7 cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>

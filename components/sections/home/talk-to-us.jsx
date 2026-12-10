@@ -56,7 +56,7 @@ export default function TalkToUs({ p = '', source = 'homepage', vertical = false
       <div className={`${vertical ? INNER_V : fit ? `${INNER} ${INNER_FIT}` : INNER} ${innerClassName}`.trim()}>
         <div className={vertical ? HEAD_V : fit ? HEAD_FIT : HEAD}>
           {eyebrow && <SectionLabel tone="dark" align={vertical || fit ? 'center' : 'start'}>Talk to us</SectionLabel>}
-          <H id={`${p}counH`} className={`h2 h2--sec rv cu:text-white!${small ? " cu:[font-size:clamp(26px,2.8vw,40px)]!" : ""}`} style={delay(.12)}>{title}</H>
+          <H id={`${p}counH`} className={`h2 h2--sec rv cu:text-white!${small ? " cu:[font-size:clamp(26px,2.8vw,36px)]!" : ""}`} style={delay(.12)}>{title}</H>
           {intro && <p className={`intro rv ${fit ? 'cu:max-w-[520px]! cu:min-[1101px]:max-w-[800px]!' : 'cu:max-w-[520px]!'} cu:text-[rgba(255,255,255,.92)]!`} style={delay(.2)}>{intro}</p>}
           {aside && <div className={`${ASIDE} rv`} style={delay(.36)}>{aside}</div>}
         </div>

@@ -1,4 +1,5 @@
 import SectionHead from '@/components/ui/section-head';
+import { T_H2_COURSE } from '@/components/ui/type';
 const sxIc = (d) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 
 export default function CourseVs({ v }) {
@@ -6,7 +7,7 @@ export default function CourseVs({ v }) {
   const x = v.vs;
   return (
     <div id="vs" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
-      <SectionHead title={x.title} lead={x.lead} />
+      <SectionHead titleFont={T_H2_COURSE} title={x.title} lead={x.lead} />
       <div className="rv cu:mt-(--hd-gap) cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>
         <table className="cu:w-full cu:border-separate cu:[border-spacing:0] cu:table-fixed cu:max-[860px]:block">
           <caption className="cu:sr-only">{x.caption}</caption>
