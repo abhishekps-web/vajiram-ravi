@@ -174,6 +174,7 @@
 /* the category list: sticky, a rule down its left, the group being read marked with a brand bar */
 .cf-side { order: -1; --cf-side-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); position: sticky; top: var(--cf-side-top); display: flex; flex-direction: column; max-height: calc(100vh - var(--cf-side-top) - 16px); }
 .cf-side__k, .cf-help { flex: none; }
+.cf-side__tabs { display: none; }
 .cf-side__list { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(122, 42, 10, .25) transparent; }   /* on a short screen the list scrolls inside, so the Talk to us card always stays in view */
 @media (max-height: 820px) and (min-width: 1025px) { .cf-topic { padding-block: 8px; } .cf-help { margin-top: 20px; padding: 18px 20px; } .cf-help__t { font-size: 20px; } .cf-help__p { margin-bottom: 10px; font-size: 14px; } }
 .cf-side__k { margin: 0 0 12px; font: 500 15px/1.3 var(--f); letter-spacing: 0; text-transform: none; color: var(--body); }   /* the same label style as the Mode / Medium dropdowns */
@@ -242,6 +243,16 @@
   /* .cf-side--tabs (the disclaimer, user 2026-12-08, "instead of chip use a tab like this", the course page's section tabs,
      course-tabs.jsx): on phones the index is a row of underline tabs, not pills: 48px links, Mukta 600 15px ink, brand on hover and
      when current, a 3px brand underline (the desktop marker, turned to sit under the label) on the row's hairline */
+  /* .cf-side--ctabs (SideIndex `tabs`; fee structure, user 2026-12-11, "use the same component as in the mobile of the course detail
+     page"): the list gives way to the course page's own tab links and sliding underline (CourseTabs' TAB_LINK / TAB_IND) */
+  .cf-side--ctabs { padding: 0; }
+  .cf-side--ctabs .cf-side__list { display: none; }
+  /* the course row's hairline at rest; once stuck (data-stuck, SideIndex) no line and the row's soft shadow, eased as there (user 2026-12-11, "when scrolling remove the line and add the shadow") */
+  .cf-side--ctabs { border-bottom-color: rgba(45, 18, 4, .12); box-shadow: 0 10px 24px -18px rgba(60, 25, 5, 0); transition: border-color .3s var(--ease, ease), box-shadow .3s var(--ease, ease); }
+  .cf-side--ctabs[data-stuck] { border-bottom-color: transparent; box-shadow: 0 10px 24px -18px rgba(60, 25, 5, .35); }
+  /* inside the content column, as the course page's row (course-tabs.jsx): it clips the first tab's left padding, so the first label and its underline start on the text edge */
+  .cf-side--ctabs .cf-side__tabs { display: flex; position: relative; overflow-x: auto; overflow-y: hidden; margin: 0 var(--px); padding: 0; scrollbar-width: none; }
+  .cf-side--ctabs .cf-side__tabs::-webkit-scrollbar { display: none; }
   .cf-side--tabs { padding: 0; }
   .cf-side--tabs .cf-side__list { gap: 0; padding: 0 calc(var(--px) - 16px); }
   .cf-side--tabs .cf-topic { height: 48px; padding: 0 16px; border-radius: 0; background: none; box-shadow: none; font: 600 15px/1 var(--f); color: var(--ink); }

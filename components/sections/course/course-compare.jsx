@@ -11,7 +11,7 @@ export default function CourseCompare({ v }) {
   return (
     <div id="compare" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-compare>
       <SectionHead title={c.title} lead={c.lead} />
-      <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />
+      <Tabs variant="line" className="cu:mt-(--hd-gap) cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />
       {c.groups.map((g) => (
         <div key={g.key} role="tabpanel" id={`cmp-${g.key}`} aria-labelledby={`cmpT-${g.key}`} hidden={g.key !== c.open || undefined} data-compare-panel={g.key} className="rv cu:mt-7 cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>
           <table className="cu:w-full cu:border-separate cu:[border-spacing:0] cu:table-fixed cu:max-[860px]:block">

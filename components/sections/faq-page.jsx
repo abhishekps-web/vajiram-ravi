@@ -35,7 +35,7 @@ export default function FaqPage() {
   }, []);
 
   return (
-    <SectionWrapper id="faq" labelledBy="faqHeroH" compact className="sheet sheet--pad sheet--gap faq cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:max-[1023px]:[&_.cf-side]:py-[11px]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+    <SectionWrapper id="faq" labelledBy="faqHeroH" compact className="sheet sheet--pad sheet--gap faq cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
       <div className="cu:text-left cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
         <div className="cf-main">
           <div>
@@ -49,7 +49,7 @@ export default function FaqPage() {
             ))}
           </div>
         </div>
-        <SideIndex title={P.sideTitle} items={INDEX} prefix="faq-" hashKey="topic" style={{ '--d': '.2s' }}>
+        <SideIndex title={P.sideTitle} items={INDEX} prefix="faq-" hashKey="topic" tabs style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">{P.help.k}</p>
             <p className="cf-help__t">{P.help.t}</p>

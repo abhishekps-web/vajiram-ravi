@@ -45,7 +45,7 @@ export default function CourseToppers() {
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:shrink-0 cu:[transition:transform_.3s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateX(2px)]"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </a>
       </div>
-      <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={T.years} items={YEARS.map((y) => ({ id: String(y.y), label: String(y.y), domId: `rankT-${y.y}` }))} />
+      <Tabs variant="line" className="cu:mt-(--hd-gap) cu:max-w-full" label={T.years} items={YEARS.map((y) => ({ id: String(y.y), label: String(y.y), domId: `rankT-${y.y}` }))} />
       <div className="dr cu:!mx-0 cu:!mt-2 cu:[--dw:clamp(84px,12.8cqw,120px)]! cu:max-[640px]:[--dw:92px]!">
         {YEARS.map((y, yi) => (
           <ul key={y.y} id={`rank-${y.y}`} role="tabpanel" aria-labelledby={`rankT-${y.y}`} aria-label={T.label(y.y)} hidden={yi > 0 || undefined} tabIndex={0} className={ROW} data-rank-row={y.y}>

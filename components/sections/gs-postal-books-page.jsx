@@ -116,7 +116,7 @@ export default function GsPostalBooksPage() {
           </div>
           {/* the subjects alone in the side rail: the "Talk to us" box under them (and under the books on phones) removed (user 2026-12-11,
               "remove the banner") */}
-          <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" style={{ '--d': '.2s' }} />
+          <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" tabs style={{ '--d': '.2s' }} />
         </div>
       </SectionWrapper>
     </>

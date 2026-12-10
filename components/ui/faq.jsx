@@ -53,10 +53,10 @@ export function FaqCta({ contact = '#contact', more = false, className = '', d =
   );
 }
 
-export function FaqTabs({ groups, label = FAQ_SECTION.title, className = '' }) {
+export function FaqTabs({ groups, label = FAQ_SECTION.title, className = '', variant }) {
   return (
     <div className={className} data-faq-tabs>
-      <Tabs className="cu:mt-6 cu:max-w-full" label={label} items={groups.map((g) => ({ id: g.id, label: g.tab, domId: `faqT-${g.id}` }))} />
+      <Tabs variant={variant} className="cu:mt-6 cu:max-w-full" label={label} items={groups.map((g) => ({ id: g.id, label: g.tab, domId: `faqT-${g.id}` }))} />
       {groups.map((g, i) => (
         <FaqList key={g.id} items={g.items} role="tabpanel" id={`faqP-${g.id}`} aria-labelledby={`faqT-${g.id}`} hidden={i > 0 || undefined} data-faq-panel={g.id} className="cu:mt-6! cu:mx-0! cu:max-w-none! cu:w-full cu:[&[hidden]]:hidden!" />
       ))}

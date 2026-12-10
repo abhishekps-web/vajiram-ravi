@@ -6,7 +6,7 @@ export default function CourseFaq({ v }) {
   return (
     <div id="faq" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)] cu:[background:none]! cu:text-left" style={{ '--d': '0.05s' }} aria-labelledby="faqH">
       <SectionHead id="faqH" title={FAQ_SECTION.title} />
-      <FaqTabs groups={v?.faq ?? FAQ_GROUPS} />
+      <FaqTabs variant="line" groups={v?.faq ?? FAQ_GROUPS} />
     </div>
   );
 }

@@ -38,3 +38,18 @@
 /* Life at Vajiram & Ravi: the selected pill in the Toppers tab's dark brown, #2B1206 (user 2026-11-25) */
 html #lifeGal .lg__tabs .tabs__ind,
 html #lifeGal .lg__tabs .tab[aria-selected="true"]:not(.has-ind *) { background: #2B1206; }
+
+/* line: the course page's section-link look in place of the sand bar and pill (user 2026-12-11, "replace the chip like tab and use
+   the link like tab", on the course detail page: What's included, Rank holders, Proof, Compare, FAQs): no bar, the labels in ink
+   600 15px, 48px tall, a hairline under the row and a 3px brand underline (the pill, moved to the foot) springing under the chosen
+   tab, whose label turns brand; hover turns a label brand with no fill. Same as CourseTabs (course-tabs.jsx): change both together. */
+.tabs--line { width: 100%; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 rgba(45, 18, 4, .12); }
+.tabs--line .tabs__list { flex: 1 1 auto; border-radius: 0; }
+.tabs--line .tab { height: 48px; padding: 0 16px; border-radius: 0; }
+.tabs--line .tab:first-child { margin-left: -16px; }
+.tabs--line .tab:hover, .tabs--line .tab[aria-selected="true"], .tabs--line .tab[aria-selected="true"]:hover,
+.tabs--line.has-ind .tab[aria-selected="true"], .tabs--line.has-ind .tab[aria-selected="true"]:hover { background: transparent; color: var(--brand, #C2410C); }
+.tabs--line .tab:focus-visible { outline-offset: -4px; border-radius: 6px; }
+.tabs--line .tab:active { scale: none; }
+.tabs--line .tabs__ind { top: auto; height: 3px; z-index: 1; border-radius: 3px 3px 0 0; }
+@media (max-width: 640px) { .tabs--line .tab { padding: 0 14px; font-size: 15px; } .tabs--line .tab:first-child { margin-left: -14px; } }

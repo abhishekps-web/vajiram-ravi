@@ -131,7 +131,7 @@ export default function CourseFinder() {
           </div>
         </div>
 
-        <SideIndex title="Categories" items={groups.map(g => ({ id: g.id, label: g.label, count: g.items.length }))} style={{ '--d': '.2s' }}>
+        <SideIndex title="Categories" items={groups.map(g => ({ id: g.id, label: g.label, count: g.items.length }))} tabs style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">Talk to us</p>
             <p className="cf-help__t">Not sure which course fits?</p>
