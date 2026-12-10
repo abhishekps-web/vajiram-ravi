@@ -160,19 +160,23 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
   const one = (v, set) => ({ value: v[0] || 'all', onChange: (id) => set(id === 'all' ? [] : [id]) });
   const filters = filter === 'year' ? [
     { label: P.year, more: 7, noun: 'years', ...one(year, setYear), items: [{ id: 'all', label: P.allYears }, ...issues.map((it) => ({ id: it.year, label: it.lines?.[0] || it.year }))] },
-    { label: P.sort, icon: 'sort', value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+    { label: P.sort, icon: 'sort', first: true, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ] : edition ? [
     { label: P.year, more: 7, noun: 'years', ...one(year, setYear), items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
     { label: P.partLabel, value: part, onChange: setPart, items: [{ id: 'all', label: P.allParts }, ...partIds.map((n) => ({ id: n, label: P.part(n) }))] },
+    // Sort on the booklets too (user 2026-12-11, "mobile not updated properly … several issues of inconsistency"): every archive sorts
+    { label: P.sort, icon: 'sort', first: true, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ] : [
     { label: P.year, more: 7, noun: 'years', ...one(year, setYear), items: [{ id: 'all', label: P.allYears }, ...years.map((y) => ({ id: y, label: y }))] },
     { label: P.month, ...one(month, setMonth), items: [{ id: 'all', label: P.allMonths }, ...P.months.map((m, i) => ({ id: String(i + 1).padStart(2, '0'), label: m, short: m.slice(0, 3) }))] },
-    { label: P.sort, icon: 'sort', first: !!compact, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
+    { label: P.sort, icon: 'sort', first: true, value: sort, onChange: setSort, items: [{ id: 'all', label: P.newest }, { id: 'old', label: P.oldest }] },
   ];
-  // `compact` (Yojana only, a trial, user 2026-12-10, "follow an existing pattern layout do not invent"): the phone sheet shows Sort first,
+  // `compact` (every monthly archive since 2026-12-11; first Yojana as a trial, user 2026-12-10, "follow an existing pattern layout do not invent"): the phone sheet shows Sort first,
   // then Shopee's month picker (a year stepper over the month grid, FilterBar's MonthPicker) in place of the Year and Month chips;
   // the desktop dropdowns are the same filters, unchanged
-  if (compact && !filter && !edition) {
+  // every monthly archive since 2026-12-11 (user, "using old filter and sort is an issue": The Analyst still had the Year and Month chips;
+  // `archive.sheet` is no longer needed)
+  if (!filter && !edition) {
     filters[0].picker = filters[1];
     filters[0].has = new Set(issues.map((it) => it.key.slice(0, 7)));
     filters[1].sheetHidden = true;
@@ -190,7 +194,7 @@ export default function MagazineArchive({ wrap, issues, years, latestKeys, name,
       {/* the bar runs the content column's full width, as on /answer-sheets: it and the grid share one box so it sticks while the
           grid scrolls past; a yearly booklet's bar has Year and Part */}
       <div className="cu:mt-[calc(var(--hd-gap)-12px)] cu:max-[760px]:mt-[calc(var(--hd-gap)-8px)] cu:mx-[calc(var(--px)*-1)]">
-        <FilterBar drag filters={filters} count={list.length} noun={noun} {...(search ? { query, onQuery: setQuery, searchLabel: P.searchLabel } : {})} />
+        <FilterBar drag oneSheet filters={filters} count={list.length} noun={noun} {...(search ? { query, onQuery: setQuery, searchLabel: P.searchLabel } : {})} />
         <div className="cu:px-(--px)">
           {/* the count is read out, never shown (user 2026-12-08, "Showing 20 of 90 issues no need to show"; the booklets' was hidden
               earlier the same day, "11 booklets not needed"): the cards sit under the bar; Show more and the empty line say the rest */}

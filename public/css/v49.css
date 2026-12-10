@@ -1059,8 +1059,8 @@ body:has([data-mag-years]) #resources .sm__titles .intro { text-wrap: pretty; }
    arrows with a dot per scroll position between them (initResourceRail); on phones the swipe row and its dots as before, no arrows */
 @media (min-width: 641px) {
   #resources .sm__grid.sm__grid--res[data-rail] { display: flex; gap: var(--card-gap); grid-template-columns: none; grid-auto-rows: auto; align-items: stretch;
-    margin-inline: calc(var(--px) * -1); margin-top: calc(var(--hd-gap) - 38px) !important; padding: 38px var(--px) 56px; overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); overscroll-behavior-x: contain; scrollbar-width: none; }
+    margin-inline: -10px; margin-top: calc(var(--hd-gap) - 68px) !important; margin-bottom: -25px; padding: 38px 10px 56px;   /* clipped 10px past the column, as the course page's card row (.cf-grid--car): no sliver of the next card in the page margin (page pass 2026-12-11) */   /* the 38px room counted in: the folders start 71px under the lead, where the homepage's do (user 2026-12-11, "check every text gap … make it consistent"; they sat 30px lower) */ overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 10px; overscroll-behavior-x: contain; scrollbar-width: none; }
   #resources .sm__grid--res[data-rail]::-webkit-scrollbar { display: none; }
   #resources .sm__grid--res[data-rail] > .rf { flex: 0 0 calc((100% - var(--card-gap)) / 2); width: auto; scroll-snap-align: start; }
 }
@@ -1073,7 +1073,7 @@ body:has([data-mag-years]) #resources .sm__titles .intro { text-wrap: pretty; }
    its dots, no arrows */
 #resources .sm__rail { position: relative; }
 @media (min-width: 641px) {
-  #resources .sm__rail .sm__nav { position: absolute; inset: 38px -22px 56px; z-index: 3; display: flex; align-items: center; justify-content: space-between; margin: 0; pointer-events: none; }
+  #resources .sm__rail .sm__nav { position: absolute; inset: 116px -22px 25px;   /* the folder from its back to its foot, so the arrows sit on its middle */ z-index: 3; display: flex; align-items: center; justify-content: space-between; margin: 0; pointer-events: none; }
   #resources .sm__rail .sm__nav > * { pointer-events: auto; }
   #resources .sm__rail .sm__nav .sm__dots { display: none; }
   #resources .sm__rail .sm__arw { --btn-bg: #fff; transition: opacity .3s var(--ease); }
@@ -2484,3 +2484,7 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) { animation-duration: .28s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 }
+/* no word alone on a last line on the study-material pages (page pass 2026-12-11: card descriptions, reason cards, FAQ answers and
+   card titles ended on one word; user 2026-12-10, "body text fills its lines", so `pretty`, which only moves a word when the last line would be one) */
+[data-mag] #resources .sm__d, [data-mag] .why__cards p, [data-mag] #faq p, [data-mag] #use p, [data-mag] #inside p, [data-mag] #magIntro p { text-wrap: pretty; }
+[data-mag] .why__cards h3, [data-mag] #use h3, [data-mag] #inside h3 { text-wrap: balance; }

@@ -359,3 +359,113 @@ main.ab.ab-page {
    gives back the 20px it keeps under the cards for their lift (62px to Faculty on phones); Contact us' top on phones half a space,
    the carousel dots' own 21px the rest (was 26px, 47px); the notes' bottom (was 56px) */
 .ab-page .ab-who__p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; color: #4a3f35; }
+
+/* Section titles in Kevin's type, as on our magazine pages (user 2026-12-11, "this page needs some updates we already done", chose
+   "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(24px, 2.5vw, 36px) / 1.08 Newsreader, -.01em; they were the
+   homepage's 60px / 400 `--h2`. The page title (`.ab-head__h`, PageHero's 64px) is unchanged; leads and gaps are not part of this. */
+.ab-page .h2.h2--sec:not(.ab-head__h) {
+  font: 500 clamp(24px, 2.5vw, 36px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
+  letter-spacing: -.01em !important;
+  max-width: none !important; /* the homepage .h2 cap, 540px, was set for 60px type and broke these into two lines */
+}
+
+/* Values' closed side labels, easier to read (user 2026-12-11, "this font is hard to read"): the thin 400 Newsreader, turned on its side
+   over a busy photograph, gave way to the site's second font (Mukta, `--f`) at 600, a touch of tracking and a soft shadow; a closed
+   panel's wash is deeper (.5 over the photograph, was .35) so the words hold on its light parts. The number and the open panel's
+   text are unchanged. */
+.ab-page .ab-val__side { font-family: var(--f) !important; font-weight: 600 !important; font-size: 20px; letter-spacing: .01em; text-shadow: 0 1px 10px rgb(20 6 2 / .55); }
+@media (min-width: 641px) { .ab-page .ab-val:not([data-on])::after { background-color: rgb(40 12 4 / .5); } }
+@media (min-width: 641px) and (max-width: 1100px) { .ab-page .ab-val__side { font-size: 19px; } }
+@media (max-width: 640px) { .ab-page .ab-val__side { font-size: 18px; } }
+
+/* the closing notes (Place of functioning, Disclaimer) set 6px in from the Contact us card's edges (user 2026-12-11, "add a slight
+   padding to the last text section maybe a 4px or 6px"): flush with the card's outer border, the text read as sitting outside it */
+.ab-page .ab-notice--one { padding-inline: 6px; }
+
+/* Leadership on a full-bleed plain beige band (user 2026-12-11, "Leadership section needs a background"), the magazines' Read alongside
+   band: #F3E8D6 (--hero-beige), no jaali; the compact space inside it (SectionWrapper compact) and the same outside: half from these
+   margins, half from the column sections' own padding. Here, not in Tailwind: components/about is not a Tailwind source.
+   Supersedes "No section bands on About" (2026-12-09) for this section. */
+.ab-page #leaders.ab-lp--band { background: var(--hero-beige); margin-block: calc(var(--sec-y) * .325); }
+
+/* An open value's rule under its title is the fee structure hero's gradient line (text-page.jsx HeroRule; user 2026-12-11, "we are
+   using a gradient line in the fee structure use that same line"): 1px, strong at the left and fading out to the right, drawn in from
+   the left once the panel has opened (.9s, the same curve). On the dark photograph it is the panel's gold (#FFD48A, its numbers),
+   not the hero's brand orange at .45, which would barely show on this ground. It was a flat white .5 border. */
+.ab-page .ab-val__t { position: relative; border-bottom: 0 !important; }
+.ab-page .ab-val__t::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(255 212 138 / .8), rgb(255 212 138 / 0)); transform-origin: left; transform: scaleX(0); }
+.ab-page .ab-val[data-on] .ab-val__t::after { transform: none; transition: transform .9s cubic-bezier(.7, 0, .2, 1) .45s; }
+@media (prefers-reduced-motion: reduce) { .ab-page .ab-val__t::after { transition: none !important; } }
+
+/* Shorter values and leader cards on desktop (user 2026-12-11, "reduce the cards height to reduce the sizing"): from 1101px the values
+   row is 340px (was 400) and its open panel's reading wash reaches .85 by 18% (the tallest open text, 04, now starts about 13% down);
+   the longest side label (236px) still fits the 244px it has. The leader cards are 300px wide (were 340) and clamp(260px, 100svh -
+   280px, 360px) tall (were up to 425), so they stay near 4:5; the hover story (262px at most) still fits. Tablets and phones unchanged. */
+@media (min-width: 1101px) {
+  .ab-page .ab-vals__row { height: 340px; }
+  .ab-page .ab-val::before { background: linear-gradient(180deg, rgb(30 10 4 / .1) 0%, rgb(30 10 4 / .6) 8%, rgb(30 10 4 / .85) 18%, rgb(30 10 4 / .92) 100%); }
+  .ab-page .ab-lp__row { grid-template-columns: repeat(3, minmax(0, 300px)); }
+  .ab-page .ab-lp__card { height: clamp(260px, calc(100svh - 280px), 360px); }
+}
+
+/* Values on phones, no refit while a panel opens (user 2026-12-11, "the image is trying to fit"): the photograph was `cover` in a
+   box going from 76 to 400px, so it rescaled every frame, and its framing snapped from 50% 30% to centre and its zoom from 1.08 to 1.
+   Now it is the open panel's size (400px) at all times, centred on the panel, one framing, no zoom: as the panel grows, more of the
+   same picture shows from its middle out and nothing moves inside it. The row opts out of the browser's scroll anchoring, which
+   fought ValuesPanels' own keep-in-place scroll. */
+@media (max-width: 760px) {
+  .ab-page .ab-vals__row { overflow-anchor: none; }
+  .ab-page .ab-val > img, .ab-page .ab-val:not([data-on]) > img { inset: auto 0; top: 50%; height: 400px; translate: 0 -50%; scale: 1; object-position: 50% 30%; transition: filter .6s; }
+}
+
+/* the head photograph on phones 480px tall (user 2026-12-11, "reduce the height of this image a little more"; was 560px): the four
+   figures over its foot keep their room (checked at 375 and 320) */
+@media (max-width: 760px) { .ab-page .ab-hero-photo img { height: 480px; } }
+
+/* About's spacing, one system at every width (user 2026-12-11, "check the about page padding top and bottom spacing … consistent in
+   mobile and desktop"): every gap between sections the compact space, .65 --sec-y (58.5px at 1440, 41.6 on phones), a band with that
+   space inside and outside it, as the magazine pages. */
+/* the photograph's frame that same space under the head's title, as the magazines' latest-issue card under their hero (was 51 / 33) */
+/* (the title margin is the photograph's 210px rise, so the space under the title is the head's own bottom padding, .65 --sec-y, at
+   every width; user 2026-12-11, "make sure the top and bottom padding or gap is same": the same as from the frame to Who we are) */
+.ab-page .ab-head__h { margin-bottom: calc(210px - .24em); }
+@media (max-width: 760px) { .ab-page .ab-head__h { margin-bottom: calc(210px - .24em); } }
+/* (less the title's descender room, .24em: measured from the line box the space read 75px over the photograph against 60px under it, as
+   the title's letters mostly sit on their baseline; user 2026-12-11, "i think this spacing is more we could reduce a little") */
+/* Who we are joins the head (user 2026-12-11, "this section should feel like a part of the top section but do not include the text
+   inside the image"): the head's beige runs on behind the photograph's lower part and under the intro, ending the compact space
+   below it, then the compact space outside it to How it started. --ab-ph is the photograph's height (its frame is 20px more, 210px of
+   it over the head) */
+.ab-page { --ab-ph: 480px; }
+@media (min-width: 761px) { .ab-page { --ab-ph: clamp(360px, calc(100svh - 392px), 560px); } .ab-page .ab-hero-photo img { height: var(--ab-ph); } }
+.ab-page #about-vr { position: relative; z-index: 1; background: var(--hero-beige) !important; padding-bottom: calc(var(--sec-y) * .65) !important; margin-bottom: calc(var(--sec-y) * .325); }
+.ab-page #about-vr::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 100%; height: calc(var(--ab-ph) - 189px); background: var(--hero-beige); pointer-events: none; }
+/* Leadership's band: on tablets and phones the swipe row's -20px foot (room for the shadows) ate into the band's bottom space (22px
+   against 42 on top) */
+@media (max-width: 1100px) { .ab-page #leaders.ab-lp--band { padding-bottom: calc(var(--sec-y) * .65) !important; } }
+/* Faculty: the carousel's dots run about 24px into the section's bottom padding, so its last line sat 25px (7 on phones)
+   over Visit us' title; the padding now starts under the dots */
+.ab-page #educators { padding-bottom: calc(var(--sec-y) * .325 + 24px) !important; }
+@media (max-width: 760px) { .ab-page #educators { padding-bottom: calc(var(--sec-y) * .325 + 24px) !important; } }
+/* the closing notes belong to the Contact us card: the heading-to-content gap under it at every width (were 30px / 21px), and 16px in
+   from its edges, 12 on phones (user 2026-12-11, "add a little more inside padding in the right and left sides"; was 6px) */
+.ab-page #visit { padding-bottom: var(--hd-gap, 24px) !important; }
+.ab-page .ab-notice--one { padding-inline: 16px; }
+@media (max-width: 640px) { .ab-page .ab-notice--one { padding-inline: 12px; } }
+/* the section leads as our magazine pages' (Kevin's /study-materials type; user 2026-12-11, "check the typography line height with
+   other latest committed pages"): 12px under the title, 17px/1.6 in #4A3F35, at every width; the intros under Values and Faculty
+   620px wide as Read alongside's (they were three styles: 18px/1.75 and 16.5px/1.55 in two colours, 16px under the title) */
+.ab-page :is(#about-vr .ab-who__p, #values .intro, #educators .intro) { margin-top: var(--hd-in-sm, 12px) !important; font-size: 17px !important; line-height: 1.6 !important; color: #4A3F35 !important; }
+.ab-page :is(#values, #educators) .intro { max-width: 620px !important; }
+.ab-page #started h2 ~ p { font-size: 17px !important; line-height: 1.6 !important; }
+.ab-page #started h2 + p { margin-top: var(--hd-in-sm, 12px) !important; }
+/* Contact us centred on phones (user 2026-12-11, "make contact us centre aligned", "in all pages"), as on the homepage: the 12-09
+   phone rule left-aligned it with Faculty's head */
+@media (max-width: 640px) { .ab-page #visit :is(.h2, .intro) { margin-inline: auto; text-align: center; } }
+/* Leadership's swipe row (tablets and phones): room for the cards' whole shadow, 46px under them, inside the scrolling row, which
+   clips (user 2026-12-11, "shadow is clipping": it had 20px); its -48px margin gives it back, so the cards end the compact space above the band's foot */
+@media (max-width: 1100px) { .ab-page .ab-lp__row { padding-bottom: 48px !important; margin-bottom: -48px !important; } }
+/* the values' number on the phone bars 20px (was 24), the title's size, still Newsreader (user 2026-12-11, "reduce the number size,
+   but keep the same font") */
+@media (max-width: 760px) { .ab-page .ab-val__no { font-size: 20px; } }

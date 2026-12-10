@@ -10,8 +10,34 @@ const pad = n => String(n).padStart(2, '0');
 // accordion, a tap opening one (public/css/about.css, .ab-val). The words and photographs: lib/data/about.js ABOUT_VALUES.
 export default function ValuesPanels() {
   const { items } = ABOUT_VALUES;
-  const [on, setOn] = useState(0);
+  const [on, setOnState] = useState(0);
   const wait = useRef(0);
+  const row = useRef(null);
+  const cur = useRef(0);
+
+  // On phones (the stacked accordion) opening a panel below the open one closed that one above it, so the tapped panel rose
+  // 324px under the finger as it opened (user 2026-12-11, "the carousel has a jump"): while the heights ease (.6s), the page is
+  // scrolled by however far the tapped panel has moved, every frame, so it stays where it was touched and opens downward
+  const setOn = (i) => {
+    if (i === cur.current) return;
+    cur.current = i;
+    const phone = window.matchMedia('(max-width: 760px)').matches;
+    const el = phone && row.current ? row.current.children[i] : null;
+    const top0 = el ? el.getBoundingClientRect().top : 0;
+    setOnState(i);
+    if (!el) return;
+    const t0 = performance.now();
+    const keep = () => {
+      const d = el.getBoundingClientRect().top - top0;
+      if (Math.abs(d) >= 1) {
+        const y = window.scrollY + d;
+        if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+      }
+      if (performance.now() - t0 < 750) requestAnimationFrame(keep);
+    };
+    requestAnimationFrame(keep);
+  };
 
   // a short pause before a panel opens under the pointer, so sweeping across the row doesn't open each in turn
   // a mouse only (user 2026-12-09, "first one should be in open state"): a finger scrolling past fired pointerenter on touch screens
@@ -23,7 +49,7 @@ export default function ValuesPanels() {
   };
 
   return (
-    <ol className="ab-vals__row rv" style={{ '--d': '.1s' }} onPointerLeave={() => clearTimeout(wait.current)}>
+    <ol ref={row} className="ab-vals__row rv" style={{ '--d': '.1s' }} onPointerLeave={() => clearTimeout(wait.current)}>
       {items.map((item, i) => (
         <li key={item.title} className="ab-val" data-on={i === on ? '' : undefined} onPointerEnter={e => hover(i, e)}>
           <img src={item.photo.src} alt="" width={item.photo.width} height={item.photo.height} loading="lazy" decoding="async" />

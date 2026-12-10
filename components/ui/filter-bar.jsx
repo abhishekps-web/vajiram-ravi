@@ -15,7 +15,7 @@ const spoken = f => { const sel = picked(f); return sel.length ? sel.map(o => o.
 // `more` (a list that grows, Year: user 2026-12-10, "imagine years up to 2045 … find a better way"): only the first `more` values show,
 // with "Show all 21 years" right under them, Baymard's truncation (a short list and a link beat every value at once and an inline
 // scroll area in its testing; Amazon and eBay do the same); a chosen value always shows, wherever it is in the list
-// Shopee's month picker (Yojana only, a trial; user 2026-12-10, "so do a better filter and sort", then "follow an existing pattern layout
+// Shopee's month picker (every monthly archive since 2026-12-11; first Yojana as a trial, user 2026-12-10, "so do a better filter and sort", then "follow an existing pattern layout
 // do not invent", choosing Shopee's "Select Month" sheet from three real references): a year stepper, ‹ 2026 ›, over the twelve months
 // in a 4 by 3 grid; a month with no issue in that year is greyed out (Shopee greys the months to come); a tap picks that month of that
 // year (Year and Month each set to one value), a second tap clears both. It never grows: one year shows at a time. `picker` on the
@@ -99,13 +99,16 @@ const CHEVRON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 export { Dropdown };
 
 // `drag`: the phone sheet drags down to close (the magazine pages only; user 2026-12-11, other pages are not ours to change)
-export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters', drag = false, className = '', away = false }) {
+export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters', drag = false, className = '', away = false, oneSheet = false }) {
   const [sheet, setSheet] = useState(false);
   const fbtn = useRef(null);
   const pills = useRef([]);
   const sentinel = useRef(null);
   // a month picker's Year and Month are one choice (October 2018), so they count once
-  const sheetAll = filters.some(f => f.picker);
+  // `oneSheet` (the magazine archives; user 2026-12-11, "mobile not updated properly … several issues of inconsistency"): every archive opens
+  // one sheet from one pill on phones, named for what is in it: "Sort and filter" with a Sort, "Filters" without one (GS Mains Probable)
+  const sheetAll = oneSheet || filters.some(f => f.picker);
+  const hasSort = filters.some(f => f.icon === 'sort');
   const applied = filters.filter(f => !f.sheetHidden && (isOn(f) || (f.picker ? isOn(f.picker) : false))).length;
   const filtering = applied > 0 || (query ?? '').trim() !== '';
   const resetFilters = () => filters.forEach(f => f.onChange(offValue(f)));
@@ -187,7 +190,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
               the same Sort and filter sheet as a bar with search, from one labelled pill in place of the per-filter pills */}
           {filters.length > 0 && (onQuery || sheetAll) && <button type="button" ref={fbtn} className={onQuery ? 'cf-fbtn' : 'cf-fbtn cf-fbtn--wide'} aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet === true} onClick={() => openSheet(true)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
-            {!onQuery && <span>Sort and filter</span>}
+            {!onQuery && <span>{hasSort ? 'Sort and filter' : 'Filters'}</span>}
             {applied > 0 && <span className="cf-fbtn__n" aria-hidden="true">{applied}</span>}
           </button>}
           {filters.length > 0 && !onQuery && !sheetAll && (
@@ -210,7 +213,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
           <div className="cf-sheet__p" onAnimationEnd={leaveEnd} role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
             <span className="cf-sheet__grab" aria-hidden="true" />
             <div className="cf-sheet__hd">
-              <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : filters.some(f => f.first) ? 'Sort and filter' : 'Filters'}</h2>
+              <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : (sheetAll ? hasSort : filters.some(f => f.first)) ? 'Sort and filter' : 'Filters'}</h2>
               {one
                 ? <Button variant="outline" size="xs" iconOnly iconStart="close" label={`Close ${one.label.toLowerCase()}`} shadow={false} onClick={closeSheet} />
                 : <Button variant="outline" size="xs" iconOnly iconStart="close" label="Close filters" shadow={false} onClick={closeSheet} />}

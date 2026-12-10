@@ -1,3 +1,4 @@
+import ReasonCards from '@/components/ui/reason-cards';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { GS_BOOKS_INSIDE as W } from '@/lib/data/gs-postal-books';
 import '@/app/tailwind-sections.css';
@@ -58,25 +59,17 @@ export function GsBooksInside() {
           <img className="rv cu:block cu:w-full cu:h-auto cu:max-[900px]:max-w-[320px]! cu:max-[900px]:mx-auto! cu:[filter:drop-shadow(0_18px_24px_rgba(60,30,5,.18))]" style={{ '--d': '.2s' }} src={W.image} alt="" width="640" height="624" loading="lazy" decoding="async" />
         </div>
       </div>
-      {/* the seven benefits as rows in one warm panel, not cards (user 2026-12-11, "use a layout like this instead of cards and make the
-          content short"): the course page's "Who it's for" panel (course/course-fit.jsx), #FDF1E4 with a faint brand ring, each row the
-          brand icon beside a 600 17px title and a one-line text, two across (the seventh on its own), one column on phones; the icon
-          lifts and tilts on hover */}
       {/* "Benefits of UPSC General Studies Books" over the points, centred, with the official line that leads into them ("…toughest
           competitive exams:") under it; the band's picture had sat beside it before (user 2026-12-11) */}
       <h2 id="gsbInsideH" className={`${TITLE} ${HEAD} cu:mt-[calc(var(--sec-y)*.65)]! cu:max-[640px]:text-left!`} style={{ '--d': '.12s' }}>{W.title}</h2>
       <p className={`${PARA} cu:mt-(--hd-in) cu:max-w-[820px] cu:mx-auto`} style={{ '--d': '.18s' }}>{rich(W.paras[1])}</p>
-      <ul className="rv cu:grid cu:grid-cols-2 cu:gap-x-10 cu:gap-y-[26px] cu:max-w-[1000px] cu:mx-auto cu:mb-0 cu:mt-(--hd-gap) cu:py-[30px] cu:px-8 cu:list-none cu:rounded-(--r-card,16px) cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgb(194_65_12/.14)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:gap-5 cu:max-[640px]:py-[22px] cu:max-[640px]:px-5" style={{ '--d': '.24s' }}>
-        {W.points.map((r, i) => (
-          <li key={r.t} className="rv cu:group cu:flex cu:items-start cu:gap-4" style={{ '--d': `${0.28 + (i % 2) * 0.06 + Math.floor(i / 2) * 0.06}s` }}>
-            <svg className="cu:shrink-0 cu:size-7 cu:mt-px cu:text-(--brand) cu:[transition:transform_.45s_var(--spring,ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:translateY(-3px)_rotate(-4deg)]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{ICONS[r.icon]}</svg>
-            <div>
-              <h3 className="cu:m-0 cu:[font:600_17px/1.3_var(--f)] cu:text-(--ink)">{r.t}</h3>
-              <p className="cu:mt-1 cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{r.d}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {/* the seven benefits back in cards (user 2026-12-11, "show benefits in card it self"; a day's warm panel of rows between): the shared
+          ReasonCards, the icon disc beside the title and the short text under both; three, three, then the seventh centred, from 961px
+          (user 2026-12-11, "use a 3, 3, 1 layout"; was four then three); two by two (the last centred) from 641px; a swipe row with its own dots on phones (bound in gs-postal-books-page.jsx) */}
+      <div className="rv cu:mt-(--hd-gap) cu:max-[640px]:mt-[calc(var(--hd-gap)+14px)] cu:[&_h3]:text-[18px]!" style={{ '--d': '.24s' }}>
+        <ReasonCards id="gsbInsideCards" items={W.points} icons={ICONS} dotsLabel={W.dots}
+          className="cu:min-[641px]:flex! cu:min-[641px]:flex-wrap cu:min-[641px]:justify-center cu:min-[641px]:[&>li]:w-[calc((100%_-_var(--card-gap))/2)] cu:min-[961px]:[&>li]:w-[calc((100%_-_2*var(--card-gap))/3)]" />
+      </div>
       <p className={`${PARA} cu:mt-(--hd-gap) cu:max-w-[820px] cu:mx-auto`} style={{ '--d': '.3s' }}>{rich(W.closing)}</p>
     </SectionWrapper>
   );

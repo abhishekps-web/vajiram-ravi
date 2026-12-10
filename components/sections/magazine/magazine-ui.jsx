@@ -42,7 +42,10 @@ export function VideoFacade({ id, title, play, eager = false, className = '' }) 
 // "this updates should be reflected in the following pages also"; was the system's 62ch); `width` (`leadWidth` in a section's data):
 // 'wide' 72ch and balanced, Kurukshetra's Why lead in two lines at 1440 (user 2026-12-10, "make this 2 line")
 const LEAD_W = { wide: 'cu:max-w-[72ch] cu:text-pretty', full: 'cu:max-w-none' };
-export function Head({ id, title, lead, width = 'full', d = 0.05 }) {
+export function Head({ id, title, lead, width = 'full', d = 0.05, center = false }) {
   // the lead 12px under the title at every width (`--hd-in-sm`; Kevin's /study-materials, user 2026-12-11; was 10px, 8px on phones)
-  return <SectionHead id={id} title={title} lead={lead} reveal d={d} leadWidth={LEAD_W[width] || LEAD_W.full} leadGap="cu:mt-(--hd-in-sm)" titleClassName="cu:leading-[1.08]!" leadClass={LEAD_K} />;
+  const head = <SectionHead id={id} title={title} lead={lead} reveal d={d} leadWidth={LEAD_W[width] || LEAD_W.full} leadGap="cu:mt-(--hd-in-sm)" titleClassName="cu:leading-[1.08]!" leadClass={LEAD_K} />;
+  // `center`: a head centred over its content at every width (Yojana's Why should you read, user 2026-12-11, "this one can be centre
+  // aligned, a special requirement"), as the FAQ head is
+  return center ? <div className="cu:text-center">{head}</div> : head;
 }

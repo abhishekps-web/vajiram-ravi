@@ -661,7 +661,7 @@ export default function CircularCarousel<T>({
                   const box: CSSProperties = { left: strip.left, top: -height / 2, width: strip.width, height };
                   return (
                     <Fragment key={j}>
-                      <span aria-hidden="true" className="cu:absolute cu:outline cu:outline-1 cu:outline-transparent cu:[backface-visibility:hidden]" style={{ ...box, transform: strip.transform }}>
+                      <span aria-hidden="true" className="cu:absolute cu:outline cu:outline-1 cu:outline-transparent cu:[backface-visibility:hidden] cu:[will-change:transform]" style={{ ...box, transform: strip.transform }}>
                         <span
                           className="cu:absolute cu:inset-0 cu:overflow-hidden cu:bg-no-repeat"
                           style={{
