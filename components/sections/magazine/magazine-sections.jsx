@@ -299,16 +299,16 @@ export function MagazineWhy({ v, wrap }) {
           </div>
           {/* a video series' playlist (Economic Survey's Videos), the section's one action */}
           {s.watch && (
-            <div className="rv cu:mt-7 cu:flex cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
-              {/* on phones the button keeps its own width, centred (user 2026-12-10, Hrishikesh, "make the btn content fit in mobile";
-                  the user, "for mobile you can keep the cta in centre aligned") */}
+            <div className="rv cu:mt-7 cu:flex" style={{ '--d': '0.22s' }}>
+              {/* on phones the button keeps its own width (user 2026-12-10, Hrishikesh, "make the btn content fit in mobile"), left
+                  aligned with the text (user 2026-12-10, "cta left aligned"; it was centred) */}
               <Button className="btn--fit" href={s.watch.href} target="_blank" iconEnd="arrow" ariaLabel={`${s.watch.label}: ${s.watch.title} (${P.newTab})`}>{s.watch.label}</Button>
             </div>
           )}
           {/* a yearly booklet (GS Mains Probable) has no actions here: two parts, not one issue to read, and the archive's cards carry
               them; its "Browse all editions" button was removed (user 2026-12-08, "remove this cta") */}
           {L && !v.edition && !v.watch && (
-            <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3 cu:max-[640px]:justify-center" style={{ '--d': '0.22s' }}>
+            <div className="rv cu:mt-7 cu:flex cu:flex-wrap cu:items-center cu:gap-x-6 cu:gap-y-3" style={{ '--d': '0.22s' }}>
               {/* Read alone: "Browse all issues" (a link up to #issues, the archive right under the hero) was removed (user 2026-12-09,
                   "not needed because it is redirecting to the same page top section") */}
               <Button className="btn--fit" href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>

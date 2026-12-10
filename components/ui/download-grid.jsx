@@ -29,7 +29,6 @@ const TITLE = 'cu:block cu:mt-3.5 cu:no-underline cu:[font:500_16px/1.4_var(--f)
 export const IMG = 'cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]';
 
 const open = (m) => (m.big || m.inline ? m.pdf : `https://docs.google.com/viewer?url=${encodeURIComponent(m.pdf)}`);
-const BIG_ACTION = 'Download PDF';
 
 export default function DownloadGrid({ id, labelledBy, items, action, w, h }) {
   return (
@@ -45,7 +44,7 @@ export default function DownloadGrid({ id, labelledBy, items, action, w, h }) {
                 </span>
               </a>
               <span className={GO}>
-                <Button variant="white" size="sm" iconEnd="arrow" href={open(m)} target="_blank" ariaLabel={`${m.title}: ${m.big ? BIG_ACTION : action} (opens in a new tab)`}>{m.big ? BIG_ACTION : action}</Button>
+                <Button variant="white" size="sm" iconEnd="arrow" href={open(m)} target="_blank" ariaLabel={`${m.title}: ${action} (opens in a new tab)`}>{action}</Button>
               </span>
             </div>
             <a className={TITLE} href={open(m)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">{m.title}</a>

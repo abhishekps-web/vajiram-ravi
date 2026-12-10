@@ -45,7 +45,7 @@ const BY_LINK = 'cu:text-(--ink) cu:font-semibold cu:underline cu:decoration-[rg
 export function Byline({ page: P, className = '' }) {
   if (!P.by) return null;
   return (
-    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
+    <span className={`cu:inline-flex cu:flex-wrap cu:items-center cu:justify-center cu:max-[760px]:justify-start cu:gap-x-2.5 cu:gap-y-1 ${META} ${className}`}>
       <span className="cu:max-[640px]:basis-full">By {P.byHref ? <a className={BY_LINK} href={P.byHref}>{P.by}</a> : <b className="cu:font-semibold cu:text-(--ink)">{P.by}</b>}</span>
       <span className="cu:size-1 cu:rotate-45 cu:bg-(--brand) cu:max-[640px]:hidden" aria-hidden="true"></span><time dateTime={P.updated}>{P.updatedText}</time>
       {P.readTime && <>{DIAMOND}<span>{P.readTime}</span></>}

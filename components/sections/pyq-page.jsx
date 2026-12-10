@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import SearchBox from '@/components/ui/search-box';
-import { Dropdown } from '@/components/ui/filter-bar';
+import Dropdown from '@/components/ui/dropdown';
 import { T_BODY } from '@/components/ui/type';
 import Button from '@/components/ui/button';
 import { DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';

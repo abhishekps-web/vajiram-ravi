@@ -313,10 +313,11 @@
 
 /* Phones: the six folders as one horizontal carousel (user 2026-11-16, instead of a single column): a scroll-snapping row that
    bleeds to the screen's edges, the next folder peeking in, turned by a swipe. The padding below and above keeps the folders'
-   shadows and the index tab from being cut by the scroll box. */
+   shadows and the index tab from being cut by the scroll box (56px below, user 2026-12-10, "fix the shadow clipping": at 36px the
+   folder's 0 24px 34px shadow was cut in a straight line; the dots moved up by the same 20px, so nothing else shifts). */
 @media (max-width: 640px) {
   #resources .sm__grid.sm__grid--res { display: flex; gap: var(--card-gap); grid-template-columns: none; grid-auto-rows: auto; align-items: stretch;
-    margin-inline: calc(var(--px) * -1); margin-top: calc(var(--hd-gap) - 38px) !important; padding: 8px var(--px) 36px; overflow-x: auto; overflow-y: hidden;
+    margin-inline: calc(var(--px) * -1); margin-top: calc(var(--hd-gap) - 38px) !important; padding: 8px var(--px) 56px; overflow-x: auto; overflow-y: hidden;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   #resources .sm__grid.sm__grid--res::-webkit-scrollbar { display: none; }
   #resources .sm__grid--res > .rf { flex: 0 0 min(82%, 340px); width: auto; scroll-snap-align: start; }
@@ -330,6 +331,6 @@
 
 /* the dot indicator under the row of folders, on phones only (CarouselDots, bindDots in components/ui/rail.jsx): centred under the row in the room its bottom padding leaves */
 #resources .sm__dots { display: none; }
-@media (max-width: 640px) { #resources .sm__dots { display: flex; justify-content: center; width: fit-content; margin: -20px auto 0; } }
+@media (max-width: 640px) { #resources .sm__dots { display: flex; justify-content: center; width: fit-content; margin: -40px auto 0; } }
 
 html main #resources { position: relative; z-index: 2; }

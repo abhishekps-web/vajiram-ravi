@@ -136,12 +136,12 @@ export default function MagazineHero({ v }) {
                 2026-12-10, "make this cta fill width, only for this page"; this block draws on GS Mains Probable alone) */}
             {/* one named download in place of the parts (Economic Survey: the official "ECONOMIC SURVEY 2023-24 PDF" link) */}
             {v.download && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:[#magIntro+&]:mt-5">
                 <Button discIcons={DL_DISC} className={`${DL_ROLL} btn--fit`} href={v.download.pdf} target="_blank" ariaLabel={P.downloadLabel(v.download.label, v.download.mb)} data-mag-dl={v.download.pdf} data-mag-file={fileName(v.coverName, v.download.label)}>{P.downloadPdf}</Button>
               </div>
             )}
             {v.edition && !v.download && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:[#magIntro+&]:mt-5">
                 {v.parts.map((pt, i) => (
                   <Button key={pt.key} variant={i ? 'outline' : 'primary'} shadow={!i}
                     discIcons={DL_DISC} className={DL_ROLL}
@@ -153,14 +153,15 @@ export default function MagazineHero({ v }) {
             )}
             {/* a PDF-less series: its one action, the official playlist (The Analyst) */}
             {W && (
-              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+              <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:[#magIntro+&]:mt-5">
                 <Button className="btn--fit" href={W.href} target="_blank" iconEnd="arrow" ariaLabel={`${W.label}: ${W.title} (${P.newTab})`}>{W.label}</Button>
               </div>
             )}
-            {/* phones: the card's buttons fit their labels, centred in the card (user 2026-12-10, "hero too but make sure the alignment on
-                the hero is center for cards like this"; they were full width, the site-wide phone rule; `.btn--fit` in buttons.css) */}
+            {/* phones: the card's buttons fit their labels, left aligned with the text (user 2026-12-10, "CTA Left Aligned"; centred
+                before); 20px under Read more, whose 28px box adds 4px under its label, so the gap reads 24px, the same as from the
+                button to the figures' hairline (user 2026-12-10, "Fix the y spacing consistant") */}
             {L && !v.edition && !W && (
-            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:max-[640px]:justify-center">
+            <div className="cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:mt-6 cu:[#magIntro+&]:mt-5">
               <Button className="btn--fit" href={L.pdf} target="_blank" iconEnd="arrow" ariaLabel={`${P.read(month, v.unit)}, ${P.pdf} ${L.mb} MB (${P.newTab})`}>{P.read(month, v.unit)}</Button>
               {/* Read only: the Download and Share beside it removed (user 2026-12-09, "keep the read cta remove the download and share"); every archive card, the latest included, keeps Download PDF */}
             </div>

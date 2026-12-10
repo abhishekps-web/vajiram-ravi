@@ -51,6 +51,11 @@
 .cf-sheet__clear:disabled { opacity: .4; cursor: default; text-decoration: none; }
 @keyframes cf-fade { from { opacity: 0; } }
 @keyframes cf-sheet { from { translate: 0 100%; } }
+.cf-sheet[data-leaving] { pointer-events: none; }
+.cf-sheet[data-leaving] .cf-sheet__ov { animation: cf-fade-out .26s ease both; }
+.cf-sheet[data-leaving] .cf-sheet__p { animation: cf-sheet-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+@keyframes cf-fade-out { to { opacity: 0; } }
+@keyframes cf-sheet-out { to { translate: 0 100%; } }
 .cf-clear { flex: none; height: 40px; padding: 0 6px; border: 0; background: none; font: 600 14.5px/1 var(--f); color: var(--brand); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; animation: cf-pop .18s var(--ease, ease) both; }
 .cf-clear:hover { color: var(--brand-d, #A8380A); }
 .cf-clear:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
@@ -65,7 +70,7 @@
 .cf-dd__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .cf-dd[data-open] .cf-dd__btn { box-shadow: 0 0 0 1.5px var(--brand); }
 .cf-dd[data-open] .cf-dd__btn svg { rotate: 180deg; }
-.cf-dd__list { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; left: auto; min-width: 100%; margin: 0; padding: 6px; list-style: none; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .12), 0 18px 36px -16px rgba(60, 25, 5, .35); animation: cf-pop .18s var(--ease, ease) both; }
+.cf-dd__list { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; left: auto; min-width: 100%; max-height: min(320px, 60svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(194, 65, 12, .45) transparent; margin: 0; padding: 6px; list-style: none; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .12), 0 18px 36px -16px rgba(60, 25, 5, .35); animation: cf-pop .18s var(--ease, ease) both; }
 .cf-dd__list li { padding: 10px 12px; border-radius: 9px; font: 500 15px/1.2 var(--f); color: var(--body); white-space: nowrap; cursor: pointer; }
 .cf-dd__list li[data-hi] { background: #FDF1E4; color: var(--ink); }
 .cf-dd__list li[aria-selected="true"] { color: var(--brand); font-weight: 600; }

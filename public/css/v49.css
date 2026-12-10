@@ -1842,6 +1842,9 @@ body:has([data-mag-years]) .nav-band { position: fixed; z-index: 40; }
 @media (max-width: 760px) {
   .course-page:has([data-mag-years]) { --cf-top: calc(var(--hdr-h, 68px) + 6px); }
   body:has([data-mag-years]) .nav-band { height: calc(var(--hdr-h, 68px) + 6px); }
+  /* the hero starts where that shorter band ends, as on every other inner page: it started at --hdr-h + --hdr-gap, 8px lower, so a
+     strip of page cream showed between the band's hairline and the beige hero (user 2026-12-10, "fix that line") */
+  main#top.course-page:has([data-mag-years]) { padding-top: calc(var(--hdr-h, 68px) + 6px); }
 }
 body:has([data-mag-years] .cf-bar[data-stuck]) .nav-band { border-bottom-color: transparent; }
 /* Read alongside (the homepage Resources) on the magazine pages' phones: title and intro left aligned like every other section title there

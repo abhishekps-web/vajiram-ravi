@@ -2,80 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Button from '@/components/ui/button';
+import Dropdown, { Summary, picked } from '@/components/ui/dropdown';
 import SearchBox from '@/components/ui/search-box';
 
 // a filter with `multi` holds a list of ids ([] is its first item, "All years"); the others one id ('all' for the first)
 const isOn = f => (f.multi ? f.value.length > 0 : f.value !== 'all');
 const offValue = f => (f.multi ? [] : 'all');
-const picked = f => (f.multi ? f.items.filter(o => f.value.includes(o.id)) : f.items.filter(o => o.id === f.value && o.id !== 'all'));
-// the chosen values as the pill and the dropdown show them, in their own type (user 2026-12-10, "show a selection process inside the
-// pill", then "we need a better ui for this" of a "2026 +1" badge, which pushed the year off its line): one value as itself ("2026"),
-// several as the filter's name and a count, "Year (2)", eBay's filter chip pattern (its design system: the count in brackets after the
-// label, no "selected"; researched 2026-12-10, "check what other sites with multiple filter like chips are doing in mobile"); the
-// pill's brand ring says it is on, its aria-label names every value
-function Summary({ f, empty }) {
-  const sel = picked(f);
-  if (!sel.length) return empty;
-  return sel.length === 1 ? sel[0].label : `${f.label} (${sel.length})`;
-}
-const TICK = <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 const spoken = f => { const sel = picked(f); return sel.length ? sel.map(o => o.label).join(', ') : f.items[0].label; };
-
-// `check` (a list filter on a bar without search, user 2026-12-10, "we should be able to select multiple years and months in desktop
-// also for pages without search, find what others are doing"): eBay's multi-select filter menu (a checkbox beside each value, the
-// menu stays open, the count after the label) with Baymard's live update (the cards change as each box is ticked, so no Apply button;
-// the archive filters in the browser, at once); its first option ("All years") clears the rest; Esc, Tab or a click outside closes it
-export function Dropdown({ label, value, onChange, items, multi = false, check = false }) {
-  const [open, setOpen] = useState(false);
-  const [hi, setHi] = useState(0);
-  const root = useRef(null);
-  const f = { label, value, items, multi };
-  const cur = multi ? null : (items.find(i => i.id === value) || items[0]);
-  const isSel = id => (multi ? (id === 'all' ? !value.length : value.includes(id)) : id === value);
-  useEffect(() => {
-    if (!open) return;
-    const off = e => { if (!root.current?.contains(e.target)) setOpen(false); };
-    document.addEventListener('pointerdown', off);
-    return () => document.removeEventListener('pointerdown', off);
-  }, [open]);
-  const show = () => { setHi(Math.max(0, items.findIndex(i => isSel(i.id)))); setOpen(true); };
-  // the desktop dropdown stays one choice (a list filter gets that one id, or [] for all); it shows a phone multi-selection as "2022 +2"
-  const choose = i => {
-    const id = items[i].id;
-    if (check) {
-      if (id === 'all') return onChange([]);
-      const next = value.includes(id) ? value.filter(v => v !== id) : [...value, id];
-      return onChange(items.filter(o => next.includes(o.id)).map(o => o.id));
-    }
-    onChange(multi ? (id === 'all' ? [] : [id]) : id); setOpen(false); root.current?.querySelector('button')?.focus();
-  };
-  const key = e => {
-    if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); show(); } return; }
-    if (e.key === 'ArrowDown') { e.preventDefault(); setHi(h => (h + 1) % items.length); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi(h => (h - 1 + items.length) % items.length); }
-    else if (e.key === 'Home') { e.preventDefault(); setHi(0); }
-    else if (e.key === 'End') { e.preventDefault(); setHi(items.length - 1); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(hi); }
-    else if (e.key === 'Escape' || e.key === 'Tab') setOpen(false);
-  };
-  return (
-    <div className="cf-dd" ref={root} data-open={open ? 'true' : undefined}>
-      <button type="button" className="cf-dd__btn" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-label={label}
-        onClick={() => (open ? setOpen(false) : show())} onKeyDown={key}>
-        <span className="cf-dd__t">{multi && picked(f).length > 1 ? <Summary f={f} /> : <><span className="cf-dd__k">{label}:</span> {multi ? <Summary f={f} empty={items[0].label} /> : cur.label}</>}</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-      </button>
-      {open && (
-        <ul className={check ? 'cf-dd__list cf-dd__list--check' : 'cf-dd__list'} role="listbox" aria-label={label} aria-multiselectable={check || undefined}>
-          {items.map((o, i) => (
-            <li key={o.id} role="option" aria-selected={isSel(o.id)} data-hi={i === hi ? 'true' : undefined}
-              onPointerEnter={() => setHi(i)} onPointerDown={e => e.preventDefault()} onClick={() => choose(i)}>{check && <span className="cf-dd__box" aria-hidden="true">{TICK}</span>}{o.label}</li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 // a list filter's options are checkboxes: a tap adds or removes that value, its first option ("All years") clears them all
 function Choice({ label, value, onChange, items, single = false, multi = false }) {
@@ -105,6 +38,8 @@ const CHEVRON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 // `sheet`: false, true (every filter, the bar with search) or a filter's index (a bar without search: on phones each filter is its own
 // pill opening its own sheet, user 2026-12-10, "3 pills instead of one filter, one for year, one for month and an icon for sort",
 // "only in pages without search"; a filter with `icon: 'sort'` is an icon-only pill; a choice there applies and closes the sheet)
+export { Dropdown };
+
 export default function FilterBar({ query, onQuery, searchLabel, filters, count, noun = ['result', 'results'], clearLabel = 'Clear filters' }) {
   const [sheet, setSheet] = useState(false);
   const fbtn = useRef(null);
@@ -114,7 +49,21 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   const filtering = applied > 0 || (query ?? '').trim() !== '';
   const resetFilters = () => filters.forEach(f => f.onChange(offValue(f)));
   const clearAll = () => { resetFilters(); onQuery?.(''); };
-  const closeSheet = () => { const from = typeof sheet === 'number' ? pills.current[sheet] : fbtn.current; setSheet(false); from?.focus(); };
+  const [leaving, setLeaving] = useState(false);
+  const leaveT = useRef(0);
+  const leaveDone = useRef(null);
+  const openSheet = v => { clearTimeout(leaveT.current); leaveT.current = 0; leaveDone.current = null; setLeaving(false); setSheet(v); };
+  const closeSheet = () => {
+    if (sheet === false || leaveT.current) return;
+    const from = typeof sheet === 'number' ? pills.current[sheet] : fbtn.current;
+    const done = () => { clearTimeout(leaveT.current); leaveT.current = 0; leaveDone.current = null; setSheet(false); setLeaving(false); from?.focus(); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    leaveDone.current = done;
+    setLeaving(true);
+    leaveT.current = setTimeout(done, 600);
+  };
+  const leaveEnd = e => { if (e.animationName === 'cf-sheet-out') leaveDone.current?.(); };
+  useEffect(() => () => clearTimeout(leaveT.current), []);
   const one = typeof sheet === 'number' ? filters[sheet] : null;
 
   useEffect(() => {
@@ -172,7 +121,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
           {onQuery && <SearchBox value={query} onChange={onQuery} label={searchLabel} />}
           {filters.map(f => <Dropdown key={f.label} label={f.label} value={f.value} onChange={f.onChange} items={f.items} multi={!!f.multi} check={!!f.multi && !onQuery} />)}
           {filtering && <button type="button" className="cf-clear" onClick={clearAll}>{clearLabel}</button>}
-          {filters.length > 0 && onQuery && <button type="button" ref={fbtn} className="cf-fbtn" aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet === true} onClick={() => setSheet(true)}>
+          {filters.length > 0 && onQuery && <button type="button" ref={fbtn} className="cf-fbtn" aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet === true} onClick={() => openSheet(true)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
             {applied > 0 && <span className="cf-fbtn__n" aria-hidden="true">{applied}</span>}
           </button>}
@@ -181,7 +130,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
               {filters.map((f, i) => {
                 return (
                   <button key={f.label} type="button" ref={el => { pills.current[i] = el; }} className={f.icon === 'sort' ? 'cf-pill cf-pill--icon' : 'cf-pill'}
-                    data-on={isOn(f) ? '' : undefined} aria-label={`${f.label}: ${spoken(f)}`} aria-haspopup="dialog" aria-expanded={sheet === i} onClick={() => setSheet(i)}>
+                    data-on={isOn(f) ? '' : undefined} aria-label={`${f.label}: ${spoken(f)}`} aria-haspopup="dialog" aria-expanded={sheet === i} onClick={() => openSheet(i)}>
                     {f.icon === 'sort' ? SORT_ICON : <><span className="cf-pill__t"><Summary f={f} empty={f.label} /></span>{CHEVRON}</>}
                   </button>
                 );
@@ -191,9 +140,9 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
         </div>
       </div>
       {sheet !== false && createPortal(
-        <div className="cf-sheet">
+        <div className="cf-sheet" data-leaving={leaving ? '' : undefined}>
           <div className="cf-sheet__ov" onClick={closeSheet} />
-          <div className="cf-sheet__p" role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
+          <div className="cf-sheet__p" onAnimationEnd={leaveEnd} role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
             <span className="cf-sheet__grab" aria-hidden="true" />
             <div className="cf-sheet__hd">
               <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : 'Filters'}</h2>
