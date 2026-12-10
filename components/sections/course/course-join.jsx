@@ -45,7 +45,7 @@ export default function CourseJoin({ v }) {
         <ol className="cu:grid cu:gap-[22px] cu:mt-[26px] cu:mb-0 cu:p-0 cu:list-none" data-join-steps="">
           {x.steps.map(([t, p], i) => (
             <li key={t} className="rv cu:relative cu:grid cu:grid-cols-[52px_minmax(0,1fr)] cu:items-start cu:max-[560px]:grid-cols-[44px_minmax(0,1fr)] cu:before:content-[''] cu:last:before:hidden cu:before:absolute cu:before:left-[17.5px] cu:before:top-[40px] cu:before:-bottom-[18px] cu:before:w-px cu:before:bg-[rgba(255,248,238,.35)] cu:max-[560px]:before:left-[15.5px] cu:max-[560px]:before:top-9" style={{ '--d': `${0.14 + i * 0.07}s` }}>
-              <span className="cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:box-border cu:border cu:border-solid cu:border-[rgba(255,248,238,.55)] cu:bg-(--brand) cu:[font:600_14px/1_var(--f)] cu:tabular-nums cu:text-white cu:max-[560px]:size-8 cu:max-[560px]:text-[13px]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span className="cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:box-border cu:border cu:border-solid cu:border-[rgba(255,248,238,.55)] cu:bg-(--brand) cu:[font:400_14px/1_var(--f)] cu:tabular-nums cu:text-white cu:max-[560px]:size-8 cu:max-[560px]:text-[13px]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div className="cu:pt-1.5 cu:max-[560px]:pt-1">
                 {/* the curriculum's section titles, Mukta (the secondary font) 600 18px (user 2026-12-04, "use the same size as the headings
                     ... for the Indian Polity & Governance under Curriculum and also use secondary font"; was Newsreader 500 20px) */}

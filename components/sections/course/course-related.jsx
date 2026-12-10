@@ -18,7 +18,7 @@ export default function CourseRelated({ v }) {
     <SectionWrapper id="related" labelledBy="relH" compact className="cu:ground-beige" data-related>
       <h2 id="relH" className="h2 h2--sec rv cu:text-center cu:mx-auto cu:text-balance" style={{ '--d': '0.05s' }}>{R.title}</h2>
       <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:mx-auto cu:max-w-[62ch] cu:text-center cu:text-balance cu:[font:400_17px/1.6_var(--f)] cu:text-(--body)" style={{ '--d': '0.1s' }}>{R.lead}</p>
-      <div className="rv cu:relative cu:mt-(--hd-gap) cu:min-[641px]:has-[[data-related-nav]:not([hidden])]:mb-6" style={{ '--d': '0.16s' }}>
+      <div className="rv cu:relative cu:mt-(--hd-gap) cu:min-[641px]:has-[[data-related-nav]:not([hidden])]:mb-9" style={{ '--d': '0.16s' }}>
         <ul className="cu:flex cu:gap-5 cu:m-0 cu:-mx-5 cu:px-5 cu:pt-4 cu:pb-8 cu:max-[1023px]:-mx-(--px) cu:max-[1023px]:px-(--px) cu:list-none cu:overflow-x-auto cu:overflow-y-hidden cu:snap-x cu:snap-mandatory cu:scroll-px-5 cu:max-[1023px]:scroll-px-(--px) cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={R.title} id="relTrack" data-related-track>
           {v.cards.map((it) => <li key={it.id} className="cu:shrink-0 cu:snap-start cu:flex cu:basis-[calc((100%-60px)/4)] cu:max-[1180px]:basis-[calc((100%-40px)/3)] cu:max-[860px]:basis-[calc((100%-20px)/2)] cu:max-[560px]:basis-[82%] cu:[&>*]:w-full"><CourseCard it={it} now={BUILT} /></li>)}
         </ul>
@@ -30,7 +30,7 @@ export default function CourseRelated({ v }) {
               the dots because they covered the cards: they sit half over the last card, as on /courses). Phones swipe,
               no arrows. One dot per scroll position, at most MAX_DOTS; the behaviour hides the spare ones */}
           <CarouselDots id="relDots" tone="light" label={R.dots} labels={Array.from({ length: Math.min(v.cards.length, MAX_DOTS) }, (_, k) => R.dot(k + 1, Math.min(v.cards.length, MAX_DOTS)))} active={0}
-            controls="relTrack" className="cu:min-[641px]:absolute cu:min-[641px]:left-1/2 cu:min-[641px]:top-[calc(100%+12px)] cu:min-[641px]:-translate-x-1/2" />
+            controls="relTrack" className="cu:min-[641px]:absolute cu:min-[641px]:left-1/2 cu:min-[641px]:top-[calc(100%+24px)] cu:min-[641px]:-translate-x-1/2" />
           <Button variant="outline" size="sm" iconOnly iconStart="arrow" label={R.next} className="cu:max-[640px]:hidden!" data-related-next="" />
         </div>
       </div>
