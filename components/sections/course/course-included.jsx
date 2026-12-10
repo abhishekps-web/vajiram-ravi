@@ -20,7 +20,7 @@ export default function CourseIncluded({ v }) {
   return (
     <div id="included" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-course-inc>
       <h2 className="cu:m-0 cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink)">{inc.title}</h2>
-      <Tabs variant="line" className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
+      <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={inc.label} items={inc.tabs.map((t) => ({ id: t.id, label: t.label, domId: `incT-${t.id}` }))} />
       {inc.tabs.map((t, ti) => (
         <ul key={t.id} id={`inc-${t.id}`} role="tabpanel" aria-labelledby={`incT-${t.id}`} hidden={ti > 0 || undefined} data-inc-panel={t.id} className="cu:mt-6 cu:mb-0 cu:p-0 cu:list-none cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-(--r-card,20px) cu:[background:linear-gradient(90deg,#F9F0E4_0,#F9F0E4_159px,#EADBC4_159px,#EADBC4_160px,#fff_160px)] cu:max-[640px]:[background:linear-gradient(90deg,#F9F0E4_0,#F9F0E4_149px,#EADBC4_149px,#EADBC4_150px,#fff_150px)] cu:max-[560px]:[background:#fff]">
           {t.items.map(([n, unit, title, text, points]) => (
