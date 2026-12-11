@@ -162,7 +162,7 @@ export default function NavigationBar() {
           <LangSwitch bar />
           <Button className="talk" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
-        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
+        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" data-lenis-prevent="" hidden>
         {DRAWER_LINKS.map(([href, t, menu]) => menu
           ? <DrawerMenu key={href} id={menu} label={t} href={href} />
           : <a key={href} className={DRAWER_LINK} href={href}>{t}</a>)}
@@ -297,6 +297,10 @@ export const setDrawer = open => {
   drawer.hidden = !open;
   burger.setAttribute('aria-expanded', open);
   if (!open) $$('[data-dm-btn]', drawer).forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (open !== was) {
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) window.__lenis?.stop(); else window.__lenis?.start();
+  }
   if (open && !was) {
     if (!reduce) drawer.animate([{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: EASE });
     rise([...drawer.children], 6, 25);

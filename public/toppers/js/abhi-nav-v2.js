@@ -26,6 +26,11 @@
     drawer.hidden = !open;
     burger.setAttribute('aria-expanded', open);
     if (!open) $$('[data-dm-btn]', drawer).forEach(b => b.setAttribute('aria-expanded', 'false'));
+    // (the page behind holds still while the drawer is open, so a swipe scrolls the menu, 2026-12-11)
+    if (open !== was) {
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) window.__lenis?.stop(); else window.__lenis?.start();
+    }
     if (open && !was) {
       if (!reduce) drawer.animate([{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: EASE });
       rise([...drawer.children], 6, 25);

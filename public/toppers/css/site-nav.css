@@ -270,11 +270,7 @@
 :is(:where(.cu\:group\/burger)[aria-expanded="true"] .cu\:group-aria-expanded\/burger\:rotate-45) { rotate: 45deg; }
 :is(:where(.cu\:group\/lang)[data-cur="hi"] .cu\:group-data-\[cur\=hi\]\/lang\:translate-x-full) { --tw-translate-x: 100%; translate: var(--tw-translate-x) var(--tw-translate-y); }
 :is(:where(.cu\:group\/cat)[data-on] .cu\:group-data-\[on\]\/cat\:translate-x-0) { --tw-translate-x: 0px; translate: var(--tw-translate-x) var(--tw-translate-y); }
-:is(:where(.cu\:group\/cat)[data-on] .cu\:group-data-\[on\]\/cat\:bg-\[var\(--brand\)\]) { background-color: var(--brand); }
-:is(:where(.cu\:group\/cat)[data-on] .cu\:group-data-\[on\]\/cat\:bg-white) { background-color: var(--cu-color-white); }
-:is(:where(.cu\:group\/cat)[data-on] .cu\:group-data-\[on\]\/cat\:text-white) { color: var(--cu-color-white); }
 :is(:where(.cu\:group\/cat)[data-on] .cu\:group-data-\[on\]\/cat\:opacity-100) { opacity: 1; }
-:is(:where(.cu\:group\/cat)[data-on] .cu\:group-data-\[on\]\/cat\:shadow-none) { --tw-shadow: 0 0 #0000; box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
 :is(:where(.cu\:group\/mega)[data-open] .cu\:group-data-\[open\]\/mega\:visible) { visibility: visible; }
 :is(:where(.cu\:group\/mega)[data-open] .cu\:group-data-\[open\]\/mega\:rotate-180) { rotate: 180deg; }
 :is(:where(.cu\:group\/mega)[data-open] .cu\:group-data-\[open\]\/mega\:\[clip-path\:inset\(0_-60px_-80px_-60px\)\]) { clip-path: inset(0px -60px -80px); }
