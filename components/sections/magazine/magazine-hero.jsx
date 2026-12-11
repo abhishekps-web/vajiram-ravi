@@ -197,7 +197,9 @@ export default function MagazineHero({ v }) {
               <li key={k} className={FIG}>
                 {/* the course overview figures' pair (30px serif over a 14.5px warm-grey label; 24px on phones), larger than the
                     Why monthly strip's 24px (user 2026-12-05, "increase the size") */}
-                <span className="cu:block cu:[font:500_14.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{k}</span>
+                {/* on phones, where each figure is a row, the label in the card text's size and colour (user 2026-12-11, "the text size is
+                    small use the same text size as the copy in the same container", then "here too") */}
+                <span className="cu:block cu:[font:500_14.5px/1.4_var(--f)] cu:text-[#6B5A4E] cu:max-[640px]:[font:400_16.5px/1.55_var(--f)] cu:max-[640px]:tracking-[-.01em] cu:max-[640px]:text-(--body)">{k}</span>
                 <b className="cu:block cu:mt-1.5 cu:max-[640px]:mt-0 cu:shrink-0 cu:whitespace-nowrap cu:[font:500_30px/1.1_var(--f-title,Georgia),serif] cu:tracking-[-.02em] cu:text-(--ink) cu:max-[640px]:text-[24px]">{val}</b>
               </li>
             ))}
