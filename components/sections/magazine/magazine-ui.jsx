@@ -49,3 +49,23 @@ export function Head({ id, title, lead, width = 'full', d = 0.05, center = false
   // aligned, a special requirement"), as the FAQ head is
   return center ? <div className="cu:text-center">{head}</div> : head;
 }
+
+// a paragraph with the official page's own links in it (GS Mains Probable, user 2026-12-11, "follow this exact … content"): a string, or
+// { text, links: [{ text, href }] } (or one `link`), each link's words found in order in the text; the article pages' inline link (the
+// notes' NOTE_LINK); another site's page opens in a new tab
+export const TEXT_LINK = 'cu:text-(--brand) cu:font-semibold cu:underline cu:decoration-[rgba(194,65,12,.3)] cu:decoration-1 cu:underline-offset-[3px] cu:[transition:text-decoration-color_.25s_var(--ease),color_.25s_var(--ease)] cu:fine:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:focus-visible:rounded-[2px]';
+export function Linked({ p }) {
+  if (typeof p === 'string') return p;
+  const links = p.links || (p.link ? [p.link] : []);
+  const out = [];
+  let rest = p.text;
+  links.forEach((l, i) => {
+    const at = rest.indexOf(l.text);
+    if (at < 0) return;
+    const ext = /^https?:/.test(l.href);
+    out.push(rest.slice(0, at), <a key={i} className={TEXT_LINK} href={l.href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>{l.text}{ext && <span className="cu:sr-only"> (opens in a new tab)</span>}</a>);
+    rest = rest.slice(at + l.text.length);
+  });
+  out.push(rest);
+  return <>{out}</>;
+}
