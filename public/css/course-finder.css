@@ -386,3 +386,10 @@
 /* the year's arrows beside it, not at the sheet's edges (user 2026-12-11, "make this arrow marks a little closer"): the three centred
    as one group, 16px apart; every month / part picker (the magazine pages) */
 .cf-mp__hd { justify-content: center; gap: 16px; }
+/* the magazine sheets' Year and Month chips (user 2026-12-11, "apply 1 + 2 + 6"): the years one row that scrolls sideways, the months the
+   Sort chips; a month with nothing in the chosen year faded on a dashed ring; the footer an outline Clear all beside a live count */
+.cf-sheet__opts--row { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: none; margin: -3px -20px; padding: 3px 20px; scroll-padding-inline: 20px; }
+.cf-sheet__opts--row::-webkit-scrollbar { display: none; }
+.cf-sheet__opts--row > .cf-sheet__opt { flex: none; }
+.cf-sheet__opt:disabled { background: transparent; box-shadow: none; outline: 1px dashed rgba(122, 42, 10, .22); outline-offset: -1px; color: rgba(42, 32, 22, .32); cursor: default; }
+.cf-sheet__ft .btn--outline { flex: none; }
