@@ -53,6 +53,17 @@ export function ReadMoreButton({ controls, className = 'cu:mt-1' }) {
   );
 }
 
+// the official intro in its own order inside the hero card: its opening paragraphs, then an official heading and the paragraphs under it
+// (introHead: the index of the first paragraph under the heading); all shown, no Read more, which would hide the heading
+function IntroWithHead({ v, at, title, H, id, first = 'cu:mt-0' }) {
+  return v.intro.map((p, i) => (
+    <div key={i}>
+      {i === at && <H id={id} className={`cu:mt-6 cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`}>{title}</H>}
+      <p className={`${!i ? first : i === at ? 'cu:mt-(--hd-in)' : 'cu:mt-3'} cu:mb-0 cu:text-pretty ${T_BODY}`}><Linked p={p} /></p>
+    </div>
+  ));
+}
+
 export default function MagazineHero({ v }) {
   const L = v.latest;
   const W = v.watch;
@@ -114,12 +125,9 @@ export default function MagazineHero({ v }) {
             {/* introHead: the official page's own order inside the card, its opening paragraphs (under the h1 there, no heading of
                 their own), then its heading and the paragraph under it (The Analyst; user 2026-12-11, "follow this exact section heading and
                 content order"): no caps label or title on top, all shown, no Read more (it would hide the heading) */}
-            {v.introHead ? v.intro.map((p, i) => (
-              <div key={i}>
-                {i === v.introHead && <h2 id="magLatestH" className={`cu:mt-6 ${'cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance'}`}>{v.heading}</h2>}
-                <p className={`${!i ? 'cu:mt-0' : i === v.introHead ? 'cu:mt-(--hd-in)' : 'cu:mt-3'} cu:mb-0 cu:text-pretty ${T_BODY}`}><Linked p={p} /></p>
-              </div>
-            )) : <>
+            {/* introHeading: the card keeps its own title (Economic Survey's "Economic Survey 2023-24") and the official heading sits
+                inside it, an h3 under the card's h2 (Economic Survey's "Economic Survey 2024"; user 2026-12-11, the content-parity check) */}
+            {v.introHead && !v.introHeading ? <IntroWithHead v={v} at={v.introHead} title={v.heading} H="h2" id="magLatestH" /> : <>
             <div className="cu:max-[760px]:flex cu:max-[760px]:items-center cu:max-[760px]:gap-4">
               {!W?.video && (
                 <Stack data-stick="" {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className="cu:block cu:flex-none cu:w-[88px] cu:min-[761px]:hidden">
@@ -144,6 +152,7 @@ export default function MagazineHero({ v }) {
             {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have
                 enough space") */}
             </>}
+            {v.introHead && v.introHeading && <IntroWithHead v={v} at={v.introHead} title={v.introHeading} H="h3" first="cu:mt-(--hd-in)" />}
             {!v.introHead && v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}><Linked p={p} /></p>)}
             {!v.introHead && !v.introOpen && v.intro?.length > 0 && (
               <div id="magIntro" data-mag-intro="" className="cu:group/intro cu:mt-(--hd-in)">
