@@ -63,13 +63,13 @@ const POP_NAME = 'cu:block cu:[font:600_13.5px/1.3_var(--f)] cu:text-(--ink)';
 const POP_ADDRESS = 'cu:block cu:mt-[2px] cu:[font:400_12px/1.4_var(--f)] cu:text-(--body)';
 
 // h: the address heading's level (the homepage's h3 under its section h2; the contact page passes h2, under its h1)
-export function VisitCard({ fit = false, label = 'New Delhi centre', meta = true, pop = true, hours = true, h: H = 'h3', children, className = '', style }) {
+export function VisitCard({ fit = false, label = 'New Delhi centre', near = true, meta = true, pop = true, hours = true, h: H = 'h3', children, className = '', style }) {
   return (
     <div className={`${fit ? CARD_FIT : CARD} ${className}`.trim()} style={style}>
       <div className={fit ? DETAILS_FIT : DETAILS}>
         <p className={BADGE}>{label}</p>
         <H className={fit ? ADDRESS_FIT : ADDRESS}>{CENTRE.address}</H>
-        <p className={NEAR}>{fit ? CENTRE.near.join(' ') : CENTRE.near.map(line => <span key={line} className="cu:block">{line}</span>)}</p>
+        {near && <p className={NEAR}>{fit ? CENTRE.near.join(' ') : CENTRE.near.map(line => <span key={line} className="cu:block">{line}</span>)}</p>}
         {hours && <p className={fit ? HOURS_FIT : HOURS}>{CENTRE.hours}</p>}
         {children}
         {meta && <ul className={fit ? META_FIT : META}>

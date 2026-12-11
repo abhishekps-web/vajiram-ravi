@@ -50,9 +50,11 @@ const OR = [
 const OR_MARK = 'cu:flex-none cu:[font:700_13px/1_var(--f)] cu:tracking-[.06em] cu:uppercase cu:text-white';
 const HEAD_V = 'cu:relative cu:flex cu:flex-col cu:items-center cu:text-center cu:[&_.h2]:mx-auto cu:[&_.intro]:mx-auto';
 
-export default function TalkToUs({ p = '', source = 'homepage', vertical = false, small = false, preset = '', heading: H = 'h2', title = 'Need assistance? Talk to our expert counsellor.', intro = 'Schedule a free call with a Vajiram & Ravi counsellor to answer your questions, with no pressure to enroll.', aside = null, or = '', fit = false, className = '', innerClassName = '', eyebrow = true, form = null }) {
+export default function TalkToUs({ p = '', source = 'homepage', vertical = false, small = false, preset = '', heading: H = 'h2', title = 'Need assistance? Talk to our expert counsellor.', intro = 'Schedule a free call with a Vajiram & Ravi counsellor to answer your questions, with no pressure to enroll.', aside = null, or = '', fit = false, className = '', innerClassName = '', eyebrow = true, form = null, top = null }) {
   return (
     <SectionWrapper id="contact" labelledBy={`${p}counH`} compact className={`${fit ? `${SECTION} ${FIT}` : SECTION} ${className}`.trim()}>
+      {/* top: a row above the section's grid (the contact page's breadcrumb, user 2026-12-11); none by default */}
+      {top}
       <div className={`${vertical ? INNER_V : fit ? `${INNER} ${INNER_FIT}` : INNER} ${innerClassName}`.trim()}>
         <div className={vertical ? HEAD_V : fit ? HEAD_FIT : HEAD}>
           {eyebrow && <SectionLabel tone="dark" align={vertical || fit ? 'center' : 'start'}>Talk to us</SectionLabel>}

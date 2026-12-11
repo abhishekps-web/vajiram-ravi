@@ -4,6 +4,7 @@ import { TIMES_OFFICIAL } from '@/lib/data/talk-to-us';
 import Tabs, { initTabs } from '@/components/ui/tabs';
 import Button from '@/components/ui/button';
 import { VisitCard } from '@/components/sections/home/contact-us';
+import { Breadcrumb } from '@/components/ui/page-hero';
 import { CONTACT_PAGE as P, CENTRE } from '@/lib/data/contact';
 
 const FORM_ID = 'c-';
@@ -11,7 +12,10 @@ const SUPPORT_ID = 's-';
 // the jaali drifts a little against the pointer (user 2026-12-11, "a slight bg pattern movement while hovering"): the closing CTA's
 // mouse follow (page-motion.js), `--bgx` / `--bgy` set by `initPatternFollow`; Talk to us' one-off hover shift is off here, since the
 // section fills the screen and the pointer is nearly always in it already
-const SCREEN = 'cu:min-h-[calc(100svh-var(--hdr-h)-var(--hdr-gap))] cu:flex cu:flex-col cu:justify-center cu:*:w-full cu:before:[translate:var(--bgx,0px)_var(--bgy,0px)] cu:fine:hover:before:[transform:none]!';
+// the content starts at the section's top, as every page hero's (user 2026-12-11, "make sure the top and side paddings are correct and
+// following the order"): centred in the screen-tall section, the breadcrumb sat 44px lower than on every other page at 1440; with the
+// pages' own padding (58.5 / 52 / 41.6px, PageHero's 28px on phones) it sits where theirs does: 155 / 148 / 138px down, 96 on phones
+const SCREEN = 'cu:min-h-[calc(100svh-var(--hdr-h)-var(--hdr-gap))] cu:flex cu:flex-col cu:justify-start cu:max-[640px]:pt-7! cu:*:w-full cu:before:[translate:var(--bgx,0px)_var(--bgy,0px)] cu:fine:hover:before:[transform:none]!';
 const COLS = 'cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,600px)]! cu:min-[1101px]:gap-x-[clamp(48px,7vw,120px)]! cu:min-[1101px]:items-start! cu:[&>div:first-child>.h2]:m-0';
 
 const LINK = 'cu:text-white cu:font-semibold cu:underline cu:decoration-1 cu:underline-offset-4 cu:decoration-white/60 cu:[transition:text-decoration-color_.3s_var(--ease)] cu:fine:hover:decoration-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-white cu:rounded-[2px] cu:whitespace-nowrap';
@@ -62,14 +66,20 @@ const VLINK = `${LINK} cu:[font:500_clamp(18px,1.5vw,21px)/1.3_var(--f)]! cu:py-
 // back the issue … it reduce the focus of the course counselling card" of the homepage's white card): the brand's own dark orange
 // (--brand #C2410C), no shadow or hairline, white type (5.2:1 on it; the 10% white glass gave 2.6-3.2:1), the label at 80% white, Get
 // directions the white sm button; the form is the one white card on the screen
-const QUIET = 'cu:bg-(--brand)! cu:shadow-none! cu:border-0! cu:[&>div:first-child>p:first-child]:text-white/80! cu:[&_h2]:text-white! cu:[&>div:first-child>p:nth-of-type(2)]:text-white/80!';
-const VISIT = 'cu:mt-(--hd-gap) cu:min-[641px]:w-0! cu:min-[641px]:min-w-full cu:min-[641px]:grid-cols-[minmax(0,42%)_minmax(0,1fr)]! cu:min-[641px]:[&>div:last-child]:order-first cu:[&>div:first-child]:p-5! cu:min-[641px]:[&>div:first-child]:p-6! cu:[&_h2]:mt-[10px]! cu:[&_h2]:leading-[1.25]! cu:[&>div:first-child>p:nth-of-type(2)]:mt-[10px]! cu:[&>div:first-child>p:nth-of-type(2)]:text-[15px]! cu:[&>div:last-child]:min-h-0! cu:[&_h2]:text-[clamp(19px,1.45vw,21px)]! cu:max-[640px]:[&>div:last-child]:aspect-[2/1]! cu:min-[641px]:[&>div:last-child>iframe]:left-[calc(80px-100%)]! cu:min-[641px]:[&>div:last-child>iframe]:w-[calc(200%-80px)]! cu:min-[641px]:[&>div:last-child>iframe]:top-[-60px]! cu:min-[641px]:[&>div:last-child>iframe]:h-[calc(100%+60px)]!';
+const QUIET = 'cu:bg-(--brand)! cu:shadow-none! cu:border-0! cu:[&>div:first-child>p:first-child]:text-white/80! cu:[&_h2]:text-white!';
+const VISIT = 'cu:mt-(--hd-gap) cu:min-[641px]:w-0! cu:min-[641px]:min-w-full cu:min-[641px]:grid-cols-[minmax(0,42%)_minmax(0,1fr)]! cu:min-[641px]:[&>div:last-child]:order-first cu:[&>div:first-child]:p-5! cu:min-[641px]:[&>div:first-child]:p-6! cu:[&_h2]:mt-[10px]! cu:[&_h2]:leading-[1.25]! cu:[&>div:last-child]:min-h-0! cu:[&_h2]:text-[clamp(19px,1.45vw,21px)]! cu:max-[640px]:[&>div:last-child]:aspect-[2/1]! cu:min-[641px]:[&>div:last-child>iframe]:left-[calc(80px-100%)]! cu:min-[641px]:[&>div:last-child>iframe]:w-[calc(200%-80px)]! cu:min-[641px]:[&>div:last-child>iframe]:top-[-60px]! cu:min-[641px]:[&>div:last-child>iframe]:h-[calc(100%+60px)]!';
 // the map on the card's left, the details on its right, from 641px (user 2026-12-11, relaying the review "prefering move map to left";
 // phones keep the details first, the map under them);
 // the map is slid left inside its strip (user 2026-12-11, "not able to see the things in it", "prefering move map to left"): the frame is twice the strip less 80px
 // wide, its centre (the pin) 40px in from the strip's left edge at every width, and 60px up, so Google's Maps button is out of view; from 641px only (the phone map is full width and reads as it is) and its "Vajiram and Ravi" label has room on its right; Google's logo and Terms stay in view
 // the hours and Get directions are their own group, 20px under the place, 16px apart (user 2026-12-11, "spacing gap typography and
 // hirecharchy can be increased")
+// the breadcrumb (user 2026-12-11, relaying Hrishikesh: "add breadcrumbs for contact us page"): the shared Breadcrumb, Home / Contact us,
+// in a row of its own above the grid (TalkToUs `top`), so the title and the form card still share one top; 24px over the title (16 under
+// Back on phones, as on About); white on the orange: links white with a 40% white underline, the current page and the separators 80% / 60%
+// white, no brand hover (it would vanish on the orange); Back's disc white with a brand chevron
+const CRUMBS = 'cu:mb-8 cu:max-[760px]:mb-4 cu:[&_ol]:text-white/80! cu:[&_a]:text-white! cu:[&_a]:decoration-white/40! cu:[&_a:hover]:decoration-white! cu:[&_a:focus-visible]:outline-white! cu:[&_li[aria-hidden]]:text-white/60! cu:text-white! cu:[&>span:first-child]:bg-white! cu:[&>span:first-child]:text-(--brand)! cu:focus-visible:outline-white!';
+
 const FOOT = 'cu:mt-5 cu:flex cu:flex-wrap cu:items-center cu:justify-between cu:gap-x-4 cu:gap-y-4';
 const HRS = 'cu:m-0 cu:[font:600_15px/1.5_var(--f)] cu:text-white';
 
@@ -77,8 +87,11 @@ function Reach() {
   const R = P.reach;
   const I = P.institute;
   const B = P.boxes;
+  // from 1101px the column, and the visit card with it, runs the grid column's full width, up to the gap before the form (user
+  // 2026-12-11, relaying Hrishikesh: "reduce the space in-between by make the address block making more width"); below that it
+  // stays as wide as the Call us / Email us rows
   return (
-    <div className="cu:min-[641px]:w-fit cu:flex-none!">
+    <div className="cu:min-[641px]:w-fit cu:min-[1101px]:w-full cu:flex-none!">
       <p className={LEAD}>{R.lead}</p>
       <dl className={GROUPS}>
         <div>
@@ -98,7 +111,7 @@ function Reach() {
           proper"): VisitCard's fit variant, the details on the left and the map with its marker on the right, as Upwork's, Homerun's and
           Slack's office cards; its phone and email rows off (they are above), Get directions under the hours, and the map plain with its
           pin centred (the homepage's 220px marker card does not fit a 248px map; the map is a pointer-only link to Google Maps) */}
-      <VisitCard fit h="h2" label={I.label} meta={false} pop={false} hours={false} className={`${VISIT} ${QUIET}`}>
+      <VisitCard fit h="h2" label={I.label} near={false} meta={false} pop={false} hours={false} className={`${VISIT} ${QUIET}`}>
         <div className={FOOT}>
           <p className={HRS}>{CENTRE.hours}</p>
         <Button variant="white" size="sm" iconEnd="arrow" href={CENTRE.maps} target="_blank" rel="noopener noreferrer" ariaLabel={`${I.directions} to ${CENTRE.address} (opens in a new tab)`}>{I.directions}</Button>
@@ -129,7 +142,7 @@ function Forms() {
 }
 
 export default function ContactPage() {
-  return <TalkToUs p={FORM_ID} source="contact-page" heading="h1" title={P.talkTitle} intro="" eyebrow={false} aside={<Reach />} className={SCREEN} innerClassName={COLS} form={<Forms />} />;
+  return <TalkToUs p={FORM_ID} source="contact-page" heading="h1" title={P.talkTitle} intro="" eyebrow={false} aside={<Reach />} className={SCREEN} innerClassName={COLS} top={<Breadcrumb crumbs={[['/', 'Home'], ['/contact-us', 'Contact us']]} className={CRUMBS} />} form={<Forms />} />;
 }
 
 function initPatternFollow(sec) {
