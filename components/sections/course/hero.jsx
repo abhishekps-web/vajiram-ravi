@@ -1,4 +1,5 @@
 import { HeroArt } from '@/components/ui/page-hero';
+import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 // The hero band is the site's own light page hero (client fixes PDF point 1, "Hero is dark maroon ... Use the light hero as in our
@@ -73,11 +74,14 @@ export default function CourseHero({ v }) {
           </a>
         </p>
       )}
+      <p className="rv cu:mt-5 cu:mb-0 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
+        <Button href="/#contact" variant="outline" size="sm" iconEnd="arrow" className="btn--fit cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="">{P.hero.enquire}</Button>
+      </p>
       </div>
       {v.strip?.length > 1 && (
-        <ul className="rv cu:relative cu:mt-10 cu:pt-7 cu:before:content-[''] cu:before:absolute cu:before:top-0 cu:before:inset-x-0 cu:before:h-px cu:before:pointer-events-none cu:before:bg-[linear-gradient(90deg,rgba(194,65,12,.45),rgba(194,65,12,0))] cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6" style={{ '--d': '0.3s' }}>
+        <ul className="rv cu:relative cu:mt-10 cu:max-[1100px]:mt-6 cu:pt-7 cu:before:content-[''] cu:before:absolute cu:before:top-0 cu:before:inset-x-0 cu:before:h-px cu:before:pointer-events-none cu:before:bg-[linear-gradient(90deg,rgba(194,65,12,.45),rgba(194,65,12,0))] cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:p-0 cu:list-none cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6" style={{ '--d': '0.3s' }}>
           {v.strip.map((f, i) => (
-            <li key={f.k} className={`rv cu:group/fact cu:relative cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-solid cu:border-[rgba(42,26,12,.14)] cu:last:pr-0 cu:last:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
+            <li key={f.k} className={`rv ${FACT_ORDER[f.k] || ''} cu:group/fact cu:relative cu:min-w-0 cu:pr-8 cu:mr-8 cu:border-0 cu:border-solid cu:border-[rgba(42,26,12,.14)] cu:last:pr-0 cu:last:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
               <span className="cu:flex cu:items-center cu:gap-1.5 cu:[font:500_13.5px/1.3_var(--f)] cu:text-[#6B5A4E]"><svg className="cu:size-4 cu:shrink-0 cu:text-(--brand) cu:translate-y-[-1.5px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={FACT_ICON[f.k === 'mode' && /online/i.test(f.val) ? 'online' : f.k] || FACT_ICON.dot} /></svg><span data-hero-fee-k={f.phone ? '' : undefined}>{f.label}</span></span>
               <b className="cu:relative cu:block cu:w-fit cu:mt-1.5 cu:whitespace-nowrap cu:[font:500_clamp(21px,1.7vw,24px)/1.15_var(--f-title,Georgia),serif] cu:tracking-[-.01em] cu:text-[#2A1A0C] cu:[transition:translate_.35s_cubic-bezier(.22,1,.36,1)] cu:fine:group-hover/fact:[translate:0_-3px] cu:after:content-[''] cu:after:absolute cu:after:inset-x-0 cu:after:-bottom-[6px] cu:after:h-[2px] cu:after:bg-(--brand) cu:after:origin-left cu:after:[transform:scaleX(0)] cu:after:[transition:transform_.45s_cubic-bezier(.7,0,.2,1)] cu:fine:group-hover/fact:after:[transform:scaleX(1)] cu:motion-reduce:transition-none cu:motion-reduce:after:transition-none" data-hero-fee-v={f.phone ? '' : undefined}>{f.val}</b>
               {f.sub && <span className="cu:block cu:mt-1 cu:[font:400_13.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{f.sub}</span>}
@@ -89,6 +93,15 @@ export default function CourseHero({ v }) {
     </header>
   );
 }
+
+const FACT_ORDER = {
+  mode: 'cu:min-[761px]:order-1',
+  medium: 'cu:min-[761px]:order-2',
+  start: 'cu:min-[761px]:order-3',
+  dur: 'cu:min-[761px]:order-4',
+  time: 'cu:min-[761px]:order-5',
+  fee: 'cu:min-[761px]:order-6',
+};
 
 const FACT_ICON = {
   mode: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9.5 10.5h5',

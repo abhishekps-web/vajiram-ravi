@@ -180,6 +180,13 @@ export function CourseDock({ v }) {
         {pick && (
           <div className="cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:in-data-[open]:grid-rows-[1fr]" id="courseDockPanel" role="region" aria-label={P.card.choose} inert data-dock-panel>
             <div className="cu:min-h-0 cu:overflow-hidden cu:pb-0 cu:in-data-[open]:pb-5 cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:in-data-[open]:opacity-100 cu:in-data-[open]:[transition:opacity_.25s_ease_.08s]">
+              {v.photo?.src ? (
+                <div className="cu:relative cu:aspect-[820/312] cu:overflow-hidden cu:rounded-xl cu:bg-[#6A2408] cu:[transform:translateZ(0)]">
+                  <p className="cu:sr-only" lang={v.lang}>{v.title}</p>
+                  {v.cover ? <Cover it={v.cover} /> : <img className="cu:block cu:size-full cu:object-cover" src={v.photo.src} alt={v.photo.alt} width={v.photo.width} height={v.photo.height} decoding="async" loading="lazy" />}
+                  <Button variant="white" size="sm" className="cu:absolute! cu:top-2.5 cu:right-2.5 cu:z-2" iconOnly iconStart="close" label={D.close} shadow={false} data-dock-x="" />
+                </div>
+              ) : (
               <div className="cu:flex cu:items-start cu:justify-between cu:gap-3 cu:pt-2 cu:pb-4 cu:border-0 cu:border-b cu:border-solid cu:border-[rgba(45,18,4,.08)]">
                 <div className="cu:min-w-0">
                   <p className="cu:m-0 cu:[font:700_21px/1.15_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.015em] cu:text-(--ink) cu:text-balance cu:line-clamp-2" lang={v.lang}>{v.title}</p>
@@ -197,6 +204,7 @@ export function CourseDock({ v }) {
                 </div>
                 <Button variant="outline" size="xs" className="cu:shrink-0" iconOnly iconStart="close" label={D.close} shadow={false} data-dock-x="" />
               </div>
+              )}
               <p className="cu:mt-4 cu:mb-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink)" id="courseDockK">{P.card.choose}</p>
               {v.modes && (
                 <nav className="cu:flex cu:gap-1 cu:mt-2 cu:p-1 cu:rounded-[14px] cu:bg-[#F9F0E4]" aria-label={D.mode}>
