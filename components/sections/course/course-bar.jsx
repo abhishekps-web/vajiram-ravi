@@ -57,7 +57,7 @@ export function initCourseBar() {
     const wide = (innerWidth > 1100 || innerWidth <= 640) && pin;
     if (pin) {
       pin.style.setProperty('--cbar-top', `${top}px`);
-      const stuck = wide && pin.getBoundingClientRect().top <= top + 1;
+      const stuck = wide && pin.getBoundingClientRect().top <= (parseFloat(getComputedStyle(pin).top) || top) + 1;
       if (stuck !== pin.hasAttribute('data-stuck')) pin.toggleAttribute('data-stuck', stuck);
       const h = wide ? `${pin.offsetHeight}px` : null;
       if (h && document.documentElement.style.getPropertyValue('--cbar-h') !== h) document.documentElement.style.setProperty('--cbar-h', h);
