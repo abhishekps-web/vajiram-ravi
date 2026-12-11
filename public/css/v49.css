@@ -2470,6 +2470,11 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
   .notch-shield { display: block; position: fixed; z-index: 49; top: 0; left: 0; right: 0; height: var(--hdr-h, 54px); background: #FFFAF3; box-shadow: 0 -120px 0 0 #FFFAF3; transition: opacity .25s ease; }
   html:has(#nav[data-top]) .notch-shield { opacity: 0; }
 }
+/* Course pages on phones (user 2026-12-11, "a 1px gap comes and goes inbetwen the header and tab"): the strip reaches down to where the
+   sticky tabs stop (--hdr-h + --hdr-gap) and 1px over them, so no scrolled content and no seam show between the header and the tabs. */
+@media (max-width: 640px) {
+  html:has([data-page-chaps]) .notch-shield { height: calc(var(--hdr-h, 54px) + var(--hdr-gap, 14px) + 1px); }
+}
 /* Safari on iOS 26 reports a 0 top inset and draws the page under its translucent status bar, above where fixed elements start, so the strip
    above the header showed scrolled content (user 2026-12-05, screenshot "this notification area should be fixed"): the shield's shadow now
    paints 120px upward in the same cream, covering that strip too. Not testable in headless Chrome: check on an iPhone.
