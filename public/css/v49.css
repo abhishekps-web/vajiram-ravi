@@ -2520,3 +2520,14 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
   body:has([data-mag-years]) .nav-band { height: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
   main#top.course-page:has([data-mag-years]) { padding-top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
 }
+
+/* Read more / Show less on phones in the size of the text it opens (user 2026-12-11, "the read more button on the mobile should be the same
+   size as the body update this to all the read more buttons in mobile screen"; they were 600 14px): every [data-mag-intro-btn] (the magazine
+   hero and Why sections, /answer-sheets, /gs-postal-books, /upsc-previous-year-papers, /study-materials, the author page), 16.5px beside
+   the 16.5px body, 17px on /study-materials (its band text is 17px), 16px on the author page (its bio is 16px); still 600 and brand;
+   on desktop too (user 2026-12-11, "same size as the body for desktop too") */
+@media all {
+  [data-mag-intro-btn] { font-size: 16.5px !important; line-height: 1.5 !important; }
+  .fr-band__rm[data-mag-intro-btn] { font-size: 17px !important; }
+  #authorBio [data-mag-intro-btn] { font-size: 16px !important; }
+}
