@@ -77,8 +77,8 @@ const VISIT = 'cu:mt-(--hd-gap) cu:min-[641px]:w-0! cu:min-[641px]:min-w-full cu
 // the breadcrumb (user 2026-12-11, relaying Hrishikesh: "add breadcrumbs for contact us page"): the shared Breadcrumb, Home / Contact us,
 // in a row of its own above the grid (TalkToUs `top`), so the title and the form card still share one top; 24px over the title (16 under
 // Back on phones, as on About); white on the orange: links white with a 40% white underline, the current page and the separators 80% / 60%
-// white, no brand hover (it would vanish on the orange); Back's disc white with a brand chevron
-const CRUMBS = 'cu:mb-8 cu:max-[760px]:mb-4 cu:[&_ol]:text-white/80! cu:[&_a]:text-white! cu:[&_a]:decoration-white/40! cu:[&_a:hover]:decoration-white! cu:[&_a:focus-visible]:outline-white! cu:[&_li[aria-hidden]]:text-white/60! cu:text-white! cu:[&>span:first-child]:bg-white! cu:[&>span:first-child]:text-(--brand)! cu:focus-visible:outline-white!';
+// white, no brand hover (it would vanish on the orange); Back's label in ink as on every page (user 2026-12-11, "make the text black"), its disc white with a brand chevron (the brand disc is about 1.6:1 on this orange)
+const CRUMBS = 'cu:mb-8 cu:max-[760px]:mb-4 cu:[&_ol]:text-white/80! cu:[&_a]:text-white! cu:[&_a]:decoration-white/40! cu:[&_a:hover]:decoration-white! cu:[&_a:focus-visible]:outline-white! cu:[&_li[aria-hidden]]:text-white/60! cu:[&>span:first-child]:bg-white! cu:[&>span:first-child]:text-(--brand)! cu:focus-visible:outline-white!';
 
 const FOOT = 'cu:mt-5 cu:flex cu:flex-wrap cu:items-center cu:justify-between cu:gap-x-4 cu:gap-y-4';
 const HRS = 'cu:m-0 cu:[font:600_15px/1.5_var(--f)] cu:text-white';
