@@ -1225,7 +1225,7 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
 .tp-back { display: none; }
 @media (max-width: 760px) {
   .tp-crumb { display: none; }
-  .tp-back { display: flex; width: fit-content; align-self: flex-start; align-items: center; gap: 8px; height: 24px; margin: 4px auto 16px 0; font: 600 16px/24px Mukta, "Nirmala UI", sans-serif; color: var(--tp-ink); text-decoration: none; border-radius: 2px; }
+  .tp-back { display: flex; width: fit-content; align-self: flex-start; align-items: center; gap: 8px; height: 24px; margin: -14px auto 20px 0; font: 600 16px/24px Mukta, "Nirmala UI", sans-serif; color: var(--tp-ink); text-decoration: none; border-radius: 2px; }
   .tp-back:focus-visible { outline: 2px solid var(--tp-brand); outline-offset: 4px; }
   .tp-back__disc { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tp-brand); color: #FFF8EE; transition: background-color .3s ease; }
   .tp-back__disc svg { width: 14px; height: 14px; }

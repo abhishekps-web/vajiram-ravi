@@ -54,7 +54,7 @@ export function AuthorHero({ author: a }) {
       <div className={WRAP}>
         {/* the breadcrumb and the name line centred, no emblem (user 2026-12-11, "center align the bread crumb, we can remove the logo"); no role line
             under the name (user 2026-12-11, "remove": "Author at Vajiram & Ravi" stays in the page title); phones keep the hero's left edge */}
-        <Breadcrumb crumbs={[['/', 'Home'], [a.href, a.crumbName || a.name]]} center className="rv cu:mb-8 cu:max-[760px]:mb-4" style={{ '--d': '.02s' }} />
+        <Breadcrumb crumbs={[['/', 'Home'], [a.href, a.crumbName || a.name]]} center className="rv cu:mb-8 cu:max-[760px]:mb-[20px]" style={{ '--d': '.02s' }} />
         {/* the emblem back, beside the name, the pair centred (user 2026-12-11, "we can bring the logo back in the hero section"); decorative */}
         <div className="rv cu:flex cu:items-center cu:justify-center cu:gap-4 cu:max-[760px]:justify-start cu:max-[640px]:gap-3" style={{ '--d': '.08s' }}>
           <img className={EMBLEM} src="/assets/img/brand/logo-emblem.webp" alt="" width="222" height="227" decoding="async" />

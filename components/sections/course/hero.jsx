@@ -49,7 +49,7 @@ export default function CourseHero({ v }) {
       </nav>
       <div className="cu:flex cu:flex-col">
       <div className="cu:flex cu:flex-col cu:items-start">
-      <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:max-[760px]:mt-4 cu:mb-0 cu:max-w-[12.5em] cu:[font:600_clamp(30px,3.2vw,46px)/1.12_var(--f)] cu:tracking-[-.015em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
+      <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:max-[760px]:mt-[20px] cu:mb-0 cu:max-w-[12.5em] cu:[font:600_clamp(30px,3.2vw,46px)/1.12_var(--f)] cu:tracking-[-.015em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
       {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-[#3A2410] cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
       {v.badge && (
         <div className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:mt-5" style={{ '--d': '0.24s' }}>

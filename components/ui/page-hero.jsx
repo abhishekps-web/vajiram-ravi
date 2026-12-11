@@ -103,7 +103,7 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, alig
   // the title and the lede
   const text = (
       <div className={`cu:w-full ${left ? 'cu:text-left' : 'cu:text-center cu:max-[760px]:text-left'} ${media ? 'cu:min-[1024px]:flex cu:min-[1024px]:flex-col cu:min-[1024px]:self-stretch' : ''} ${inner}`}>
-        {crumbs?.length > 0 && <Breadcrumb crumbs={crumbs} center={!left} className={`rv cu:mb-8 cu:max-[760px]:mb-4 ${media ? 'cu:min-[1024px]:mb-auto! cu:min-[1024px]:pb-8' : ''}`} style={{ '--d': '.02s' }} />}
+        {crumbs?.length > 0 && <Breadcrumb crumbs={crumbs} center={!left} className={`rv cu:mb-8 cu:max-[760px]:mb-[20px] ${media ? 'cu:min-[1024px]:mb-auto! cu:min-[1024px]:pb-8' : ''}`} style={{ '--d': '.02s' }} />}
         {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl) cu:max-[760px]:justify-start!">{eyebrow}</SectionLabel>}
         <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto cu:max-[760px]:mx-0' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
         {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : 'cu:max-[760px]:mx-0!'} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}

@@ -451,7 +451,7 @@ main.ab.ab-page {
    correct"): 32px, 16px under the Back link on phones (was 18px at every width); the head's top padding and the crumb's place already
    match /gs-postal-books, /answer-sheets and the magazines (155px down at 1440, 96px at 375) */
 .ab-page .ab-head__tag { margin-top: 32px; }
-@media (max-width: 760px) { .ab-page .ab-head__tag { margin-top: 16px; } }
+@media (max-width: 760px) { .ab-page .ab-head__tag { margin-top: 20px; } }
 /* the open value's wash fitted to its words (user 2026-12-11, "the gradient is too heavy make it according to the content and add a
    little bg blur and reduce the gradient colour a bit"): the panel keeps only a light tint (.08 to .3), and the reading wash sits behind
    the text block itself, from 90px above its first line (clear) to the panel's foot (.62), with a 6px blur of the photograph fading in
@@ -494,9 +494,8 @@ main.ab.ab-page {
    the page's 58.5; the padding is the plain column half again */
 .ab-page #educators, .ab-page #educators:is(*) { padding-bottom: calc(var(--sec-y) * .325) !important; }
 
-/* Back on phones where every page has it: 46px under the header, 16px over what follows (user 2026-12-11, "make the back btn consistent
-   for every page from the fee structure page"; it sat 18px higher here) */
-@media (max-width: 760px) { .ab-page #about-head [data-back] { margin-top: 18px; } }
+/* Back on phones 96px from the top of the screen at 375, as the course page, fee structure and the magazine pages (user 2026-12-11,
+   "Back's top, from the top of the screen make it consistent 96px"; the 18px top margin here had put it at 114px) */
 
 /* section titles fill their first line, as on the magazine pages (user 2026-12-11, "lot of empty space in the right side, check the
    overall pages", "Fill first, no lone word"; v49.css [data-mag] h2) */
