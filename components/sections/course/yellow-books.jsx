@@ -17,7 +17,7 @@ export default function YellowBooks({ v }) {
   return (
     <div id="books" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <SectionHead titleFont={T_H2_COURSE} title={b.title} lead={b.lead} />
-      <ul className="cu:grid cu:grid-cols-4 cu:gap-x-6 cu:gap-y-10 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[900px]:grid-cols-2 cu:max-[560px]:gap-x-4">
+      <ul className="cu:grid cu:grid-cols-4 cu:gap-x-6 cu:gap-y-10 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[900px]:flex cu:max-[900px]:gap-x-4 cu:max-[900px]:-mx-(--px) cu:max-[900px]:px-(--px) cu:max-[900px]:scroll-px-(--px) cu:max-[900px]:overflow-x-auto cu:max-[900px]:overflow-y-hidden cu:max-[900px]:snap-x cu:max-[900px]:snap-mandatory cu:max-[900px]:[scrollbar-width:none] cu:max-[900px]:[&::-webkit-scrollbar]:hidden cu:max-[900px]:[&>li]:shrink-0 cu:max-[900px]:[&>li]:snap-start cu:max-[900px]:[&>li]:basis-[calc((100%-32px)/2.6)] cu:max-[560px]:[&>li]:basis-[calc((100%-16px)/1.6)]" tabIndex={0} aria-label={b.title}>
         {(rest.length > 1 ? b.items.slice(0, SHOWN) : b.items).map(([slug, title, n, line], i) => (
           <li key={slug} className="rv cu:group cu:min-w-0 cu:text-center" style={{ '--d': `${0.08 + (i % 4) * 0.05}s` }}>
             <span className="cu:grid cu:items-end cu:justify-items-center cu:pt-6 cu:pb-4 cu:max-[640px]:pt-4" aria-hidden="true">
@@ -48,8 +48,8 @@ export default function YellowBooks({ v }) {
                 </span>
               ))}
             </span>
-            <b className="cu:block cu:mt-3 cu:[font:700_15px/1.35_var(--f)] cu:text-(--ink) cu:text-balance" aria-hidden="true">{rest.map((r) => r[1]).slice(0, -1).join(', ')} & {rest[rest.length - 1][1]}</b>
-            <span className="cu:block cu:mt-1 cu:[font:400_13px/1.4_var(--f)] cu:text-(--body)" aria-hidden="true">{rest.length} more in the fee</span>
+            <b className="cu:block cu:mt-3 cu:[font:700_15px/1.35_var(--f)] cu:text-(--ink) cu:text-balance" aria-hidden="true">{rest.length} more books</b>
+            <span className="cu:block cu:mt-1 cu:[font:400_13px/1.4_var(--f)] cu:text-(--body)" aria-hidden="true">Included in the fee</span>
           </li>
         )}
       </ul>
