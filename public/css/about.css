@@ -297,22 +297,6 @@ main.ab.ab-page {
 .ab-page .ab-car__fade { position: absolute; inset: auto 0 0; z-index: 2; height: 34%; pointer-events: none;
   background: linear-gradient(0deg, rgba(43, 18, 6, .62), rgba(43, 18, 6, .22) 55%, transparent); }
 .ab-page .ab-car__dots { position: absolute; inset: auto 0 22px; z-index: 3; display: flex; justify-content: center; }
-/* the section heads left aligned on phones (user 2026-12-09, "use left align in mobile" for Who we are, then "make the mobile screen
-   left aligned" for Leadership and Values), as the magazine pages' Read alongside at 640px and under: the eyebrow, title and intro
-   start at the column's left edge; centred from 641px. The page head (the h1 over the photograph) stays centred */
-@media (max-width: 640px) {
-  .ab-page #about-vr, .ab-page .ab-head--c, .ab-page .ab-centred { text-align: left; }
-  .ab-page #about-vr > div, .ab-page .ab-head--c, .ab-page .ab-centred { align-items: flex-start; }
-  .ab-page :is(#about-vr, .ab-head--c, .ab-centred) .lbl { align-self: flex-start; margin-inline: 0; justify-content: flex-start; }
-  .ab-page :is(#about-vr, .ab-head--c, .ab-centred) :is(.h2, .intro) { margin-inline: 0; text-align: left; text-wrap: pretty; }
-}
-/* the homepage's Faculty and Contact us heads on this page's phones too (user 2026-12-09, "make the mobile screen left aligned"),
-   scoped to About so the homepage keeps them centred */
-@media (max-width: 640px) {
-  .ab-page #educators div:has(> .h2) { align-items: flex-start; text-align: left; }
-  .ab-page #educators .lbl { align-self: flex-start; margin-inline: 0; justify-content: flex-start; }
-  .ab-page :is(#educators, #visit) :is(.h2, .intro) { margin-inline: 0; text-align: left; text-wrap: pretty; }
-}
 /* Faculty to Contact us on phones (user 2026-12-09, "the course detail page section spacing and about page section spacing have
    difference"): the carousel's dots run 30px above Faculty's end, and Contact us' half top is 21px, 51px in all; 26px makes the
    56px every other section on this page keeps on phones (desktop is 64px as it stands) */
@@ -363,7 +347,7 @@ main.ab.ab-page {
 /* Section titles in Kevin's type, as on our magazine pages (user 2026-12-11, "this page needs some updates we already done", chose
    "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(26px, 2.8vw, 40px) / 1.08 Newsreader, -.01em; they were the
    homepage's 60px / 400 `--h2`. The page title (`.ab-head__h`, PageHero's 64px) is unchanged; leads and gaps are not part of this. */
-.ab-page .h2.h2--sec:not(.ab-head__h) {
+.ab-page .h2.h2--sec:not(.ab-head__h, #locH) {
   font: 500 clamp(26px, 2.8vw, 40px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
   letter-spacing: -.01em !important;
   max-width: none !important; /* the homepage .h2 cap, 540px, was set for 60px type and broke these into two lines */
@@ -519,3 +503,15 @@ main.ab.ab-page {
 /* Back on phones where every page has it: 46px under the header, 16px over what follows (user 2026-12-11, "make the back btn consistent
    for every page from the fee structure page"; it sat 18px higher here) */
 @media (max-width: 760px) { .ab-page #about-head [data-back] { margin-top: 18px; } }
+
+/* every section head centred on phones (user 2026-12-11, "center align" on How it started and Leadership; reverses the 2026-12-09
+   left-aligned phone heads): the left-align rules are gone, so Who we are, Values, Leadership, Faculty and Contact us keep their
+   centred desktop heads; How it started, left beside its photograph from 901px, is centred once it stacks under it */
+@media (max-width: 900px) {
+  .ab-page #started-legacy { align-items: center; text-align: center; }
+  .ab-page #started-legacy .lbl { align-self: center; }
+  .ab-page #started-legacy .h2 { margin-inline: auto; text-align: center; }
+  .ab-page #started-legacy p { text-align: center; }
+}
+/* Contact us keeps the homepage's own title (user 2026-12-11, "Contact us header text size also small there": at 26px on phones it
+   sat barely above the card's 24px address); the section is the homepage's, so its title is too: 60px / 40px, 400 */
