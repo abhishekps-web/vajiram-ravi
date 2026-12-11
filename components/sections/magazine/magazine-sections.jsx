@@ -106,7 +106,9 @@ function UseSteps({ s }) {
             <ul className={BUDGET_FIGS}>
               {s.budget.figures.map(([k, val]) => (
                 <li key={k} className={BUDGET_FIG}>
-                  <span className={`cu:block ${T_META}`}>{k}</span>
+                  {/* the label in the card text's size and colour (user 2026-12-11, "the text size is small use the same text size as the copy in
+                      the same container"; was the 14.5px meta type) */}
+                  <span className="cu:block cu:font-[var(--f)] cu:text-[16.5px]/[1.55] cu:tracking-[-.01em] cu:text-[var(--body)]">{k}</span>
                   <b className={`cu:block cu:mt-1 cu:max-[640px]:mt-0 cu:shrink-0 cu:whitespace-nowrap ${T_FIG} cu:max-[640px]:text-[22px]`}>{val}</b>
                 </li>
               ))}
