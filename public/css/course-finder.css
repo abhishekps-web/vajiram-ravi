@@ -34,17 +34,13 @@
 .cf-sheet { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: flex-end; touch-action: none; overscroll-behavior: contain; }
 .cf-sheet__ov { position: absolute; inset: 0; background: rgba(40, 15, 5, .5); animation: cf-fade .25s ease both; }
 .cf-sheet__p { position: relative; width: 100%; max-height: 86vh; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: #FFFAF3; box-shadow: 0 -20px 40px -20px rgba(40, 15, 5, .4); animation: cf-sheet .32s var(--ease, cubic-bezier(.22, 1, .36, 1)) both; padding-bottom: env(safe-area-inset-bottom, 0px); }
-.cf-sheet__grab { align-self: center; width: 40px; height: 4px; margin: 10px 0 2px; border-radius: 2px; background: rgba(122, 42, 10, .22); }
-/* the handle drags the sheet down to close it (sheet-drag.js, user 2026-12-10, "this is a draggable handle not just a png"): a 32 by
-   120px touch area round the 4px bar; the title row drags too */
-[data-drag] .cf-sheet__grab { position: relative; cursor: grab; touch-action: none; }
-[data-drag] .cf-sheet__grab::before { content: ""; position: absolute; inset: -14px -40px; }
+/* the title row drags the sheet down to close it (sheet-drag.js; no handle since user 2026-12-11, "no drawer indicator is needed") */
 [data-drag] .cf-sheet__hd { touch-action: none; }
-.cf-sheet__hd { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 4px; }
+.cf-sheet__hd { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid rgba(122, 42, 10, .1); }
 .cf-sheet__t { margin: 0; font: 600 22px/1.2 var(--f-title, 'Newsreader', serif); color: var(--ink); }
 .cf-sheet__x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 26px; line-height: 1; cursor: pointer; }
 .cf-sheet__x:focus-visible, .cf-sheet__opt:focus-visible, .cf-sheet__clear:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.cf-sheet__bd { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 8px 20px 12px; }
+.cf-sheet__bd { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 20px 20px 12px; }
 .cf-sheet__grp + .cf-sheet__grp { margin-top: 22px; }
 .cf-sheet__k { margin: 0 0 10px; font: 600 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--body); }
 .cf-sheet__opts { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -393,3 +389,9 @@
 .cf-sheet__opts--row > .cf-sheet__opt { flex: none; }
 .cf-sheet__opt:disabled { background: transparent; box-shadow: none; outline: 1px dashed rgba(122, 42, 10, .22); outline-offset: -1px; color: rgba(42, 32, 22, .32); cursor: default; }
 .cf-sheet__ft .btn--outline { flex: none; }
+/* the magazine sheets' group names, Sort, Year, Month, Part, as plain text in the secondary font (user 2026-12-11, "make the sort, year,
+   month as the normal text with secondary font"; were 12px caps): Mukta 600 16px ink; every filter sheet since "apply every filter drawer" */
+.cf-sheet .cf-sheet__k { font: 600 16px/1.3 var(--f); letter-spacing: 0; text-transform: none; color: var(--ink); }
+/* a hairline between the magazine sheets' groups (user 2026-12-11, "a sepration line should needed for the each filter"): the footer's own
+   line, 20px each side of it */
+.cf-sheet .cf-sheet__grp + .cf-sheet__grp { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(122, 42, 10, .1); }

@@ -107,7 +107,7 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
   const sentinel = useRef(null);
   // a month picker's Year and Month are one choice (October 2018), so they count once
   // `oneSheet` (the magazine archives; user 2026-12-11, "mobile not updated properly … several issues of inconsistency"): every archive opens
-  // one sheet from one pill on phones, named for what is in it: "Sort and filter" with a Sort, "Filters" without one (GS Mains Probable)
+  // one sheet from one pill on phones, named for what is in it: "Filter and sort" with a Sort, "Filters" without one (GS Mains Probable)
   const sheetAll = oneSheet || filters.some(f => f.picker);
   const hasSort = filters.some(f => f.icon === 'sort');
   const applied = filters.filter(f => !f.sheetHidden && (isOn(f) || (f.picker ? isOn(f.picker) : false))).length;
@@ -188,10 +188,10 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
           {filters.map(f => <Dropdown key={f.label} label={f.label} value={f.value} onChange={f.onChange} items={f.items} multi={!!f.multi} check={!!f.multi && !onQuery} />)}
           {filtering && <button type="button" className="cf-clear" onClick={clearAll}>{clearLabel}</button>}
           {/* a bar with the month picker and no search (The Recitals; user 2026-12-11, "update the sort and filter with the new one") opens
-              the same Sort and filter sheet as a bar with search, from one labelled pill in place of the per-filter pills */}
+              the same Filter and sort sheet as a bar with search, from one labelled pill in place of the per-filter pills */}
           {filters.length > 0 && (onQuery || sheetAll) && <button type="button" ref={fbtn} className={onQuery ? 'cf-fbtn' : 'cf-fbtn cf-fbtn--wide'} aria-label={applied ? `Filters, ${applied} applied` : 'Filters'} aria-haspopup="dialog" aria-expanded={sheet === true} onClick={() => openSheet(true)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
-            {!onQuery && <span>{hasSort ? 'Sort and filter' : 'Filters'}</span>}
+            {!onQuery && <span>{hasSort ? 'Filter and sort' : 'Filters'}</span>}
             {applied > 0 && <span className="cf-fbtn__n" aria-hidden="true">{applied}</span>}
           </button>}
           {filters.length > 0 && !onQuery && !sheetAll && (
@@ -212,9 +212,8 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
         <div className="cf-sheet" data-leaving={leaving ? '' : undefined} data-drag={drag ? '' : undefined}>
           <div className="cf-sheet__ov" onClick={closeSheet} />
           <div className="cf-sheet__p" onAnimationEnd={leaveEnd} role="dialog" aria-modal="true" aria-labelledby="cfSheetH">
-            <span className="cf-sheet__grab" aria-hidden="true" />
             <div className="cf-sheet__hd">
-              <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : (sheetAll ? hasSort : filters.some(f => f.first)) ? 'Sort and filter' : 'Filters'}</h2>
+              <h2 id="cfSheetH" className="cf-sheet__t">{one ? one.label : (sheetAll ? hasSort : filters.some(f => f.first)) ? 'Filter and sort' : 'Filters'}</h2>
               {one
                 ? <Button variant="outline" size="xs" iconOnly iconStart="close" label={`Close ${one.label.toLowerCase()}`} shadow={false} onClick={closeSheet} />
                 : <Button variant="outline" size="xs" iconOnly iconStart="close" label="Close filters" shadow={false} onClick={closeSheet} />}
