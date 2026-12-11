@@ -1154,6 +1154,7 @@ function CourseShelf({ programmes }: { programmes: Programme[] }) {
 
       transform: away ? "none" : hovered === i ? HOVER_TILT : REST_TILT,
       transformOrigin: "50% 100%",
+      willChange: "transform",
       filter: away ? "blur(14px)" : hovered === i ? HOVER_SHADOW : REST_SHADOW,
       opacity: away ? 0.25 : 1,
       transition: shuffle?.arriving.includes(i)
@@ -1728,7 +1729,7 @@ function Programmes() {
               </p>
             </div>
 
-            <Button className="cu:shrink-0" href={programmesClosing.cta.href} iconEnd="arrow">
+            <Button className="cu:shrink-0" href={programmesClosing.cta.href} iconEnd="arrow" data-talk="expert">
               {programmesClosing.cta.label}
             </Button>
           </aside>

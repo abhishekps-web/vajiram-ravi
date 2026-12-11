@@ -228,6 +228,14 @@ export async function send(url, body) {
   } finally { clearTimeout(t); }
 }
 
+export function pickProgramme(sel, prog) {
+  if (!sel || !prog) return;
+  const same = [...sel.options].find(o => o.value.toLowerCase() === prog.toLowerCase());
+  if (!same) sel.options[0].insertAdjacentHTML('afterend', `<option>${esc(prog)}</option>`);
+  sel.value = same ? same.value : prog;
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
 export function bindTalkForm(p = '') {
   const form = $(`#${p}form`);
   if (!form || form._bound) return form;
@@ -241,11 +249,7 @@ export function bindTalkForm(p = '') {
   // start on the page's course (a course page's forms): the list's own entry when it has one, whatever the case ("CSAT course" is
   // "CSAT Course"), otherwise the course is added first after the placeholder
   const preset = form.dataset.preset || document.querySelector('form[data-preset]')?.dataset.preset;
-  if (preset) {
-    const same = [...fProg.options].find(o => o.value.toLowerCase() === preset.toLowerCase());
-    if (!same) fProg.options[0].insertAdjacentHTML('afterend', `<option>${esc(preset)}</option>`);
-    fProg.value = same ? same.value : preset;
-  }
+  pickProgramme(fProg, preset);
   if (window.enhanceSelect) { window.enhanceSelect(fProg); window.enhanceSelect(fTime); }
 
   fPhone.addEventListener('input', () => { fPhone.value = fPhone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10})/, '').slice(0, 10); });

@@ -70,7 +70,7 @@ export default function BatchCard({ b, fam, year }) {
           </div>
         </div>
         <div className={`${STUB} ${flagship ? STUB_FLAGSHIP : ''}`}>
-          <Button href="#contact" ariaLabel={`Enroll now in ${b.full}`} iconEnd="arrow" fullWidth className={ENROL} data-prog={b.full}>Enroll now</Button>
+          <Button href="#contact" ariaLabel={`Enroll now in ${b.full}`} iconEnd="arrow" fullWidth className={ENROL} data-prog={b.full} data-talk="">Enroll now</Button>
         </div>
       </div>
     </article>

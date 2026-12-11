@@ -116,7 +116,14 @@ export default function GsPostalBooksPage() {
           </div>
           {/* the subjects alone in the side rail: the "Talk to us" box under them (and under the books on phones) removed (user 2026-12-11,
               "remove the banner") */}
-          <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" tabs style={{ '--d': '.2s' }} />
+          <SideIndex title={P.sideTitle} items={index} prefix="sub-" hashKey="sub" tabs style={{ '--d': '.2s' }}>
+            <div className="cf-help">
+              <p className="cf-help__k">{P.help.k}</p>
+              <p className="cf-help__t">{P.help.t}</p>
+              <p className="cf-help__p">{P.help.p}</p>
+              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{P.help.cta}</Button>
+            </div>
+          </SideIndex>
         </div>
       </SectionWrapper>
     </>

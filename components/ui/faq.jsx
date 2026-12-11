@@ -26,7 +26,7 @@ export function FaqItem({ item, className = '', style, hidden }) {
         {item.link && (
           <>
             {' '}
-            <a className={ANSWER_LINK} href={item.link.href} {...(item.link.href.endsWith('#contact') ? { 'data-talk': '' } : {})} {...(item.link.external ? { target: '_blank', rel: 'noopener' } : {})}>{item.link.label}</a>
+            <a className={ANSWER_LINK} href={item.link.href} {...(item.link.href.endsWith('#contact') ? { 'data-talk': 'expert' } : {})} {...(item.link.external ? { target: '_blank', rel: 'noopener' } : {})}>{item.link.label}</a>
           </>
         )}
       </p>
@@ -47,7 +47,7 @@ export function FaqList({ items, className = '', itemClassName = '', reveal = fa
 export function FaqCta({ contact = '#contact', more = false, className = '', d = '.28s' }) {
   return (
     <div className={`rv-btn rv cu:flex-wrap cu:gap-3 ${className}`.trim()} style={{ '--d': d }}>
-      <Button href={contact} iconEnd="arrow" data-talk="">{FAQ_SECTION.cta}</Button>
+      <Button href={contact} iconEnd="arrow" data-talk="expert">{FAQ_SECTION.cta}</Button>
       {more && <Button variant="outline" href="/faqs" iconEnd="arrow">{FAQ_SECTION.all}</Button>}
     </div>
   );

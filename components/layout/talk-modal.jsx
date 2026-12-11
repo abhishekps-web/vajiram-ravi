@@ -1,33 +1,31 @@
 import '@/app/tailwind-sections.css';
 import Button from '@/components/ui/button';
-import TalkForm, { bindTalkForm } from '@/components/ui/talk-form';
+import TalkForm, { bindTalkForm, pickProgramme } from '@/components/ui/talk-form';
 import { TALK_MODAL as M } from '@/lib/data/talk-to-us';
 
 const P = 'm-';
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
 const DIALOG = [
-  'cu:w-[min(600px,calc(100vw-32px))] cu:min-[861px]:w-[min(1000px,calc(100vw-48px))] cu:max-w-none cu:max-h-[calc(100dvh-32px)] cu:m-auto cu:p-0 cu:border-0 cu:bg-transparent cu:overflow-y-auto cu:overscroll-contain',
+  'cu:w-[min(600px,calc(100vw-32px))] cu:min-[861px]:w-[min(1090px,calc(100vw-48px))] cu:max-w-none cu:max-h-[calc(100dvh-32px)] cu:m-auto cu:p-0 cu:border-0 cu:bg-transparent cu:overflow-y-auto cu:overscroll-contain',
   'cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden',
   'cu:backdrop:bg-[rgba(26,10,2,.42)] cu:backdrop:backdrop-blur-[6px]',
 ].join(' ');
 
-const SHELL = 'cu:grid cu:min-[861px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] cu:rounded-[12px] cu:overflow-hidden cu:bg-white cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)]';
-const PHOTO = 'cu:relative cu:hidden cu:m-0 cu:self-start cu:aspect-[3/4] cu:overflow-hidden cu:bg-[#EADBC4] cu:min-[861px]:block cu:after:absolute cu:after:inset-0 cu:after:bg-[linear-gradient(90deg,transparent_70%,rgba(43,18,6,.12))] cu:after:pointer-events-none';
+const SHELL = 'cu:relative cu:grid cu:min-[861px]:min-h-[min(540px,calc(100dvh-32px))] cu:min-[861px]:grid-cols-[minmax(0,39fr)_minmax(0,70fr)] cu:rounded-[12px] cu:overflow-hidden cu:bg-white cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)]';
+const PHOTO = 'cu:relative cu:hidden cu:m-0 cu:self-start cu:aspect-[3/4] cu:min-[861px]:self-stretch cu:min-[861px]:aspect-auto cu:overflow-hidden cu:bg-[#EADBC4] cu:min-[861px]:block cu:after:absolute cu:after:inset-0 cu:after:bg-[linear-gradient(90deg,transparent_70%,rgba(43,18,6,.12))] cu:after:pointer-events-none';
 const IMG = 'cu:absolute cu:inset-0 cu:size-full cu:object-cover cu:object-[30%_50%]';
 
 
 export default function TalkModal() {
   return (
-    <dialog className={`${DIALOG} cu:outline-none`} tabIndex={-1} id="talkDlg" aria-labelledby={`${P}formH`} data-lenis-prevent="">
+    <dialog className={`${DIALOG} cu:outline-none cu:focus-visible:outline-none!`} tabIndex={-1} id="talkDlg" aria-labelledby={`${P}formH`} data-lenis-prevent="">
       <div className={SHELL}>
         <figure className={PHOTO}>
           <img className={IMG} id="talkImg" src={M.photo.src} alt={M.photo.alt} width={M.photo.w} height={M.photo.h} loading="lazy" decoding="async" />
         </figure>
-        <TalkForm p={P} source="talk-modal" className="cu:shadow-none! cu:rounded-none! cu:before:[border-image-source:none]! cu:before:border-[1.2px]! cu:before:border-[#D9A441]! cu:min-[861px]:self-stretch! cu:min-[861px]:grid cu:min-[861px]:content-center" />
-      </div>
-      <div className="cu:flex cu:justify-center cu:mt-4">
-        <Button variant="white" size="sm" id="talkX" iconOnly iconStart="close" label={M.close} />
+        <TalkForm p={P} source="talk-modal" className="cu:[&_#m-formH]:pe-12 cu:[&_#m-formH]:normal-case! cu:[&_#m-formH]:tracking-normal! cu:[&_#m-formH]:[font:600_18px/1.3_var(--f)]! cu:shadow-none! cu:rounded-none! cu:before:[border-image-source:none]! cu:before:border-[1.2px]! cu:before:border-[#D9A441]! cu:min-[861px]:self-stretch! cu:min-[861px]:grid cu:min-[861px]:content-center" />
+        <Button variant="outline" size="xs" shadow={false} className="cu:absolute! cu:top-[19px] cu:right-[19px] cu:z-2" id="talkX" iconOnly iconStart="close" label={M.close} />
       </div>
     </dialog>
   );
@@ -37,11 +35,19 @@ export function initTalkModal() {
   const dlg = document.getElementById('talkDlg');
   if (!dlg) return;
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let closing = false, opener = null;
+  let closing = false, opener = null, base;
 
-  const open = () => {
+  const head = document.getElementById(`${P}formH`);
+  const title = head?.textContent;
+
+  const open = (kind, prog) => {
     if (dlg.open) return;
     bindTalkForm(P);
+    const sel = document.getElementById(`${P}fProg`);
+    if (base === undefined) base = sel?.value;
+    if (prog) pickProgramme(sel, prog);
+    else if (sel && sel.value !== base) { sel.value = base; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (head) head.textContent = M.titles[kind] || title;
     opener = document.activeElement;
     window.__lenis?.stop();
     document.documentElement.style.overflow = 'hidden';
@@ -76,7 +82,7 @@ export function initTalkModal() {
     e.preventDefault();
     const burger = document.getElementById('burger');
     if (burger?.getAttribute('aria-expanded') === 'true') burger.click();
-    open();
+    open(t.dataset.talk, t.dataset.prog);
   });
   document.getElementById('talkX')?.addEventListener('click', close);
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });

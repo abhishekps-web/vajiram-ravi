@@ -263,10 +263,14 @@ export function initToppersRecord(rec = $('#toppers .tp-record')) {
       list.scrollTop = 0;
       list.classList.add('is-clamped');
       syncMore();
+      $$('[aria-current]', list).forEach(r => r.removeAttribute('aria-current'));
       cur = null;
       show($('ul:not([hidden]) .tp-row', list));
     };
-    if (document.startViewTransition && !reduce && !matchMedia('(hover: none) and (pointer: coarse)').matches) document.startViewTransition(swap); else swap();
+    if (reduce) { swap(); return; }
+    list.getAnimations().forEach(a => a.cancel());
+    const out = list.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' });
+    out.onfinish = () => { swap(); out.cancel(); list.animate({ opacity: [0, 1], translate: ['0 8px', '0 0'] }, { duration: 320, easing: 'cubic-bezier(.2, .7, .2, 1)' }); };
   } });
 }
 

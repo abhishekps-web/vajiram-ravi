@@ -140,7 +140,7 @@ function Help({ className = '' }) {
       <p className="cf-help__k">{HELP.k}</p>
       <p className="cf-help__t">{HELP.t}</p>
       <p className="cf-help__p">{HELP.p}</p>
-      <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{HELP_CTA}</Button>
+      <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{HELP_CTA}</Button>
     </div>
   );
 }

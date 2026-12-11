@@ -248,7 +248,7 @@ export default function ArticlePage({ a, wide = false, share = false }) {
               <p className="cf-help__k">{P.help.k}</p>
               <p className="cf-help__t">{P.help.t}</p>
               <p className="cf-help__p">{P.help.p}</p>
-              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.help.cta}</Button>
+              <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{P.help.cta}</Button>
             </div>
           )}
         </div>
@@ -259,7 +259,7 @@ export default function ArticlePage({ a, wide = false, share = false }) {
             <p className="cf-help__k">{P.help.k}</p>
             <p className="cf-help__t">{P.help.t}</p>
             <p className="cf-help__p">{P.help.p}</p>
-            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{P.help.cta}</Button>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{P.help.cta}</Button>
           </div>
         </SideIndex>
       </div>

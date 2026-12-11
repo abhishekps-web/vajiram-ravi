@@ -35,7 +35,7 @@ export default function Closing() {
           <p className="cl__p rv" style={{ "--d": ".2s" }}>Find the programme that fits your stage, or talk to a counsellor who will help you choose. No pressure to enroll.</p>
           <p className="cl__btns rv" style={{ "--d": ".28s" }}>
             <Button variant="secondary" href="#courses" iconEnd="arrow">Find your course</Button>
-            <Button onDark href="#contact" data-talk="">Talk to a counsellor</Button>
+            <Button onDark href="#contact" data-talk="expert">Talk to a counsellor</Button>
           </p>
         </div>
       </div>

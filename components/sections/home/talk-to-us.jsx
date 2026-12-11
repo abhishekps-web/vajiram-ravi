@@ -1,7 +1,6 @@
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
 import TalkForm, { bindTalkForm } from '@/components/ui/talk-form';
-import { $, esc } from '@/lib/site';
 import '@/app/tailwind-sections.css';
 
 const delay = s => ({ '--d': `${s}s` });
@@ -70,14 +69,5 @@ export default function TalkToUs({ p = '', source = 'homepage', vertical = false
 }
 
 export function initTalkToUs() {
-  const form = bindTalkForm();
-  if (!form) return;
-  const fProg = $('#fProg');
-  document.addEventListener('click', e => {
-    const prog = e.target.closest('[data-prog]')?.dataset.prog;
-    if (!prog) return;
-    if (![...fProg.options].some(o => o.value === prog)) fProg.insertAdjacentHTML('beforeend', `<option>${esc(prog)}</option>`);
-    fProg.value = prog;
-    fProg.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  bindTalkForm();
 }

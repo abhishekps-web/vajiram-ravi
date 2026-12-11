@@ -54,7 +54,7 @@ export default function FaqPage() {
             <p className="cf-help__k">{P.help.k}</p>
             <p className="cf-help__t">{P.help.t}</p>
             <p className="cf-help__p">{P.help.p}</p>
-            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{S.cta}</Button>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{S.cta}</Button>
           </div>
         </SideIndex>
       </div>

@@ -192,7 +192,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <p className="cf-help__k">{FAQ_PAGE.help.k}</p>
             <p className="cf-help__t">{FAQ_PAGE.help.t}</p>
             <p className="cf-help__p">{FAQ_PAGE.help.p}</p>
-            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{FAQ_SECTION.cta}</Button>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{FAQ_SECTION.cta}</Button>
           </div>
         </div>
         <SideIndex title={P.sideTitle} items={index} prefix="fee-" hashKey="toc" tabs style={{ '--d': '.2s' }}>
@@ -202,7 +202,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
             <p className="cf-help__k">{FAQ_PAGE.help.k}</p>
             <p className="cf-help__t">{FAQ_PAGE.help.t}</p>
             <p className="cf-help__p">{FAQ_PAGE.help.p}</p>
-            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="">{FAQ_SECTION.cta}</Button>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">{FAQ_SECTION.cta}</Button>
           </div>
         </SideIndex>
       </div>

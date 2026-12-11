@@ -107,7 +107,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
                 them, which two buttons side by side leave no room for */}
             <div className="cu:grid cu:grid-cols-2 cu:gap-2.5">
               <Button href="/#contact" fullWidth shadow={false} data-talk="">{P.card.primary}</Button>
-              <Button href="/#contact" variant="outline" fullWidth shadow={false} data-talk="">{P.card.secondary}</Button>
+              <Button href="/#contact" variant="outline" fullWidth shadow={false} data-talk="expert">{P.card.secondary}</Button>
             </div>
             <p className="cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)">{startsOn && <>{startsOn}{' · '}</>}<b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>
           </div>

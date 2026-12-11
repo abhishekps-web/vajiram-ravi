@@ -11,7 +11,7 @@ const slideName = s => (s.topper ? `AIR ${s.topper.rank}: ${s.topper.name}` : s.
 
 const imageLoading = first => (first ? { fetchPriority: 'high' } : { loading: 'lazy' });
 const delay = seconds => ({ '--d': `${seconds}s` });
-const btnProps = b => ({ href: b.href, ...(b.ext ? { target: '_blank', rel: 'noopener' } : {}), ...(b.prog ? { 'data-prog': b.prog } : {}) });
+const btnProps = b => ({ href: b.href, ...(b.ext ? { target: '_blank', rel: 'noopener' } : {}), ...(b.prog ? { 'data-prog': b.prog } : {}), ...(b.talk ? { 'data-talk': b.talk === true ? '' : b.talk } : {}) });
 
 
 const CARD = [
@@ -268,6 +268,7 @@ export function initHeroCarousel() {
     b.querySelectorAll('.btn__t').forEach(t => { t.textContent = d.t; });
     b.setAttribute('href', d.href);
     if (d.prog) b.dataset.prog = d.prog; else delete b.dataset.prog;
+    if (d.talk) b.dataset.talk = d.talk === true ? '' : d.talk; else delete b.dataset.talk;
     if (d.ext) { b.target = '_blank'; b.rel = 'noopener'; } else { b.removeAttribute('target'); b.removeAttribute('rel'); }
   });
   const swapCopy = sl => {

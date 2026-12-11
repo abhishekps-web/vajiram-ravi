@@ -75,7 +75,7 @@ export default function CourseHero({ v }) {
         </p>
       )}
       <p className="rv cu:mt-5 cu:mb-0 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
-        <Button href="/#contact" variant="outline" size="sm" iconEnd="arrow" className="btn--fit cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="">{P.hero.enquire}</Button>
+        <Button href="/#contact" variant="outline" size="sm" iconEnd="arrow" className="btn--fit cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="expert">{P.hero.enquire}</Button>
       </p>
       </div>
       {v.strip?.length > 1 && (
