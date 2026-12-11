@@ -161,10 +161,10 @@ function Rich({ p }) {
 // side and 20px from it (24px and 8px on phones, so the short titles fit one line there: "UPSC Prelims Papers" needs 236px; user 2026-12-11, "can we make this a single line"; was 40px and 12px); the title keeps its own serif type. The text sections' titles stay left
 const RULE = 'cu:flex! cu:items-center cu:justify-center cu:gap-5 cu:text-center cu:text-balance cu:before:content-[""] cu:after:content-[""] cu:before:[flex:0_1_200px] cu:after:[flex:0_1_200px] cu:before:h-[2px] cu:after:h-[2px] cu:before:bg-[linear-gradient(90deg,rgb(194_65_12/0),rgb(194_65_12/.55))] cu:after:bg-[linear-gradient(270deg,rgb(194_65_12/0),rgb(194_65_12/.55))] cu:max-[760px]:gap-2 cu:max-[760px]:before:basis-6 cu:max-[760px]:after:basis-6';
 
-function Head({ id, label, rule }) {
+function Head({ id, label, rule, center }) {
   return (
-    <header className="cf-group__head">
-      <h2 id={`pyqh-${id}`} className={`cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]! ${rule ? RULE : ''}`}>{label}</h2>
+    <header className={`cf-group__head${center ? ' cu:justify-center! cu:text-center' : ''}`}>
+      <h2 id={`pyqh-${id}`} className={`cf-group__t cu:font-medium! cu:[font-size:clamp(26px,2.8vw,40px)]! ${rule ? RULE : ''}${center ? ' cu:w-full cu:text-center!' : ''}`}>{label}</h2>
     </header>
   );
 }
@@ -317,8 +317,9 @@ export default function PyqPage({ page: P, sets, text: X }) {
       <div className="cf-cols cu:grid-cols-1! cu:pt-[calc(var(--sec-y)*.65)]! cu:pb-[calc(var(--sec-y)*.65)]!">
         <div className="cf-main">
             <section id={`pyq-${X.benefits.id}`} className="cf-group cu:mt-0!" aria-labelledby={`pyqh-${X.benefits.id}`}>
-              <Head id={X.benefits.id} label={X.benefits.title} />
-              <p className={P_TXT}><Rich p={X.benefits.lead} /></p>
+              {/* the title and its lead centred (user 2026-12-11, "make the heading and the sub centre aligned"); the cards stay as they are */}
+              <Head id={X.benefits.id} label={X.benefits.title} center />
+              <p className={`${P_TXT} cu:mx-auto cu:text-center cu:text-balance!`}><Rich p={X.benefits.lead} /></p>
               {/* the points as cards (user 2026-12-11, "can we make this section as cards"; were a diamond list): the shared
                   ReasonCards of /answer-sheets' Importance and the homepage Why, the icon disc beside the title, the text under both,
                   two by two (four points: three across left the fourth alone), a swipe row with its own dots on phones (bound by initReasonDots below) */}

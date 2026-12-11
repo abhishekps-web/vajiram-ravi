@@ -91,7 +91,7 @@ export default function MagazineHero({ v }) {
              cover, and a stack sticky in the whole card slid down over them (user 2026-12-10, "overlay issue in this screen size");
              held to its row it stops above them and still follows the longer intro (user, "now the stickiness is missing") */
           <div className="cu:self-stretch cu:max-[760px]:hidden">
-          <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:sticky cu:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)]`}>
+          <Stack data-stick="" {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className={`${v.edition ? '' : 'cu:group'} cu:relative cu:block cu:sticky cu:top-[calc(var(--hdr-h,68px)+var(--hdr-gap,12px)+24px)]`}>
             <span className="cu:relative cu:block cu:w-[62%] cu:mx-auto">
               {v.issues.slice(1, 3).map((it, k) => (
                 <span key={it.key} className={`cu:absolute cu:inset-0 cu:origin-bottom cu:[transition:transform_.5s_var(--spring,ease)] cu:motion-reduce:transition-none ${k ? STACK_L : STACK_R}`}>
@@ -113,7 +113,7 @@ export default function MagazineHero({ v }) {
                 the issue as the stack does (a yearly booklet's is no link) */}
             <div className="cu:max-[760px]:flex cu:max-[760px]:items-center cu:max-[760px]:gap-4">
               {!W?.video && (
-                <Stack {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className="cu:block cu:flex-none cu:w-[88px] cu:min-[761px]:hidden">
+                <Stack data-stick="" {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className="cu:block cu:flex-none cu:w-[88px] cu:min-[761px]:hidden">
                   <IssueCover issue={v.poster || L} name={v.coverName} eager a4={v.a4} />
                 </Stack>
               )}
@@ -192,7 +192,7 @@ export default function MagazineHero({ v }) {
 
           {v.strip && (
           <div className={FIGS_COL}>
-          <ul className={FIGS}>
+          <ul className={FIGS} data-stick="">
             {v.strip.map(([k, val]) => (
               <li key={k} className={FIG}>
                 {/* the course overview figures' pair (30px serif over a 14.5px warm-grey label; 24px on phones), larger than the
@@ -233,7 +233,35 @@ export function initMagazineVideo() {
 
 // Read more / Show less on the hero intro; binds once per box
 const EASE = 'cubic-bezier(.45,0,.2,1)';
+// the hero card's cover stack and figures are sticky beside a long intro (user 2026-12-09). With Read more closed their cells are 0
+// to 19px taller than they are, so on scroll they held for those pixels and moved on, a jump (user 2026-12-11, "i am experiencing a
+// jump while scrolling"). Closed, each takes its cell's full height, so it has no room and never holds; opening grows that room with
+// the text's eased height and closing shrinks it, so nothing snaps (turning the sticky on and off snapped up to 19px, "show less show
+// more animation there is jump"). Measured closed only: at load, once the fonts are in, after Show less and on resize.
+function fitStick() {
+  document.querySelectorAll('[data-mag] article').forEach((card) => {
+    if (card.querySelector('[data-mag-intro][data-open]')) return;
+    const els = [...card.querySelectorAll('[data-stick]')];
+    els.forEach((el) => { el.style.minHeight = ''; });
+    els.forEach((el) => {
+      if (getComputedStyle(el).position !== 'sticky') return;
+      const p = el.parentElement;
+      const cs = getComputedStyle(p);
+      const h = p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (h > el.offsetHeight) el.style.minHeight = `${h}px`;
+    });
+  });
+}
+
 export function initMagazineIntro() {
+  if (!window.__magFit) {
+    window.__magFit = true;
+    let raf = 0;
+    const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fitStick); };
+    window.addEventListener('resize', later);
+    document.fonts?.ready.then(later);
+  }
+  fitStick();
   document.querySelectorAll('[data-mag-intro]').forEach((box) => {
     if (box.dataset.bound) return;
     box.dataset.bound = '1';
@@ -307,7 +335,7 @@ export function initMagazineIntro() {
       if (open) extras.forEach((q, i) => q.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: 120 + i * 60, easing: EASE, fill: 'backwards' }));
       else fades = extras.map((q) => q.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: EASE, fill: 'forwards' }));
       run.onfinish = () => {
-        if (!open) box.removeAttribute('data-open');
+        if (!open) { box.removeAttribute('data-open'); fitStick(); }
         release();
         fades.forEach((f) => f.cancel());
         fades = [];

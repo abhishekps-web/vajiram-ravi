@@ -47,7 +47,7 @@ export default function CourseReviews({ v }) {
             {v.reviews.items.map(([n, t, name, mode, y], i) => (
               <li key={name} className="rv cu:max-[640px]:shrink-0 cu:max-[640px]:basis-full cu:max-[640px]:snap-start cu:flex cu:flex-col cu:gap-2 cu:pt-[18px] cu:px-[28px] cu:pb-[14px] cu:max-[640px]:px-5 cu:rounded-(--r-card) cu:paper-card cu:text-[#1B2A52] cu:[transition:transform_.5s_var(--ease)] cu:motion-reduce:transition-none cu:fine:hover:[transform:translateY(-6px)_rotate(-.8deg)_scale(1.02)]" style={{ '--d': `${0.14 + i * 0.06}s` }}>
                 <span className="cu:flex cu:items-center cu:gap-2 cu:[font:700_14.5px/1_var(--f)] cu:tabular-nums cu:text-[#1B2A52]"><span aria-hidden="true">{n.toFixed(1)}</span>{rvStars(n, P.reviewsStars(n))}</span>
-                <blockquote className='cu:m-0 cu:flex-1 cu:[font:500_22px/26px_Caveat,"Segoe_Script",cursive] cu:text-[#1B2A52] cu:text-pretty cu:max-[460px]:text-[19px] cu:max-[460px]:leading-[23px]'>{t}</blockquote>
+                <blockquote className='cu:m-0 cu:flex-1 cu:[font:500_25px/30px_Caveat,"Segoe_Script",cursive] cu:text-[#1B2A52] cu:text-pretty cu:max-[460px]:text-[22px] cu:max-[460px]:leading-[27px]'>{t}</blockquote>
                 <footer className="cu:pt-[6px] cu:[border-top:1px_solid_rgba(27,42,82,.25)]">
                   <p className="cu:grid cu:m-0">
                     <b className='cu:[font:600_15.5px/1.35_var(--f)] cu:text-[#1B2A52]'>{name}</b>
