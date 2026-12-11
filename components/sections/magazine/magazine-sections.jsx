@@ -4,7 +4,7 @@ import Button from '@/components/ui/button';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import Resources from '@/components/sections/home/resources';
 import { photoSrcSet } from '@/lib/photo';
-import { SEC, Head, H2, LEAD_K, Diamond, VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { SEC, Head, H2, LEAD_K, Diamond, VideoFacade, Linked } from '@/components/sections/magazine/magazine-ui';
 // the shared 36px FAQ title (FAQ_TITLE_36) at Kevin's 1.08 line height, as his /study-materials FAQ (user 2026-12-11)
 const FAQ_TITLE_MAG = 'cu:[font:500_clamp(26px,2.8vw,40px)/1.08_var(--f-title,Newsreader,Georgia,serif)]! cu:tracking-[-.01em]!';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
@@ -29,7 +29,7 @@ export function MagazineInside({ v, wrap }) {
   return (
     <SectionWrapper id="inside" labelledBy="insideH" {...wrap} className={SEC}>
       <Head id="insideH" title={s.title} lead={s.lead} width={s.leadWidth} />
-      {s.table ? <Compare t={s.table} /> : <Panel items={s.items} icons={s.icons} />}
+      {s.table ? <Compare t={s.table} /> : <Panel items={s.items} icons={s.icons} divide={s.divide} />}
       <Note note={s.note} />
     </SectionWrapper>
   );
@@ -41,8 +41,9 @@ export function MagazineInside({ v, wrap }) {
 function Note({ note }) {
   if (!note) return null;
   return (
-    <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${T_SMALL}`} style={{ '--d': '0.3s' }}>
-      <b className="cu:font-semibold cu:text-(--ink)">{note.label}{note.sep || '.'}</b> {note.link ? <NoteText note={note} /> : note.text}
+    <p className={`rv cu:mt-6 cu:mb-0 cu:max-w-none cu:text-pretty ${note.label ? T_SMALL : LEAD_K}`} style={{ '--d': '0.3s' }}>
+      {/* no label: a closing paragraph in the note's place (GS Mains Probable's "With more enrichment …", user 2026-12-11) */}
+      {note.label && <><b className="cu:font-semibold cu:text-(--ink)">{note.label}{note.sep || '.'}</b> </>}{note.link ? <NoteText note={note} /> : note.text}
     </p>
   );
 }
@@ -240,15 +241,19 @@ function Compare({ t }) {
   );
 }
 
-function Panel({ items, icons }) {
+// divide: a hairline between the two columns, the panel's own ring colour, in the middle of the 40px gap (a line across between the
+// two on phones, where they stack); opt-in for a two-item panel (GS Mains Probable's Volume 1 / 2; user 2026-12-11, "add a separation
+// line in centre"); an odd count would leave a line beside an empty cell
+const DIVIDE = "cu:relative cu:before:absolute cu:before:content-[''] cu:before:bg-[rgb(194_65_12/.14)] cu:min-[641px]:before:-left-5 cu:min-[641px]:before:inset-y-0 cu:min-[641px]:before:w-px cu:max-[640px]:before:-top-2.5 cu:max-[640px]:before:inset-x-0 cu:max-[640px]:before:h-px";
+function Panel({ items, icons, divide }) {
   return (
     <ul className="rv cu:grid cu:grid-cols-2 cu:gap-x-10 cu:gap-y-[26px] cu:mx-0 cu:mb-0 cu:mt-(--hd-gap) cu:py-[30px] cu:px-8 cu:list-none cu:rounded-(--r-card,16px) cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgb(194_65_12/.14)] cu:max-[640px]:grid-cols-1 cu:max-[640px]:gap-5 cu:max-[640px]:py-[22px] cu:max-[640px]:px-5" style={{ '--d': '0.12s' }}>
       {items.map(([b, t], i) => (
-        <li key={b} className="rv cu:flex cu:items-start cu:gap-4" style={{ '--d': `${0.16 + (i % 2) * 0.06 + Math.floor(i / 2) * 0.06}s` }}>
+        <li key={b} className={`rv cu:flex cu:items-start cu:gap-4${divide && i % 2 ? ` ${DIVIDE}` : ''}`} style={{ '--d': `${0.16 + (i % 2) * 0.06 + Math.floor(i / 2) * 0.06}s` }}>
           <span className="cu:shrink-0 cu:mt-px cu:text-(--brand) cu:[&>svg]:size-7"><Icon name={icons?.[i]} /></span>
           <div>
             <h3 className={`cu:m-0 cu:text-balance ${T_ITEM}`}>{b}</h3>
-            <p className={`cu:mt-1 cu:mb-0 ${T_BODY}`}>{t}</p>
+            <p className={`cu:mt-1 cu:mb-0 ${T_BODY}`}><Linked p={t} /></p>
           </div>
         </li>
       ))}
@@ -302,6 +307,8 @@ export function MagazineWhy({ v, wrap }) {
   // add read more"); closed, the photograph stretches to the text column, its foot level with the Read button (user 2026-12-10, "if we
   // increase the image height then we could align it with the read aug cta"), and opened it keeps that height (data-rm-hold)
   const shown = s.more === true ? 1 : s.more || 0;
+  // a paragraph may carry a link ({ text, link: { text, href } }, the official page's own; GS Mains Probable's Compilation, 2026-12-11)
+  const para = (p) => <Linked p={p} />;
   const more = shown > 0 && s.body.length > shown;
   return (
     <SectionWrapper id="why-monthly" labelledBy="whyH" {...wrap} className={SEC}>
@@ -323,11 +330,11 @@ export function MagazineWhy({ v, wrap }) {
             {more ? (
               <div id="whyBody" data-mag-intro="" className="cu:group/intro">
                 <div data-mag-intro-text="">
-                  {s.body.map((p, i) => <p key={i} data-rm-extra={i >= shown ? '' : undefined} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in-sm)' : 'cu:mt-4'}${i >= shown ? ' cu:hidden cu:group-data-[open]/intro:block' : ''} ${P_BODY}`}>{p}</p>)}
+                  {s.body.map((p, i) => <p key={i} data-rm-extra={i >= shown ? '' : undefined} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in-sm)' : 'cu:mt-4'}${i >= shown ? ' cu:hidden cu:group-data-[open]/intro:block' : ''} ${P_BODY}`}>{para(p)}</p>)}
                 </div>
                 <ReadMoreButton controls="whyBody" className="cu:mt-2" />
               </div>
-            ) : s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in-sm)' : 'cu:mt-4'} ${P_BODY}`}>{p}</p>)}
+            ) : s.body.map((p, i) => <p key={i} className={`cu:mb-0 ${!i ? 'cu:mt-(--hd-in-sm)' : 'cu:mt-4'} ${P_BODY}`}>{para(p)}</p>)}
             {/* a list in the body (The Analyst's four benefits), with the brand diamond, then its closing line */}
             {s.points?.length > 0 && (
               <ul className="cu:m-0 cu:mt-4 cu:p-0 cu:list-none cu:flex cu:flex-col cu:gap-3">

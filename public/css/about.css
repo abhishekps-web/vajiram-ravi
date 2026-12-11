@@ -504,6 +504,9 @@ main.ab.ab-page {
    for every page from the fee structure page"; it sat 18px higher here) */
 @media (max-width: 760px) { .ab-page #about-head [data-back] { margin-top: 18px; } }
 
+/* section titles fill their first line, as on the magazine pages (user 2026-12-11, "lot of empty space in the right side, check the
+   overall pages", "Fill first, no lone word"; v49.css [data-mag] h2) */
+.ab-page .h2.h2--sec { text-wrap: pretty; }
 /* every section head centred on phones (user 2026-12-11, "center align" on How it started and Leadership; reverses the 2026-12-09
    left-aligned phone heads): the left-align rules are gone, so Who we are, Values, Leadership, Faculty and Contact us keep their
    centred desktop heads; How it started, left beside its photograph from 901px, is centred once it stacks under it */

@@ -3,7 +3,7 @@ import PageHero from '@/components/ui/page-hero';
 import { T_CAPS, T_BODY } from '@/components/ui/type';
 import { MAGAZINE_PAGE as P } from '@/lib/data/magazines';
 import { IssueCover } from '@/components/sections/magazine/magazine-cover';
-import { VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { VideoFacade, Linked } from '@/components/sections/magazine/magazine-ui';
 import { DL_DISC, DL_ROLL, fileName } from '@/components/sections/magazine/magazine-actions';
 
 // The hero is the study-material pages' own (user 2026-12-05, "we followed the same course detail pattern in the magazine pages, it
@@ -111,6 +111,15 @@ export default function MagazineHero({ v }) {
                 thumbnail to the left of the label and title (user 2026-12-10, "why there is no image in the mobile view", then
                 "thumbnail by title"); the one cover, no fanned issues; decorative and out of the tab order like the stack, a tap opens
                 the issue as the stack does (a yearly booklet's is no link) */}
+            {/* introHead: the official page's own order inside the card, its opening paragraphs (under the h1 there, no heading of
+                their own), then its heading and the paragraph under it (The Analyst; user 2026-12-11, "follow this exact section heading and
+                content order"): no caps label or title on top, all shown, no Read more (it would hide the heading) */}
+            {v.introHead ? v.intro.map((p, i) => (
+              <div key={i}>
+                {i === v.introHead && <h2 id="magLatestH" className={`cu:mt-6 ${'cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance'}`}>{v.heading}</h2>}
+                <p className={`${!i ? 'cu:mt-0' : i === v.introHead ? 'cu:mt-(--hd-in)' : 'cu:mt-3'} cu:mb-0 cu:text-pretty ${T_BODY}`}><Linked p={p} /></p>
+              </div>
+            )) : <>
             <div className="cu:max-[760px]:flex cu:max-[760px]:items-center cu:max-[760px]:gap-4">
               {!W?.video && (
                 <Stack data-stick="" {...(v.edition ? {} : { href: stackLink, target: '_blank', rel: 'noopener', tabIndex: -1 })} aria-hidden="true" className="cu:block cu:flex-none cu:w-[88px] cu:min-[761px]:hidden">
@@ -134,14 +143,15 @@ export default function MagazineHero({ v }) {
                 user 2026-12-05, "follow this exact IA"); `initMagazineIntro` toggles `data-open` */}
             {/* a short intro beside its cover is shown whole (introOpen: The Analyst; user 2026-12-08, "why read more when you have
                 enough space") */}
-            {v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>)}
-            {!v.introOpen && v.intro?.length > 0 && (
+            </>}
+            {!v.introHead && v.introOpen && v.intro.map((p, i) => <p key={i} className={`${i ? 'cu:mt-3' : 'cu:mt-(--hd-in)'} cu:mb-0 cu:text-pretty ${T_BODY}`}><Linked p={p} /></p>)}
+            {!v.introHead && !v.introOpen && v.intro?.length > 0 && (
               <div id="magIntro" data-mag-intro="" className="cu:group/intro cu:mt-(--hd-in)">
                 {/* the paragraphs in a box of their own, the one that eases open and shut, so Show less / Read more follows its
                     edge instead of being clipped by it (user 2026-12-09, "when show less is clicked … the text has bit of a problem") */}
                 <div data-mag-intro-text="">
                 {v.intro.map((p, i) => (
-                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : `cu:m-0 ${v.introLines === 5 ? 'cu:line-clamp-5' : 'cu:line-clamp-2'} cu:group-data-[open]/intro:line-clamp-none`} cu:mb-0 cu:text-pretty ${T_BODY}`}>{p}</p>
+                  <p key={i} className={`${i ? 'cu:hidden cu:mt-3 cu:group-data-[open]/intro:block' : `cu:m-0 ${v.introLines === 5 ? 'cu:line-clamp-5' : 'cu:line-clamp-2'} cu:group-data-[open]/intro:line-clamp-none`} cu:mb-0 cu:text-pretty ${T_BODY}`}><Linked p={p} /></p>
                 ))}
                 </div>
                 <ReadMoreButton controls="magIntro" />

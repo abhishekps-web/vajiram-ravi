@@ -2,16 +2,22 @@ import Button, { setButtonLoading } from '@/components/ui/button';
 import { $, $$, esc, PHONE, SITE } from '@/lib/site';
 import { CATS } from '@/lib/data/courses';
 import { BATCHES } from '@/lib/data/batches';
-import { TIMES, MSG, SUPPORT_FORM, SUPPORT_MSG } from '@/lib/data/talk-to-us';
+import { TIMES, MSG, MSG_EMAIL_REQUIRED, SUPPORT_FORM, SUPPORT_MSG } from '@/lib/data/talk-to-us';
 import '@/app/tailwind-sections.css';
 
-const FORM = [
-  'cu:relative cu:self-start cu:pt-[34px] cu:px-[40px] cu:pb-[30px] cu:max-[600px]:pt-[30px] cu:max-[600px]:px-[28px] cu:max-[600px]:pb-[26px]',
-  'cu:rounded-(--r-form) cu:bg-white cu:text-(--ink) cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)]',
+const FORM_BOX = [
+  'cu:relative cu:self-start cu:pt-[34px] cu:px-[40px] cu:pb-[30px] cu:max-[600px]:pt-[30px] cu:max-[600px]:px-[28px] cu:max-[600px]:pb-[26px] cu:text-(--ink)',
   'cu:min-[901px]:max-[1100px]:w-full cu:min-[901px]:max-[1100px]:max-w-[720px]',
+].join(' ');
+// the white card with its gold frame; exported for the contact page, whose card holds the tabs and both forms (`bare` forms)
+export const FORM_CARD = [
+  'cu:rounded-(--r-form) cu:bg-white cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)]',
   'cu:before:absolute cu:before:inset-[12px] cu:before:pointer-events-none cu:before:border-[16px] cu:before:border-solid cu:before:border-transparent',
   'cu:before:[border-image:url(/assets/img/patterns/frame.svg)_16_/_1_/_0_stretch]',
 ].join(' ');
+const FORM = `${FORM_BOX} ${FORM_CARD}`;
+// bare: the form inside a card drawn by its page (the contact page's tabs sit above it in the same card), so no surface and a short top
+const FORM_BARE = `${FORM_BOX} cu:pt-[18px]! cu:max-[600px]:pt-[16px]!`;
 
 const EYEBROW = 'cu:m-0 cu:[font:700_11.5px/1.2_var(--f)] cu:tracking-[.16em] cu:uppercase cu:text-(--brand)';
 
@@ -54,6 +60,18 @@ const CONSENT_LINK = [
 
 const DONE = 'cu:hidden cu:[.done_&]:flex cu:absolute cu:inset-0 cu:flex-col cu:justify-center cu:p-[28px] cu:rounded-[20px] cu:bg-white';
 
+// the query clause (both tabs): one line that grows as it fills (user 2026-12-11, "it can expand as we type like earlier so we will save
+// some space"; a three-line box was tried the same day and did not fit the screen)
+const S_AREA = `${INPUT} cu:h-auto! cu:min-h-[1.5em] cu:resize-none cu:overflow-hidden cu:[field-sizing:content] cu:whitespace-normal`;
+
+function QueryLine({ id, say, label, placeholder }) {
+  return (
+    <Clause say={say} label={label} htmlFor={id}>
+      <textarea id={id} className={S_AREA} name="query" rows="1" required minLength="5" placeholder={placeholder} aria-label={label} />
+    </Clause>
+  );
+}
+
 function Clause({ say, label, htmlFor, tel, children }) {
   return (
     <span className={CLAUSE}>
@@ -64,13 +82,17 @@ function Clause({ say, label, htmlFor, tel, children }) {
   );
 }
 
+// query, emailRequired, times: the contact page's form, after the official one (user 2026-12-11): its required query line (the Help &
+// support form's own "My query is about" clause), a required email and the official call times. Off by default, so the homepage, the
+// "Let's talk" pop-up and the course page keep their form.
 // preset: the programme the form starts on (a course page passes its own course; user 2026-12-04, "and I'm preparing for, should be in
 // a filled state depending the course"). The "Let's talk" form on that page starts on it too (bindTalkForm reads it from the page's form).
-export default function TalkForm({ p = '', className = '', style, source = 'homepage', close = null, preset = '' }) {
+export default function TalkForm({ p = '', className = '', style, source = 'homepage', close = null, preset = '', query = false, emailRequired = false, times = TIMES, bare = false, h: H = 'h3' }) {
+  const Q = SUPPORT_FORM.fields.sQuery;
   return (
-    <form className={`${FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source} data-preset={preset || undefined}>
+    <form className={`${bare ? FORM_BARE : FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source} data-preset={preset || undefined}>
       {close}
-      <h3 className={EYEBROW} id={`${p}formH`}>Book your free session today!</h3>
+      <H className={EYEBROW} id={`${p}formH`}>Book your free session today!</H>
       <p className={SENT}>
         <Clause say="Hi, I'm " label="Full name" htmlFor={`${p}fName`}>
           <input id={`${p}fName`} className={INPUT} name="name" autoComplete="name" required placeholder="your full name" aria-label="Your full name" />
@@ -88,12 +110,13 @@ export default function TalkForm({ p = '', className = '', style, source = 'home
         <Clause say="in the " label="Preferred time for the call" htmlFor={`${p}fTime`}>
           <select id={`${p}fTime`} className={SELECT} name="time" required aria-label="Preferred time for the call">
             <option value="">preferred time</option>
-            {TIMES.map(t => <option key={t}>{t}</option>)}
+            {times.map(t => <option key={t}>{t}</option>)}
           </select>
         </Clause>
-        <Clause say="or email me on " label="Email (optional)" htmlFor={`${p}fEmail`}>
-          <input id={`${p}fEmail`} className={INPUT} name="email" type="email" autoComplete="email" placeholder="you@email.com" aria-label="Your email, optional" />
+        <Clause say="or email me on " label={emailRequired ? 'Email' : 'Email (optional)'} htmlFor={`${p}fEmail`}>
+          <input id={`${p}fEmail`} className={INPUT} name="email" type="email" autoComplete="email" required={emailRequired} placeholder="you@email.com" aria-label={emailRequired ? 'Your email' : 'Your email, optional'} />
         </Clause>
+        {query && <QueryLine id={`${p}fQuery`} say={Q.say} label={Q.label} placeholder={Q.placeholder} />}
       </p>
       <p className={ERR} id={`${p}formErr`} role="alert" />
       <Button type="submit" id={`${p}formBtn`} fullWidth iconEnd="arrow" className="cu:mt-[18px]">Book a free session</Button>
@@ -103,26 +126,21 @@ export default function TalkForm({ p = '', className = '', style, source = 'home
         <a className={CONSENT_LINK} href={`${SITE}privacy-policy/`} target="_blank" rel="noopener">Privacy Policy</a> for details.
       </p>
       <div className={DONE} id={`${p}formOk`} role="status" tabIndex="-1">
-        <h3 className={EYEBROW}>Request received</h3>
+        <H className={EYEBROW}>Request received</H>
         <p id={`${p}okMsg`} />
       </div>
     </form>
   );
 }
 
-const S_AREA = `${INPUT} cu:h-auto! cu:min-h-[1.5em] cu:resize-none cu:overflow-hidden cu:[field-sizing:content] cu:whitespace-normal`;
-
-export function SupportForm({ p = 's-', className = '', style, source = 'contact-support' }) {
+export function SupportForm({ p = 's-', className = '', style, source = 'contact-support', bare = false, h: H = 'h3' }) {
   const F = SUPPORT_FORM.fields;
   return (
-    <form className={`${FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source}>
-      <h3 className={EYEBROW} id={`${p}formH`}>{SUPPORT_FORM.title}</h3>
+    <form className={`${bare ? FORM_BARE : FORM} ${className}`} style={style} id={`${p}form`} noValidate data-endpoint="" data-source={source}>
+      <H className={EYEBROW} id={`${p}formH`}>{SUPPORT_FORM.title}</H>
       <p className={SENT}>
         <Clause say={F.sName.say} label={F.sName.label} htmlFor={`${p}sName`}>
           <input id={`${p}sName`} className={INPUT} name="name" autoComplete="name" required placeholder={F.sName.placeholder} aria-label={F.sName.label} />
-        </Clause>
-        <Clause say={F.sQuery.say} label={F.sQuery.label} htmlFor={`${p}sQuery`}>
-          <textarea id={`${p}sQuery`} className={S_AREA} name="query" rows="1" required minLength="5" placeholder={F.sQuery.placeholder} aria-label={F.sQuery.label} />
         </Clause>
         <Clause say={F.sPhone.say} label={F.sPhone.label} htmlFor={`${p}sPhone`} tel>
           <span className="cu:[font:600_1.05em_Caveat,cursive] cu:text-[rgba(27,42,82,.6)]" aria-hidden="true">+91</span>
@@ -131,6 +149,7 @@ export function SupportForm({ p = 's-', className = '', style, source = 'contact
         <Clause say={F.sEmail.say} label={F.sEmail.label} htmlFor={`${p}sEmail`}>
           <input id={`${p}sEmail`} className={INPUT} name="email" type="email" autoComplete="email" required placeholder={F.sEmail.placeholder} aria-label={F.sEmail.label} />
         </Clause>
+        <QueryLine id={`${p}sQuery`} say={F.sQuery.say} label={F.sQuery.label} placeholder={F.sQuery.placeholder} />
       </p>
       <p className={ERR} id={`${p}formErr`} role="alert" />
       <Button type="submit" id={`${p}formBtn`} fullWidth iconEnd="arrow" className="cu:mt-[18px]">{SUPPORT_FORM.submit}</Button>
@@ -139,7 +158,7 @@ export function SupportForm({ p = 's-', className = '', style, source = 'contact
         <a className={CONSENT_LINK} href={`${SITE}privacy-policy/`} target="_blank" rel="noopener">Privacy Policy</a> for details.
       </p>
       <div className={DONE} id={`${p}formOk`} role="status" tabIndex="-1">
-        <h3 className={EYEBROW}>Query received</h3>
+        <H className={EYEBROW}>Query received</H>
         <p id={`${p}okMsg`} />
       </div>
     </form>
@@ -194,8 +213,9 @@ export function bindTalkForm(p = '') {
   const form = $(`#${p}form`);
   if (!form || form._bound) return form;
   form._bound = true;
-  const field = Object.fromEntries(Object.keys(MSG).map(id => [id, $(`#${p}${id}`)]));
-  const { fName, fPhone, fProg, fTime } = field;
+  const field = Object.fromEntries(Object.keys(MSG).map(id => [id, $(`#${p}${id}`)]).filter(([, el]) => el));
+  const { fName, fPhone, fProg, fTime, fQuery } = field;
+  const msg = k => (k === 'fEmail' && field.fEmail.required ? MSG_EMAIL_REQUIRED : MSG[k]);
   const err = $(`#${p}formErr`), btn = $(`#${p}formBtn`);
 
   fProg.insertAdjacentHTML('beforeend', CATS.map(c => optgroup(c.t, c.courses)).join('') + optgroup('Upcoming batches', BATCHES.map(b => b.full)));
@@ -216,8 +236,9 @@ export function bindTalkForm(p = '') {
     if (btn.disabled) return;
     $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid'));
     fName.value = fName.value.trim();
+    if (fQuery) fQuery.value = fQuery.value.trim();
     const bad = Object.keys(field).find(k => !field[k].checkValidity());
-    if (bad) { field[bad].setAttribute('aria-invalid', 'true'); err.textContent = MSG[bad]; field[bad].focus(); return; }
+    if (bad) { field[bad].setAttribute('aria-invalid', 'true'); err.textContent = msg(bad); field[bad].focus(); return; }
 
     err.textContent = '';
     setButtonLoading(btn, true, 'Sending…');

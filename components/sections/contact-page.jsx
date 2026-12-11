@@ -1,6 +1,9 @@
 import TalkToUs from '@/components/sections/home/talk-to-us';
-import TalkForm, { bindTalkForm, SupportForm, bindSupportForm } from '@/components/ui/talk-form';
+import TalkForm, { bindTalkForm, SupportForm, bindSupportForm, FORM_CARD } from '@/components/ui/talk-form';
+import { TIMES_OFFICIAL } from '@/lib/data/talk-to-us';
 import Tabs, { initTabs } from '@/components/ui/tabs';
+import Button from '@/components/ui/button';
+import { VisitCard } from '@/components/sections/home/contact-us';
 import { CONTACT_PAGE as P, CENTRE } from '@/lib/data/contact';
 
 const FORM_ID = 'c-';
@@ -11,42 +14,86 @@ const SUPPORT_ID = 's-';
 const SCREEN = 'cu:min-h-[calc(100svh-var(--hdr-h)-var(--hdr-gap))] cu:flex cu:flex-col cu:justify-center cu:*:w-full cu:before:[translate:var(--bgx,0px)_var(--bgy,0px)] cu:fine:hover:before:[transform:none]!';
 const COLS = 'cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,600px)]! cu:min-[1101px]:gap-x-[clamp(48px,7vw,120px)]! cu:[&>div:first-child>.h2]:m-0';
 
-const TXT = 'cu:m-0 cu:max-w-[540px] cu:[font:400_clamp(18px,1.5vw,21px)/1.6_var(--f)] cu:text-white cu:text-pretty';
 const LINK = 'cu:text-white cu:font-semibold cu:underline cu:decoration-1 cu:underline-offset-4 cu:decoration-white/60 cu:[transition:text-decoration-color_.3s_var(--ease)] cu:fine:hover:decoration-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-white cu:rounded-[2px] cu:whitespace-nowrap';
-const RULE = 'cu:block cu:h-px cu:max-w-[540px] cu:my-[clamp(28px,4svh,48px)] cu:bg-[linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.15))] cu:origin-left cu:[transition:transform_1s_var(--ease)_.5s] cu:[.fx-on_.rv:not(.in)_&]:scale-x-0';
-const MAP = 'cu:group/map cu:relative cu:flex-none cu:size-[clamp(140px,11vw,168px)] cu:rounded-(--r-card) cu:overflow-hidden cu:bg-[#F3E8D6] cu:shadow-[0_18px_36px_-22px_rgba(43,18,6,.6)] cu:[transition:translate_.4s_var(--ease),box-shadow_.4s_var(--ease)] cu:fine:hover:-translate-y-1 cu:fine:hover:shadow-[0_24px_44px_-22px_rgba(43,18,6,.7)] cu:max-[480px]:size-[120px]';
 // both forms share one cell and the box keeps the taller one's height, so switching tabs moves nothing (user 2026-12-11, "there
 // is a jump while switching the tabs": the column is centred in a full-screen section, so a 64px shorter form moved the tabs 32px)
-const PANELS = 'cu:grid cu:items-start';
+const PANELS = 'cu:relative cu:z-[1] cu:grid cu:items-start';
+// the tabs inside the form card (user 2026-12-11, "if we are able to merge this tab course counselling and help and support inside the
+// card will be able to save space"; the course fee card's plan tabs are the precedent): one white card (`CARD`, the form's own surface
+// and gold frame) behind the tabs and both forms, which are `bare`; the column keeps the taller form's height so nothing beside it
+// moves, and the card's height follows the form shown (`initContactForm`)
+const CARD = `${FORM_CARD} cu:absolute cu:inset-x-0 cu:top-0 cu:h-full cu:pointer-events-none`;
+const TABS_IN = 'cu:relative cu:z-[1] cu:pt-[34px] cu:px-[40px] cu:max-[600px]:pt-[30px] cu:max-[600px]:px-[28px]';
 const PANEL = 'cu:[grid-area:1/1] cu:min-w-0 cu:data-off:invisible';
-const LBL ='cu:m-0 cu:[font:700_13px/1.2_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-white/80';
-const ADDR = 'cu:mt-3 cu:mb-0 cu:not-italic cu:[font:400_clamp(18px,1.5vw,21px)/1.5_var(--f)] cu:text-white';
+const LBL = 'cu:m-0 cu:flex cu:items-center cu:gap-2 cu:[font:700_13px/1.2_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-white/80';
+// a small white icon before each label (user 2026-12-11, "and maybe icons"): the homepage Contact us card's phone and mail (home/contact-us.jsx,
+// copied: that file is the homepage's), 16px on the label's line, so each group is found at a glance
+const PHONE = 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z';
+const MAIL = ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'];
+const Ico = ({ d }) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className="cu:flex-none cu:fill-none cu:stroke-current cu:[stroke-width:2] cu:[stroke-linecap:round] cu:[stroke-linejoin:round]">
+    {[].concat(d).map((x) => <path key={x} d={x} />)}
+  </svg>
+);
+
+// the phones and the email as labelled groups, not a sentence (user 2026-12-11, "all are placed as a text paragraph … if you refer
+// other pages then it's not given like this"): each a caps label over its values, the label the institute's below, the values the
+// address's type, so the three read as one list; side by side from 641px, stacked on phones
+// the lead under the title: --hd-in (16px) under it, the title's own --hd-gap (24px) above the rows (the section puts the title's
+// --hd-gap above this column, so the lead pulls up by the difference)
+// grouping by proximity (user 2026-12-11, "reduce the gap in between the text, the grouping is not properly visible", "call us and number
+// needs to be closer, contact us and for any further questions needs to be closer"): measured by the letters at 1440, title to lead
+// about 16px and label to value about 9px, against 35px from the lead to the labels and from the values to the visit card (all four
+// were 24-35px). The lead sits 4px into the title's line box (the title has no descenders)
+const LEAD = 'cu:mt-[calc(-4px-var(--hd-gap))] cu:mb-(--hd-gap) cu:max-w-[540px] cu:[font:400_17px/1.6_var(--f)] cu:text-white/85 cu:text-balance';
+const GROUPS = 'cu:m-0 cu:grid cu:grid-cols-[auto_auto] cu:justify-start cu:gap-x-[clamp(40px,5vw,72px)] cu:gap-y-6 cu:max-[640px]:grid-cols-1';
+const VAL = 'cu:mt-0 cu:mb-0 cu:ms-0 cu:flex cu:flex-col cu:items-start cu:gap-1';
+const VLINK = `${LINK} cu:[font:500_clamp(18px,1.5vw,21px)/1.3_var(--f)]! cu:py-1 cu:-my-1`;
+
+// the visit card (user 2026-12-11, "need to work on the view", "make the alignment match with the .com", "reduce the width of the
+// delhi institute card", "reduce the height"): from 641px the column is as wide as the rows (w-fit, flex-none over the aside's
+// flex-1) and the card takes that width without widening it (w-0 + min-w-full), so it ends where the email does; the map a 140-180px
+// strip as tall as the details (no 220px floor), the details 20px in, the address 18px; the hours and Get directions share a row where
+// they fit and stack where not; on phones the map stacks under the details at 2:1 (the card's 4:3 put the form 250px down)
+// second to the form (user 2026-12-11, "this card [the form] needs to get more importance, now both are sharing the same"): not the
+// homepage's white card but a white tint on the orange (10%, a 20% white hairline, no shadow) with white type, the label in the
+// rows' caps style, and the white sm Button; the form stays the one white card on the screen
+const QUIET = 'cu:bg-white/10! cu:shadow-none! cu:border! cu:border-solid! cu:border-white/20! cu:[&>div:first-child>p:first-child]:text-white/80! cu:[&_h2]:text-white! cu:[&>div:first-child>p:nth-of-type(2)]:text-white/80!';
+const VISIT = 'cu:mt-(--hd-gap) cu:min-[641px]:w-0! cu:min-[641px]:min-w-full cu:min-[641px]:grid-cols-[minmax(0,1fr)_clamp(140px,28%,180px)]! cu:[&>div:first-child]:p-5! cu:[&>div:last-child]:min-h-0! cu:[&_h2]:text-[18px]! cu:max-[640px]:[&>div:last-child]:aspect-[2/1]!';
+const FOOT = 'cu:mt-3 cu:flex cu:flex-wrap cu:items-center cu:justify-between cu:gap-x-4 cu:gap-y-3';
+const HRS = 'cu:m-0 cu:[font:600_15px/1.5_var(--f)] cu:text-white';
 
 function Reach() {
   const R = P.reach;
   const I = P.institute;
+  const B = P.boxes;
   return (
-    <div>
-      <p className={TXT}>
-        {R.before}{' '}
-        {R.phones.map((ph, i) => (
-          <span key={ph.href}><a href={ph.href} className={LINK}>{ph.label}</a>{i < R.phones.length - 1 ? ', ' : ' '}</span>
-        ))}
-        {R.or}{' '}<a href={`mailto:${R.email}`} className={LINK}>{R.email}</a>
-      </p>
-      <span aria-hidden="true" className={RULE} />
-      <div className="cu:flex cu:items-center cu:gap-[clamp(20px,2.4vw,36px)]">
-        <div className={MAP}>
-          <iframe src={CENTRE.embed} title={I.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="cu:absolute cu:inset-0 cu:size-full cu:border-0" />
+    <div className="cu:min-[641px]:w-fit cu:flex-none!">
+      <p className={LEAD}>{R.lead}</p>
+      <dl className={GROUPS}>
+        <div>
+          <dt className={LBL}><Ico d={PHONE} />{B.phone.title}</dt>
+          <dd className={VAL}>
+            {R.phones.map((ph) => <a key={ph.href} href={ph.href} className={VLINK} aria-label={`${B.phone.title} on ${ph.label}`}>{ph.label}</a>)}
+          </dd>
         </div>
         <div className="cu:min-w-0">
-          <h2 className={LBL}>{I.label}</h2>
-          <address className={ADDR}>
-            {I.lines.map((l) => <span key={l} className="cu:block">{l}</span>)}
-          </address>
-          <a href={CENTRE.maps} target="_blank" rel="noopener noreferrer" className={`${LINK} cu:inline-block cu:mt-3 cu:[font:600_15px/1.4_var(--f)]`} aria-label={`${I.directions} to ${CENTRE.address} (opens in a new tab)`}>{I.directions}</a>
+          <dt className={LBL}><Ico d={MAIL} />{B.email.title}</dt>
+          <dd className={VAL}>
+            <a href={`mailto:${R.email}`} className={VLINK} aria-label={`${B.email.title} at ${R.email}`}>{R.email}</a>
+          </dd>
         </div>
-      </div>
+      </dl>
+      {/* the visit as the homepage's own card (user 2026-12-11, "adding a map is also a better idea but the placements should be
+          proper"): VisitCard's fit variant, the details on the left and the map with its marker on the right, as Upwork's, Homerun's and
+          Slack's office cards; its phone and email rows off (they are above), Get directions under the hours, and the map plain with its
+          pin centred (the homepage's 220px marker card does not fit a 248px map; the map is a pointer-only link to Google Maps) */}
+      <VisitCard fit h="h2" label={I.label} meta={false} pop={false} hours={false} className={`${VISIT} ${QUIET}`}>
+        <div className={FOOT}>
+          <p className={HRS}>{CENTRE.hours}</p>
+        <Button variant="white" size="sm" iconEnd="arrow" href={CENTRE.maps} target="_blank" rel="noopener noreferrer" ariaLabel={`${I.directions} to ${CENTRE.address} (opens in a new tab)`}>{I.directions}</Button>
+        </div>
+      </VisitCard>
     </div>
   );
 }
@@ -54,14 +101,17 @@ function Reach() {
 function Forms() {
   const F = P.forms;
   return (
-    <div className="rv cu:w-full cu:min-w-0 cu:max-[1100px]:max-w-[720px] cu:max-[1100px]:justify-self-center" style={{ '--d': '.28s' }} data-contact-forms="">
-      <Tabs items={F.tabs.map((t) => ({ id: t.id, label: t.label, domId: `cf-tab-${t.id}` }))} value="counsel" label={F.label} variant="fill" className="cu:mb-4 cu:[&_.tabs__list]:isolate" />
+    <div className="rv cu:relative cu:w-full cu:min-w-0 cu:max-[1100px]:max-w-[720px] cu:max-[1100px]:justify-self-center" style={{ '--d': '.28s' }} data-contact-forms="">
+      <div className={CARD} data-card="" aria-hidden="true" />
+      <div className={TABS_IN} data-tabs-in="">
+        <Tabs items={F.tabs.map((t) => ({ id: t.id, label: t.label, domId: `cf-tab-${t.id}` }))} value="counsel" label={F.label} variant="fill" className="cu:[&_.tabs__list]:isolate cu:max-[640px]:[&_[role=tab]]:px-2! cu:max-[359px]:[&_[role=tab]]:whitespace-normal! cu:max-[359px]:[&_[role=tab]]:leading-[1.15]! cu:max-[359px]:[&_[role=tab]]:text-center!" />
+      </div>
       <div className={PANELS}>
         <div role="tabpanel" id="cf-panel-counsel" aria-labelledby="cf-tab-counsel" data-panel="counsel" className={PANEL}>
-          <TalkForm p={FORM_ID} source="contact-page" className="cu:w-full cu:max-w-none!" />
+          <TalkForm p={FORM_ID} source="contact-page" query emailRequired times={TIMES_OFFICIAL} bare h="h2" className="cu:w-full cu:max-w-none!" />
         </div>
         <div role="tabpanel" id="cf-panel-support" aria-labelledby="cf-tab-support" data-panel="support" data-off="" inert className={PANEL}>
-          <SupportForm p={SUPPORT_ID} className="cu:w-full cu:max-w-none!" />
+          <SupportForm p={SUPPORT_ID} bare h="h2" className="cu:w-full cu:max-w-none!" />
         </div>
       </div>
     </div>
@@ -84,7 +134,7 @@ function initPatternFollow(sec) {
   const go = () => { if (!raf) raf = requestAnimationFrame(loop); };
   // still while the pointer is on the white form card (user 2026-12-11, "no need of hover effect transition when i am inside the
   // contact card white"): it holds where it is and follows again back on the orange
-  const at = (e) => { if (e.target.closest?.('[data-panel]')) return; const r = sec.getBoundingClientRect(); w = r.width; h = r.height; tx = (e.clientX - r.left) / w * 2 - 1; ty = (e.clientY - r.top) / h * 2 - 1; go(); };
+  const at = (e) => { if (e.target.closest?.('[data-panel], [data-tabs-in]')) return; const r = sec.getBoundingClientRect(); w = r.width; h = r.height; tx = (e.clientX - r.left) / w * 2 - 1; ty = (e.clientY - r.top) / h * 2 - 1; go(); };
   sec.addEventListener('pointermove', at);
   sec.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
 }
@@ -97,29 +147,51 @@ export function initContactForm() {
   bindSupportForm(SUPPORT_ID);
   initPatternFollow(box.closest('section'));
   // the swap (user 2026-12-11, "add a smooth seamless transition while switching the height and tab"): the old form fades out while
-  // the new one fades in, and the card's foot glides from one form's height to the other's (clip-path, with room left for the shadow);
-  // the cell keeps the taller form's height, so the tabs never move. At once under reduced motion.
+  // the new one fades in, and the card's foot glides from one form's height to the other's; the column keeps the taller form's height,
+  // so the tabs and the details beside it never move. The card follows the shown form as it grows (the query line grows as it is
+  // typed). At once under reduced motion.
   const panels = [...box.querySelectorAll('[data-panel]')];
+  const card = box.querySelector('[data-card]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const ROOM = 48;
-  const clip = (cut) => `inset(-${ROOM}px -${ROOM}px ${cut - ROOM}px -${ROOM}px)`;
+  const T = { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1)' };
   let cur = panels.find((p) => !p.hasAttribute('data-off'))?.dataset.panel;
   let anims = [];
+  const show = () => panels.find((p) => p.dataset.panel === cur);
+  const tall = (p) => Math.round(p.getBoundingClientRect().bottom - box.getBoundingClientRect().top);
+  // stacked (up to 1100px) the form is the last thing in the section, so the column follows the card too: kept at the taller form's
+  // height it left the shorter Help & support card over an empty band of orange (user 2026-12-11, "in the mobile when i click help and
+  // support lots of bottom space in the bottom of the card"); beside the details (from 1101px) it keeps the taller height, so they stay put
+  const stacked = matchMedia('(max-width: 1100px)');
+  const fit = () => {
+    if (anims.length) return;
+    const h = tall(show());
+    card.style.height = `${h}px`;
+    box.style.height = stacked.matches ? `${h}px` : '';
+  };
+  fit();
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fit); panels.forEach((p) => ro.observe(p)); }
+  stacked.addEventListener?.('change', fit);
+  addEventListener('resize', fit);
   initTabs(box.querySelector('.tabs'), {
     onSelect: (id) => {
       if (id === cur) return;
-      const from = panels.find((p) => p.dataset.panel === cur), to = panels.find((p) => p.dataset.panel === id);
+      const from = show(), to = panels.find((p) => p.dataset.panel === id);
+      const hF = card.getBoundingClientRect().height;
       cur = id;
-      anims.forEach((a) => a.cancel()); anims = [];
+      anims.forEach((x) => x.cancel()); anims = [];
       panels.forEach((p) => { p.inert = p !== to; if (p !== to && p !== from) p.setAttribute('data-off', ''); });
       to.removeAttribute('data-off');
-      if (!from || reduce.matches || !to.animate) { from?.setAttribute('data-off', ''); return; }
-      const hF = from.offsetHeight, hT = to.offsetHeight;
-      const T = { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1)' };
-      const out = from.animate([{ opacity: 1, clipPath: clip(0) }, { opacity: 0, clipPath: clip(Math.max(0, hF - hT)) }], T);
-      const inn = to.animate([{ opacity: 0, clipPath: clip(Math.max(0, hT - hF)) }, { opacity: 1, clipPath: clip(0) }], T);
-      anims = [out, inn];
-      out.onfinish = () => { from.setAttribute('data-off', ''); anims = []; };
+      const hT = tall(to);
+      if (!from || reduce.matches || !to.animate) { from?.setAttribute('data-off', ''); anims = []; fit(); return; }
+      card.style.height = `${hT}px`;
+      if (stacked.matches) box.style.height = `${hT}px`;
+      anims = [
+        from.animate([{ opacity: 1 }, { opacity: 0 }], T),
+        to.animate([{ opacity: 0 }, { opacity: 1 }], T),
+        card.animate([{ height: `${hF}px` }, { height: `${hT}px` }], T),
+        ...(stacked.matches ? [box.animate([{ height: `${hF}px` }, { height: `${hT}px` }], T)] : []),
+      ];
+      anims[0].onfinish = () => { from.setAttribute('data-off', ''); anims = []; fit(); };
     },
   });
 }
