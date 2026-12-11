@@ -12,7 +12,7 @@ const SUPPORT_ID = 's-';
 // mouse follow (page-motion.js), `--bgx` / `--bgy` set by `initPatternFollow`; Talk to us' one-off hover shift is off here, since the
 // section fills the screen and the pointer is nearly always in it already
 const SCREEN = 'cu:min-h-[calc(100svh-var(--hdr-h)-var(--hdr-gap))] cu:flex cu:flex-col cu:justify-center cu:*:w-full cu:before:[translate:var(--bgx,0px)_var(--bgy,0px)] cu:fine:hover:before:[transform:none]!';
-const COLS = 'cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,600px)]! cu:min-[1101px]:gap-x-[clamp(48px,7vw,120px)]! cu:[&>div:first-child>.h2]:m-0';
+const COLS = 'cu:min-[1101px]:grid-cols-[minmax(0,1fr)_minmax(0,600px)]! cu:min-[1101px]:gap-x-[clamp(48px,7vw,120px)]! cu:min-[1101px]:items-start! cu:[&>div:first-child>.h2]:m-0';
 
 const LINK = 'cu:text-white cu:font-semibold cu:underline cu:decoration-1 cu:underline-offset-4 cu:decoration-white/60 cu:[transition:text-decoration-color_.3s_var(--ease)] cu:fine:hover:decoration-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-white cu:rounded-[2px] cu:whitespace-nowrap';
 // both forms share one cell and the box keeps the taller one's height, so switching tabs moves nothing (user 2026-12-11, "there
@@ -58,9 +58,19 @@ const VLINK = `${LINK} cu:[font:500_clamp(18px,1.5vw,21px)/1.3_var(--f)]! cu:py-
 // second to the form (user 2026-12-11, "this card [the form] needs to get more importance, now both are sharing the same"): not the
 // homepage's white card but a white tint on the orange (10%, a 20% white hairline, no shadow) with white type, the label in the
 // rows' caps style, and the white sm Button; the form stays the one white card on the screen
-const QUIET = 'cu:bg-white/10! cu:shadow-none! cu:border! cu:border-solid! cu:border-white/20! cu:[&>div:first-child>p:first-child]:text-white/80! cu:[&_h2]:text-white! cu:[&>div:first-child>p:nth-of-type(2)]:text-white/80!';
-const VISIT = 'cu:mt-(--hd-gap) cu:min-[641px]:w-0! cu:min-[641px]:min-w-full cu:min-[641px]:grid-cols-[minmax(0,1fr)_clamp(140px,28%,180px)]! cu:[&>div:first-child]:p-5! cu:[&>div:last-child]:min-h-0! cu:[&_h2]:text-[18px]! cu:max-[640px]:[&>div:last-child]:aspect-[2/1]!';
-const FOOT = 'cu:mt-3 cu:flex cu:flex-wrap cu:items-center cu:justify-between cu:gap-x-4 cu:gap-y-3';
+// a solid card, not glass, and second to the form (user 2026-12-11, "may be the glass morphism effect is also an issue"; then "this brings
+// back the issue … it reduce the focus of the course counselling card" of the homepage's white card): the brand's own dark orange
+// (--brand #C2410C), no shadow or hairline, white type (5.2:1 on it; the 10% white glass gave 2.6-3.2:1), the label at 80% white, Get
+// directions the white sm button; the form is the one white card on the screen
+const QUIET = 'cu:bg-(--brand)! cu:shadow-none! cu:border-0! cu:[&>div:first-child>p:first-child]:text-white/80! cu:[&_h2]:text-white! cu:[&>div:first-child>p:nth-of-type(2)]:text-white/80!';
+const VISIT = 'cu:mt-(--hd-gap) cu:min-[641px]:w-0! cu:min-[641px]:min-w-full cu:min-[641px]:grid-cols-[minmax(0,42%)_minmax(0,1fr)]! cu:min-[641px]:[&>div:last-child]:order-first cu:[&>div:first-child]:p-5! cu:min-[641px]:[&>div:first-child]:p-6! cu:[&_h2]:mt-[10px]! cu:[&_h2]:leading-[1.25]! cu:[&>div:first-child>p:nth-of-type(2)]:mt-[10px]! cu:[&>div:first-child>p:nth-of-type(2)]:text-[15px]! cu:[&>div:last-child]:min-h-0! cu:[&_h2]:text-[clamp(19px,1.45vw,21px)]! cu:max-[640px]:[&>div:last-child]:aspect-[2/1]! cu:min-[641px]:[&>div:last-child>iframe]:left-[calc(80px-100%)]! cu:min-[641px]:[&>div:last-child>iframe]:w-[calc(200%-80px)]! cu:min-[641px]:[&>div:last-child>iframe]:top-[-60px]! cu:min-[641px]:[&>div:last-child>iframe]:h-[calc(100%+60px)]!';
+// the map on the card's left, the details on its right, from 641px (user 2026-12-11, relaying the review "prefering move map to left";
+// phones keep the details first, the map under them);
+// the map is slid left inside its strip (user 2026-12-11, "not able to see the things in it", "prefering move map to left"): the frame is twice the strip less 80px
+// wide, its centre (the pin) 40px in from the strip's left edge at every width, and 60px up, so Google's Maps button is out of view; from 641px only (the phone map is full width and reads as it is) and its "Vajiram and Ravi" label has room on its right; Google's logo and Terms stay in view
+// the hours and Get directions are their own group, 20px under the place, 16px apart (user 2026-12-11, "spacing gap typography and
+// hirecharchy can be increased")
+const FOOT = 'cu:mt-5 cu:flex cu:flex-wrap cu:items-center cu:justify-between cu:gap-x-4 cu:gap-y-4';
 const HRS = 'cu:m-0 cu:[font:600_15px/1.5_var(--f)] cu:text-white';
 
 function Reach() {
