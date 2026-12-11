@@ -135,9 +135,10 @@ export default function MagazineHero({ v }) {
                 </Stack>
               )}
               <div className="cu:min-w-0">
-                <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>
+                {/* tag: false, no caps label (The Analyst; user 2026-12-11, "Video and handout maybe this is no needed") */}
+                {v.tag !== false && <p className={`cu:m-0 ${T_CAPS}`}>{v.tag || `${P.latestTag} ${v.unit}`}</p>}
                 {/* the hero card's title stays 30px (the section titles went to 36px, user 2026-12-09, "except the hero section") */}
-                <h2 id="magLatestH" className="cu:mt-2 cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{!v.heading && !v.edition && v.archive?.topics && L.topic
+                <h2 id="magLatestH" className={`${v.tag === false ? 'cu:mt-0' : 'cu:mt-2'} cu:mb-0 cu:[font:500_clamp(24px,2.2vw,30px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance`}>{!v.heading && !v.edition && v.archive?.topics && L.topic
                   /* the issue's topic over its month, as its archive card (user 2026-12-10, "show the name of the version also Citizen
                      Empowerment", again after the restore: "add the name of the magazine here like earlier"; Yojana and Kurukshetra, whose
                      cards carry topics): read as "Citizen Empowerment, August 2026". The month in the card's figure-label type, 500 14.5px warm grey
