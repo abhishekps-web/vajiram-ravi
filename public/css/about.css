@@ -344,14 +344,8 @@ main.ab.ab-page {
    the carousel dots' own 21px the rest (was 26px, 47px); the notes' bottom (was 56px) */
 .ab-page .ab-who__p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; color: #4a3f35; }
 
-/* Section titles in Kevin's type, as on our magazine pages (user 2026-12-11, "this page needs some updates we already done", chose
-   "Kevin's section titles"): magazine-ui.jsx H2 / type.js T_H2, 500 clamp(26px, 2.8vw, 40px) / 1.08 Newsreader, -.01em; they were the
-   homepage's 60px / 400 `--h2`. The page title (`.ab-head__h`, PageHero's 64px) is unchanged; leads and gaps are not part of this. */
-.ab-page .h2.h2--sec:not(.ab-head__h, #locH) {
-  font: 500 clamp(26px, 2.8vw, 40px) / 1.08 var(--f-title, Newsreader, Georgia, serif) !important;
-  letter-spacing: -.01em !important;
-  max-width: none !important; /* the homepage .h2 cap, 540px, was set for 60px type and broke these into two lines */
-}
+/* Section titles back at the homepage's 60px / 400 `--h2` (user 2026-12-11, "(Who we are, How it started, Leadership, Faculty) make 60px as
+   before"; Kevin's 40 / 26px, 500 type of earlier that day taken out) */
 
 /* Values' closed side labels, easier to read (user 2026-12-11, "this font is hard to read"): the thin 400 Newsreader, turned on its side
    over a busy photograph, gave way to the site's second font (Mukta, `--f`) at 600, a touch of tracking and a soft shadow; a closed
