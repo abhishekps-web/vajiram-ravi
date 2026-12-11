@@ -396,7 +396,7 @@
   const yrs = c => `${c.years[c.years.length - 1]}⁠–⁠${c.years[0]}`;   // (word joiners keep the year range on one line)
   const TP_SECS = [['cse', 'CSE toppers', 'CSE Toppers from Vajiram & Ravi', `UPSC Civil Services, ${yrs(C)}`, C.people.length],
     ['ifos', 'IFoS toppers', 'IFoS Toppers from Vajiram & Ravi', `Indian Forest Service, ${yrs(I)}`, I.people.length]];
-  if (megaTp && !megaTp.children.length) {   // (the site header ships its own Toppers panel since 2026-12-11; this builds one only if it is empty)
+  if (megaTp) {
     const cls = sel => { const el = document.querySelector(`#mega ${sel}`); return el ? el.className : ''; };
     const K = cls('[data-mega-col] > p'), D = cls('[data-mega-col] > p > b'), UL = cls('[data-mega-col] > ul'), A = cls('[data-mega-col] li > a'),
       T = cls('[data-mega-col] li > a > span:nth-child(1)'), DS = cls('[data-mega-col] li > a > span:nth-child(2)'), N = cls('[data-mega-col] li > a > span:nth-child(3)'),
