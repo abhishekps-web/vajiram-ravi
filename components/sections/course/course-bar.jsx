@@ -54,7 +54,7 @@ export function initCourseBar() {
     const top = nav ? Math.max(0, nav.getBoundingClientRect().bottom + gap) : 0;
     bar.style.setProperty('--cbar-top', `${top}px`);
     const pin = document.querySelector('[data-page-chaps]');
-    const wide = innerWidth > 1100 && pin;
+    const wide = (innerWidth > 1100 || innerWidth <= 640) && pin;
     if (pin) {
       pin.style.setProperty('--cbar-top', `${top}px`);
       const stuck = wide && pin.getBoundingClientRect().top <= top + 1;
@@ -103,7 +103,7 @@ export function initCourseBar() {
     e.preventDefault();
     e.stopPropagation();
     const bar = document.querySelector('[data-course-bar]');
-    const pin = innerWidth > 1100 && document.querySelector('[data-page-chaps]');
+    const pin = (innerWidth > 1100 || innerWidth <= 640) && document.querySelector('[data-page-chaps]');
     const off = parseFloat(bar?.style.getPropertyValue('--cbar-top')) + ((pin || bar)?.offsetHeight || 0) + 32;
     const y = el.getBoundingClientRect().top + scrollY - off;
     if (window.__lenis) window.__lenis.scrollTo(y);
