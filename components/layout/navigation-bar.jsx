@@ -3,7 +3,7 @@ import Button from '@/components/ui/button';
 import { buttonHTML } from '@/components/ui/button';
 import { $, $$, esc, reduce, SITE } from '@/lib/site';
 import { CATS, CAT_D, STAGES } from '@/lib/data/courses';
-import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, HEADLINES, TOPPERS_MENU } from '@/lib/data/navigation';
+import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, TOPPERS_MENU } from '@/lib/data/navigation';
 import TalkModal from '@/components/layout/talk-modal';
 
 const MORE_GAP = 40;
@@ -81,16 +81,27 @@ function MoreMenu() {
 }
 
 const DRAWER_LINK = 'cu:py-3 cu:px-3.5 cu:rounded-xl cu:text-[var(--ink)] cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-lg cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[current]:bg-[var(--sand)] cu:data-[current]:text-[var(--brand)]';
-const SUB_K = 'cu:mt-3 cu:mb-1 cu:px-3.5 cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]';
+const SUB_K = 'cu:flex cu:items-center cu:gap-2.5 cu:mt-3 cu:mb-0.5 cu:px-3.5 cu:[font:600_15.5px/1.3_var(--f)] cu:text-[var(--brand)]';
 const SUB_A = 'cu:block cu:py-2 cu:px-3.5 cu:rounded-[10px] cu:text-[var(--ink)] cu:no-underline cu:[font:500_15.5px/1.35_var(--f)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
+const SUB_IN = 'cu:pl-[43px]';
+const SUB_D = 'cu:block cu:mt-0.5 cu:[font:400_13px/1.4_var(--f)] cu:text-[#6B5D52]';
+
+function DmIcon({ k }) {
+  return <svg className="cu:size-[19px] cu:flex-none cu:fill-none cu:stroke-[var(--brand)] cu:[stroke-width:1.7] cu:[stroke-linecap:round] cu:[stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MX_ICONS[k] }} />;
+}
+
+const DM_NEW = 'cu:ml-2 cu:inline-block cu:align-[2px] cu:pt-[3px] cu:pb-px cu:px-[7px] cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em] cu:uppercase';
 
 function DrawerMenu({ id, label, href }) {
+  const STAGE_IC = ['foundation', 'prelims', 'mains', 'interview', 'mentorship'];
+  const STUDY_IC = ['news', 'practice', 'books', 'guide'];
   const groups = id === 'courses'
-    ? STAGES.map(s => [s.k, s.cats.map(c => [CATS[c].t, cfHref(c), c])])
+    ? STAGES.map((s, i) => [s.k, STAGE_IC[i], s.cats.map(c => ({ t: CATS[c].t, h: cfHref(c) }))])
     : id === 'toppers'
-      ? [['', TOPPERS_MENU.map(([k, , , n, h]) => [`${k.replace('toppers', 'Toppers')} · ${n} ranks`, h])]]
-      : STUDY_MENU.map(([k, items]) => [k, items.map(([t, , , own]) => [t, own || null])]);
-  const all = id === 'courses' ? [DRAWER_MENU.allCourses, '/courses'] : id === 'toppers' ? null : [DRAWER_MENU.allStudy, null];
+      ? [['', null, TOPPERS_MENU.map(([, t, , n, h]) => ({ t, h, meta: `${n} ranks`, icon: 'award' }))]]
+      : STUDY_MENU.map(([k, items], i) => [k, STUDY_IC[i], items.map(([t, , , own], j) => ({ t, h: own || null, isNew: i === 0 && j === 0 }))]);
+  const total = CATS.reduce((n, c) => n + c.courses.length, 0);
+  const all = id === 'courses' ? [`View all ${total} courses`, '/courses'] : id === 'toppers' ? null : [DRAWER_MENU.allStudy, '/study-materials'];
   const ext = { target: '_blank', rel: 'noopener' };
   return (
     <div className="cu:group/dm" data-dm>
@@ -100,20 +111,24 @@ function DrawerMenu({ id, label, href }) {
       </button>
       <div id={`dm-${id}`} className="cu:grid cu:grid-rows-[0fr] cu:invisible cu:[transition:grid-template-rows_.35s_var(--ease),visibility_0s_.35s] cu:group-has-[[aria-expanded=true]]/dm:grid-rows-[1fr] cu:group-has-[[aria-expanded=true]]/dm:visible cu:group-has-[[aria-expanded=true]]/dm:[transition:grid-template-rows_.35s_var(--ease),visibility_0s] cu:motion-reduce:transition-none!">
         <div className="cu:min-h-0 cu:overflow-hidden">
-          <div className="cu:ml-3.5 cu:mb-2 cu:border-l cu:border-[rgba(194,65,12,.18)] cu:pl-1">
-            {groups.map(([k, items]) => (
+          <div className="cu:mb-2">
+            {groups.map(([k, ic, items]) => (
               <section key={k || id}>
-                {k && <p className={id === 'courses' ? `${SUB_K} cu:mr-3.5 cu:pb-2 cu:border-b cu:border-[rgba(194,65,12,.24)]` : SUB_K}>{k}</p>}
+                {k && <p className={SUB_K}><DmIcon k={ic} />{k}</p>}
                 <ul className="cu:m-0 cu:p-0 cu:list-none">
-                  {items.map(([t, h, c]) => <li key={t}>{c === undefined
-                    ? <a className={SUB_A} href={h || SITE} {...(h ? {} : ext)}>{t}</a>
-                    : <a className={SUB_A} href={h}>
-                        <span className="cu:flex cu:flex-wrap cu:items-center cu:gap-x-2 cu:gap-y-1 cu:min-w-0"><span className="cu:text-base">{t}</span><span className={CAT_N}>{plural(CATS[c].courses.length)}</span></span>
-                      </a>}</li>)}
+                  {items.map(it => <li key={it.t}>
+                    <a className={`${SUB_A} ${it.icon ? 'cu:flex cu:items-start cu:gap-2.5' : SUB_IN}`} href={it.h || SITE} {...(it.h ? {} : ext)}>
+                      {it.icon && <span className="cu:mt-px"><DmIcon k={it.icon} /></span>}
+                      <span className="cu:min-w-0">
+                        {it.t}{it.meta && <span className={`${CAT_N} cu:ml-2`}>{it.meta}</span>}{it.isNew && <span className={DM_NEW}>New</span>}
+                        {it.d && <span className={SUB_D}>{it.d}</span>}
+                      </span>
+                    </a>
+                  </li>)}
                 </ul>
               </section>
             ))}
-            {all && <a className={`${SUB_A} cu:mt-2 cu:font-semibold! cu:text-[var(--brand)]!`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]} →</a>}
+            {all && <a className={`${SUB_A} cu:mt-2 cu:inline-flex! cu:items-center cu:gap-1.5 cu:font-semibold! cu:text-[var(--brand)]! cu:underline cu:underline-offset-[3px] cu:decoration-1`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]}<svg className="cu:size-3.5 cu:flex-none cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round]" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>}
           </div>
         </div>
       </div>
@@ -164,19 +179,16 @@ export default function NavigationBar() {
 }
 
 
-const plural = n => n + (n === 1 ? ' course' : ' courses');
 const CAT_N = 'cu:whitespace-nowrap cu:[font:600_13px/1.3_var(--f)] cu:tracking-[.02em] cu:text-[#E57512]';
 // the All courses menu opens the course finder (app/courses) at that category's section (user 2026-11-23); CATS order -> its section keys
 const CF_KEY = ['gs', 'optional', 'csat', 'interview', 'mentorship', 'mains-ts', 'prelims-ts', 'optional-ts'];
 const cfHref = c => `/courses#cat=${CF_KEY[c] || 'all'}`;
 
-const KICKER = 'cu:relative cu:z-[1] cu:flex cu:items-center cu:gap-2 cu:w-fit cu:m-0 cu:pr-3 cu:[font:700_12px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]';
-const ASIDE = 'cu:flex cu:flex-col cu:items-start cu:bg-[var(--sand,#FFF2E6)] cu:border-l cu:border-[rgba(194,65,12,.12)]';
 const MX_CAP = 'cu:m-0 cu:mb-3 cu:px-3 cu:[font:500_14px/1.3_var(--f)] cu:text-[#6B5D52]';
 const MX_CAT = 'cu:group/cat cu:flex cu:items-center cu:justify-between cu:gap-3 cu:py-2.5 cu:px-3 cu:rounded-[var(--r-card,8px)] cu:text-[var(--ink)] cu:no-underline cu:[font:500_16px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:bg-[#FCF7F0] cu:data-[on]:bg-[#FCF7F0] cu:data-[on]:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
 const MX_ITEM = 'cu:group/it cu:flex cu:items-center cu:justify-between cu:gap-3 cu:h-full cu:py-3 cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
 const MX_GO = '<svg class="cu:size-4 cu:flex-none cu:fill-none cu:stroke-[var(--brand)] cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:opacity-0 cu:transition-[opacity,translate] cu:duration-200 cu:fine:group-hover/it:opacity-100 cu:fine:group-hover/it:translate-x-0.5" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
-const MX_FOOT_A = 'cu:inline-flex cu:items-center cu:gap-1 cu:rounded-[3px] cu:text-[var(--ink)] cu:underline cu:underline-offset-[3px] cu:decoration-1 cu:[font:500_14.5px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
+const MX_FOOT_A = 'cu:group/fa cu:inline-flex cu:items-center cu:gap-1.5 cu:rounded-[3px] cu:text-[var(--brand)] cu:underline cu:underline-offset-[3px] cu:decoration-1 cu:[font:600_14.5px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand-d,#A8380A)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
 const MX_NEW = '<span class="cu:self-center cu:-translate-y-[1.5px] cu:pt-[3px] cu:pb-px cu:px-[7px] cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em] cu:uppercase">New</span>';
 const MX_LIVE = '<span class="cu:inline-flex cu:items-center cu:gap-[5px] cu:py-0.5 cu:pr-[7px] cu:pl-1.5 cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em]"><i class="cu:relative cu:size-1.5 cu:rounded-full cu:bg-[#C2410C]" aria-hidden="true"><i class="cu:absolute cu:inset-0 cu:rounded-full cu:bg-[#C2410C] cu:animate-ping cu:motion-reduce:hidden"></i></i>Live</span>';
 const MX_ICONS = {"foundation":"<path d=\"M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z\"/>","prelims":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","mains":"<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>","interview":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","mentorship":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z\"/>","news":"<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9h4\"/><path d=\"M18 14h-8M15 18h-5\"/><rect x=\"10\" y=\"6\" width=\"8\" height=\"4\"/>","practice":"<path d=\"M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/><path d=\"m15 5 4 4\"/>","books":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>","guide":"<path d=\"M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z\"/><path d=\"M9 3v15M15 6v15\"/>","award":"<circle cx=\"12\" cy=\"8\" r=\"6\"/><path d=\"M15.5 13.5 17 22l-5-3-5 3 1.5-8.5\"/>"};
@@ -186,33 +198,43 @@ const MX_EXT = '<svg class="cu:size-3 cu:flex-none cu:fill-none cu:stroke-curren
 
 const mxHref = (href, ext) => ext ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`;
 
-function megaPanel({ aside, capCats, cats, foot, plain }) {
+function megaPanel({ photo, capCats, cats, foot, plain }) {
   const catList = cats.map((c, i) => plain
     ? `<li><a class="${MX_CAT} cu:justify-start! cu:items-start! cu:py-3" href="${c.href}" data-mega-close><span class="cu:mt-0.5">${mxIcon(c.icon)}</span><span class="cu:grid cu:gap-1"><span class="cu:flex cu:flex-wrap cu:items-baseline cu:gap-x-2.5"><span>${esc(c.label)}</span><span class="${CAT_N}">${esc(c.meta)}</span></span><span class="cu:[font:400_14px/1.4_var(--f)] cu:text-[#6B5D52]">${esc(c.desc)}</span></span></a></li>`
     : `<li><a class="${MX_CAT}" href="${c.href}" data-mx-cat="${i}"${i === 0 ? ' data-on' : ''} data-mega-close><span class="cu:flex cu:items-center cu:gap-3">${mxIcon(c.icon)}<span>${esc(c.label)}</span>${c.live ? MX_LIVE : ''}</span>${MX_CHEV}</a></li>`).join('');
   const panes = plain ? '' : cats.map((c, i) => `<div data-mx-pane="${i}"${i === 0 ? '' : ' hidden'}>
       ${c.list ? `<ul class="cu:columns-3 cu:gap-x-8 cu:max-[1300px]:gap-x-6 cu:m-0 cu:p-0 cu:list-none">${c.list.map(it => `<li class="cu:break-inside-avoid"><a class="cu:block cu:py-1.5 cu:rounded-[3px] cu:text-[var(--ink)] cu:no-underline cu:[font:500_16px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${it.href}" data-mega-close>${esc(it.t)}</a></li>`).join('')}</ul>` : c.groups ? `<div class="cu:grid cu:grid-cols-3 cu:gap-x-8 cu:max-[1300px]:gap-x-6">${c.groups.map(g => `<section class="cu:min-w-0"><a class="cu:group/pg cu:flex cu:items-center cu:justify-between cu:gap-2 cu:pb-2.5 cu:mb-1.5 cu:border-b cu:border-[rgba(194,65,12,.14)] cu:rounded-[3px] cu:text-[var(--ink)] cu:no-underline cu:[font:600_15.5px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${g.href}" data-mega-close>${esc(g.t)}${MX_GO.replace('group-hover/it', 'group-hover/pg').replace('group-hover/it', 'group-hover/pg')}</a><ul class="cu:grid cu:m-0 cu:p-0 cu:list-none">${g.items.map(t => `<li><a class="cu:block cu:py-1.5 cu:rounded-[3px] cu:text-[#4A4038] cu:no-underline cu:[font:400_14.5px/1.35_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${g.href}" data-mega-close>${esc(t)}</a></li>`).join('')}</ul></section>`).join('')}</div>` : `<ul class="cu:grid cu:grid-cols-2 cu:gap-x-10 cu:m-0 cu:p-0 cu:list-none">${c.items.map(it => `<li><a class="${MX_ITEM}" ${mxHref(it.href, it.ext)} data-mega-close><span class="cu:grid cu:gap-0.5 cu:min-w-0"><span class="cu:flex cu:flex-wrap cu:items-baseline cu:gap-x-2"><span class="cu:[font:500_16px/1.3_var(--f)]">${esc(it.t)}</span>${it.isNew ? MX_NEW : ''}</span>${it.d || it.tag ? `<span class="cu:[font:400_13px/1.4_var(--f)] cu:text-[#6B5D52]">${esc([it.tag, it.d].filter(Boolean).join(' · '))}</span>` : ''}</span>${it.ext ? MX_EXT : MX_GO}</a></li>`).join('')}</ul>`}
     </div>`).join('');
-  const footRow = foot.map(([k, links]) => `<p class="cu:flex cu:flex-wrap cu:items-center cu:gap-x-3 cu:gap-y-1.5 cu:m-0"><span class="cu:[font:400_14px/1.3_var(--f)] cu:text-[#6B5D52]">${esc(k)}</span>${links.map(l => `<a class="${MX_FOOT_A}" ${mxHref(l.href, l.ext)} data-mega-close>${esc(l.t)}</a>`).join('')}</p>`).join('');
-  return `<div class="cu:grid ${plain ? (aside ? 'cu:grid-cols-[minmax(0,1fr)_272px] cu:max-[1300px]:grid-cols-[minmax(0,1fr)_248px]' : 'cu:grid-cols-1') : 'cu:grid-cols-[290px_minmax(0,1fr)_272px] cu:max-[1300px]:grid-cols-[250px_minmax(0,1fr)_248px]'} cu:grid-rows-[minmax(0,1fr)_auto]"${plain ? '' : ' data-mx'}>
-    ${aside ? `<aside class="${ASIDE} ${plain ? 'cu:col-start-2' : 'cu:col-start-3'} cu:row-start-1 cu:row-span-2 cu:gap-3.5 cu:min-h-[340px] cu:pt-6 cu:px-[22px] cu:pb-[22px]" data-mega-col>${aside}</aside>` : ''}
+  const footRow = foot.map(([k, links]) => `<p class="cu:flex cu:flex-wrap cu:items-center cu:gap-x-3 cu:gap-y-1.5 cu:m-0">${k ? `<span class="cu:[font:400_14px/1.3_var(--f)] cu:text-[#6B5D52]">${esc(k)}</span>` : ''}${links.map(l => `<a class="${MX_FOOT_A}" ${mxHref(l.href, l.ext)} data-mega-close>${esc(l.t)}<svg class="cu:size-3.5 cu:flex-none cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-transform cu:duration-200 cu:group-hover/fa:translate-x-0.5" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>`).join('')}</p>`).join('');
+  return `<div class="cu:grid ${plain ? 'cu:grid-cols-1' : 'cu:grid-cols-[290px_minmax(0,1fr)_272px] cu:max-[1300px]:grid-cols-[250px_minmax(0,1fr)_248px]'} cu:grid-rows-[minmax(0,1fr)_auto]"${plain ? '' : ' data-mx'}>
+    ${photo ? `<div class="cu:col-start-3 cu:row-start-1 cu:row-span-2 cu:flex cu:flex-col cu:min-h-[340px] cu:bg-[var(--sand,#FFF2E6)] cu:border-l cu:border-[rgba(194,65,12,.12)]" data-mega-col>
+      <img class="cu:block cu:mx-[22px] cu:mt-[22px] cu:w-[calc(100%-44px)] cu:h-[120px] cu:flex-none cu:rounded-[var(--r-card,8px)] cu:object-cover ${photo.imgPos || ''}" src="${photo.img}" alt="" loading="lazy" decoding="async">
+      <div class="cu:flex cu:flex-col cu:flex-1 cu:gap-4 cu:pt-5 cu:px-[22px] cu:pb-[22px]">
+        <div class="cu:grid cu:gap-1.5"><p class="cu:m-0 cu:[font:500_22px/1.2_var(--f-title)] cu:tracking-[-.01em] cu:text-[var(--ink)] cu:[text-wrap:balance]">${esc(photo.title)}</p>${photo.text ? `<p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038] cu:[text-wrap:pretty]">${esc(photo.text)}</p>` : ''}</div>
+        ${buttonHTML({ ...photo.cta, variant: 'outline', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-auto cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', ...(photo.cta.attrs || {}) } })}
+      </div>
+    </div>` : ''}
     <div class="cu:pt-6 cu:pb-5 cu:px-3" data-mega-col>
       <p class="${MX_CAP}">${esc(capCats)}</p>
       <ul class="cu:grid ${plain ? 'cu:grid-cols-2 cu:gap-x-3 cu:max-w-[720px]' : 'cu:gap-0.5'} cu:m-0 cu:p-0 cu:list-none">${catList}</ul>
     </div>
-    ${plain ? '' : `<div class="cu:col-start-2 cu:row-start-1 cu:row-span-2 cu:pt-6 cu:pb-7 cu:px-9 cu:max-[1300px]:px-7 cu:bg-[#FCF7F0]" data-mega-col>${panes}</div>`}
+    ${plain ? '' : `<div class="cu:col-start-2 cu:row-start-1 cu:row-span-2 cu:pt-3 cu:pb-7 cu:px-9 cu:max-[1300px]:px-7 cu:bg-[#FCF7F0]" data-mega-col>${panes}</div>`}
     ${foot.length ? `<div class="cu:col-start-1 cu:row-start-2 cu:grid cu:content-start cu:gap-3 cu:py-3.5 cu:px-6">${footRow}</div>` : ''}
   </div>`;
 }
 
 function coursesMenu() {
   return megaPanel({
-    aside: `<p class="${KICKER} cu:tracking-[.1em]">Not sure where to start?</p>
-      <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enroll.</p>
-      ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', 'data-talk': 'expert' } })}`,
-    capCats: 'Stages',
+    photo: {
+      img: '/assets/img/photos/why-6-classroom-online-800.webp',
+      imgPos: 'cu:object-[36%_50%]',
+      title: 'Not sure where to start?',
+      text: 'A counsellor will match you to a programme for your stage, with no pressure to enroll.',
+      cta: { href: '#contact', label: 'Talk to a counsellor', attrs: { 'data-talk': 'expert' } },
+    },
+    capCats: 'Courses',
     cats: STAGES.map((st, i) => ({ label: st.k, icon: ['foundation', 'prelims', 'mains', 'interview', 'mentorship'][i], href: cfHref(st.cats[0]), items: st.cats.map(c => ({ t: CATS[c].t, d: CAT_D[c], href: cfHref(c) })) })),
-    foot: [['Also see:', [{ t: 'All courses', href: '/courses' }]]],
+    foot: [['', [{ t: `View all ${CATS.reduce((n, c) => n + c.courses.length, 0)} courses`, href: '/courses' }]]],
   });
 }
 
@@ -227,14 +249,16 @@ function toppersMenu() {
 }
 
 function studyMenu() {
-  const heads = HEADLINES.map(([k, t, path]) => `<li><a class="cu:group/h cu:grid cu:gap-[3px] cu:-mx-2.5 cu:p-2.5 cu:rounded-[var(--r-card,12px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${SITE}${path}" target="_blank" rel="noopener" data-mega-close><span class="cu:justify-self-start cu:[font:700_10px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]">${esc(k)}</span><span class="cu:[font:500_14px/1.35_var(--f)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/h:text-[var(--brand)]">${esc(t)}</span></a></li>`).join('');
   return megaPanel({
-    aside: `<p class="${KICKER} cu:tracking-[.1em]">Today’s headlines</p>
-      <ul class="cu:grid cu:w-full cu:-mt-0.5 cu:mb-1 cu:p-0 cu:list-none cu:[&>li+li]:border-t cu:[&>li+li]:border-[rgba(194,65,12,.14)]">${heads}</ul>
-      ${buttonHTML({ href: '#resources', label: 'Explore free resources', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '' } })}`,
+    photo: {
+      img: '/assets/img/photos/why-4-study-material-800.webp',
+      title: 'Study materials',
+      text: 'Notes, current affairs and practice questions, free to read and download.',
+      cta: { href: '/study-materials', label: 'Explore free resources' },
+    },
     capCats: 'Categories',
     cats: STUDY_MENU.map(([k, items], i) => ({ label: k, icon: ['news', 'practice', 'books', 'guide'][i], href: items[0][3] || SITE, items: items.map(([t, d, n, href], j) => ({ t, d, tag: n, isNew: i === 0 && j === 0, href: href || SITE, ext: !href })) })),
-    foot: [['Also see:', [{ t: 'All study materials', href: SITE, ext: true }]]],
+    foot: [['', [{ t: 'View all study materials', href: '/study-materials' }]]],
   });
 }
 
@@ -329,7 +353,7 @@ export function initNavMenus() {
   $$('[data-mx]').forEach(bindMegaPanel);
   navMega($('#explore'), $('#exploreBtn'), '/courses');
   navMega($('#toppersNav'), $('#toppersBtn'), '/toppers');
-  navMega($('#studyNav'), $('#studyBtn'));
+  navMega($('#studyNav'), $('#studyBtn'), '/study-materials');
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setDrawer(false); } });
 }
 

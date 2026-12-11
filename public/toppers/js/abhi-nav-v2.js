@@ -79,9 +79,30 @@
     // (links in the drawer shut it; the Toppers menu's links are filled later, so this listens on the drawer)
     drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
   }
+  // the site header's category panels (navigation-bar.jsx bindMegaPanel, 2026-12-11): pointing at or focusing a category shows its
+  // links; on touch the first tap picks it
+  $$('[data-mx]').forEach(root => {
+    const cats = $$('[data-mx-cat]', root), panes = $$('[data-mx-pane]', root);
+    const pick = i => {
+      cats.forEach(c => c.toggleAttribute('data-on', c.dataset.mxCat === i));
+      panes.forEach(p => {
+        const on = p.dataset.mxPane === i;
+        if (on && p.hidden && !reduce) p.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: EASE });
+        p.hidden = !on;
+      });
+    };
+    cats.forEach(c => {
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(c.dataset.mxCat); });
+      c.addEventListener('focus', () => pick(c.dataset.mxCat));
+      c.addEventListener('click', e => {
+        if (c.hasAttribute('data-on') || matchMedia('(hover: hover)').matches) return;
+        e.preventDefault(); e.stopPropagation(); pick(c.dataset.mxCat);
+      });
+    });
+  });
   navMega($('#explore'), $('#exploreBtn'), '/courses');
-  navMega($('#toppersNav'), $('#toppersBtn'));
-  navMega($('#studyNav'), $('#studyBtn'));
+  navMega($('#toppersNav'), $('#toppersBtn'), '/toppers');
+  navMega($('#studyNav'), $('#studyBtn'), '/study-materials');
   addEventListener('keydown', e => { if (e.key === 'Escape') { megas.forEach(m => m.set(false)); setDrawer(false); } });
 
   // ---------- initNavScrolled: the bar's panel shows once the page has scrolled (data-top while at the very top)
