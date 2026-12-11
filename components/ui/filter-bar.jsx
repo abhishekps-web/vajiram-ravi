@@ -230,15 +230,8 @@ export default function FilterBar({ query, onQuery, searchLabel, filters, count,
                 behind them, until "Show N issues" */}
             {(!one || one.multi) && (
               <div className="cf-sheet__ft">
-                {oneSheet && !one
-                  ? <>
-                    <Button variant="outline" shadow={false} className="btn--fit" disabled={!applied} onClick={resetFilters}>Clear all</Button>
-                    <Button fullWidth onClick={count === 0 ? resetFilters : closeSheet}>{count === 0 ? `No ${noun[1]}, clear filters` : `Show ${count} ${count === 1 ? noun[0] : noun[1]}`}</Button>
-                  </>
-                  : <>
-                    <button type="button" className="cf-sheet__clear" disabled={one ? !isOn(one) : !applied} onClick={() => (one ? one.onChange(offValue(one)) : resetFilters())}>{one ? 'Clear' : 'Clear all'}</button>
-                    <Button fullWidth onClick={closeSheet}>{count === 0 ? 'No results' : 'Show results'}</Button>
-                  </>}
+                <Button variant="outline" shadow={false} className="btn--fit" disabled={one ? !isOn(one) : !applied} onClick={() => (one ? one.onChange(offValue(one)) : resetFilters())}>{one ? 'Clear' : 'Clear all'}</Button>
+                <Button fullWidth onClick={count === 0 ? clearAll : closeSheet}>{count == null ? 'Show results' : count === 0 ? 'No results, clear filters' : `Show ${count} ${count === 1 ? 'result' : 'results'}`}</Button>
               </div>
             )}
           </div>

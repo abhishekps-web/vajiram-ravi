@@ -72,6 +72,25 @@ function QueryLine({ id, say, label, placeholder }) {
   );
 }
 
+const S_BOX = [
+  'cu:block cu:w-full cu:min-h-[calc(3*1.5em+16px)] cu:mt-[10px] cu:px-[14px] cu:py-[8px] cu:resize-none cu:rounded-[8px] cu:border-0 cu:[box-shadow:none] cu:bg-transparent',
+  'cu:[outline:2px_dashed_rgba(194,65,12,.6)] cu:outline-offset-[-2px]',
+  'cu:[font:600_1.18em/1.5_Caveat,"Segoe_Script",cursive] cu:tracking-[0] cu:text-[#1B2A52] cu:placeholder:text-[rgba(27,42,82,.38)] cu:placeholder:font-medium',
+  'cu:[transition:background-color_.2s_var(--ease),outline-color_.2s_var(--ease)] cu:motion-reduce:transition-none',
+  'cu:fine:hover:bg-[rgba(254,170,28,.1)]',
+  'cu:focus:[outline:2px_solid_var(--brand)]! cu:focus:outline-offset-[-2px]! cu:focus:bg-[rgba(254,170,28,.14)]',
+  'cu:aria-invalid:not-focus:[outline:2px_solid_#C0362C] cu:aria-invalid:not-focus:bg-[rgba(192,54,44,.08)]',
+].join(' ');
+
+function QueryBox({ id, say, label, placeholder }) {
+  return (
+    <span className="cu:block cu:whitespace-normal cu:pt-[.3em] cu:max-[600px]:pt-0 cu:max-[600px]:mb-[20px]">
+      <label className="cu:block cu:leading-[1.25]" htmlFor={id}>{say}</label>
+      <textarea id={id} className={S_BOX} name="query" rows="3" required minLength="5" placeholder={placeholder} aria-label={label} />
+    </span>
+  );
+}
+
 function Clause({ say, label, htmlFor, tel, children }) {
   return (
     <span className={CLAUSE}>
@@ -149,7 +168,7 @@ export function SupportForm({ p = 's-', className = '', style, source = 'contact
         <Clause say={F.sEmail.say} label={F.sEmail.label} htmlFor={`${p}sEmail`}>
           <input id={`${p}sEmail`} className={INPUT} name="email" type="email" autoComplete="email" required placeholder={F.sEmail.placeholder} aria-label={F.sEmail.label} />
         </Clause>
-        <QueryLine id={`${p}sQuery`} say={F.sQuery.say} label={F.sQuery.label} placeholder={F.sQuery.placeholder} />
+        <QueryBox id={`${p}sQuery`} say={F.sQuery.say} label={F.sQuery.label} placeholder={F.sQuery.placeholder} />
       </p>
       <p className={ERR} id={`${p}formErr`} role="alert" />
       <Button type="submit" id={`${p}formBtn`} fullWidth iconEnd="arrow" className="cu:mt-[18px]">{SUPPORT_FORM.submit}</Button>
