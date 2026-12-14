@@ -102,6 +102,7 @@ export function initCourseBar() {
     if (!el) return;
     e.preventDefault();
     e.stopPropagation();
+    if (e.detail) a.blur();
     const bar = document.querySelector('[data-course-bar]');
     const pin = innerWidth > 1100 && document.querySelector('[data-page-chaps]');
     const off = parseFloat(bar?.style.getPropertyValue('--cbar-top')) + ((pin || bar)?.offsetHeight || 0) + 32;

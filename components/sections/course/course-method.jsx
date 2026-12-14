@@ -11,7 +11,7 @@ export default function CourseMethod({ v }) {
   const m = v.method;
   if (!m) return null;
   return (
-    <div id="method" className="rv cu:@container cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
+    <div id="method" className="rv cu:@container cu:relative cu:mt-8 cu:py-12 cu:max-[640px]:mt-7 cu:max-[640px]:py-9 cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:inset-y-0 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bg-[#FDF1E4] cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <SectionHead titleFont={T_H2_COURSE} lang={v.lang} title={m.title} lead={m.lead} titleClassName="cu:[text-wrap:pretty]!" leadWidth="" />
       <ul className="cu:grid cu:grid-cols-2 cu:gap-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:p-3 cu:max-[640px]:-m-3 cu:max-[640px]:mt-4 cu:max-[640px]:scroll-px-3 cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden" id="methodRow" data-method-row>
         {m.items.map(([, t, p], i) => (

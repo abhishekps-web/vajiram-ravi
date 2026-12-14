@@ -10,7 +10,7 @@ import { COURSE_PAGE as P } from '@/lib/data/course-details';
 // It replaces the site's orange band (2026-12-07), which replaced the dark maroon one. The two before it were a ground of our own
 // and the Talk to us orange; this one is neither invented nor borrowed from a section that means something else: it is the hero
 // the system already has, so a visitor coming from /courses stays on one ground.
-const GROUND = 'cu:before:bg-[var(--hero-beige,#F3E8D6)]';
+const GROUND = 'cu:before:bg-[linear-gradient(90deg,#FBD6B6_calc(100vw_-_var(--px,0px)),#F5F5F5_calc(150vw_-_var(--px,0px)))]';
 // The band runs the full screen (the column plus 100vw each side) and up behind the header, so the collage sits in a box that is
 // exactly the screen: the column starts `--px` from the screen's left edge at every width (60px at 1440, half the overflow past the
 // 1440 cap on wider screens), so the box starts --px to the left of the header and is 100vw wide. Centring it on the header with
