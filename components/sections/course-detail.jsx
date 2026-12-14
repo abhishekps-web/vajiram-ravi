@@ -42,7 +42,7 @@ const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-8 cu:mt-2 cu:max-[6
 
 const CARD_PLACE = [
   'cu:[grid-area:card] cu:self-start cu:relative cu:z-30',
-  'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+8px+var(--cbar-h,0px))] cu:min-[1101px]:row-[1/-1] cu:min-[1101px]:[transition:top_.35s_var(--ease,ease)]',
+  'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))] cu:min-[1101px]:row-[1/-1] cu:min-[1101px]:[transition:top_.35s_var(--ease,ease)]',
   'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full cu:max-[1100px]:-translate-y-4 cu:max-[760px]:hidden',
 ].join(' ');
 

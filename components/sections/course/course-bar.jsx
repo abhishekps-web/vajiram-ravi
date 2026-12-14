@@ -31,7 +31,7 @@ export default function CourseBar({ v, chapters }) {
         </div>
       </div>
       {chapters.length > 1 && (
-        <nav className="cu:bg-[#FBD6B6] cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
+        <nav className="cu:bg-[#F3E8D6] cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
           <CourseTabs chapters={chapters} variant="bar" />
         </nav>
       )}

@@ -2550,5 +2550,3 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
   .fr-band__rm[data-mag-intro-btn] { font-size: 17px !important; }
   #authorBio [data-mag-intro-btn] { font-size: 16px !important; }
 }
-
-body:has(#course), html.foot-curtain main.course-page:has(#course), main.course-page:has(#course) { background: #fff; }

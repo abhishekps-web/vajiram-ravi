@@ -246,8 +246,8 @@
      when current, a 3px brand underline (the desktop marker, turned to sit under the label) on the row's hairline */
   /* .cf-side--ctabs (SideIndex `tabs`; fee structure, user 2026-12-11, "use the same component as in the mobile of the course detail
      page"): the list gives way to the course page's own tab links and sliding underline (CourseTabs' TAB_LINK / TAB_IND) */
-  .cf-side--ctabs { padding: 0; background: #FBD6B6; }
-  body:has(#course) .cf-side--ctabs { margin-top: -8px; }
+  .cf-side--ctabs { padding: 0; }
+  body:has(#course) .cf-side--ctabs { margin-top: -8px; background: #F3E8D6; }
   .cf-side--ctabs .cf-side__list { display: none; }
   /* the course row's hairline at rest; once stuck (data-stuck, SideIndex) no line and the row's soft shadow, eased as there (user 2026-12-11, "when scrolling remove the line and add the shadow") */
   .cf-side--ctabs { border-bottom-color: rgba(45, 18, 4, .12); box-shadow: 0 10px 24px -18px rgba(60, 25, 5, 0); transition: border-color .3s var(--ease, ease), box-shadow .3s var(--ease, ease); }
