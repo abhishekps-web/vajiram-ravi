@@ -162,11 +162,13 @@ export default function NavigationBar() {
           <LangSwitch bar />
           <Button className="talk" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
-        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" data-lenis-prevent="" hidden>
+        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:thin] cu:[scrollbar-color:transparent_transparent] cu:data-[scrolling]:[scrollbar-color:rgba(194,65,12,.45)_transparent] cu:[&::-webkit-scrollbar]:w-1 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-transparent cu:data-[scrolling]:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.45)] cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-[calc(100%+6px)] cu:max-[760px]:-mr-1.5 cu:max-[760px]:flex cu:max-[760px]:flex-col cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-0 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-hidden cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" data-lenis-prevent="" hidden>
+        <div className="cu:contents cu:max-[760px]:grid cu:max-[760px]:content-start cu:max-[760px]:min-h-0 cu:max-[760px]:flex-[1_1_auto] cu:max-[760px]:overflow-y-auto cu:max-[760px]:overscroll-contain cu:max-[760px]:pr-1.5 cu:[scrollbar-width:thin] cu:[scrollbar-color:transparent_transparent] cu:data-[scrolling]:[scrollbar-color:rgba(194,65,12,.45)_transparent]" data-lenis-prevent="">
         {DRAWER_LINKS.map(([href, t, menu]) => menu
           ? <DrawerMenu key={href} id={menu} label={t} href={href} />
           : <a key={href} className={DRAWER_LINK} href={href}>{t}</a>)}
-        <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)] cu:max-[760px]:sticky cu:max-[760px]:-bottom-1 cu:max-[760px]:pb-2 cu:max-[760px]:z-[1] cu:max-[760px]:bg-[#FFFAF3]">
+        </div>
+        <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)] cu:max-[760px]:flex-none cu:max-[760px]:mr-1.5 cu:max-[760px]:pb-2 cu:max-[760px]:z-[1] cu:max-[760px]:bg-[#FFFAF3]">
           <LangSwitch />
           <Button className="cu:flex-[1_1_auto] cu:min-w-0" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
@@ -350,6 +352,7 @@ export function initNavMenus() {
     if (open) rise($$('section, a', $('#' + b.getAttribute('aria-controls'))), 6, 18);
   }));
   $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+  [drawer, drawer.firstElementChild].forEach(el => { let t; el.addEventListener('scroll', () => { el.setAttribute('data-scrolling', ''); clearTimeout(t); t = setTimeout(() => el.removeAttribute('data-scrolling'), 900); }, { passive: true }); });
   $('#mega').innerHTML = coursesMenu();
   $('#megaSm').innerHTML = studyMenu();
   $('#megaTp').innerHTML = toppersMenu();
