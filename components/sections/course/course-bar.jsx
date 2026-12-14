@@ -31,7 +31,7 @@ export default function CourseBar({ v, chapters }) {
         </div>
       </div>
       {chapters.length > 1 && (
-        <nav className="cu:bg-[#F3E8D6] cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
+        <nav className="cu:bg-[#FFFAF3] cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
           <CourseTabs chapters={chapters} variant="bar" />
         </nav>
       )}
@@ -54,10 +54,10 @@ export function initCourseBar() {
     const top = nav ? Math.max(0, nav.getBoundingClientRect().bottom + gap) : 0;
     bar.style.setProperty('--cbar-top', `${top}px`);
     const pin = document.querySelector('[data-page-chaps]');
-    const wide = innerWidth > 1100 && pin;
+    const wide = (innerWidth > 1100 || innerWidth <= 640) && pin;
     if (pin) {
       pin.style.setProperty('--cbar-top', `${top}px`);
-      const stuck = wide && pin.getBoundingClientRect().top <= top + 1;
+      const stuck = wide && pin.getBoundingClientRect().top <= (parseFloat(getComputedStyle(pin).top) || top) + 1;
       if (stuck !== pin.hasAttribute('data-stuck')) pin.toggleAttribute('data-stuck', stuck);
       const h = wide ? `${pin.offsetHeight}px` : null;
       if (h && document.documentElement.style.getPropertyValue('--cbar-h') !== h) document.documentElement.style.setProperty('--cbar-h', h);
@@ -104,7 +104,7 @@ export function initCourseBar() {
     e.stopPropagation();
     if (e.detail) a.blur();
     const bar = document.querySelector('[data-course-bar]');
-    const pin = innerWidth > 1100 && document.querySelector('[data-page-chaps]');
+    const pin = (innerWidth > 1100 || innerWidth <= 640) && document.querySelector('[data-page-chaps]');
     const off = parseFloat(bar?.style.getPropertyValue('--cbar-top')) + ((pin || bar)?.offsetHeight || 0) + 32;
     const y = el.getBoundingClientRect().top + scrollY - off;
     if (window.__lenis) window.__lenis.scrollTo(y);

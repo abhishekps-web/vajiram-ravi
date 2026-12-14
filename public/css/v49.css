@@ -2550,3 +2550,8 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
   .fr-band__rm[data-mag-intro-btn] { font-size: 17px !important; }
   #authorBio [data-mag-intro-btn] { font-size: 16px !important; }
 }
+/* Course pages on phones (user 2026-12-11, "a 1px gap comes and goes inbetwen the header and tab"): the strip reaches down to where the
+   sticky tabs stop (--hdr-h + --hdr-gap) and 1px over them, so no scrolled content and no seam show between the header and the tabs. */
+@media (max-width: 640px) {
+  html:has([data-page-chaps]) .notch-shield { height: calc(var(--hdr-h, 54px) + var(--hdr-gap, 14px) + 1px); }
+}
