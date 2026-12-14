@@ -1242,3 +1242,11 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
   .tp-h { margin-inline: 0; text-align: left; }
   .tp-sub { margin-inline: 0; padding: 0; text-align: left; }
 }
+/* the band stays pinned behind the nav, as on every inner page of the site (user 2026-12-14, "except for the home page use the same style
+   of nav"), so the hero never scrolls round the floating nav pill; the year tabs stick flush under it (they stuck at 76px, inside the
+   96px band on desktop) */
+body.tpp .nav-band { position: fixed; z-index: 40; }
+.tp-bar { top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+/* the nav pill reads as part of that band, flat cream with no shadow, as on the site's inner pages once scrolled (this copy of the nav
+   keeps data-top, so it cannot tell the top of the page from a scrolled one) */
+body.tpp #nav::after { background-color: #FFFAF3; box-shadow: none; }

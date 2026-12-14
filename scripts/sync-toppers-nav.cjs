@@ -30,6 +30,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const a = L.findIndex(l => l.startsWith('<div class="nav-band')), b = L.findIndex(l => l.startsWith('<main'));
     if (a < 0 || b < a) throw new Error(f + ': header block not found');
     L.splice(a, b - a, res.html);
+    const v = require('crypto').createHash('md5').update(res.css).digest('hex').slice(0, 8);
+    for (let i = 0; i < L.length; i++) L[i] = L[i].replace(/css\/site-nav\.css(\?v=[^"']*)?/, `css/site-nav.css?v=${v}`);
     fs.writeFileSync(path.join(T, f), L.join('\n'));
   }
   console.log('html', res.html.length, 'css', res.css.length, 'rules', res.n, 'menus filled', res.filled, 'missing', res.missing.join(' '));
