@@ -31,7 +31,7 @@ const BACK_T = 'cu:[background:linear-gradient(currentColor,currentColor)_0_100%
 
 export default function CourseHero({ v }) {
   return (
-    <header className={`cu:[grid-area:hero] cu:relative cu:text-white cu:pb-[32px] cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-[-56px] cu:before:top-[calc(-32px_-_var(--hdr-h)_-_var(--hdr-gap))] ${GROUND} cu:max-[1100px]:before:bottom-0${v.strip?.length > 1 ? ' cu:before:bottom-0!' : ''}`}>
+    <header className={`cu:[grid-area:hero] cu:relative cu:text-white cu:pb-[32px] cu:max-[1100px]:pb-0 cu:max-[760px]:pb-6 cu:before:content-[''] cu:before:absolute cu:before:-z-1 cu:before:left-[-100vw] cu:before:right-[-100vw] cu:before:bottom-[-56px] cu:before:top-[calc(-32px_-_var(--hdr-h)_-_var(--hdr-gap))] ${GROUND} cu:max-[1100px]:before:bottom-0${v.strip?.length > 1 ? ' cu:before:bottom-0!' : ''}`}>
       <span className={`${ART_BOX} ${v.strip?.length > 1 ? 'cu:bottom-0' : 'cu:bottom-[-56px] cu:max-[1100px]:bottom-0'}`} aria-hidden="true"><HeroArt /></span>
       <a href={P.back.href} className={BACK} style={{ '--d': '0.02s' }} data-course-back="">
         {BACK_ARROW}
@@ -75,7 +75,7 @@ export default function CourseHero({ v }) {
         </p>
       )}
       <p className="rv cu:mt-5 cu:mb-0 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
-        <Button href="/#contact" variant="outline" size="sm" iconEnd="arrow" className="btn--fit cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="expert">{P.hero.enquire}</Button>
+        <Button href="/#contact" variant="outline" onDark size="sm" iconEnd="arrow" className="btn--fit cu:[--btn-bg:transparent]! cu:[--btn-bg-hover:transparent]! cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="expert">{P.hero.enquire}</Button>
       </p>
       </div>
       {v.strip?.length > 1 && (
