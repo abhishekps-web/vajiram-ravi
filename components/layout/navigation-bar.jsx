@@ -3,7 +3,7 @@ import Button from '@/components/ui/button';
 import { buttonHTML } from '@/components/ui/button';
 import { $, $$, esc, reduce, SITE } from '@/lib/site';
 import { CATS, CAT_D, STAGES } from '@/lib/data/courses';
-import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, HEADLINES, TOPPERS_MENU } from '@/lib/data/navigation';
+import { BAR_LINKS, DRAWER_LINKS, DRAWER_MENU, MORE_ORDER, STUDY_MENU, TOPPERS_MENU } from '@/lib/data/navigation';
 import TalkModal from '@/components/layout/talk-modal';
 
 const MORE_GAP = 40;
@@ -12,11 +12,11 @@ const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
 const LINK = 'cu:flex cu:items-center cu:h-[34px] cu:px-[13px] cu:rounded-full cu:border-0 cu:bg-transparent cu:cursor-pointer cu:whitespace-nowrap cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-base cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.1)] cu:hover:text-[var(--brand)] cu:aria-expanded:bg-[rgba(194,65,12,.1)] cu:aria-expanded:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[over]:hidden cu:data-[current]:bg-[rgba(194,65,12,.1)] cu:data-[current]:text-[var(--brand)]';
 
-const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px)] cu:top-[calc(100%+8px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-b-[24px] cu:bg-white cu:shadow-[inset_0_1px_0_rgba(45,18,4,.08),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:[clip-path:inset(0_-60px_100%_-60px)] cu:[transition:clip-path_.32s_var(--ease),visibility_0s_.32s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:[clip-path:inset(0_-60px_-80px_-60px)] cu:group-data-[open]/mega:[transition:clip-path_.4s_var(--ease),visibility_0s] cu:motion-reduce:transition-none';
+const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px)] cu:top-[calc(100%+8px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-b-[24px] cu:bg-white cu:shadow-[inset_0_1px_0_rgba(30,26,23,.06),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:[clip-path:inset(0_-60px_100%_-60px)] cu:[transition:clip-path_.32s_var(--ease),visibility_0s_.32s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:[clip-path:inset(0_-60px_-80px_-60px)] cu:group-data-[open]/mega:[transition:clip-path_.4s_var(--ease),visibility_0s] cu:motion-reduce:transition-none';
 
 const CHEVRON = 'cu:flex-none cu:fill-none cu:stroke-current cu:[stroke-width:1.8] cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-[rotate] cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:motion-reduce:transition-none';
 
-const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[#F9F0E4] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
+const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[#FCF7F0] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
 const LANG_WRAP_BAR = 'cu:max-[600px]:p-0';
 const LANG_THUMB = 'cu:absolute cu:inset-y-1 cu:left-1 cu:w-[calc(50%-4px)] cu:rounded-full cu:bg-[var(--brand)] cu:transition-transform cu:duration-[.45s] cu:ease-[cubic-bezier(.34,1.4,.5,1)] cu:group-data-[cur=hi]/lang:translate-x-full cu:motion-reduce:transition-none';
 const LANG_THUMB_BAR = 'cu:max-[600px]:hidden';
@@ -50,9 +50,7 @@ function Logo() {
 }
 
 function MegaMenu({ id, wrapId, btnId, label, wide, plain, more }) {
-  const size = plain ? '' : wide
-    ? 'cu:grid-cols-[minmax(0,1fr)_272px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_248px]'
-    : 'cu:grid-cols-[minmax(0,1fr)_300px] cu:max-[1500px]:grid-cols-[minmax(0,1fr)_270px]';
+  const size = '';
   return (
     <div className="cu:group/mega cu:static cu:data-[over]:hidden" id={wrapId} data-more={more}>
       <button className={`${LINK} cu:gap-1.5`} id={btnId} type="button" aria-expanded="false" aria-controls={id}>
@@ -83,16 +81,27 @@ function MoreMenu() {
 }
 
 const DRAWER_LINK = 'cu:py-3 cu:px-3.5 cu:rounded-xl cu:text-[var(--ink)] cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-lg cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[current]:bg-[var(--sand)] cu:data-[current]:text-[var(--brand)]';
-const SUB_K = 'cu:mt-3 cu:mb-1 cu:px-3.5 cu:[font:700_11.5px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]';
+const SUB_K = 'cu:flex cu:items-center cu:gap-2.5 cu:mt-3 cu:mb-0.5 cu:px-3.5 cu:[font:600_15.5px/1.3_var(--f)] cu:text-[var(--brand)]';
 const SUB_A = 'cu:block cu:py-2 cu:px-3.5 cu:rounded-[10px] cu:text-[var(--ink)] cu:no-underline cu:[font:500_15.5px/1.35_var(--f)] cu:transition-colors cu:duration-200 cu:hover:bg-[var(--sand)] cu:hover:text-[var(--brand)] cu:focus-visible:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
+const SUB_IN = 'cu:pl-[43px]';
+const SUB_D = 'cu:block cu:mt-0.5 cu:[font:400_13px/1.4_var(--f)] cu:text-[#6B5D52]';
+
+function DmIcon({ k }) {
+  return <svg className="cu:size-[19px] cu:flex-none cu:fill-none cu:stroke-[var(--brand)] cu:[stroke-width:1.7] cu:[stroke-linecap:round] cu:[stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MX_ICONS[k] }} />;
+}
+
+const DM_NEW = 'cu:ml-2 cu:inline-block cu:align-[2px] cu:pt-[3px] cu:pb-px cu:px-[7px] cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em] cu:uppercase';
 
 function DrawerMenu({ id, label, href }) {
+  const STAGE_IC = ['foundation', 'prelims', 'mains', 'interview', 'mentorship'];
+  const STUDY_IC = ['news', 'practice', 'books', 'guide'];
   const groups = id === 'courses'
-    ? STAGES.map(s => [s.k, s.cats.map(c => [CATS[c].t, cfHref(c)])])
+    ? STAGES.map((s, i) => [s.k, STAGE_IC[i], s.cats.map(c => ({ t: CATS[c].t, h: cfHref(c) }))])
     : id === 'toppers'
-      ? [['', TOPPERS_MENU.map(([k, , , n, h]) => [`${k.replace('toppers', 'Toppers')} · ${n} ranks`, h])]]
-      : STUDY_MENU.map(([k, items]) => [k, items.map(([t, , , own]) => [t, own || null])]);
-  const all = id === 'courses' ? [DRAWER_MENU.allCourses, '/courses'] : id === 'toppers' ? null : [DRAWER_MENU.allStudy, null];
+      ? [['', null, TOPPERS_MENU.map(([, t, , n, h]) => ({ t, h, meta: `${n} ranks`, icon: 'award' }))]]
+      : STUDY_MENU.map(([k, items], i) => [k, STUDY_IC[i], items.map(([t, , , own], j) => ({ t, h: own || null, isNew: i === 0 && j === 0 }))]);
+  const total = CATS.reduce((n, c) => n + c.courses.length, 0);
+  const all = id === 'courses' ? [`View all ${total} courses`, '/courses'] : id === 'toppers' ? null : [DRAWER_MENU.allStudy, '/study-materials'];
   const ext = { target: '_blank', rel: 'noopener' };
   return (
     <div className="cu:group/dm" data-dm>
@@ -102,16 +111,24 @@ function DrawerMenu({ id, label, href }) {
       </button>
       <div id={`dm-${id}`} className="cu:grid cu:grid-rows-[0fr] cu:invisible cu:[transition:grid-template-rows_.35s_var(--ease),visibility_0s_.35s] cu:group-has-[[aria-expanded=true]]/dm:grid-rows-[1fr] cu:group-has-[[aria-expanded=true]]/dm:visible cu:group-has-[[aria-expanded=true]]/dm:[transition:grid-template-rows_.35s_var(--ease),visibility_0s] cu:motion-reduce:transition-none!">
         <div className="cu:min-h-0 cu:overflow-hidden">
-          <div className="cu:ml-3.5 cu:mb-2 cu:border-l cu:border-[rgba(194,65,12,.18)] cu:pl-1">
-            {groups.map(([k, items]) => (
+          <div className="cu:mb-2">
+            {groups.map(([k, ic, items]) => (
               <section key={k || id}>
-                {k && <p className={SUB_K}>{k}</p>}
+                {k && <p className={SUB_K}><DmIcon k={ic} />{k}</p>}
                 <ul className="cu:m-0 cu:p-0 cu:list-none">
-                  {items.map(([t, h]) => <li key={t}><a className={SUB_A} href={h || SITE} {...(h ? {} : ext)}>{t}</a></li>)}
+                  {items.map(it => <li key={it.t}>
+                    <a className={`${SUB_A} ${it.icon ? 'cu:flex cu:items-start cu:gap-2.5' : SUB_IN}`} href={it.h || SITE} {...(it.h ? {} : ext)}>
+                      {it.icon && <span className="cu:mt-px"><DmIcon k={it.icon} /></span>}
+                      <span className="cu:min-w-0">
+                        {it.t}{it.meta && <span className={`${CAT_N} cu:ml-2`}>{it.meta}</span>}{it.isNew && <span className={DM_NEW}>New</span>}
+                        {it.d && <span className={SUB_D}>{it.d}</span>}
+                      </span>
+                    </a>
+                  </li>)}
                 </ul>
               </section>
             ))}
-            {all && <a className={`${SUB_A} cu:mt-2 cu:font-semibold! cu:text-[var(--brand)]!`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]} →</a>}
+            {all && <a className={`${SUB_A} cu:mt-2 cu:inline-flex! cu:items-center cu:gap-1.5 cu:font-semibold! cu:text-[var(--brand)]! cu:underline cu:underline-offset-[3px] cu:decoration-1`} href={all[1] || SITE} {...(all[1] ? {} : ext)}>{all[0]}<svg className="cu:size-3.5 cu:flex-none cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round]" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>}
           </div>
         </div>
       </div>
@@ -124,7 +141,7 @@ export default function NavigationBar() {
     <>
       <div className="nav-band cu:absolute cu:top-0 cu:inset-x-0 cu:z-[2] cu:h-[calc(var(--hdr-h)+var(--hdr-gap))] cu:pointer-events-none" aria-hidden="true" />
       <div className="notch-shield" aria-hidden="true" />
-      <header className="cu:fixed cu:z-50 cu:top-[var(--hdr-pt)] cu:left-[calc(var(--chrome-px)+10px)] cu:min-[901px]:left-[calc(var(--chrome-cap)+34px)] cu:right-[calc(var(--chrome-px)+10px)] cu:min-[901px]:right-[calc(var(--chrome-cap)+34px)] cu:flex cu:items-center cu:justify-between cu:pointer-events-none cu:*:pointer-events-auto cu:after:absolute cu:after:-inset-y-2 cu:after:-inset-x-2.5 cu:after:-z-10 cu:after:rounded-[24px] cu:max-[900px]:after:rounded-[20px] cu:after:pointer-events-none cu:after:bg-[#FFFAF3] cu:min-[761px]:data-[top]:after:opacity-0 cu:has-data-[open]:after:opacity-100! cu:has-data-[open]:after:bg-white! cu:data-[mega]:after:rounded-b-none! cu:data-[mega]:after:shadow-none! cu:not-data-[top]:after:shadow-[0_6px_18px_-8px_rgba(40,25,10,.22),0_1px_3px_rgba(40,25,10,.08)] cu:after:transition-[opacity,box-shadow,background-color,border-radius] cu:after:duration-[.25s] cu:after:ease-out cu:max-[760px]:after:bg-[#FFFAF3] cu:motion-reduce:after:transition-none cu:max-[1023.98px]:justify-start cu:max-[1023.98px]:gap-2 cu:max-[760px]:flex-wrap cu:max-[760px]:gap-0" id="nav" data-top="">
+      <header className="cu:fixed cu:z-50 cu:top-[var(--hdr-pt)] cu:left-[calc(var(--chrome-px)+10px)] cu:min-[901px]:left-[calc(var(--chrome-cap)+34px)] cu:right-[calc(var(--chrome-px)+10px)] cu:min-[901px]:right-[calc(var(--chrome-cap)+34px)] cu:flex cu:items-center cu:justify-between cu:pointer-events-none cu:*:pointer-events-auto cu:after:absolute cu:after:-inset-y-2 cu:after:-inset-x-2.5 cu:after:-z-10 cu:after:rounded-[24px] cu:max-[900px]:after:rounded-[20px] cu:after:pointer-events-none cu:after:bg-[#FFFAF3] cu:min-[761px]:data-[top]:after:opacity-0 cu:has-data-[open]:after:opacity-100! cu:has-[#drawer:not([hidden])]:after:opacity-100! cu:has-data-[open]:after:bg-white! cu:data-[mega]:after:rounded-b-none! cu:data-[mega]:after:shadow-none! cu:not-data-[top]:after:shadow-[0_6px_18px_-8px_rgba(40,25,10,.22),0_1px_3px_rgba(40,25,10,.08)] cu:after:transition-[opacity,box-shadow,background-color,border-radius] cu:after:duration-[.25s] cu:after:ease-out cu:max-[760px]:after:bg-[#FFFAF3] cu:motion-reduce:after:transition-none cu:max-[1023.98px]:justify-start cu:max-[1023.98px]:gap-2 cu:max-[760px]:flex-wrap cu:max-[760px]:gap-0" id="nav" data-top="">
         <div className="cu:relative cu:flex cu:items-center cu:gap-1.5 cu:h-[54px] cu:py-px cu:pl-3 cu:pr-2.5 cu:max-[1023.98px]:contents">
           <Logo />
           <nav className="cu:flex cu:items-center cu:gap-0.5 cu:max-[1600px]:gap-0 cu:max-[1023.98px]:hidden" id="navLinks" aria-label="Main">
@@ -145,82 +162,121 @@ export default function NavigationBar() {
           <LangSwitch bar />
           <Button className="talk" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
-        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" hidden>
+        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:thin] cu:[scrollbar-color:transparent_transparent] cu:data-[scrolling]:[scrollbar-color:rgba(194,65,12,.45)_transparent] cu:[&::-webkit-scrollbar]:w-1 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-transparent cu:data-[scrolling]:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.45)] cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-[calc(100%+6px)] cu:max-[760px]:-mr-1.5 cu:max-[760px]:flex cu:max-[760px]:flex-col cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-0 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-hidden cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" data-lenis-prevent="" hidden>
+        <div className="cu:contents cu:max-[760px]:grid cu:max-[760px]:content-start cu:max-[760px]:min-h-0 cu:max-[760px]:flex-[1_1_auto] cu:max-[760px]:overflow-y-auto cu:max-[760px]:overscroll-contain cu:max-[760px]:pr-1.5 cu:[scrollbar-width:thin] cu:[scrollbar-color:transparent_transparent] cu:data-[scrolling]:[scrollbar-color:rgba(194,65,12,.45)_transparent]" data-lenis-prevent="">
         {DRAWER_LINKS.map(([href, t, menu]) => menu
           ? <DrawerMenu key={href} id={menu} label={t} href={href} />
           : <a key={href} className={DRAWER_LINK} href={href}>{t}</a>)}
-        <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)]">
+        </div>
+        <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)] cu:max-[760px]:flex-none cu:max-[760px]:mr-1.5 cu:max-[760px]:pb-2 cu:max-[760px]:z-[1] cu:max-[760px]:bg-[#FFFAF3]">
           <LangSwitch />
           <Button className="cu:flex-[1_1_auto] cu:min-w-0" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
         </div>
       </header>
-      <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(0,0,0,.4)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
+      <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(0,0,0,.4)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[drawer]:pointer-events-auto cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
       <TalkModal />
     </>
   );
 }
 
-const ARROW_SVG = '<svg class="cu:size-3.5 cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-transform cu:duration-[.25s] cu:fine:group-hover/all:translate-x-[3px] cu:motion-reduce:transition-none" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
-const ALL_LINK = 'cu:group/all cu:inline-flex cu:items-center cu:gap-2 cu:p-0 cu:rounded-[3px] cu:[font:700_14px/1.2_var(--f)] cu:text-[var(--brand)] cu:no-underline cu:focus-visible:outline-2 cu:focus-visible:outline-offset-[3px] cu:focus-visible:outline-[var(--brand)]';
-const KICKER = 'cu:relative cu:z-[1] cu:flex cu:items-center cu:gap-2 cu:w-fit cu:m-0 cu:pr-3 cu:[font:700_12px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]';
-const DISC = 'cu:flex-none cu:grid cu:place-items-center cu:size-7 cu:rounded-full cu:text-[11px] cu:tracking-normal';
-const DISC_PLAIN = 'cu:bg-white cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.35)]';
-const DISC_FEAT = 'cu:bg-[var(--brand)] cu:text-white';
-const ROW = 'cu:group/row cu:grid cu:-ml-2.5 cu:px-2.5 cu:rounded-[var(--r-box,16px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-[var(--sand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
-const ROW_T = 'cu:[font:500_16.5px/1.25_var(--f)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:text-[var(--brand)]';
-const ROW_D = 'cu:[font:400_13px/1.45_var(--f)] cu:text-[#6B5D52]';
-const ASIDE = 'cu:flex cu:flex-col cu:items-start cu:bg-[var(--sand,#FFF2E6)] cu:border-l cu:border-[rgba(194,65,12,.12)]';
 
-const plural = n => n + (n === 1 ? ' course' : ' courses');
+const CAT_N = 'cu:whitespace-nowrap cu:[font:600_13px/1.3_var(--f)] cu:tracking-[.02em] cu:text-[#E57512]';
 // the All courses menu opens the course finder (app/courses) at that category's section (user 2026-11-23); CATS order -> its section keys
 const CF_KEY = ['gs', 'optional', 'csat', 'interview', 'mentorship', 'mains-ts', 'prelims-ts', 'optional-ts'];
 const cfHref = c => `/courses#cat=${CF_KEY[c] || 'all'}`;
-const num = i => String(i + 1).padStart(2, '0');
+
+const MX_FOOT_A = 'cu:group/fa cu:inline-flex cu:items-center cu:gap-1.5 cu:rounded-[3px] cu:text-[var(--brand)] cu:underline cu:underline-offset-[3px] cu:decoration-1 cu:[font:600_14.5px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:hover:text-[var(--brand-d,#A8380A)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
+const MX_NEW = '<span class="cu:self-center cu:-translate-y-[1.5px] cu:pt-[3px] cu:pb-px cu:px-[7px] cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em] cu:uppercase">New</span>';
+const MX_ICONS = {"foundation":"<path d=\"M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z\"/>","prelims":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","mains":"<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>","interview":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","mentorship":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z\"/>","news":"<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9h4\"/><path d=\"M18 14h-8M15 18h-5\"/><rect x=\"10\" y=\"6\" width=\"8\" height=\"4\"/>","practice":"<path d=\"M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/><path d=\"m15 5 4 4\"/>","books":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>","guide":"<path d=\"M12 13v8M12 3v3\"/><path d=\"M6 6h12l3 3.5-3 3.5H6z\"/>","award":"<circle cx=\"12\" cy=\"8\" r=\"6\"/><path d=\"M15.5 13.5 17 22l-5-3-5 3 1.5-8.5\"/>","doc":"<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M8 13h8M8 17h5\"/>","video":"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\"/>","image":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-5-5L5 21\"/>","chart":"<path d=\"M3 3v18h18\"/><path d=\"M7 15l4-4 3 3 5-6\"/>","bolt":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","calc":"<rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/><path d=\"M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8\"/>"};
+const mxIcon = k => k ? `<svg class="cu:size-[19px] cu:flex-none cu:fill-none cu:stroke-[var(--brand)] cu:[stroke-width:1.7] cu:[stroke-linecap:round] cu:[stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true">${MX_ICONS[k]}</svg>` : '';
+const MX_EXT = '<svg class="cu:size-3 cu:flex-none cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round]" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+
+const mxHref = (href, ext) => ext ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`;
+
+// The desktop mega menus are flat (user 2026-12-14, after mintlify.com's Products menu: "lets remove the idea of the nested layout for
+// the nav"; review: "it will not work if have limited to show like course grouping", "looks very empty", "no need to think of very large
+// scaling"): every group of a menu is shown at once, in columns, each group a muted heading over its links, each link an icon tile, a
+// title and a one-line description; a feature card on the right (a picture, a title and one link); "View all" under the columns.
+// `cols`: [[group, …], …], one array per column; group { k, items: [{ t, d, icon, href, ext, isNew, meta }] }, wide (its links two to a row) }
+// group headings in the icons' brand orange (user 2026-12-14, "use the same colour as the icon for these text"; were #6B5D52)
+// review 2026-12-14 ("Header can be simple", "just icon only", "Capital case"): the heading in small capitals, its icon bare
+const MX_HEAD = 'cu:m-0 cu:mb-2.5 cu:[font:600_12.5px/1.3_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-[var(--brand)]';
+const MX_LINK = 'cu:group/it cu:flex cu:items-start cu:gap-3 cu:-mx-2.5 cu:p-2.5 cu:rounded-[10px] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-[#FCF7F0] cu:focus-visible:bg-[#FCF7F0] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-[var(--brand)]';
+// the icon alone, no tile behind it (user 2026-12-14, "lets remove the box from the icons")
+// lifted 1px: Mukta's capitals sit 1px above the middle of their line, so the icon's middle meets theirs (user 2026-12-14, "eyeball and fix the alignment")
+const MX_HEAD_TILE = 'cu:grid cu:place-items-center cu:flex-none cu:size-[18px] cu:-translate-y-px cu:[&>svg]:size-[18px]';
+const MX_TILE = 'cu:grid cu:place-items-center cu:flex-none cu:size-6 cu:[&>svg]:size-5';
+// the column counts as whole class names (Tailwind only builds names it can read; no inline style: the toppers pages' header copy drops it)
+const MX_COLS = { 1: 'cu:grid-cols-1', 2: 'cu:grid-cols-2', 3: 'cu:grid-cols-3' };
+
+function megaPanel({ cols, feature, foot }) {
+  const item = it => `<li><a class="${MX_LINK}" ${mxHref(it.href, it.ext)} data-mega-close>${it.icon ? `<span class="${MX_TILE}">${mxIcon(it.icon)}</span>` : ''}<span class="cu:grid cu:gap-0.5 cu:min-w-0 cu:pt-px"><span class="cu:flex cu:flex-wrap cu:items-center cu:gap-x-2 cu:[font:500_16px/1.3_var(--f)] cu:transition-colors cu:duration-200 cu:fine:group-hover/it:text-[var(--brand)]">${esc(it.t)}${it.isNew ? MX_NEW : ''}${it.meta ? `<span class="${CAT_N}">${esc(it.meta)}</span>` : ''}${it.ext ? MX_EXT : ''}</span>${it.d ? `<span class="cu:[font:400_14px/1.45_var(--f)] cu:text-[#6B5D52] cu:[text-wrap:pretty]">${esc(it.d)}</span>` : ''}</span></a></li>`;
+  const group = g => `<section class="cu:min-w-0">
+      <p class="${MX_HEAD}${g.icon ? ' cu:flex cu:items-center cu:gap-2' : ''}">${g.icon ? `<span class="${MX_HEAD_TILE}">${mxIcon(g.icon)}</span>` : ''}${esc(g.k)}</p>
+      ${`<ul class="cu:grid ${g.wide ? 'cu:grid-cols-2 cu:gap-x-8 cu:max-w-[880px]' : ''} cu:gap-0.5 cu:m-0 cu:p-0 cu:list-none">${g.items.map(item).join('')}</ul>`}
+    </section>`;
+  return `<div class="cu:grid ${feature ? 'cu:grid-cols-[minmax(0,1fr)_330px] cu:max-[1300px]:grid-cols-[minmax(0,1fr)_290px]' : 'cu:grid-cols-1'}">
+    <div class="cu:flex cu:flex-col cu:min-w-0 cu:pt-7 cu:px-9 cu:pb-6 cu:max-[1300px]:px-7" data-mega-col>
+      <div class="cu:grid ${MX_COLS[cols.length]} cu:gap-x-8 cu:max-[1300px]:gap-x-5">
+        ${cols.map(c => `<div class="cu:grid cu:content-start cu:gap-6 cu:min-w-0">${c.map(group).join('')}</div>`).join('')}
+      </div>
+      ${foot ? `<p class="cu:flex cu:mt-auto cu:pt-5 cu:m-0"><a class="${MX_FOOT_A}" href="${foot.href}" data-mega-close>${esc(foot.t)}<svg class="cu:size-3.5 cu:flex-none cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-transform cu:duration-200 cu:group-hover/fa:translate-x-0.5" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>` : ''}
+    </div>
+    ${feature ? `<div class="cu:flex cu:flex-col cu:gap-3.5 cu:pt-7 cu:px-7 cu:pb-7 cu:bg-[#FCF7F0] cu:border-l cu:border-[rgba(30,26,23,.06)] cu:max-[1300px]:px-6" data-mega-col>
+      <p class="${MX_HEAD} cu:mb-0!">${esc(feature.k)}</p>
+      <img class="cu:block cu:w-full cu:h-[170px] cu:rounded-xl cu:object-cover ${feature.imgPos || ''}" src="${feature.img}" alt="" loading="lazy" decoding="async">
+      <p class="cu:m-0 cu:[font:400_15px/1.5_var(--f)] cu:text-[#6B5D52] cu:[text-wrap:pretty]"><strong class="cu:font-semibold cu:text-[var(--ink)]">${esc(feature.title)}</strong> ${esc(feature.text)}</p>
+      ${buttonHTML({ href: feature.href, label: feature.cta, variant: 'outline', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-auto cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', ...(feature.attrs || {}) } })}
+    </div>` : ''}
+  </div>`;
+}
+
+// icons on the group headings only, not on each link (user 2026-12-14, "what if we only use icons for the main heading lets try that"): one per stage
+const MX_STAGE_IC = ['foundation', 'prelims', 'mains', 'interview', 'mentorship'];
+// the course stages in three columns, in order down each column: Foundation and Prelims | Mains | Interview and Mentorship
+const COURSE_COLS = [[0, 1], [2], [3, 4]];
 
 function coursesMenu() {
-  const total = CATS.reduce((n, c) => n + c.courses.length, 0);
-  const cols = STAGES.map((s, i) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
-      <p class="${KICKER} cu:mb-3"><b class="${DISC} ${DISC_PLAIN}">${num(i)}</b>${s.k}</p>
-      <ul class="cu:grid cu:gap-1 cu:m-0 cu:p-0 cu:list-none">${s.cats.map(c => `<li><a class="${ROW} cu:gap-[3px] cu:pt-2.5 cu:pb-[11px]" href="${cfHref(c)}" data-mega-close><span class="${ROW_T}">${esc(CATS[c].t)}</span><span class="${ROW_D} cu:line-clamp-3">${esc(CAT_D[c])}</span><span class="cu:justify-self-start cu:mt-1 cu:py-0.5 cu:px-2 cu:rounded-full cu:bg-[rgba(194,65,12,.08)] cu:[font:700_12px/1.5_var(--f)] cu:tracking-[.02em] cu:text-[var(--brand)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:bg-[var(--brand)] cu:fine:group-hover/row:text-white">${plural(CATS[c].courses.length)}</span></a></li>`).join('')}</ul>
-    </section>`).join('');
-  return `<div class="cu:grid cu:grid-cols-5 cu:pt-[26px] cu:pr-3 cu:pb-[22px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
-    <aside class="${ASIDE} cu:gap-3 cu:py-[26px] cu:px-6" data-mega-col>
-      <p class="${KICKER} cu:tracking-[.1em]">Not sure where to start?</p>
-      <p class="cu:m-0 cu:[font:400_14px/1.5_var(--f)] cu:text-[#4A4038]">A counsellor will match you to a programme for your stage, with no pressure to enroll.</p>
-      ${buttonHTML({ href: '#contact', label: 'Talk to a counsellor', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:mt-1 cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '', 'data-talk': 'expert' } })}
-      <a class="${ALL_LINK} cu:mt-auto" href="/courses" data-mega-close>View all ${total} courses${ARROW_SVG}</a>
-    </aside>`;
+  const g = i => ({ k: STAGES[i].k, icon: MX_STAGE_IC[i], items: STAGES[i].cats.map(c => ({ t: CATS[c].t, d: CAT_D[c], href: cfHref(c) })) });
+  return megaPanel({
+    cols: COURSE_COLS.map(col => col.map(g)),
+    feature: {
+      k: 'Talk to a counsellor',
+      img: '/assets/img/photos/why-6-classroom-online-800.webp',
+      imgPos: 'cu:object-[36%_50%]',
+      title: 'Not sure where to start?',
+      text: 'A counsellor will match you to a programme for your stage, with no pressure to enroll.',
+      cta: 'Talk to a counsellor', href: '#contact', attrs: { 'data-talk': 'expert' },
+    },
+    foot: { t: `View all ${CATS.reduce((n, c) => n + c.courses.length, 0)} courses`, href: '/courses' },
+  });
 }
 
 function toppersMenu() {
-  const cols = TOPPERS_MENU.map(([k, t, line, n, href], i) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
-      <p class="${KICKER} cu:mb-3"><b class="${DISC} ${DISC_PLAIN}">${num(i)}</b>${esc(k)}</p>
-      <ul class="cu:grid cu:gap-1 cu:m-0 cu:p-0 cu:list-none"><li><a class="${ROW} cu:gap-[3px] cu:pt-2.5 cu:pb-[11px]" href="${href}" data-mega-close><span class="${ROW_T}">${esc(t)}</span><span class="${ROW_D}">${esc(line)}</span><span class="cu:justify-self-start cu:mt-1 cu:py-0.5 cu:px-2 cu:rounded-full cu:bg-[rgba(194,65,12,.08)] cu:[font:700_12px/1.5_var(--f)] cu:tracking-[.02em] cu:text-[var(--brand)] cu:transition-colors cu:duration-200 cu:fine:group-hover/row:bg-[var(--brand)] cu:fine:group-hover/row:text-white">${n} ranks</span></a></li></ul>
-    </section>`).join('');
-  return `<div class="cu:grid cu:grid-cols-[repeat(2,minmax(0,340px))] cu:gap-x-6 cu:pt-[26px] cu:pr-3 cu:pb-[22px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>`;
+  return megaPanel({
+    cols: [[{ k: 'Exams', icon: 'award', wide: true, items: TOPPERS_MENU.map(([, t, line, n, href]) => ({ t, d: line, href, meta: `${n} ranks` })) }]],
+  });
 }
 
+// one icon per study group (Current affairs, Practice, Study material, Exam guide)
+const MX_STUDY_IC = ['news', 'practice', 'books', 'guide'];
+// the study groups in three columns: Current affairs | Practice and Exam guide | Study material
+const STUDY_COLS = [[0], [1, 3], [2]];
+
 function studyMenu() {
-  const cols = STUDY_MENU.map(([k, items], i) => {
-    const feat = i === 0;
-    const live = feat ? '<span class="cu:inline-flex cu:items-center cu:gap-[5px] cu:ml-0.5 cu:py-0.5 cu:pr-[7px] cu:pl-1.5 cu:rounded-full cu:bg-[#FFD48A] cu:text-[#7A2A0A] cu:[font:700_9.5px/1.4_var(--f)] cu:tracking-[.1em]"><i class="cu:relative cu:size-1.5 cu:rounded-full cu:bg-[#C2410C]" aria-hidden="true"><i class="cu:absolute cu:inset-0 cu:rounded-full cu:bg-[#C2410C] cu:animate-ping cu:motion-reduce:hidden"></i></i>Live</span>' : '';
-    const colCls = feat
-      ? 'cu:relative cu:-my-2.5 cu:-ml-2.5 cu:mr-2 cu:pt-2.5 cu:pr-2.5 cu:pb-2.5 cu:pl-2.5 cu:rounded-[var(--r-box,16px)] cu:bg-[linear-gradient(180deg,#FFF3E6,#FFF8F1)] cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.14)]'
-      : 'cu:relative cu:pr-2';
-    return `<section class="${colCls}" data-mega-col>
-    <p class="${KICKER} cu:mb-2${feat ? ' cu:whitespace-nowrap' : ''}"><b class="${DISC} ${feat ? DISC_FEAT : DISC_PLAIN}">${num(i)}</b>${esc(k)}${live}</p>
-    <ul class="cu:grid cu:gap-0.5 cu:m-0 cu:p-0 cu:list-none">${items.map(([t, d, n, href]) => `<li><a class="${ROW} cu:gap-0.5 cu:pt-2 cu:pb-[9px]" ${href ? `href="${href}"` : `href="${SITE}" target="_blank" rel="noopener"`} data-mega-close><span class="${ROW_T} cu:text-[15.5px]">${esc(t)}</span><span class="${ROW_D} cu:line-clamp-2">${n ? `<b class="cu:mr-1.5 cu:[font:700_10.5px/1_var(--f)] cu:tracking-[.08em] cu:uppercase cu:text-[var(--brand)]">${esc(n)}</b>` : ''}${esc(d)}</span></a></li>`).join('')}</ul>
-  </section>`;
-  }).join('');
-  const heads = HEADLINES.map(([k, t, path]) => `<li><a class="cu:group/h cu:grid cu:gap-[3px] cu:-mx-2.5 cu:p-2.5 cu:rounded-[var(--r-card,12px)] cu:text-[var(--ink)] cu:no-underline cu:transition-colors cu:duration-200 cu:fine:hover:bg-white cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)]" href="${SITE}${path}" target="_blank" rel="noopener" data-mega-close><span class="cu:justify-self-start cu:[font:700_10px/1.3_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[var(--brand)]">${esc(k)}</span><span class="cu:[font:500_14px/1.35_var(--f)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:fine:group-hover/h:text-[var(--brand)]">${esc(t)}</span></a></li>`).join('');
-  return `<div class="cu:grid cu:grid-cols-[minmax(0,1.18fr)_repeat(3,minmax(0,1fr))] cu:items-start cu:gap-x-1.5 cu:pt-[26px] cu:pr-[18px] cu:pb-[26px] cu:pl-[26px] cu:max-[1500px]:pl-[22px]">${cols}</div>
-  <aside class="${ASIDE} cu:gap-3.5 cu:pt-6 cu:px-[22px] cu:pb-[22px]" data-mega-col>
-    <p class="${KICKER} cu:tracking-[.1em]">Today’s headlines</p>
-    <ul class="cu:grid cu:w-full cu:-mt-0.5 cu:mb-1 cu:p-0 cu:list-none cu:[&>li+li]:border-t cu:[&>li+li]:border-[rgba(194,65,12,.14)]">${heads}</ul>
-    ${buttonHTML({ href: '#resources', label: 'Explore free resources', size: 'sm', iconEnd: 'arrow', fullWidth: true, className: 'cu:self-stretch cu:grid-cols-[minmax(0,1fr)_var(--btn-disc)]! cu:[&>:first-child]:col-start-1! cu:[&>:nth-child(2)]:col-start-2!', attrs: { 'data-mega-close': '' } })}
-    <a class="${ALL_LINK}" href="${SITE}" target="_blank" rel="noopener" data-mega-close>View all study materials${ARROW_SVG}</a>
-  </aside>`;
+  const g = i => { const [k, items] = STUDY_MENU[i]; return { k, icon: MX_STUDY_IC[i], items: items.map(([t, d, , href], j) => ({ t, d, isNew: i === 0 && j === 0, href: href || SITE, ext: !href })) }; };
+  return megaPanel({
+    cols: STUDY_COLS.map(col => col.map(g)),
+    feature: {
+      k: 'Free resources',
+      img: '/assets/img/photos/why-4-study-material-800.webp',
+      title: 'Study materials.',
+      text: 'Notes, current affairs and practice questions, free to read and download.',
+      cta: 'Explore free resources', href: '/study-materials',
+    },
+    foot: { t: 'View all study materials', href: '/study-materials' },
+  });
 }
 
 let drawer, burger, scrim;
@@ -237,7 +293,14 @@ export const setDrawer = open => {
   const was = !drawer.hidden;
   drawer.hidden = !open;
   burger.setAttribute('aria-expanded', open);
+  document.documentElement.toggleAttribute('data-drawer-open', open);
+  scrim?.toggleAttribute('data-open', open || megas.some(m => m.isOpen()));
+  scrim?.toggleAttribute('data-drawer', open);
   if (!open) $$('[data-dm-btn]', drawer).forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (open !== was) {
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) window.__lenis?.stop(); else window.__lenis?.start();
+  }
   if (open && !was) {
     if (!reduce) drawer.animate([{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: EASE });
     rise([...drawer.children], 6, 25);
@@ -253,7 +316,7 @@ const navMega = (wrap, btn, href) => {
     const was = isOpen();
     wrap.toggleAttribute('data-open', open);
     btn.setAttribute('aria-expanded', open);
-    scrim?.toggleAttribute('data-open', megas.some(m => m.isOpen()));
+    scrim?.toggleAttribute('data-open', megas.some(m => m.isOpen()) || (drawer && !drawer.hidden));
     $('#nav')?.toggleAttribute('data-mega', megas.some(m => m.isOpen()));
     if (open && !was) rise($$('[data-mega-col]', wrap), 8, 35);
   };
@@ -281,6 +344,7 @@ export function initNavMenus() {
   drawer = $('#drawer'); burger = $('#burger'); scrim = $('#megaScrim');
   if (!drawer || !burger) return;
   burger.addEventListener('click', () => setDrawer(drawer.hidden));
+  scrim?.addEventListener('click', () => setDrawer(false));
   const subs = $$('[data-dm-btn]', drawer);
   subs.forEach(b => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
@@ -288,12 +352,13 @@ export function initNavMenus() {
     if (open) rise($$('section, a', $('#' + b.getAttribute('aria-controls'))), 6, 18);
   }));
   $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+  [drawer, drawer.firstElementChild].forEach(el => { let t; el.addEventListener('scroll', () => { el.setAttribute('data-scrolling', ''); clearTimeout(t); t = setTimeout(() => el.removeAttribute('data-scrolling'), 900); }, { passive: true }); });
   $('#mega').innerHTML = coursesMenu();
   $('#megaSm').innerHTML = studyMenu();
   $('#megaTp').innerHTML = toppersMenu();
   navMega($('#explore'), $('#exploreBtn'), '/courses');
   navMega($('#toppersNav'), $('#toppersBtn'), '/toppers');
-  navMega($('#studyNav'), $('#studyBtn'));
+  navMega($('#studyNav'), $('#studyBtn'), '/study-materials');
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setDrawer(false); } });
 }
 

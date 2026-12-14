@@ -525,6 +525,8 @@ html.vrv-lock .wa { opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .wa { right: 16px; bottom: 16px; } }
 /* course pages on phones: above the enrol dock while it shows (fee-card.jsx sets html[data-dock-on]) */
 @media (max-width: 760px) { .wa { transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .28s cubic-bezier(.4, 0, 1, 1); } html[data-dock-on] .wa { translate: 0 -68px; transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s, translate .5s cubic-bezier(.22, .8, .24, 1); } }
+/* phones: out of the way while the header menu is open, so the menu's pinned Let's talk row is clear (navigation-bar.jsx sets html[data-drawer-open]; user 2026-12-14) */
+@media (max-width: 760px) { html[data-drawer-open] .wa { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s var(--ease), visibility 0s .2s; } }
 @media (prefers-reduced-motion: reduce) { .wa { opacity: 1; transform: none; transition: none; } .wa::after { animation: none; } }
 
 /* ---- body text: one size, one line height, one colour for running copy; one smaller size for card detail text.
@@ -1879,6 +1881,19 @@ body:has([data-mag-years]) .nav-band { position: fixed; z-index: 40; }
   main#top.course-page:has([data-mag-years]) { padding-top: calc(var(--hdr-h, 68px) + 6px); }
 }
 body:has([data-mag-years] .cf-bar[data-stuck]) .nav-band { border-bottom-color: transparent; }
+/* every inner page with the filter bar too (/courses, /upcoming-batches, /answer-sheets, /gs-postal-books, /upsc-previous-year-papers; user 2026-12-14,
+   "except for the home page use the same style of nav"): the band stays pinned behind the header, as on /faqs and the magazine pages, so the
+   hero never scrolls round the floating header pill; the bar sticks flush under the band and the band's hairline fades once it is stuck */
+body:has(.course-page .cf-bar) .nav-band { position: fixed; z-index: 40; }
+.course-page:has(.cf-bar) { --cf-top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+body:has(.course-page .cf-bar[data-stuck]) .nav-band { border-bottom-color: transparent; }
+/* the storybook and the 404 page take the same pinned cream band with its hairline (user 2026-12-14, the same ask): the storybook's sticky
+   index sticks flush under it; the 404's jaali ground starts under the band's line, as the inner pages' heroes do */
+html body:has(.sb) .nav-band, html body:has(#notFound) .nav-band { position: fixed; z-index: 40; background: #FFFAF3; border-bottom: 1px solid rgba(122, 42, 10, .12); box-sizing: border-box; isolation: isolate; }
+body:has(.sb) .nav-band::before, body:has(.sb) .nav-band::after, body:has(#notFound) .nav-band::before, body:has(#notFound) .nav-band::after { content: none; }
+.sb.sb { --cf-top: calc(var(--hdr-h, 68px) + var(--hdr-gap, 14px)); }
+@media (min-width: 901px) { body:has(.sb) #nav[data-top]::after, body:has(#notFound) #nav[data-top]::after { background-color: #fff; box-shadow: 0 6px 24px -14px rgba(60, 25, 5, .28); } }
+body:has(.sb) #nav:not([data-top])::after, body:has(#notFound) #nav:not([data-top])::after { box-shadow: none; }
 /* Read alongside (the homepage Resources) on the magazine pages' phones: title and intro left aligned like every other section title there
    (user 2026-12-08, "in mobile view left align can be used"); centred from 641px and on the homepage as before */
 @media (max-width: 640px) {
@@ -2539,4 +2554,9 @@ html body:has(#notFound) .nav-band { background: var(--ground-jaali); background
   [data-mag-intro-btn] { font-size: 16.5px !important; line-height: 1.5 !important; }
   .fr-band__rm[data-mag-intro-btn] { font-size: 17px !important; }
   #authorBio [data-mag-intro-btn] { font-size: 16px !important; }
+}
+/* Course pages on phones (user 2026-12-11, "a 1px gap comes and goes inbetwen the header and tab"): the strip reaches down to where the
+   sticky tabs stop (--hdr-h + --hdr-gap) and 1px over them, so no scrolled content and no seam show between the header and the tabs. */
+@media (max-width: 640px) {
+  html:has([data-page-chaps]) .notch-shield { height: calc(var(--hdr-h, 54px) + var(--hdr-gap, 14px) + 1px); }
 }

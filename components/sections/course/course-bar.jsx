@@ -31,7 +31,7 @@ export default function CourseBar({ v, chapters }) {
         </div>
       </div>
       {chapters.length > 1 && (
-        <nav className="cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
+        <nav className="cu:bg-[#FFFAF3] cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
           <CourseTabs chapters={chapters} variant="bar" />
         </nav>
       )}
@@ -102,6 +102,7 @@ export function initCourseBar() {
     if (!el) return;
     e.preventDefault();
     e.stopPropagation();
+    if (e.detail) a.blur();
     const bar = document.querySelector('[data-course-bar]');
     const pin = (innerWidth > 1100 || innerWidth <= 640) && document.querySelector('[data-page-chaps]');
     const off = parseFloat(bar?.style.getPropertyValue('--cbar-top')) + ((pin || bar)?.offsetHeight || 0) + 32;
