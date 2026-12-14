@@ -1269,3 +1269,8 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
   .tp-sub { margin-top: 12px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .tp-crumb__home svg { transition: none; } }
+
+/* the shields' jaali lattice back, as on the homepage's toppers (user 2026-12-14, "in the home page there is a pattern in the toppers shield
+   can you add that too"; reverses 2026-12-04's "remove the bg pattern from the topper"): the patterned shield2-*.svg, not the -plain copies */
+.tp-shield--gs .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-gs.svg?v=2); }
+.tp-shield--pre .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-pre.svg?v=2); }
