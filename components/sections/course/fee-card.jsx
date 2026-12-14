@@ -7,7 +7,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
   const [day, mon] = course.start?.label === 'Batch starts' ? course.start.val.split(' ') : [];
   const startsOn = mon && P.card.starts(`${mon} ${day}`);
   return (
-    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
+    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border-0 cu:shadow-[0_26px_54px_-18px_rgba(60,25,5,.42),0_8px_20px_-10px_rgba(60,25,5,.24)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
       {course.photo?.src && (
         <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
           <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
