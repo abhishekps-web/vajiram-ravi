@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/abhi-nav-v2.css?v=3">
 <link rel="stylesheet" href="css/site-nav.css?v=ab9b3df0">
 <!-- the Toppers page (branch kevin-toppers, started fresh 2026-11-25) -->
-<link rel="stylesheet" href="css/toppers-page-v2.css?v=176">
+<link rel="stylesheet" href="css/toppers-page-v2.css?v=177">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="tpp" data-tp-page="ifos">
@@ -104,7 +104,7 @@
   <svg class="tp-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><clipPath id="pdPhotoTall" clipPathUnits="objectBoundingBox"><path d="M-.4 0H1.4V.33610H.95555V.72641C.95555 .77699 .77906 .88738 .49904 .96006C.21903 .88738 .04445 .77699 .04445 .72641V.33610H-.4Z"/></clipPath><clipPath id="pdPhotoBox" clipPathUnits="objectBoundingBox"><path d="M0 .04Q0 0 .04 0H.96Q1 0 1 .04V.587C1 .687 .826 .904 .5 1C.174 .904 0 .687 0 .587Z"/></clipPath></svg>
   <!-- ============ the Toppers page, new design (started fresh 2026-11-25): only the hero so far ============ -->
   <section class="tp-hero" aria-labelledby="tpH">
-    <!-- cheering toppers on both sides of the hero (user 2026-11-25, "illustration like these on both sides"), decorative -->
+    <!-- cheering toppers on both sides of the hero (user 2026-11-25, "illustration like these on both sides"), decorative; removed and brought back the same day, user 2026-12-14, "lets bring back the bg image in the hero section" -->
     <img class="tp-hero__side tp-hero__side--l" src="assets/img/toppers/hero/cheer-left.jpg" alt="" width="640" height="960" decoding="async" aria-hidden="true">
     <img class="tp-hero__side tp-hero__side--r" src="assets/img/toppers/hero/cheer-right.jpg" alt="" width="640" height="960" decoding="async" aria-hidden="true">
     <!-- centred as the homepage's Toppers section (user 2026-11-25): label, two-line heading; the year tabs sit at the hero's foot -->
@@ -113,7 +113,7 @@
       <!-- phones: the course page's Back link in place of the breadcrumb (user 2026-12-10, "moving to a back button idea like the course
            detail page"; components/ui/back-link.jsx, change both together); the breadcrumb shows from 761px -->
       <a class="tp-back" href="/toppers/" data-back><span class="tp-back__disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m15 18-6-6 6-6"/></svg></span><span class="tp-back__t">Back</span></a>
-      <nav class="tp-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/toppers/">Toppers</a><span aria-hidden="true">/</span><span aria-current="page">IFoS toppers</span></nav>
+      <nav class="tp-crumb" aria-label="Breadcrumb"><a class="tp-crumb__home" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5.5h4v5.5"/></svg></a><span class="tp-crumb__sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span><a href="/toppers/">Toppers</a><span class="tp-crumb__sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span><span aria-current="page">IFoS toppers</span></nav>
       <!-- (no logo over the heading: review 2026-11-27, "we can remove the logo from hero"; heading text from the same review) -->
       <h1 class="tp-h" id="tpH"><span class="tp-shine tp-shine--ink" data-shine="Toppers from">Toppers from</span> <em class="tp-shine tp-shine--brand" data-shine="Vajiram &amp;&nbsp;Ravi">Vajiram &amp;&nbsp;Ravi</em></h1>
       <!-- the subheading (user 2026-12-07, "update in IFSO as well", after the CSE page's "Top 10 out of 10"): the same ruled line and the

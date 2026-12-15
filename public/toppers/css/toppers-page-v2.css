@@ -1242,6 +1242,38 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
   .tp-h { margin-inline: 0; text-align: left; }
   .tp-sub { margin-inline: 0; padding: 0; text-align: left; }
 }
+
+/* the hero as every other inner page's (components/ui/page-hero.jsx, change both together; user 2026-12-14, "update the bread crumb the
+   text size of h1 title and the height of the banner take a look at other pages in staging for reference"): the same height (its min-height
+   formula, the content centred in it), the breadcrumb with a home icon and chevrons in 600 14px/20px Mukta, 32px over the title, the title
+   400 clamp(40px, 4.2vw, 60px)/1.02 at -.025em, the lede 500 18px/1.55 #3A2410 16px under it */
+.tp-hero { box-sizing: border-box; display: flex; align-items: center; padding: calc(var(--sec-y, clamp(64px, 6.25vw, 90px)) * .65) 0;
+  min-height: calc(clamp(64px, 6.25vw, 90px) * 1.3 + 14px + 18px + 30px + 16px + clamp(40px, 4.2vw, 60px) * 1.02 + 16px + 28px); }
+.tp-hero > .tp-hero__in { width: 100%; }
+.tp-crumb { flex-wrap: wrap; gap: 4px; margin: 0 0 32px; font: 600 14px/20px Mukta, "Nirmala UI", sans-serif; color: rgb(42 26 12 / .55); }
+.tp-crumb a { color: #2A1A0C; transition: color .25s ease, text-decoration-color .25s ease; }
+.tp-crumb a:hover, .tp-crumb a:focus-visible { color: var(--tp-brand); text-decoration-color: var(--tp-brand); }
+.tp-crumb [aria-current] { color: rgb(42 26 12 / .55); }
+.tp-crumb .tp-crumb__home { display: flex; align-items: center; text-decoration: none; border-radius: 2px; }
+.tp-crumb__home svg { width: 16px; height: 16px; margin-top: -1px; transition: transform .3s ease; }
+.tp-crumb__home:hover svg { transform: translateY(-2px); }
+.tp-crumb__sep { display: flex; color: rgb(42 26 12 / .4); }
+.tp-crumb__sep svg { width: 14px; height: 14px; }
+.tp-h { margin-top: 0; font: 400 clamp(40px, 4.2vw, 60px)/1.02 Newsreader, Georgia, serif; letter-spacing: -.025em; }
+.tp-sub { margin-top: 16px; max-width: 620px; font: 500 18px/1.55 Mukta, "Nirmala UI", sans-serif; color: #3A2410; text-wrap: pretty; }
+@media (max-width: 768px) { .tp-hero { min-height: calc(clamp(64px, 6.25vw, 90px) * 1.3 + 32px + clamp(40px, 4.2vw, 60px) * 2.04 + 16px + 84px); } }
+@media (max-width: 760px) { .tp-crumb { margin-bottom: 16px; } }
+@media (max-width: 640px) {
+  .tp-hero { min-height: 0; padding: 28px 0 32px; }
+  .tp-h { font-size: 36px; }
+  .tp-sub { margin-top: 12px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .tp-crumb__home svg { transition: none; } }
+
+ /* the shields' jaali lattice back, as on the homepage's toppers (user 2026-12-14, "in the home page there is a pattern in the toppers shield
+   can you add that too"; reverses 2026-12-04's "remove the bg pattern from the topper"): the patterned shield2-*.svg, not the -plain copies */
+.tp-shield--gs .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-gs.svg?v=2); }
+.tp-shield--pre .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-pre.svg?v=2); }
 /* the band stays pinned behind the nav, as on every inner page of the site (user 2026-12-14, "except for the home page use the same style
    of nav"), so the hero never scrolls round the floating nav pill; the year tabs stick flush under it (they stuck at 76px, inside the
    96px band on desktop) */
