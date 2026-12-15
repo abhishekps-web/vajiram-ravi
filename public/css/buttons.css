@@ -174,6 +174,7 @@
 .btn--ghost.btn--on-dark { --btn-bg-hover: rgba(255, 255, 255, .14); --btn-fg: #fff; --btn-fg-hover: #fff; }
 
 /* LINK: the serif text link (brand text, arrow, an underline that draws in on hover). No fill, no pill, no label roll. */
+/* a card or row marked .btn-host plays its link's hover while the pointer is anywhere over it (the author page's article cards, user 2026-12-15) */
 .btn--link {
   --btn-bg: none; --btn-fg: var(--brand); --btn-fg-hover: var(--brand-d, #A8380A); --btn-text-shadow: none;
   --btn-shadow: 0 0 0 0 transparent; --btn-shadow-hover: 0 0 0 0 transparent;
@@ -249,6 +250,9 @@
   .btn--link:hover .btn__label { background-size: 100% 1.5px; }
   .btn--link:hover .btn__icon--end { transform: translateX(5px); }
   .btn--link:hover .btn__icon--swap > svg { transform: none; }
+  .btn-host:hover .btn--link { color: var(--btn-fg-hover); }
+  .btn-host:hover .btn--link .btn__label { background-size: 100% 1.5px; }
+  .btn-host:hover .btn--link .btn__icon--end { transform: translateX(5px); }
   .btn--fab:hover > .btn__label { max-width: 220px; padding-right: 22px; opacity: 1; }
   .btn--fab:hover > .btn__icon svg { transform: rotate(-10deg) scale(1.08); }
 }
@@ -302,7 +306,7 @@
 /* REDUCED MOTION: states change without travel; the spinner turns slowly */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::before, .btn__label, .btn__t, .btn__disc, .btn__disc svg, .btn__icon, .btn__icon svg, .btn--fab > .btn__label { transition: none; }
-  .btn:hover .btn__t, .btn:hover .btn__disc, .btn:hover .btn__disc svg, .btn:hover .btn__icon--swap > svg, .btn--link:hover .btn__icon--end { transform: none; }
+  .btn:hover .btn__t, .btn:hover .btn__disc, .btn:hover .btn__disc svg, .btn:hover .btn__icon--swap > svg, .btn--link:hover .btn__icon--end, .btn-host:hover .btn--link .btn__icon--end { transform: none; }
   .btn:hover .btn__t + .btn__t { transform: translateY(115%); }
   .btn:hover .btn__disc svg + svg, .btn:hover .btn__icon--swap > svg + svg { transform: translateX(-220%); }
   .btn:active { scale: 1; }
