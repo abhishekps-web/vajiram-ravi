@@ -6,7 +6,7 @@ import CourseBar, { initCourseBar } from '@/components/sections/course/course-ba
 import CourseHero, { initCourseBack } from '@/components/sections/course/hero';
 import CourseStrip, { initCourseFigs } from '@/components/sections/course/course-strip';
 import CourseTabs from '@/components/sections/course/course-tabs';
-import CourseOverview from '@/components/sections/course/course-overview';
+import CourseOverview, { initCourseOverview } from '@/components/sections/course/course-overview';
 import CourseIncluded, { initCourseIncluded } from '@/components/sections/course/course-included';
 import CourseMethod, { initCourseMethod } from '@/components/sections/course/course-method';
 import CourseCurriculum, { initCourseCurriculum } from '@/components/sections/course/curriculum';
@@ -26,6 +26,7 @@ import CourseProof, { initCourseProof } from '@/components/sections/course/cours
 import CourseToppers, { initCourseToppers } from '@/components/sections/course/toppers';
 import CourseMore from '@/components/sections/course/course-more';
 import { initCourseRelated } from '@/components/sections/course/course-related';
+import BrochureForm, { initBrochureForm } from '@/components/sections/course/brochure-form';
 import CourseFaq from '@/components/sections/course/course-faq';
 import { initFaqTabs } from '@/components/ui/faq';
 import '@/app/tailwind-sections.css';
@@ -43,7 +44,7 @@ const BODY = 'cu:[grid-area:body] cu:flex cu:flex-col cu:gap-8 cu:mt-2 cu:max-[6
 const CARD_PLACE = [
   'cu:[grid-area:card] cu:self-start cu:relative cu:z-30',
   'cu:min-[1101px]:sticky cu:min-[1101px]:top-[calc(var(--hdr-h)+var(--hdr-gap)+24px+var(--cbar-h,0px))] cu:min-[1101px]:row-[1/-1] cu:min-[1101px]:[transition:top_.35s_var(--ease,ease)]',
-  'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full cu:max-[760px]:hidden',
+  'cu:max-[1100px]:max-w-[560px] cu:max-[1100px]:w-full cu:max-[1100px]:-translate-y-4 cu:max-[760px]:hidden',
 ].join(' ');
 
 export default function CourseDetail({ view: v }) {
@@ -89,6 +90,7 @@ export default function CourseDetail({ view: v }) {
         </div>
       </div>
       <CourseDock v={v} />
+      {v.brochure && <BrochureForm course={v.title} />}
     </SectionWrapper>
   );
 }
@@ -99,6 +101,8 @@ export function initCourseContent() {
   initCourseTimeline();
   initReviewForm();
   initReviewsDialog();
+  initBrochureForm();
+  initCourseOverview();
   initCourseIncluded();
   initCourseMethod();
   initCourseInstructors();

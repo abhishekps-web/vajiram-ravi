@@ -11,10 +11,11 @@ export default function CourseCompare({ v }) {
     : x[k]);
   return (
     <div id="compare" className="rv cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }} data-compare>
-      <SectionHead titleFont={T_H2_COURSE} title={c.title} lead={c.lead} />
-      <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />
+      <SectionHead titleFont={T_H2_COURSE} title={c.title} lead={c.lead} leadWidth={v.leadWide ? '' : undefined} />
+      {/* one group (the CSAT pages: Classroom beside LIVE-Online) needs no tabs */}
+      {c.groups.length > 1 && <Tabs className="cu:mt-(--hd-gap) cu:max-w-full" label={c.tabsLabel} value={c.open} items={c.groups.map((g) => ({ id: g.key, label: g.label, domId: `cmpT-${g.key}` }))} />}
       {c.groups.map((g) => (
-        <div key={g.key} role="tabpanel" id={`cmp-${g.key}`} aria-labelledby={`cmpT-${g.key}`} hidden={g.key !== c.open || undefined} data-compare-panel={g.key} className="rv cu:mt-7 cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>
+        <div key={g.key} role={c.groups.length > 1 ? 'tabpanel' : undefined} id={`cmp-${g.key}`} aria-labelledby={c.groups.length > 1 ? `cmpT-${g.key}` : undefined} hidden={g.key !== c.open || undefined} data-compare-panel={g.key} className="rv cu:mt-7 cu:overflow-hidden cu:border cu:border-solid cu:border-[#EADBC4] cu:rounded-[12px] cu:bg-white" style={{ '--d': '0.12s' }}>
           <table className="cu:w-full cu:border-separate cu:[border-spacing:0] cu:table-fixed cu:max-[860px]:block">
             <caption className="cu:sr-only">{`${c.title}: ${g.label}`}</caption>
             <thead className="cu:max-[860px]:block">

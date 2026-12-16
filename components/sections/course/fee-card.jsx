@@ -1,5 +1,7 @@
 import Button from '@/components/ui/button';
 import Cover, { coverLook } from '@/components/sections/CourseFinder/Cover';
+import { WA_ICON } from '@/components/layout/whatsapp-button';
+import { whatsappAbout } from '@/lib/data/contact';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
 
@@ -7,7 +9,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
   const [day, mon] = course.start?.label === 'Batch starts' ? course.start.val.split(' ') : [];
   const startsOn = mon && P.card.starts(`${mon} ${day}`);
   return (
-    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:shadow-[0_14px_32px_-22px_rgba(60,25,5,.22)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
+    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border-0 cu:shadow-[0_20px_42px_-24px_rgba(60,25,5,.28),0_6px_14px_-8px_rgba(60,25,5,.14)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
       {course.photo?.src && (
         <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
           <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
@@ -113,6 +115,26 @@ export default function CourseFeeCard({ course, className = '', style }) {
           </div>
         </div>
       </div>
+      {/* Download brochure is the card's foot, not a third pill (user 2026-12-16, "the download cta and the talk to a counsellor are
+          fighting for each other"): a sand strip with a small booklet, its own shape and place, so the pair above reads alone */}
+      {course.brochure && (
+        <button type="button" className="cu:group/bro cu:relative cu:flex cu:items-center cu:gap-3.5 cu:w-full cu:m-0 cu:px-5 cu:py-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#F0E0CB] cu:bg-[#FDF4E8] cu:text-left cu:cursor-pointer cu:[transition:background-color_.3s_var(--ease)] cu:fine:hover:bg-[#FBEAD6] cu:active:bg-[#FBEAD6] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-4 cu:focus-visible:outline-(--brand)" data-brochure-open="">
+          <svg className="cu:shrink-0 cu:w-[34px] cu:h-10 cu:overflow-visible" viewBox="0 0 34 40" fill="none" aria-hidden="true" focusable="false">
+            <rect x="6" y="3" width="25" height="34" rx="2.5" fill="#fff" stroke="#E9CDAE" className="cu:origin-bottom-left cu:[transform-box:fill-box] cu:[transition:rotate_.45s_var(--ease)] cu:fine:group-hover/bro:rotate-[9deg] cu:motion-reduce:transition-none" />
+            <rect x="3" y="3" width="25" height="34" rx="2.5" fill="#C2410C" />
+            <path d="M6.5 3v34" stroke="#8A300B" strokeOpacity=".55" />
+            <path d="M11 12.5h12M11 16.5h8" stroke="#FFE1C7" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M17 24.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="#FEAA1C" />
+          </svg>
+          <span className="cu:min-w-0 cu:flex-1">
+            <span className="cu:block cu:[font:700_16px/1.3_var(--f)] cu:text-(--ink)">{P.card.brochure}</span>
+            <span className="cu:block cu:mt-px cu:[font:400_13.5px/1.35_var(--f)] cu:text-[#6B5A4E]">{P.card.brochureNote}</span>
+          </span>
+          <span className="cu:relative cu:shrink-0 cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:overflow-hidden cu:bg-white cu:text-(--brand) cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.22)] cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:fine:group-hover/bro:bg-(--brand) cu:fine:group-hover/bro:text-white cu:motion-reduce:transition-none cu:[&>svg]:[grid-area:1/1] cu:[&>svg]:size-[18px] cu:[&>svg]:[transition:translate_.45s_cubic-bezier(.7,0,.2,1)] cu:motion-reduce:[&>svg]:transition-none cu:[&>svg+svg]:[translate:0_-30px] cu:fine:group-hover/bro:[&>svg]:[translate:0_30px] cu:fine:group-hover/bro:[&>svg+svg]:[translate:0_0]" aria-hidden="true">
+            {[0, 1].map((i) => <svg key={i} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>)}
+          </span>
+        </button>
+      )}
     </aside>
   );
 }
@@ -176,7 +198,7 @@ export function CourseDock({ v }) {
   return (
     <>
       {pick && <div className="cu:fixed cu:inset-0 cu:z-[59] cu:bg-[rgba(30,15,5,.38)] cu:opacity-0 cu:invisible cu:[transition:opacity_.25s_ease,visibility_0s_.25s] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transition:opacity_.25s_ease,visibility_0s] cu:motion-reduce:transition-none cu:min-[761px]:hidden" aria-hidden="true" data-dock-scrim></div>}
-      <div className="cu:fixed cu:inset-x-0 cu:bottom-0 cu:z-[61] cu:flex cu:flex-col cu:justify-end cu:px-3 cu:pt-3 cu:pb-[calc(12px+env(safe-area-inset-bottom))] cu:rounded-none cu:bg-white cu:shadow-[0_-1px_0_rgba(45,18,4,.1),0_-10px_28px_-16px_rgba(40,15,0,.35)] cu:opacity-0 cu:invisible cu:[transform:translateY(calc(100%+24px+env(safe-area-inset-bottom)))] cu:will-change-transform cu:[transition:transform_.28s_cubic-bezier(.4,0,1,1),opacity_.2s_ease_.08s,visibility_0s_.28s,border-radius_.3s_cubic-bezier(.22,.8,.24,1)] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transform:none] cu:data-[on]:[transition:transform_.5s_cubic-bezier(.22,.8,.24,1),opacity_.2s_ease,visibility_0s,border-radius_.3s_cubic-bezier(.22,.8,.24,1)] cu:data-[open]:rounded-t-[20px] cu:motion-reduce:transition-none! cu:min-[761px]:hidden" aria-hidden="true" data-course-dock>
+      <div className="cu:fixed cu:inset-x-0 cu:bottom-0 cu:z-[61] cu:flex cu:flex-col cu:justify-end cu:px-3 cu:pt-3 cu:pb-[calc(12px+env(safe-area-inset-bottom))] cu:rounded-t-[20px] cu:bg-white cu:shadow-[0_0_0_1px_rgba(45,18,4,.07),0_-12px_32px_-12px_rgba(60,25,5,.26)] cu:opacity-0 cu:invisible cu:[transform:translateY(calc(100%+24px+env(safe-area-inset-bottom)))] cu:will-change-transform cu:[transition:transform_.28s_cubic-bezier(.4,0,1,1),opacity_.2s_ease_.08s,visibility_0s_.28s] cu:data-[on]:opacity-100 cu:data-[on]:visible cu:data-[on]:[transform:none] cu:data-[on]:[transition:transform_.5s_cubic-bezier(.22,.8,.24,1),opacity_.2s_ease,visibility_0s] cu:motion-reduce:transition-none! cu:min-[761px]:hidden" aria-hidden="true" data-course-dock>
         {pick && (
           <div className="cu:grid cu:grid-rows-[0fr] cu:[transition:grid-template-rows_.32s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:in-data-[open]:grid-rows-[1fr]" id="courseDockPanel" role="region" aria-label={P.card.choose} inert data-dock-panel>
             <div className="cu:min-h-0 cu:overflow-hidden cu:pb-0 cu:in-data-[open]:pb-5 cu:opacity-0 cu:[transition:opacity_.2s_ease] cu:in-data-[open]:opacity-100 cu:in-data-[open]:[transition:opacity_.25s_ease_.08s]">
@@ -228,17 +250,21 @@ export function CourseDock({ v }) {
             </div>
           </div>
         )}
-        <div className="cu:grid cu:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] cu:items-center cu:gap-3 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-4 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]">
+        <div className="cu:grid cu:grid-cols-[minmax(0,max-content)_minmax(104px,1fr)_48px] cu:items-center cu:gap-2 cu:[transition:padding_.3s_ease] cu:in-data-[open]:pt-4 cu:in-data-[open]:border-0 cu:in-data-[open]:border-t cu:in-data-[open]:border-solid cu:in-data-[open]:border-[#F0E6DA]">
           {pick ? (
-            <button type="button" className={`cu:group/sum cu:relative cu:min-w-0 cu:grid cu:content-center cu:gap-px cu:min-h-11 cu:m-0 cu:py-0.5 cu:pr-7 cu:border-0 cu:rounded-lg cu:bg-transparent cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[transition:transform_.15s_cubic-bezier(.22,.8,.24,1)] cu:active:scale-[.98] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)`} aria-expanded="false" aria-controls="courseDockPanel" aria-label={`${sel}, ${feeLine}. ${D.change}`} tabIndex={-1} data-dock-sum data-mode={mode?.label ?? ''} data-gst={P.card.gst} data-change={D.change}>
-              <span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_20px/1.1_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)" data-dock-fee>{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{P.card.gst}</span>}</span>
-              <span className="cu:block cu:truncate cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)" data-dock-sel>{sel}</span>
-              <span className="cu:absolute cu:right-0 cu:top-1/2 cu:-mt-[9px] cu:size-[18px] cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M4 10l4-4 4 4" /></svg></span>
+            <button type="button" className={`cu:group/sum cu:relative cu:min-w-0 cu:grid cu:content-center cu:gap-px cu:min-h-12 cu:m-0 cu:py-0.5 cu:pl-1 cu:pr-2 cu:border-0 cu:rounded-lg cu:bg-transparent cu:text-left cu:cursor-pointer cu:[-webkit-tap-highlight-color:transparent] cu:[transition:transform_.15s_cubic-bezier(.22,.8,.24,1)] cu:active:scale-[.98] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)`} aria-expanded="false" aria-controls="courseDockPanel" aria-label={`${sel}, ${feeLine}. ${D.change}`} tabIndex={-1} data-dock-sum data-mode={mode?.label ?? ''} data-gst={P.card.gst} data-change={D.change}>
+              <span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_21px/1.1_var(--f)] cu:tracking-[-.015em] cu:tabular-nums cu:text-(--ink)" data-dock-fee>{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body) cu:max-[349px]:hidden">{P.card.gst}</span>}</span>
+              <span className="cu:flex cu:items-center cu:gap-1 cu:min-w-0">
+                <span className="cu:min-w-0 cu:truncate cu:[font:500_13px/1.35_var(--f)] cu:text-(--body)" data-dock-sel>{sel}</span>
+                <span className="cu:shrink-0 cu:size-4 cu:text-(--brand) cu:[transition:transform_.3s_cubic-bezier(.22,.8,.24,1)] cu:motion-reduce:transition-none cu:group-aria-expanded/sum:[transform:rotate(180deg)]" aria-hidden="true"><svg className="cu:block cu:size-full" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M4 10l4-4 4 4" /></svg></span>
+              </span>
             </button>
           ) : (
-            <p className="cu:min-w-0 cu:grid cu:gap-px cu:m-0"><span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_20px/1.1_var(--f)] cu:tracking-[-.01em] cu:tabular-nums cu:text-(--ink)">{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{P.card.gst}</span>}</span><span className="cu:block cu:truncate cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body)">{sel}</span></p>
+            <p className="cu:min-w-0 cu:grid cu:gap-px cu:m-0 cu:pl-1 cu:pr-2"><span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_21px/1.1_var(--f)] cu:tracking-[-.015em] cu:tabular-nums cu:text-(--ink)">{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body) cu:max-[349px]:hidden">{P.card.gst}</span>}</span><span className="cu:block cu:truncate cu:[font:500_13px/1.35_var(--f)] cu:text-(--body)">{sel}</span></p>
           )}
-          <Button href="/#contact" shadow={false} fullWidth tabIndex={-1} data-talk="">{P.card.primary}</Button>
+          <Button href="/#contact" shadow={false} fullWidth tabIndex={-1} className="cu:[--btn-px:12px]!" data-talk="">{P.card.primary}</Button>
+          {/* WhatsApp lives in the bar, not floating over the page (client feedback, user 2026-12-16): WhatsApp's own green with the white glyph, user "use the same green and white" */}
+          <Button variant="outline" shadow={false} iconOnly iconStart={WA_ICON} label={D.whatsapp} href={whatsappAbout(v.title)} target="_blank" rel="noopener" tabIndex={-1} className="cu:[--btn-bg:#25D366]! cu:[--btn-fg:#fff]! cu:[--btn-edge:inset_0_0_0_0_transparent]! cu:[--btn-bg-hover:#1EBE5A]! cu:[--btn-edge-hover:inset_0_0_0_0_transparent]! cu:[--btn-ring:0_0_0_2px_#fff,0_0_0_4.5px_#128C4A]! cu:[--btn-ic:26px]!" data-dock-wa="" />
         </div>
       </div>
     </>
@@ -271,7 +297,7 @@ export function initCourseDock() {
   const sum = dock.querySelector('[data-dock-sum]');
   const panel = dock.querySelector('[data-dock-panel]');
   const plans = [...dock.querySelectorAll('[data-dock-plan]')];
-  const focusables = () => dock.querySelectorAll('[data-dock-sum], [data-talk]');
+  const focusables = () => dock.querySelectorAll('[data-dock-sum], [data-dock-wa], [data-talk]');
 
   const paint = () => {
     const r = document.querySelector('input[name="coursePlan"]:checked');

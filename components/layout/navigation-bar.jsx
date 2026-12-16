@@ -10,9 +10,9 @@ const MORE_GAP = 40;
 
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
-const LINK = 'cu:flex cu:items-center cu:h-[34px] cu:px-[13px] cu:rounded-full cu:border-0 cu:bg-transparent cu:cursor-pointer cu:whitespace-nowrap cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-base cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.1)] cu:hover:text-[var(--brand)] cu:aria-expanded:bg-[rgba(194,65,12,.1)] cu:aria-expanded:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[over]:hidden cu:data-[current]:text-[var(--brand)]';
+const LINK = 'cu:flex cu:items-center cu:h-[34px] cu:px-[13px] cu:rounded-full cu:border-0 cu:bg-transparent cu:cursor-pointer cu:whitespace-nowrap cu:no-underline cu:[font-family:var(--btn-font)] cu:font-medium cu:text-base cu:leading-[var(--btn-lh)] cu:tracking-[var(--btn-ls)] cu:text-[var(--ink)] cu:transition-colors cu:duration-200 cu:hover:bg-[rgba(194,65,12,.1)] cu:hover:text-[var(--brand)] cu:aria-expanded:bg-[rgba(194,65,12,.1)] cu:aria-expanded:text-[var(--brand)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-[var(--brand)] cu:data-[over]:hidden cu:data-[current]:bg-[rgba(194,65,12,.1)] cu:data-[current]:text-[var(--brand)]';
 
-const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px)] cu:top-[calc(100%+8px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-b-[24px] cu:bg-white cu:shadow-[inset_0_1px_0_rgba(45,18,4,.08),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:[clip-path:inset(0_-60px_100%_-60px)] cu:[transition:clip-path_.32s_var(--ease),visibility_0s_.32s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:[clip-path:inset(0_-60px_-80px_-60px)] cu:group-data-[open]/mega:[transition:clip-path_.4s_var(--ease),visibility_0s] cu:motion-reduce:transition-none';
+const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px)] cu:top-[calc(100%+8px)] cu:grid cu:box-border cu:overflow-hidden cu:rounded-b-[24px] cu:bg-white cu:shadow-[inset_0_1px_0_rgba(30,26,23,.06),0_30px_60px_-24px_rgba(60,24,6,.45)] cu:invisible cu:[clip-path:inset(0_-60px_100%_-60px)] cu:[transition:clip-path_.32s_var(--ease),visibility_0s_.32s] cu:group-data-[open]/mega:visible cu:group-data-[open]/mega:[clip-path:inset(0_-60px_-80px_-60px)] cu:group-data-[open]/mega:[transition:clip-path_.4s_var(--ease),visibility_0s] cu:motion-reduce:transition-none';
 
 const CHEVRON = 'cu:flex-none cu:fill-none cu:stroke-current cu:[stroke-width:1.8] cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-[rotate] cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:motion-reduce:transition-none';
 
@@ -141,7 +141,7 @@ export default function NavigationBar() {
     <>
       <div className="nav-band cu:absolute cu:top-0 cu:inset-x-0 cu:z-[2] cu:h-[calc(var(--hdr-h)+var(--hdr-gap))] cu:pointer-events-none" aria-hidden="true" />
       <div className="notch-shield" aria-hidden="true" />
-      <header className="cu:fixed cu:z-50 cu:top-[var(--hdr-pt)] cu:left-[calc(var(--chrome-px)+10px)] cu:min-[901px]:left-[calc(var(--chrome-cap)+34px)] cu:right-[calc(var(--chrome-px)+10px)] cu:min-[901px]:right-[calc(var(--chrome-cap)+34px)] cu:flex cu:items-center cu:justify-between cu:pointer-events-none cu:*:pointer-events-auto cu:after:absolute cu:after:-inset-y-2 cu:after:-inset-x-2.5 cu:after:-z-10 cu:after:rounded-[24px] cu:max-[900px]:after:rounded-[20px] cu:after:pointer-events-none cu:after:bg-[#FFFAF3] cu:min-[761px]:data-[top]:after:opacity-0 cu:has-data-[open]:after:opacity-100! cu:has-data-[open]:after:bg-white! cu:data-[mega]:after:rounded-b-none! cu:data-[mega]:after:shadow-none! cu:not-data-[top]:after:shadow-[0_6px_18px_-8px_rgba(40,25,10,.22),0_1px_3px_rgba(40,25,10,.08)] cu:after:transition-[opacity,box-shadow,background-color,border-radius] cu:after:duration-[.25s] cu:after:ease-out cu:max-[760px]:after:bg-[#FFFAF3] cu:motion-reduce:after:transition-none cu:max-[1023.98px]:justify-start cu:max-[1023.98px]:gap-2 cu:max-[760px]:flex-wrap cu:max-[760px]:gap-0" id="nav" data-top="">
+      <header className="cu:fixed cu:z-50 cu:top-[var(--hdr-pt)] cu:left-[calc(var(--chrome-px)+10px)] cu:min-[901px]:left-[calc(var(--chrome-cap)+34px)] cu:right-[calc(var(--chrome-px)+10px)] cu:min-[901px]:right-[calc(var(--chrome-cap)+34px)] cu:flex cu:items-center cu:justify-between cu:pointer-events-none cu:*:pointer-events-auto cu:after:absolute cu:after:-inset-y-2 cu:after:-inset-x-2.5 cu:after:-z-10 cu:after:rounded-[24px] cu:max-[900px]:after:rounded-[20px] cu:after:pointer-events-none cu:after:bg-[#FFFAF3] cu:min-[761px]:data-[top]:after:opacity-0 cu:has-data-[open]:after:opacity-100! cu:has-[#drawer:not([hidden])]:after:opacity-100! cu:has-data-[open]:after:bg-white! cu:data-[mega]:after:rounded-b-none! cu:data-[mega]:after:shadow-none! cu:not-data-[top]:after:shadow-[0_6px_18px_-8px_rgba(40,25,10,.22),0_1px_3px_rgba(40,25,10,.08)] cu:after:transition-[opacity,box-shadow,background-color,border-radius] cu:after:duration-[.25s] cu:after:ease-out cu:max-[760px]:after:bg-[#FFFAF3] cu:motion-reduce:after:transition-none cu:max-[1023.98px]:justify-start cu:max-[1023.98px]:gap-2 cu:max-[760px]:flex-wrap cu:max-[760px]:gap-0" id="nav" data-top="">
         <div className="cu:relative cu:flex cu:items-center cu:gap-1.5 cu:h-[54px] cu:py-px cu:pl-3 cu:pr-2.5 cu:max-[1023.98px]:contents">
           <Logo />
           <nav className="cu:flex cu:items-center cu:gap-0.5 cu:max-[1600px]:gap-0 cu:max-[1023.98px]:hidden" id="navLinks" aria-label="Main">
@@ -162,17 +162,19 @@ export default function NavigationBar() {
           <LangSwitch bar />
           <Button className="talk" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
-        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:none] cu:[&::-webkit-scrollbar]:hidden cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-full cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-1 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-y-auto cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" data-lenis-prevent="" hidden>
+        <div className="cu:fixed cu:z-[49] cu:top-[calc(100px+var(--sat,0px))] cu:inset-x-[var(--chrome-px)] cu:grid cu:p-2.5 cu:rounded-[20px] cu:bg-white cu:shadow-[0_18px_48px_rgba(38,38,38,.16)] cu:max-h-[calc(100svh-116px-var(--sat,0px))] cu:overflow-y-auto cu:overscroll-contain cu:[scrollbar-width:thin] cu:[scrollbar-color:transparent_transparent] cu:data-[scrolling]:[scrollbar-color:rgba(194,65,12,.45)_transparent] cu:[&::-webkit-scrollbar]:w-1 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:bg-transparent cu:data-[scrolling]:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.45)] cu:max-[900px]:top-[92px] cu:max-[900px]:max-h-[calc(100svh-108px)] cu:max-[760px]:static cu:max-[760px]:order-3 cu:max-[760px]:basis-[calc(100%+6px)] cu:max-[760px]:-mr-1.5 cu:max-[760px]:flex cu:max-[760px]:flex-col cu:max-[760px]:mt-2 cu:max-[760px]:p-0 cu:max-[760px]:pt-2 cu:max-[760px]:pb-0 cu:max-[760px]:max-h-[calc(100svh-120px)] cu:max-[760px]:overflow-hidden cu:max-[760px]:rounded-none cu:max-[760px]:bg-transparent cu:max-[760px]:shadow-none cu:max-[760px]:border-0 cu:max-[760px]:border-t cu:max-[760px]:border-solid cu:max-[760px]:border-[rgba(45,18,4,.08)] cu:[&[hidden]]:hidden" id="drawer" data-lenis-prevent="" hidden>
+        <div className="cu:contents cu:max-[760px]:grid cu:max-[760px]:content-start cu:max-[760px]:min-h-0 cu:max-[760px]:flex-[1_1_auto] cu:max-[760px]:overflow-y-auto cu:max-[760px]:overscroll-contain cu:max-[760px]:pr-1.5 cu:[scrollbar-width:thin] cu:[scrollbar-color:transparent_transparent] cu:data-[scrolling]:[scrollbar-color:rgba(194,65,12,.45)_transparent]" data-lenis-prevent="">
         {DRAWER_LINKS.map(([href, t, menu]) => menu
           ? <DrawerMenu key={href} id={menu} label={t} href={href} />
           : <a key={href} className={DRAWER_LINK} href={href}>{t}</a>)}
-        <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)]">
+        </div>
+        <div className="cu:hidden cu:max-[760px]:flex cu:items-center cu:gap-3 cu:mt-2 cu:pt-3 cu:px-1 cu:pb-1 cu:border-t cu:border-[var(--sand)] cu:max-[760px]:flex-none cu:max-[760px]:mr-1.5 cu:max-[760px]:pb-2 cu:max-[760px]:z-[1] cu:max-[760px]:bg-[#FFFAF3]">
           <LangSwitch />
           <Button className="cu:flex-[1_1_auto] cu:min-w-0" size="sm" shadow={false} href="#contact" iconEnd="arrow" data-talk="expert">Let's talk</Button>
         </div>
         </div>
       </header>
-      <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(0,0,0,.4)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
+      <div className="cu:fixed cu:inset-0 cu:z-[49] cu:pointer-events-none cu:invisible cu:opacity-0 cu:bg-[rgba(0,0,0,.4)] cu:backdrop-blur-[10px] cu:[transition:opacity_.3s_var(--ease),visibility_0s_.3s] cu:data-[open]:visible cu:data-[open]:opacity-100 cu:data-[drawer]:pointer-events-auto cu:data-[open]:[transition:opacity_.3s_var(--ease),visibility_0s] cu:motion-reduce:transition-none" id="megaScrim" aria-hidden="true" />
       <TalkModal />
     </>
   );
@@ -221,7 +223,7 @@ function megaPanel({ cols, feature, foot }) {
       </div>
       ${foot ? `<p class="cu:flex cu:mt-auto cu:pt-5 cu:m-0"><a class="${MX_FOOT_A}" href="${foot.href}" data-mega-close>${esc(foot.t)}<svg class="cu:size-3.5 cu:flex-none cu:fill-none cu:stroke-current cu:stroke-2 cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-transform cu:duration-200 cu:group-hover/fa:translate-x-0.5" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>` : ''}
     </div>
-    ${feature ? `<div class="cu:flex cu:flex-col cu:gap-3.5 cu:pt-7 cu:px-7 cu:pb-7 cu:bg-[#FCF7F0] cu:border-l cu:border-[rgba(194,65,12,.12)] cu:max-[1300px]:px-6" data-mega-col>
+    ${feature ? `<div class="cu:flex cu:flex-col cu:gap-3.5 cu:pt-7 cu:px-7 cu:pb-7 cu:bg-[#FCF7F0] cu:border-l cu:border-[rgba(30,26,23,.06)] cu:max-[1300px]:px-6" data-mega-col>
       <p class="${MX_HEAD} cu:mb-0!">${esc(feature.k)}</p>
       <img class="cu:block cu:w-full cu:h-[170px] cu:rounded-xl cu:object-cover ${feature.imgPos || ''}" src="${feature.img}" alt="" loading="lazy" decoding="async">
       <p class="cu:m-0 cu:[font:400_15px/1.5_var(--f)] cu:text-[#6B5D52] cu:[text-wrap:pretty]"><strong class="cu:font-semibold cu:text-[var(--ink)]">${esc(feature.title)}</strong> ${esc(feature.text)}</p>
@@ -291,6 +293,9 @@ export const setDrawer = open => {
   const was = !drawer.hidden;
   drawer.hidden = !open;
   burger.setAttribute('aria-expanded', open);
+  document.documentElement.toggleAttribute('data-drawer-open', open);
+  scrim?.toggleAttribute('data-open', open || megas.some(m => m.isOpen()));
+  scrim?.toggleAttribute('data-drawer', open);
   if (!open) $$('[data-dm-btn]', drawer).forEach(b => b.setAttribute('aria-expanded', 'false'));
   if (open !== was) {
     document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -311,7 +316,7 @@ const navMega = (wrap, btn, href) => {
     const was = isOpen();
     wrap.toggleAttribute('data-open', open);
     btn.setAttribute('aria-expanded', open);
-    scrim?.toggleAttribute('data-open', megas.some(m => m.isOpen()));
+    scrim?.toggleAttribute('data-open', megas.some(m => m.isOpen()) || (drawer && !drawer.hidden));
     $('#nav')?.toggleAttribute('data-mega', megas.some(m => m.isOpen()));
     if (open && !was) rise($$('[data-mega-col]', wrap), 8, 35);
   };
@@ -339,6 +344,7 @@ export function initNavMenus() {
   drawer = $('#drawer'); burger = $('#burger'); scrim = $('#megaScrim');
   if (!drawer || !burger) return;
   burger.addEventListener('click', () => setDrawer(drawer.hidden));
+  scrim?.addEventListener('click', () => setDrawer(false));
   const subs = $$('[data-dm-btn]', drawer);
   subs.forEach(b => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
@@ -346,6 +352,7 @@ export function initNavMenus() {
     if (open) rise($$('section, a', $('#' + b.getAttribute('aria-controls'))), 6, 18);
   }));
   $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+  [drawer, drawer.firstElementChild].forEach(el => { let t; el.addEventListener('scroll', () => { el.setAttribute('data-scrolling', ''); clearTimeout(t); t = setTimeout(() => el.removeAttribute('data-scrolling'), 900); }, { passive: true }); });
   $('#mega').innerHTML = coursesMenu();
   $('#megaSm').innerHTML = studyMenu();
   $('#megaTp').innerHTML = toppersMenu();
