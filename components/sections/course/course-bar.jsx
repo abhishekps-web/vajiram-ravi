@@ -72,6 +72,9 @@ export function initCourseBar() {
       const y = el && el.getBoundingClientRect().top;
       if (el && y <= line && y > best) { best = y; cur = a.dataset.chap; }
     });
+    // phones: the first tab is the selected one until a section is reached, so the row reads as tabs from the first look
+    const phone = innerWidth <= 640;
+    if (phone) cur ??= pin?.querySelector('[data-chap]')?.dataset.chap;
     document.querySelectorAll('#course [data-chap]').forEach((a) => {
       const now = a.dataset.chap === cur;
       if (now !== (a.getAttribute('aria-current') === 'true')) {
@@ -82,8 +85,9 @@ export function initCourseBar() {
     document.querySelectorAll('#course [data-chap-ind]').forEach((ind) => {
       const a = cur && ind.parentElement.querySelector(`[data-chap="${cur}"]`);
       if (!a) { ind.removeAttribute('data-on'); return; }
-      ind.style.width = `${a.offsetWidth - 32}px`;
-      ind.style.transform = `translateX(${a.offsetLeft + 16}px)`;
+      const inset = phone ? 0 : 16;
+      ind.style.width = `${a.offsetWidth - inset * 2}px`;
+      ind.style.transform = `translateX(${a.offsetLeft + inset}px)`;
       if (!ind.hasAttribute('data-on')) requestAnimationFrame(() => ind.setAttribute('data-on', ''));
     });
     if (on !== bar.hasAttribute('data-on')) {
