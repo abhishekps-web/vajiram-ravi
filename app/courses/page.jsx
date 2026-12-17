@@ -17,7 +17,7 @@ export default function CoursesPage() {
       <NavigationBar />
       <Stylesheet href="/css/course-finder.css" />
       <main id="top" className="course-page">
-        <PageHero id="cfHero" crumbs={H.crumbs} title={H.heading}>
+        <PageHero id="cfHero" art crumbs={H.crumbs} title={H.heading}>
           {H.lede} <span className="cu:[font-family:'Tiro_Devanagari_Hindi',var(--f)]" lang="hi">{H.ledeHi}</span>.
         </PageHero>
         <CourseFinder />

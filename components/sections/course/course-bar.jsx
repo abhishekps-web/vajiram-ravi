@@ -31,7 +31,7 @@ export default function CourseBar({ v, chapters }) {
         </div>
       </div>
       {chapters.length > 1 && (
-        <nav className="cu:bg-[#FFFAF3] cu:border-0 cu:border-t cu:min-[1101px]:border-t-0 cu:border-solid cu:border-[rgba(122,42,10,.08)]" aria-label={C.label}>
+        <nav className="cu:bg-(--brand)" aria-label={C.label}>
           <CourseTabs chapters={chapters} variant="bar" />
         </nav>
       )}
@@ -72,9 +72,8 @@ export function initCourseBar() {
       const y = el && el.getBoundingClientRect().top;
       if (el && y <= line && y > best) { best = y; cur = a.dataset.chap; }
     });
-    // phones: the first tab is the selected one until a section is reached, so the row reads as tabs from the first look
-    const phone = innerWidth <= 640;
-    if (phone) cur ??= pin?.querySelector('[data-chap]')?.dataset.chap;
+    // the first tab is the selected one until a section is reached, so the row reads as tabs from the first look
+    cur ??= pin?.querySelector('[data-chap]')?.dataset.chap;
     document.querySelectorAll('#course [data-chap]').forEach((a) => {
       const now = a.dataset.chap === cur;
       if (now !== (a.getAttribute('aria-current') === 'true')) {
@@ -85,9 +84,8 @@ export function initCourseBar() {
     document.querySelectorAll('#course [data-chap-ind]').forEach((ind) => {
       const a = cur && ind.parentElement.querySelector(`[data-chap="${cur}"]`);
       if (!a) { ind.removeAttribute('data-on'); return; }
-      const inset = phone ? 0 : 16;
-      ind.style.width = `${a.offsetWidth - inset * 2}px`;
-      ind.style.transform = `translateX(${a.offsetLeft + inset}px)`;
+      ind.style.width = `${a.offsetWidth}px`;
+      ind.style.transform = `translateX(${a.offsetLeft}px)`;
       if (!ind.hasAttribute('data-on')) requestAnimationFrame(() => ind.setAttribute('data-on', ''));
     });
     if (on !== bar.hasAttribute('data-on')) {

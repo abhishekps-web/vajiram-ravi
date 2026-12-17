@@ -68,10 +68,11 @@ export const HERO_GRAIN = "cu:before:content-[''] cu:before:fixed cu:before:inse
 
 // no monument drawing any more (user 2026-12-09, "remove the bg image from the hero, the same goes for all the pages that use this
 // same bg"): the beige ground and its grain stay; every PageHero and the course page hero render this, so they lose it together.
-// Set SHOW_ART to true to bring it back.
+// Set SHOW_ART to true to bring it back everywhere. Back on the course listings only, through PageHero's `art` (client feedback, user
+// 2026-12-17, "Restore the background image of the hero banner", Course Listing): /courses and the category pages.
 const SHOW_ART = false;
-export function HeroArt({ className = '' }) {
-  if (!SHOW_ART) return null;
+export function HeroArt({ className = '', show = SHOW_ART }) {
+  if (!show) return null;
   return (
     <>
       <span className={`${BG} ${BG_L} ${className}`} aria-hidden="true"></span>
@@ -94,8 +95,8 @@ export function HeroArt({ className = '' }) {
 // between the title and the byline under it is auto too (at least 16px), so the title sits midway (user 2026-12-09, "add auto in
 // between the title and the by vajiram")
 // (the props' types for TypeScript callers, the study materials page, which otherwise read every prop without a default as required)
-/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, children?: any }} props */
-export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', children }) {
+/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, art?: boolean, children?: any }} props */
+export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', art, children }) {
   const left = align === 'left';
   const course = size === 'course';
   // phones (up to 760px) start every hero's text at the left edge, under the Back link, centred or not on desktop (user 2026-12-10, "when
@@ -111,7 +112,7 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, alig
   );
   return (
     <SectionWrapper id={id} labelledBy={`${id}H`} compact className={ROOT}>
-      <HeroArt />
+      <HeroArt show={art} />
       {media
         ? (
           <div className="cu:w-full cu:grid cu:items-center cu:gap-16 cu:min-[1024px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] cu:max-[1180px]:gap-10 cu:max-[1023px]:gap-6">

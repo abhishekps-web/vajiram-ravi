@@ -44,7 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <NavigationBar />
         <main id="top" className="course-page">
           <Stylesheet href="/css/course-finder.css" />
-          <PageHero id="courseHero" crumbs={[["/", "Home"], ["/courses", "Courses"], [null, c.title]]} title={c.title}>{c.line}</PageHero>
+          <PageHero id="courseHero" art crumbs={[["/", "Home"], ["/courses", "Courses"], [null, c.title]]} title={c.title} />
           <CourseCategory v={c} />
           <CourseRelated v={c} />
           <TalkToUs p="c-" source="course-category" vertical preset={c.title} title={CATEGORY_PAGE.counsel.title} intro={CATEGORY_PAGE.counsel.intro} />

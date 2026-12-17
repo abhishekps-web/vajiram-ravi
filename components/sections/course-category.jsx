@@ -8,6 +8,7 @@ import ReasonCards from '@/components/ui/reason-cards';
 import CarouselDots from '@/components/ui/carousel-dots';
 import { FitPanel } from '@/components/sections/course/course-fit';
 import { ICONS, BESIDE } from '@/components/sections/course/course-why';
+import CourseOverview from '@/components/sections/course/course-overview';
 import CourseIncluded from '@/components/sections/course/course-included';
 import CourseJoin from '@/components/sections/course/course-join';
 import CourseFaq from '@/components/sections/course/course-faq';
@@ -52,7 +53,7 @@ const Block = ({ id, title, lead, band, centre, className = '', children }) => (
 const Courses = ({ c }) => (
   <Block id="choose" title={c.title} lead={c.lead}>
     <ul id="choiceCards" className="cu:grid cu:grid-cols-2 cu:gap-4 cu:mt-(--hd-gap) cu:@min-[800px]:grid-cols-3 cu:mb-0 cu:p-0 cu:list-none cu:min-[641px]:mx-0 cu:max-[640px]:w-screen cu:max-[359px]:[&_.cf-card\_\_pic]:aspect-[7/5] cu:@min-[800px]:@max-[940px]:[&_.cf-card\_\_pic]:aspect-[8/5] cu:@min-[800px]:@max-[940px]:[&_.cf-cover\_\_t]:text-[18px]! cu:@min-[620px]:@max-[800px]:[&_.cf-card\_\_pic]:aspect-[5/2] cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-px:11px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-gap:8px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-disc:30px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-fs:14.5px]! cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:-mx-(--px) cu:max-[640px]:px-(--px) cu:max-[640px]:pb-2 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:scroll-px-(--px) cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden">
-      {c.list.map((it, i) => <li key={it.id} className="rv cu:flex cu:min-w-0 cu:[&>*]:w-full cu:max-[640px]:shrink-0 cu:max-[640px]:basis-[84%] cu:max-[640px]:snap-start cu:max-[640px]:[&>*]:[animation:none]" style={{ '--d': `${0.08 + i * 0.07}s` }}><CourseCard it={it} now={BUILT} /></li>)}
+      {c.list.map((it, i) => <li key={it.id} className="rv cu:flex cu:min-w-0 cu:[&>*]:w-full cu:max-[640px]:shrink-0 cu:max-[640px]:basis-[84%] cu:max-[640px]:snap-start cu:max-[640px]:[&>*]:[animation:none]" style={{ '--d': `${0.08 + i * 0.07}s` }}><CourseCard it={it} now={BUILT} notify /></li>)}
     </ul>
     <div className="cu:flex cu:justify-center cu:mt-3 cu:min-[641px]:hidden"><CarouselDots className="why__dots" tone="light" label="Choose a course" labels={c.list.map((it) => `Show ${it.t}`)} controls="choiceCards" /></div>
   </Block>
@@ -110,7 +111,7 @@ const Why = ({ w }) => (
 );
 
 // where a section lands (`html` already keeps the header's height clear): just under the header, and under the rail's tab row below 1024px
-const LAND = 'cu:[&_:is(#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-3! cu:[&_#choose]:scroll-mt-11! cu:max-[1023px]:[&_:is(#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-10! cu:max-[1023px]:[&_#choose]:scroll-mt-16!';
+const LAND = 'cu:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-3! cu:[&_#choose]:scroll-mt-11! cu:max-[1023px]:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-10! cu:max-[1023px]:[&_#choose]:scroll-mt-16!';
 
 export default function CourseCategory({ v }) {
   return (
@@ -127,6 +128,7 @@ export default function CourseCategory({ v }) {
         </SideIndex>
         <div className={`cu:flex cu:min-w-0 cu:flex-col cu:gap-8 cu:max-[640px]:gap-7 ${LAND}`}>
           <Courses c={v.courses} />
+          <CourseOverview v={v} />
           <CourseIncluded v={v} />
           {v.subjects && <Subjects s={v.subjects} />}
           {v.fit && <Fit f={v.fit} />}

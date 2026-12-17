@@ -13,17 +13,13 @@ import SideIndex from '@/components/ui/side-index';
 import DATA from '@/lib/data/course-finder.json';
 import { GROUPS, MODES, MEDIUMS, FEATURED, FEATURED_START } from '@/lib/data/course-finder';
 import CourseCard from '@/components/ui/course-card';
-import { startDates } from '@/lib/course-format';
+import { isUpcoming } from '@/lib/course-format';
 
 const groupOf = key => GROUPS.find(g => g.id === key || g.fams.includes(key));
 
 const TABS = [['all', 'All'], ['new', 'New'], ['upcoming', 'Upcoming']];
-// Every course is in exactly one: Upcoming when a batch date is still ahead, otherwise New (already running, or no date yet).
-const status = (raw, now) => {
-  if (now == null) return '';
-  const ds = startDates(raw);
-  return ds.some(d => d >= now) ? 'upcoming' : 'new';
-};
+// Every course is in exactly one: Upcoming when a batch date is still ahead (but for NOT_UPCOMING), otherwise New (already running, or no date yet).
+const status = (it, now) => (now == null ? '' : isUpcoming(it, now) ? 'upcoming' : 'new');
 /* A category's cards: the shared CardRail (components/ui/card-rail.jsx), with the New / Upcoming pills once the date is known. */
 const CourseRail = memo(function CourseRail({ g, now }) {
   // "View all" beside every title (client feedback, user 2026-12-17): to the category's own page, or, until it has one, the whole list in place
@@ -36,7 +32,7 @@ const CourseRail = memo(function CourseRail({ g, now }) {
       <p className="cf-group__sub">{g.sub}</p>
     </header>
   );
-  return <CardRail items={g.items} head={head} label={g.label} noun={['course', 'courses']} tabsLabel="Filter courses" tabs={now == null ? [] : TABS} tabOf={it => status(it.start, now)} renderItem={it => <CourseCard it={it} now={now} />} />;
+  return <CardRail items={g.items} head={head} label={g.label} noun={['course', 'courses']} tabsLabel="Filter courses" tabs={now == null ? [] : TABS} tabOf={it => status(it, now)} renderItem={it => <CourseCard it={it} now={now} notify />} />;
 });
 
 export default function CourseFinder() {
@@ -110,7 +106,7 @@ export default function CourseFinder() {
         <h2 id="cfFeatH" className="cf-feat__t">Our featured courses</h2>
         <div className="cf-feat__car">
           <div className="cf-feat__grid" ref={row} onScroll={arrows} tabIndex={0} role="region" aria-label="Featured courses">
-            {featured.map((it, k) => <CourseCard key={it.id} it={it} now={now} start={FEATURED_START[k]} />)}
+            {featured.map((it, k) => <CourseCard key={it.id} it={it} now={now} start={FEATURED_START[k]} notify />)}
           </div>
           <Button variant="outline" size="sm" iconOnly iconStart="arrow-left" label="Previous featured courses" className="cf-arw cf-arw--prev" hidden={!arw.prev} onClick={() => slide(-1)} />
           <Button variant="outline" size="sm" iconOnly iconStart="arrow" label="Next featured courses" className="cf-arw cf-arw--next" hidden={!arw.next} onClick={() => slide(1)} />
