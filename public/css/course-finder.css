@@ -128,7 +128,10 @@
 .cf-group { scroll-margin-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); margin-top: 56px; }
 .cf-main > div > .cf-group:first-child { margin-top: 0; }
 .cf-group__t { margin: 0; font: 600 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
-.cf-group__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }   /* the title and, for a category with its own page, "View all" (user 2026-12-17) */
+.cf-group__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }   /* the title and "View all" (user 2026-12-17) */
+.cf-group__top .btn { flex: none; }
+.cf-viewall .btn__icon { transition: rotate .3s var(--ease, ease); }
+.cf-viewall[aria-expanded="true"] .btn__icon { rotate: -90deg; }
 .cf-group__sub { margin: 8px 0 0; font: 400 16px/1.5 var(--f); color: var(--body); }
 .cf-none { margin: 40px 0 0; font: 500 16px/1.5 var(--f); color: var(--body); }
 
@@ -398,3 +401,5 @@
 /* a hairline between the magazine sheets' groups (user 2026-12-11, "a sepration line should needed for the each filter"): the footer's own
    line, 20px each side of it */
 .cf-sheet .cf-sheet__grp + .cf-sheet__grp { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(122, 42, 10, .1); }
+/* "View all" on phones: the swipe row becomes one column with every card */
+@media (max-width: 560px) { .cf-rail .cf-grid.cf-grid--all { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; margin: calc(var(--hd-gap, 24px)) 0 0; padding: 0; } }

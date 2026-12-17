@@ -25,8 +25,18 @@ const status = (raw, now) => {
   return ds.some(d => d >= now) ? 'upcoming' : 'new';
 };
 /* A category's cards: the shared CardRail (components/ui/card-rail.jsx), with the New / Upcoming pills once the date is known. */
-const CourseRail = memo(function CourseRail({ items, now, seeAll }) {
-  return <CardRail items={items} noun={['course', 'courses']} tabsLabel="Filter courses" seeAll={seeAll} tabs={now == null ? [] : TABS} tabOf={it => status(it.start, now)} renderItem={it => <CourseCard it={it} now={now} />} />;
+const CourseRail = memo(function CourseRail({ g, now }) {
+  // "View all" beside every title (client feedback, user 2026-12-17): to the category's own page, or, until it has one, the whole list in place
+  const head = viewAll => (
+    <header className="cf-group__head">
+      <div className="cf-group__top">
+        <h2 id={`cfg-${g.id}`} className="cf-group__t">{g.label}</h2>
+        {g.page ? <Button variant="link" href={`/courses/${g.page}`} iconEnd="arrow" aria-label={`View all ${g.label} courses`}>View all</Button> : viewAll}
+      </div>
+      <p className="cf-group__sub">{g.sub}</p>
+    </header>
+  );
+  return <CardRail items={g.items} head={head} label={g.label} noun={['course', 'courses']} tabsLabel="Filter courses" tabs={now == null ? [] : TABS} tabOf={it => status(it.start, now)} renderItem={it => <CourseCard it={it} now={now} />} />;
 });
 
 export default function CourseFinder() {
@@ -120,15 +130,7 @@ export default function CourseFinder() {
           <div id="cfGroups">
             {groups.map(g => (
               <section key={g.id} id={`cat-${g.id}`} className="cf-group" aria-labelledby={`cfg-${g.id}`}>
-                {/* a category with its own page: "View all" beside the title opens it, in place of "See all" under the cards (client feedback, user 2026-12-17) */}
-                <header className="cf-group__head">
-                  <div className="cf-group__top">
-                    <h2 id={`cfg-${g.id}`} className="cf-group__t">{g.label}</h2>
-                    {g.page && <Button variant="link" href={`/courses/${g.page}`} iconEnd="arrow" aria-label={`View all ${g.label} courses`}>View all</Button>}
-                  </div>
-                  <p className="cf-group__sub">{g.sub}</p>
-                </header>
-                <CourseRail items={g.items} now={now} seeAll={!g.page} />
+                <CourseRail g={g} now={now} />
               </section>
             ))}
             {groups.length === 0 && <p className="cf-none">No courses match your search or filters. <button type="button" className="cf-clear" onClick={clearAll}>Clear filters</button></p>}

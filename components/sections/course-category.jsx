@@ -109,8 +109,6 @@ const Why = ({ w }) => (
   </Block>
 );
 
-// the admission steps run in two columns once their card has the room, 1-3 then 4-6, the line stopping at the third
-const STEPS_2 = 'cu:@container cu:@min-[800px]:[&_[data-join-steps]]:grid-flow-col cu:@min-[800px]:[&_[data-join-steps]]:grid-cols-2 cu:@min-[800px]:[&_[data-join-steps]]:grid-rows-3 cu:@min-[800px]:[&_[data-join-steps]]:gap-x-8 cu:@min-[800px]:[&_[data-join-steps]>li:nth-child(3)]:before:hidden';
 // where a section lands (`html` already keeps the header's height clear): just under the header, and under the rail's tab row below 1024px
 const LAND = 'cu:[&_:is(#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-3! cu:[&_#choose]:scroll-mt-11! cu:max-[1023px]:[&_:is(#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-10! cu:max-[1023px]:[&_#choose]:scroll-mt-16!';
 
@@ -134,7 +132,7 @@ export default function CourseCategory({ v }) {
           {v.fit && <Fit f={v.fit} />}
           {v.why && <Why w={v.why} />}
           {/* the course page's own admission card and FAQs (user 2026-12-17, "use the same as in the course detail page") */}
-          <div className={`cu:pt-8 cu:max-[640px]:pt-7 ${STEPS_2}`}><CourseJoin v={v} /></div>
+          <div className="cu:pt-8 cu:max-[640px]:pt-7"><CourseJoin v={v} /></div>
           <CourseFaq v={v} />
         </div>
       </div>
