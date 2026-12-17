@@ -24,7 +24,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const v = BY_SLUG.get((await params).slug);
-  return v ? { title: `${v.title} | Vajiram & Ravi IAS Institute`, description: v.line || undefined } : {};
+  return v ? { title: `${v.title} | Vajiram & Ravi IAS Institute`, description: v.line || undefined, ...(v.noindex && { robots: { index: false, follow: false } }) } : {};
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,7 +37,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <Stylesheet href="/css/course-finder.css" />
         <CourseDetail view={v} />
         <CourseRelated v={v} />
-        <TalkToUs p="c-" source="course-page" vertical preset={v.title} title={COURSE_PAGE.counsel.title} intro={COURSE_PAGE.counsel.intro} />
+        <TalkToUs p="c-" source="course-page" vertical preset={v.preset} title={COURSE_PAGE.counsel.title} intro={COURSE_PAGE.counsel.intro} />
       </main>
       <Footer />
     </>

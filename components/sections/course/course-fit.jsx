@@ -57,6 +57,49 @@ export const ICONS = {
       <path d="M36 5.5l2-3M41 9.5l4-1" />
     </>
   ),
+  // the CSAT pages' five (user 2026-12-16): the shortcuts, the marks a wrong answer costs, the time, safe or risky, the choices eliminated and kept
+  bulb: (
+    <>
+      <path d="M14 33c0-4.5-6-7.5-6-15a14 14 0 0 1 28 0c0 7.5-6 10.5-6 15Z" />
+      <path d="M15 38.5h14M18 43.5h8" />
+      <path d="M22 33V22M17.5 18.5 22 22l4.5-3.5" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  minus: (
+    <>
+      <path d="M34 21V8a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h12" />
+      <path d="M13 14h14M13 21.5h10M13 29h5" />
+      <circle cx="33" cy="34" r="9" />
+      <path d="M29 34h8" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="22" cy="26" r="17" />
+      <path d="M22 15v11l7 5" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M22 6 7 12v11c0 10 6.5 16.5 15 20 8.5-3.5 15-10 15-20V12Z" />
+      <path d="M15.5 24l5 5 9-10" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
+  choose: (
+    <>
+      <circle cx="11" cy="14" r="7" />
+      <path d="M8.5 11.5l5 5M13.5 11.5l-5 5" />
+      <path d="M25 14h10" />
+      <circle cx="11" cy="35" r="7" />
+      <path d="M7.8 35.2l2.4 2.4 4.2-4.6" />
+      <path d="M25 35h18" />
+      <path d="M40 6.5l2.5-2.5M43 11.5l3.5-.5" />
+    </>
+  ),
 };
 
 export default function CourseFit({ v }) {
