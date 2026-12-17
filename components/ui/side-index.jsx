@@ -4,7 +4,8 @@ import { TAB_LINK, TAB_IND } from '@/components/sections/course/course-tabs';
 
 const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
-export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, className = '', style, children }) {
+// `line`: how far down the screen a section's top must come to be the current one; lower it where a section is short, or the next one takes over
+export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, line = 0.4, className = '', style, children }) {
   const [active, setActive] = useState(items[0]?.id);
   const list = useRef(null);
   const row = useRef(null);
@@ -20,7 +21,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
       raf = 0;
       const shown = secs.filter(s => !s.hidden);
       const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-      const past = shown.filter(s => s.getBoundingClientRect().top <= innerHeight * 0.4);
+      const past = shown.filter(s => s.getBoundingClientRect().top <= innerHeight * line);
       const cur = end && past.length ? shown[shown.length - 1] : past[past.length - 1] || shown[0];
       if (cur) setActive(cur.id.slice(prefix.length));
     };
@@ -29,7 +30,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', on);
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
-  }, [ids, prefix]);
+  }, [ids, prefix, line]);
 
   useEffect(() => {
     const phone = matchMedia('(max-width: 1023px)').matches;

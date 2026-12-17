@@ -128,6 +128,7 @@
 .cf-group { scroll-margin-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); margin-top: 56px; }
 .cf-main > div > .cf-group:first-child { margin-top: 0; }
 .cf-group__t { margin: 0; font: 600 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
+.cf-group__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }   /* the title and, for a category with its own page, "View all" (user 2026-12-17) */
 .cf-group__sub { margin: 8px 0 0; font: 400 16px/1.5 var(--f); color: var(--body); }
 .cf-none { margin: 40px 0 0; font: 500 16px/1.5 var(--f); color: var(--body); }
 

@@ -20,6 +20,7 @@ import CourseFit from '@/components/sections/course/course-fit';
 import CourseCompare, { initCourseCompare } from '@/components/sections/course/course-compare';
 import CourseVs from '@/components/sections/course/course-vs';
 import CourseWhy, { initCourseWhy } from '@/components/sections/course/course-why';
+import { initReasonDots } from '@/components/ui/reason-cards';
 import CourseJoin, { initCourseFees } from '@/components/sections/course/course-join';
 import CourseReviews, { initReviewForm, initReviewsDialog, initCourseReviewsRail } from '@/components/sections/course/course-reviews';
 import CourseProof, { initCourseProof } from '@/components/sections/course/course-proof';
@@ -116,6 +117,7 @@ export function initCourseContent() {
   initCourseReviewsRail();
   initCourseToppers();
   initCourseWhy();
+  ['choiceCards', 'fitCards'].forEach(initReasonDots);   // the category pages' swipe rows
   initCourseDock();
 }
 

@@ -5,7 +5,7 @@ import Button from '@/components/ui/button';
 
 const SHOWN = 3;
 
-const CardRail = memo(function CardRail({ items: every, renderItem, getKey = it => it.id, noun = ['item', 'items'], tabs = [], tabOf, tabsLabel = `Filter ${noun[1]}` }) {
+const CardRail = memo(function CardRail({ items: every, renderItem, getKey = it => it.id, noun = ['item', 'items'], tabs = [], tabOf, tabsLabel = `Filter ${noun[1]}`, seeAll = true }) {
   const [tab, setTab] = useState('all');
   const all = tab === 'all' || !tabOf ? every : every.filter(it => tabOf(it) === tab);
   const cnt = k => k === 'all' || !tabOf ? every.length : every.filter(it => tabOf(it) === k).length;
@@ -98,7 +98,7 @@ const CardRail = memo(function CardRail({ items: every, renderItem, getKey = it 
         </>}
       </div>
       {dots > 1 && phone && <div className="cf-rail__dots"><CarouselDots tone="light" label={`Scroll ${noun[1]}`} labels={Array.from({ length: dots }, (_, k) => `Show ${noun[1]}, position ${k + 1} of ${dots}`)} active={pos.i} onSelect={go} /></div>}
-      {all.length > SHOWN && !phone && (
+      {seeAll && all.length > SHOWN && !phone && (
         <div className="cf-more">
           <Button variant="ghost" size="sm" iconEnd="chevron" aria-expanded={open} onClick={toggle}>{open ? 'Show fewer' : `See all ${all.length} ${noun[1]}`}</Button>
         </div>
