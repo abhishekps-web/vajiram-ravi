@@ -7,10 +7,17 @@ const C = COURSE_PAGE.overview;
 const EXPAND = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>;
 
 // The image left of the points (user 2026-12-16): as tall as they are, filling its frame; above them on narrow columns. `zoom`, for an
-// infographic: the whole image, uncropped, with a button that opens it large. A pointer's click on it opens it too.
+// infographic: the whole image, uncropped, with a button that opens it large. A pointer's click on it opens it too. `below`: under the
+// points at the column's full width (a landscape infographic, user 2026-12-18, the GS course page's "Major Evaluation Parameters")
 const Figure = ({ image }) => (
-  <figure className={`rv cu:relative cu:m-0 cu:min-w-0 cu:@min-[500px]:w-[clamp(180px,27cqw,232px)] cu:@min-[500px]:shrink-0 ${image.zoom ? '' : 'cu:overflow-hidden cu:rounded-xl cu:bg-[#EADBC4] cu:aspect-[16/10] cu:@min-[500px]:aspect-auto'}`} style={{ '--d': '.06s' }}>
-    {image.zoom ? (
+  <figure className={`rv cu:relative cu:m-0 cu:min-w-0 ${image.below ? 'cu:mt-(--hd-gap)' : 'cu:@min-[500px]:w-[clamp(180px,27cqw,232px)] cu:@min-[500px]:shrink-0'} ${image.zoom ? '' : 'cu:overflow-hidden cu:rounded-xl cu:bg-[#EADBC4] cu:aspect-[16/10] cu:@min-[500px]:aspect-auto'}`} style={{ '--d': '.06s' }}>
+    {image.zoom && image.below ? (
+      // under the points: the image itself opens the large view; no View larger line under it (user 2026-12-18, "remove this")
+      <button type="button" className="cu:block cu:w-full cu:m-0 cu:p-0 cu:border-0 cu:bg-transparent cu:rounded-xl cu:cursor-zoom-in cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" aria-haspopup="dialog" data-overview-zoom="">
+        <span className="cu:sr-only">{C.enlarge}: </span>
+        <img className="cu:block cu:w-full cu:h-auto cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white" src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" loading="lazy" />
+      </button>
+    ) : image.zoom ? (
       <>
         <img className="cu:block cu:w-full cu:h-auto cu:rounded-xl cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:cursor-zoom-in" src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" loading="lazy" data-overview-zoom="" />
         <Button variant="ghost" size="xs" shadow={false} className="cu:mt-1 cu:-ml-3" iconStart={EXPAND} aria-haspopup="dialog" data-overview-zoom="">{C.enlarge}</Button>
@@ -32,7 +39,7 @@ export default function CourseOverview({ v }) {
         {/* the lead may be several paragraphs (the category pages' intro joins their About, user 2026-12-18) */}
         {[].concat(v.overview.lead).map((p, i) => <p key={i} className={`rv cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in)'}`}>{p}</p>)}
         <div className="cu:flex cu:flex-col cu:gap-6 cu:mt-(--hd-gap) cu:@min-[500px]:flex-row cu:@min-[500px]:gap-7">
-        {image && <Figure image={image} />}
+        {image && !image.below && <Figure image={image} />}
         <ul className="cu:grid cu:content-center cu:gap-5 cu:min-w-0 cu:m-0 cu:p-0 cu:list-none">
           {v.overview.pillars.map(([b, t], i) => (
             <li key={b} className="rv cu:relative cu:pl-5" style={{ '--d': `${0.06 + i * 0.06}s` }}>
@@ -43,6 +50,7 @@ export default function CourseOverview({ v }) {
           ))}
         </ul>
         </div>
+        {image?.below && <Figure image={image} />}
         {v.overview.figs && (
           <div className="cu:relative cu:mt-6">
           <ul aria-label={v.overview.figsLabel} className="cu:relative cu:flex cu:flex-wrap cu:items-center cu:gap-x-(--sg) cu:gap-y-4 cu:m-0 cu:px-0 cu:py-6 cu:list-none cu:max-[640px]:grid cu:max-[640px]:grid-cols-2 cu:max-[640px]:gap-x-0 cu:max-[640px]:gap-y-[18px] cu:max-[640px]:py-[18px] cu:[--sg:36px] cu:min-[641px]:after:content-[''] cu:min-[641px]:after:flex-1 cu:min-[641px]:after:min-w-6 cu:min-[641px]:after:h-px cu:min-[641px]:after:ml-[calc(24px-var(--sg))] cu:min-[641px]:after:bg-[linear-gradient(90deg,rgba(194,65,12,.45),rgba(194,65,12,0))]">

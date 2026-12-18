@@ -329,6 +329,8 @@
 .cf-cover__art img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.9) contrast(1.06); transition:transform .6s var(--ease,ease); }
 .cf-card:hover .cf-cover__art img { transform:scale(1.05); }
 [data-course-photo] figure:hover .cf-cover__art img { transform:scale(1.05); }
+/* the course fee card's cover is a short strip: the photo from its top and 10px down, faded in at its top edge as the upcoming cards' cover is, so the whole head is in it (user 2026-12-18, "make this persons image down so that his head is visiable") */
+[data-course-photo] .cf-cover__art img { position: relative; top: 10px; object-position: 50% 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
 @media (prefers-reduced-motion: reduce) { [data-course-photo] .cf-cover__art img { transition:none; } }
 .cf-cover__k { font:600 11.5px/1.35 var(--f); color:rgba(255,255,255,.78); text-transform:uppercase; letter-spacing:.06em; }
 .cf-cover__t { display:block; max-width:82%; font:700 clamp(18px,1.6vw,21px)/1.15 var(--f-d, var(--f)); letter-spacing:-.015em; text-wrap:balance; overflow-wrap:break-word; text-shadow:0 1px 10px rgba(0,0,0,.2); }

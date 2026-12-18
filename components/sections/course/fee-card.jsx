@@ -13,7 +13,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
       {course.photo?.src && (
         <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
           <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
-            <div className="cu:relative cu:block cu:aspect-[820/312] cu:overflow-hidden cu:rounded-xl cu:bg-[#6A2408] cu:[transform:translateZ(0)]">
+            <div className="cu:relative cu:block cu:aspect-[820/280] cu:overflow-hidden cu:rounded-xl cu:bg-[#6A2408] cu:[transform:translateZ(0)]">
               {course.cover ? <Cover it={course.cover} /> : <img className="cu:block cu:size-full cu:object-cover cu:[transition:transform_.7s_var(--ease)] cu:motion-reduce:transition-none cu:fine:group-hover:[transform:scale(1.05)]" src={course.photo.src} alt={course.photo.alt} width={course.photo.width} height={course.photo.height} decoding="async" fetchPriority="high" />}
               <div className="cu:absolute cu:top-2.5 cu:right-2.5 cu:z-2 cu:flex cu:items-center cu:gap-2">
                 <span className="cu:px-2.5 cu:py-1 cu:rounded-full cu:bg-white cu:[font:600_12.5px/1_var(--f)] cu:text-(--brand) cu:opacity-0 cu:[transition:opacity_.25s_var(--ease)] cu:data-[on]:opacity-100" role="status" data-course-share-note>{''}</span>
@@ -51,7 +51,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
           </div>
         </div>
       )}
-      <div className="cu:px-5 cu:pt-4 cu:pb-5">
+      <div className={`cu:px-5 cu:pt-4 ${course.brochure ? "cu:pb-3.5" : "cu:pb-5"}`}>
         {!course.photo?.src && (
           <div className="cu:flex cu:items-center cu:justify-end cu:gap-3 cu:-mt-2 cu:-mr-2">
             <div className="cu:flex cu:items-center cu:gap-2">
@@ -87,7 +87,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
             </div>
           </>
         )}
-        <div className="cu:mt-4 cu:pt-4 cu:border-0 cu:border-t cu:border-solid cu:border-[rgba(45,18,4,.08)] cu:first:mt-0 cu:first:pt-0">
+        <div className="cu:mt-4 cu:first:mt-0">
           {course.price && !course.addon && (
             <p className="cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:m-0"><b className="cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)">{course.price.fig}</b><span className="cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)">{course.price.note}</span></p>
           )}
@@ -130,8 +130,9 @@ export default function CourseFeeCard({ course, className = '', style }) {
             <span className="cu:block cu:[font:700_16px/1.3_var(--f)] cu:text-(--ink)">{P.card.brochure}</span>
             <span className="cu:block cu:mt-px cu:[font:400_13.5px/1.35_var(--f)] cu:text-[#6B5A4E]">{P.card.brochureNote}</span>
           </span>
-          <span className="cu:relative cu:shrink-0 cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:overflow-hidden cu:bg-white cu:text-(--brand) cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.22)] cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:fine:group-hover/bro:bg-(--brand) cu:fine:group-hover/bro:text-white cu:motion-reduce:transition-none cu:[&>svg]:[grid-area:1/1] cu:[&>svg]:size-[18px] cu:[&>svg]:[transition:translate_.45s_cubic-bezier(.7,0,.2,1)] cu:motion-reduce:[&>svg]:transition-none cu:[&>svg+svg]:[translate:0_-30px] cu:fine:group-hover/bro:[&>svg]:[translate:0_30px] cu:fine:group-hover/bro:[&>svg+svg]:[translate:0_0]" aria-hidden="true">
-            {[0, 1].map((i) => <svg key={i} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>)}
+          <span className="cu:relative cu:shrink-0 cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:overflow-hidden cu:bg-white cu:text-(--brand) cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.22)] cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:fine:group-hover/bro:bg-(--brand) cu:fine:group-hover/bro:text-white cu:motion-reduce:transition-none cu:[&>svg]:[grid-area:1/1] cu:[&>svg]:size-full cu:[&>svg]:[transition:translate_.45s_cubic-bezier(.7,0,.2,1)] cu:motion-reduce:[&>svg]:transition-none cu:[&>svg+svg]:[translate:0_-100%] cu:fine:group-hover/bro:[&>svg]:[translate:0_100%] cu:fine:group-hover/bro:[&>svg+svg]:[translate:0_0]" aria-hidden="true">
+            {/* each glyph fills the disc (its 24-unit drawing centred in a 48-unit box, so 18px as before): it shares the disc's origin and cannot snap off its centre at fractional display scales (user 2026-12-18, "align the download icon") */}
+            {[0, 1].map((i) => <svg key={i} viewBox="-12 -12 48 48" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>)}
           </span>
         </button>
       )}
