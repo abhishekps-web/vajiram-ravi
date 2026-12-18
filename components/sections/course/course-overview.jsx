@@ -8,8 +8,9 @@ const EXPAND = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // The image left of the points (user 2026-12-16): as tall as they are, filling its frame; above them on narrow columns. `zoom`, for an
 // infographic: the whole image, uncropped, with a button that opens it large. A pointer's click on it opens it too. `below`: under the
-// points at the column's full width (a landscape infographic, user 2026-12-18, the GS course page's "Major Evaluation Parameters")
-const Figure = ({ image }) => (
+// points at the column's full width (a landscape infographic, user 2026-12-18, the GS course page's "Major Evaluation Parameters").
+// Exported with its dialog for the category pages' text-style About (course-category.jsx, user 2026-12-18)
+export const Figure = ({ image }) => (
   <figure className={`rv cu:relative cu:m-0 cu:min-w-0 ${image.below ? 'cu:mt-(--hd-gap)' : 'cu:@min-[500px]:w-[clamp(180px,27cqw,232px)] cu:@min-[500px]:shrink-0'} ${image.zoom ? '' : 'cu:overflow-hidden cu:rounded-xl cu:bg-[#EADBC4] cu:aspect-[16/10] cu:@min-[500px]:aspect-auto'}`} style={{ '--d': '.06s' }}>
     {image.zoom && image.below ? (
       // under the points: the image itself opens the large view; no View larger line under it (user 2026-12-18, "remove this")
@@ -65,19 +66,22 @@ export default function CourseOverview({ v }) {
           </div>
         )}
       </div>
-      {image?.zoom && (
-        <dialog className={`${DIALOG} cu:w-[min(1280px,calc(100vw-32px))]! cu:overflow-hidden! cu:focus-visible:outline-none!`} id="overviewDlg" tabIndex={-1} aria-label={C.enlarge} data-lenis-prevent="">
-          <div className="cu:flex cu:justify-end cu:px-3 cu:py-3 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2]">
-            <Button variant="outline" size="xs" className="cu:shrink-0" iconOnly iconStart="close" label={C.close} shadow={false} data-overview-close="" />
-          </div>
-          <div className="cu:overflow-auto cu:overscroll-contain cu:max-h-[calc(100dvh-97px)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-label={image.alt}>
-            <img className={`cu:block cu:h-auto cu:mx-auto cu:max-[640px]:w-[170%] cu:max-[640px]:max-w-none ${image.height > image.width ? 'cu:w-full cu:max-w-[820px]' : 'cu:w-full cu:max-w-none'}`} src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" loading="lazy" />
-          </div>
-        </dialog>
-      )}
+      {image?.zoom && <ZoomDialog image={image} />}
     </div>
   );
 }
+
+// the large view of a `zoom` image (#overviewDlg, bound by initCourseOverview); one per page
+export const ZoomDialog = ({ image }) => (
+  <dialog className={`${DIALOG} cu:w-[min(1280px,calc(100vw-32px))]! cu:overflow-hidden! cu:focus-visible:outline-none!`} id="overviewDlg" tabIndex={-1} aria-label={C.enlarge} data-lenis-prevent="">
+    <div className="cu:flex cu:justify-end cu:px-3 cu:py-3 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2]">
+      <Button variant="outline" size="xs" className="cu:shrink-0" iconOnly iconStart="close" label={C.close} shadow={false} data-overview-close="" />
+    </div>
+    <div className="cu:overflow-auto cu:overscroll-contain cu:max-h-[calc(100dvh-97px)] cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)" tabIndex={0} role="region" aria-label={image.alt}>
+      <img className={`cu:block cu:h-auto cu:mx-auto cu:max-[640px]:w-[170%] cu:max-[640px]:max-w-none ${image.height > image.width ? 'cu:w-full cu:max-w-[820px]' : 'cu:w-full cu:max-w-none'}`} src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" loading="lazy" />
+    </div>
+  </dialog>
+);
 
 export function initCourseOverview() {
   const dlg = document.getElementById('overviewDlg');

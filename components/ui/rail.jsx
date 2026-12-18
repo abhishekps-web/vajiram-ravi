@@ -9,9 +9,12 @@ export function bindDots(track, dots) {
   const mark = () => {
     tick = 0;
     const x = track.scrollLeft + pad();
-    let k = 0;
-    cards.forEach((c, i) => { if (Math.abs(left(c) - x) < Math.abs(left(cards[k]) - x)) k = i; });
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) k = cards.length - 1;
+    // a card filtered out (`hidden`, the category pages' New / Upcoming pills) has no place in the row: it never takes the current dot
+    const shown = cards.map((c, i) => (c.hidden ? -1 : i)).filter((i) => i >= 0);
+    if (!shown.length) return;
+    let k = shown[0];
+    shown.forEach((i) => { if (Math.abs(left(cards[i]) - x) < Math.abs(left(cards[k]) - x)) k = i; });
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) k = shown[shown.length - 1];
     if (k === cur) return;
     cur = k;
     dots.forEach((d, i) => { if (i === k) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });

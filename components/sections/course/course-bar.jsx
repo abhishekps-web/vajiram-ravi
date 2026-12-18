@@ -1,6 +1,6 @@
 import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
-import CourseTabs from './course-tabs';
+import CourseTabs, { TABS_BG } from './course-tabs';
 
 export default function CourseBar({ v, chapters }) {
   const C = P.chapters;
@@ -31,7 +31,7 @@ export default function CourseBar({ v, chapters }) {
         </div>
       </div>
       {chapters.length > 1 && (
-        <nav className="cu:bg-(--brand)" aria-label={C.label}>
+        <nav className="cu:bg-(--tabs-bg)" style={{ '--tabs-bg': TABS_BG }} aria-label={C.label}>
           <CourseTabs chapters={chapters} variant="bar" />
         </nav>
       )}

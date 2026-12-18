@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import NavigationBar from "@/components/layout/navigation-bar";
 import Footer from "@/components/layout/footer";
 import CourseDetail from "@/components/sections/course-detail";
-import PageHero from "@/components/ui/page-hero";
 import Stylesheet from "@/components/ui/stylesheet";
 import TalkToUs from "@/components/sections/home/talk-to-us";
 import CourseRelated from "@/components/sections/course/course-related";
@@ -46,7 +45,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <NavigationBar />
         <main id="top" className="course-page">
           <Stylesheet href="/css/course-finder.css" />
-          <PageHero id="courseHero" art crumbs={[["/", "Home"], ["/courses", "Courses"], [null, c.title]]} title={c.title} help={{ ...CATEGORY_PAGE.help, talk: "expert" }} />
+          {/* no hero band (client feedback, user 2026-12-18, "remove this element so it feels less like a secondary page"): the
+              breadcrumb and the h1 open the content column, over the course cards (CourseCategory) */}
           <CourseCategory v={c} />
           <CourseRelated v={c} />
           <TalkToUs p="c-" source="course-category" vertical preset={c.title} title={CATEGORY_PAGE.counsel.title} intro={CATEGORY_PAGE.counsel.intro} />

@@ -8,18 +8,21 @@ import ReasonCards from '@/components/ui/reason-cards';
 import CarouselDots from '@/components/ui/carousel-dots';
 import { FitPanel } from '@/components/sections/course/course-fit';
 import { ICONS, BESIDE } from '@/components/sections/course/course-why';
-import CourseOverview from '@/components/sections/course/course-overview';
+import CourseOverview, { Figure, ZoomDialog } from '@/components/sections/course/course-overview';
 import CourseIncluded from '@/components/sections/course/course-included';
 import CourseJoin from '@/components/sections/course/course-join';
 import CourseFaq from '@/components/sections/course/course-faq';
+import { Breadcrumb } from '@/components/ui/page-hero';
+import ChoiceTabs from '@/components/sections/course/choice-tabs';
+import { isUpcoming } from '@/lib/course-format';
 import { CATEGORY_PAGE } from '@/lib/data/course-categories';
 import '@/app/tailwind-sections.css';
 
 // A course category's page (user 2026-12-17; the first is GS Foundation, /courses/upsc-general-studies), where "View all" on /courses
 // leads. The order is the student's decision (user 2026-12-17, "improve the IA make it 10x better … improve the ui 10x stay with in the
-// same design system … too texty"): which course, what each one gives, the subjects, whether it suits them, why here, how to join. The
-// hero is the courses index's PageHero, in the route (user 2026-12-17, "change the hero to the same as the course index"; it was the
-// course page's orange hero with a photo and a facts strip). Its sections are listed in that page's side rail
+// same design system … too texty"): which course, what each one gives, the subjects, whether it suits them, why here, how to join. No
+// hero band since user 2026-12-18 (`Head` below: breadcrumb and h1 over the cards); before that the courses index's PageHero (user
+// 2026-12-17), and before that the course page's orange hero with a photo and a facts strip. Its sections are listed in that page's side rail
 // (`SideIndex`, user 2026-12-17, "show this a category rail just like in the course index page"; they were the course page's tabs), and its
 // Talk to us card is the banner under them ("add a banner under this"); no Categories list ("remove this"). The section is `#course` and carries the course page's hooks, so What you get's tabs run on the course page's behaviour.
 const BUILT = new Date();   // the batch start a card shows is the next one at build time, as in Related courses
@@ -40,9 +43,10 @@ const STEP_ICONS = {
   ),
 };
 
-const Block = ({ id, title, lead, band, centre, className = '', children }) => (
+// `head`: a head of the block's own in place of SectionHead (the course cards' one is /courses' group head)
+const Block = ({ id, title, lead, band, centre, leadGap, head, className = '', children }) => (
   <div id={id} className={`${band || BLOCK} ${className}`} style={{ '--d': '.05s' }} role="region" aria-labelledby={`${id}H`}>
-    <SectionHead titleFont={T_H2_COURSE} id={`${id}H`} title={title} lead={lead} leadWidth={centre ? 'cu:max-w-[62ch]' : 'cu:max-w-[76ch]'} titleClassName={centre ? 'cu:text-center' : ''} leadClass={centre ? 'cu:mx-auto cu:text-center cu:text-balance' : ''} />
+    {head || <SectionHead titleFont={T_H2_COURSE} id={`${id}H`} title={title} lead={lead} {...(leadGap && { leadGap })} leadWidth={centre ? 'cu:max-w-[62ch]' : 'cu:max-w-[76ch]'} titleClassName={centre ? 'cu:text-center' : ''} leadClass={centre ? 'cu:mx-auto cu:text-center cu:text-balance' : ''} />}
     {children}
   </div>
 );
@@ -50,14 +54,35 @@ const Block = ({ id, title, lead, band, centre, className = '', children }) => (
 // the site's own course cards: three to a row from an 800px column, as on /courses, so the fourth starts the next (user 2026-12-17, "3 in
 // a on column and 1 in the next"), two by two below, one swipe row with dots on phones. No headings over
 // them (user 2026-12-17, "we can remove this as this is already mentioned in the card")
-const Courses = ({ c }) => (
-  <Block id="choose" title={c.title} lead={c.lead}>
-    <ul id="choiceCards" className="cu:grid cu:grid-cols-2 cu:gap-4 cu:mt-(--hd-gap) cu:@min-[800px]:grid-cols-3 cu:mb-0 cu:p-0 cu:list-none cu:min-[641px]:mx-0 cu:max-[640px]:w-screen cu:max-[359px]:[&_.cf-card\_\_pic]:aspect-[7/5] cu:@min-[800px]:@max-[940px]:[&_.cf-card\_\_pic]:aspect-[8/5] cu:@min-[800px]:@max-[940px]:[&_.cf-cover\_\_t]:text-[18px]! cu:@min-[620px]:@max-[800px]:[&_.cf-card\_\_pic]:aspect-[5/2] cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-px:11px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-gap:8px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-disc:30px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-fs:14.5px]! cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:-mx-(--px) cu:max-[640px]:px-(--px) cu:max-[640px]:pb-2 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:scroll-px-(--px) cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden">
-      {c.list.map((it, i) => <li key={it.id} className="rv cu:flex cu:min-w-0 cu:[&>*]:w-full cu:max-[640px]:shrink-0 cu:max-[640px]:basis-[84%] cu:max-[640px]:snap-start cu:max-[640px]:[&>*]:[animation:none]" style={{ '--d': `${0.08 + i * 0.07}s` }}><CourseCard it={it} now={BUILT} notify /></li>)}
+// Its head (user 2026-12-18, "use this copy as the body and create a title for this body", on every category page): the category's own
+// `heading` as the section title, its "Choose your … course" line as the body under it, then any intro the About did not take. The
+// head is /courses' own group head (user 2026-12-18, "this should match in the category details page too"): its title (`.cf-group__t`,
+// 500 Newsreader up to 40px), its line under it (`.cf-group__sub`, 8px under), the All / New / Upcoming pills 20px under that and the
+// cards 12px under the pills, as there; the head's own 16px foot under the breadcrumb (user 2026-12-18, "make the space consistent")
+// a course's pill: Upcoming while a batch date is still ahead at build time (as its card's "Notify me"), else New
+// the cards' title and the lines under it. Below 1024px both are in the page head (`Head`), under Back, in the same type as here (user
+// 2026-12-18, "the body does not work well with mobile find a way and fix it": the /courses line as a 22px heading over the pills ran to
+// three lines), so the pills sit right under the section tabs
+const headParas = (c) => [c.title, ...(c.lead ? [c.lead] : [])];
+const statusOf = (it) => (isUpcoming(it, BUILT) ? 'upcoming' : 'new');
+const Courses = ({ c }) => {
+  const st = c.list.map(statusOf);
+  const counts = { all: st.length, new: st.filter((x) => x === 'new').length, upcoming: st.filter((x) => x === 'upcoming').length };
+  return (
+  <Block id="choose" head={
+    <header className="cf-group__head">
+      <h2 id="chooseH" className="cf-group__t cu:max-[1023px]:sr-only">{c.heading}</h2>
+      {headParas(c).map((p) => <p key={p} className="cf-group__sub cu:max-w-[76ch] cu:max-[1023px]:hidden">{p}</p>)}
+    </header>
+  }>
+    <ChoiceTabs tabs={CATEGORY_PAGE.status.tabs} counts={counts} label={CATEGORY_PAGE.status.label} controls="choiceCards" />
+    <ul id="choiceCards" className="cu:grid cu:grid-cols-2 cu:gap-4 cu:mt-5 cu:[.cf-tabs+&]:mt-3 cu:@min-[800px]:grid-cols-3 cu:mb-0 cu:p-0 cu:list-none cu:min-[641px]:mx-0 cu:max-[640px]:w-screen cu:max-[359px]:[&_.cf-card\_\_pic]:aspect-[7/5] cu:@min-[800px]:@max-[940px]:[&_.cf-card\_\_pic]:aspect-[8/5] cu:@min-[800px]:@max-[940px]:[&_.cf-cover\_\_t]:text-[18px]! cu:@min-[620px]:@max-[800px]:[&_.cf-card\_\_pic]:aspect-[5/2] cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-px:11px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-gap:8px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-disc:30px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-fs:14.5px]! cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:-mx-(--px) cu:max-[640px]:px-(--px) cu:max-[640px]:pb-2 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:scroll-px-(--px) cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden">
+      {c.list.map((it, i) => <li key={it.id} data-status={st[i]} className="rv cu:flex cu:min-w-0 cu:[&>*]:w-full cu:max-[640px]:shrink-0 cu:max-[640px]:basis-[84%] cu:max-[640px]:snap-start cu:max-[640px]:[&>*]:[animation:none]" style={{ '--d': `${0.08 + i * 0.07}s` }}><CourseCard it={it} now={BUILT} notify /></li>)}
     </ul>
     <div className="cu:flex cu:justify-center cu:mt-3 cu:min-[641px]:hidden"><CarouselDots className="why__dots" tone="light" label="Choose a course" labels={c.list.map((it) => `Show ${it.t}`)} controls="choiceCards" /></div>
   </Block>
-);
+  );
+};
 
 // the seven subjects as the institute's own books: seen, not listed; a swipe row on phones. Under them why the foundation matters, as three
 // steps on one dashed path: understand, connect, write (user 2026-12-17, "find a better layout", "centre align the texts"; it was a white
@@ -142,6 +167,9 @@ const Text = ({ t }) => (
         </span>
       </p>
     )}
+    {/* the About's infographic (CATEGORY_PAGE.infographic), as the overview-style About shows it: under the text, opening large */}
+    {t.image && <div className="cu:max-w-[920px]"><Figure image={t.image} /></div>}
+    {t.image?.zoom && <ZoomDialog image={t.image} />}
   </Block>
 );
 
@@ -159,6 +187,29 @@ const Section = ({ b, v }) => {
   }
 };
 
+// The page's head, in place of the courses index's hero band (client feedback, user 2026-12-18: "remove this element so it feels less
+// like a secondary page" and "add the breadcrumbs and title here", over "Choose your … course"): the shared breadcrumb (Back on phones),
+// left at the content column's edge, --hd-gap over the cards' title. The page's h1 (its title) is read by search engines and screen
+// readers only (user 2026-12-18, "remove" on the visible title: the breadcrumb's last crumb already names the page). From 1024px the head
+// is the column's first row, level with the side rail's top; below, it comes before the rail's sticky tab row. Under 1024px, where the
+// rail's help card is hidden, the hero's "Talk to a counsellor" button follows Back
+// below 1024px (user 2026-12-18, "the back and talk to counsellor button sits near and the heading is in the bottom"): Back, the cards'
+// title and its line, then the counsellor button, as on the other inner pages' heroes, and the section tabs under them; the cards' own h2 (in
+// `Courses`) stays for screen readers there, so this copy is hidden from them
+const Head = ({ v }) => (
+  <div className="cu:order-[-2] cu:min-w-0 cu:pb-4 cu:min-[1024px]:col-start-2 cu:min-[1024px]:row-start-1 cu:max-[1023px]:pt-7 cu:max-[1023px]:pb-6">
+    <Breadcrumb crumbs={[...CATEGORY_PAGE.crumbs, [null, v.title]]} className="rv" style={{ '--d': '.02s' }} />
+    <h1 id="courseHeroH" className="cu:sr-only">{v.title}</h1>
+    <div className="rv cu:hidden cu:max-[1023px]:block cu:mt-4" style={{ '--d': '.06s' }} aria-hidden="true">
+      <p className="cf-group__t">{v.courses.heading}</p>
+      {headParas(v.courses).map((p) => <p key={p} className="cf-group__sub">{p}</p>)}
+    </div>
+    <div className="rv cu:hidden cu:max-[1023px]:flex cu:mt-5" style={{ '--d': '.1s' }}>
+      <Button href="/#contact" variant="outline" size="sm" iconEnd="arrow" className="btn--fit" aria-label={CATEGORY_PAGE.help.label} data-talk="expert">{CATEGORY_PAGE.help.cta}</Button>
+    </div>
+  </div>
+);
+
 // where a section lands (`html` already keeps the header's height clear): just under the header, and under the rail's tab row below 1024px
 const LAND = 'cu:[&>[role=region]]:scroll-mt-3! cu:max-[1023px]:[&>[role=region]]:scroll-mt-10! cu:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-3! cu:[&_#choose]:scroll-mt-11! cu:max-[1023px]:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-10! cu:max-[1023px]:[&_#choose]:scroll-mt-16!';
 
@@ -167,7 +218,10 @@ export default function CourseCategory({ v }) {
     // the rail's own offsets, as /faqs sets them: no filter bar above it here
     <SectionWrapper id="course" labelledBy="courseHeroH" compact noTop className="cu:isolate cu:[overflow-x:clip] cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h)+var(--hdr-gap))]">
       <div className="cu:grid cu:grid-cols-[minmax(0,1fr)] cu:items-start cu:pt-12 cu:min-[1024px]:grid-cols-[240px_minmax(0,1fr)] cu:min-[1024px]:gap-x-10 cu:min-[1181px]:grid-cols-[280px_minmax(0,1fr)] cu:min-[1181px]:gap-x-16 cu:max-[1023px]:pt-0">
-        <SideIndex title={CATEGORY_PAGE.index} items={v.chapters.map(([, id, label]) => ({ id, label }))} prefix="" hashKey="section" tabs line={0.25} style={{ '--d': '.2s' }}>
+        <Head v={v} />
+        {/* the rail spans the head's row and the sections' (from 1024px); its phone tab row on the page's cream, flush under the head (it
+            sat on the hero's beige, 8px up into it) */}
+        <SideIndex title={CATEGORY_PAGE.index} items={v.chapters.map(([, id, label]) => ({ id, label }))} prefix="" hashKey="section" tabs line={0.25} className="cu:min-[1024px]:col-start-1 cu:min-[1024px]:row-start-1 cu:min-[1024px]:row-span-2 cu:max-[1023px]:mt-0! cu:max-[1023px]:bg-[#FFFAF3]!" style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">{CATEGORY_PAGE.help.k}</p>
             <p className="cf-help__t cu:text-balance">{CATEGORY_PAGE.help.t}</p>
@@ -175,7 +229,7 @@ export default function CourseCategory({ v }) {
             <Button href="/#contact" iconEnd="arrow" fullWidth className="cu:[grid-template-columns:var(--btn-px)_minmax(0,1fr)_var(--btn-disc)]! cu:max-[1180px]:[--btn-px:12px]! cu:max-[1180px]:[--btn-gap:6px]! cu:max-[1180px]:[--btn-fs:15px]! cu:max-[1180px]:[--btn-disc:34px]!" data-talk="expert">{CATEGORY_PAGE.help.cta}</Button>
           </div>
         </SideIndex>
-        <div className={`cu:flex cu:min-w-0 cu:flex-col cu:gap-8 cu:max-[640px]:gap-7 ${LAND}`}>
+        <div className={`cu:flex cu:min-w-0 cu:flex-col cu:gap-8 cu:max-[640px]:gap-7 cu:min-[1024px]:col-start-2 cu:min-[1024px]:row-start-2 ${LAND}`}>
           <Courses c={v.courses} />
           {/* every category page is this template (user 2026-12-18, "make the gs foundation as a component … when we change some thing here
               it would reflect in rest of all the pages"): the sections are the live page's, in its order (`v.blocks`); the admission card and
