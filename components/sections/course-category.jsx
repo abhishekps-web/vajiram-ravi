@@ -95,23 +95,72 @@ const Subjects = ({ s }) => (
 // side by side from a 700px column (user 2026-12-17, "try horizontal layout for the cards"), a smaller disc and title so the words keep
 // their room; one under the other on tablets, a swipe row on phones
 const ACROSS = 'cu:min-[641px]:grid-cols-1! cu:@min-[700px]:grid-cols-3! cu:@min-[700px]:gap-4! cu:@min-[700px]:[&_article]:p-5! cu:@min-[700px]:[&_article]:gap-x-3.5! cu:@min-[700px]:[&_article>span]:size-11! cu:@min-[700px]:[&_article_svg]:size-6! cu:@min-[700px]:[&_h3]:text-[18px]!';
-const Fit = ({ f }) => (
-  <Block id="fit" title={f.title}>
+const Fit = ({ f, id = 'fit' }) => (
+  <Block id={id} title={f.title} lead={f.lead}>
     <div className="cu:mt-(--hd-gap)">
-      <ReasonCards id="fitCards" items={f.items.map(([icon, t, d]) => ({ icon, t, d }))} icons={ICONS} dotsLabel="Choose who it suits" className={`${ACROSS} ${BESIDE}`} />
+      <ReasonCards id={`${id}Cards`} items={f.items.map(([icon, t, d]) => ({ icon, t, d }))} icons={ICONS} dotsLabel={f.dots || `Choose a card in ${f.title}`} className={`${ACROSS} ${BESIDE}`} />
     </div>
   </Block>
 );
 
 // the course page's "Who it's for" panel of six (user 2026-12-17, "use a section like this")
-const Why = ({ w }) => (
-  <Block id="why-choose" title={w.title} lead={w.lead}>
+const Why = ({ w, id = 'why-choose' }) => (
+  <Block id={id} title={w.title} lead={w.lead}>
     <FitPanel items={w.items} icons={ICONS} />
   </Block>
 );
 
+// a live section that is prose, a list or links (the other category pages, user 2026-12-18, "make sure all the content in their page is
+// shown in our page too"): its paragraphs in the body type, its list with the overview's brand diamonds, two columns from a 700px column
+// when it is long; a run is a string or { a, href } (another site's link opens in a new tab)
+const LINK = 'cu:text-(--brand) cu:font-semibold cu:underline cu:underline-offset-4 cu:decoration-[rgba(194,65,12,.35)] cu:fine:hover:decoration-(--brand) cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
+const Run = ({ r }) => (typeof r === 'string' ? r : /^https?:/.test(r.href)
+  ? <a className={LINK} href={r.href} target="_blank" rel="noopener">{r.a}<span className="cu:sr-only"> (opens in a new tab)</span></a>
+  : <a className={LINK} href={r.href}>{r.a}</a>);
+const Runs = ({ p }) => (typeof p === 'string' ? p : p.map((r, i) => <Run key={i} r={r} />));
+const Text = ({ t }) => (
+  <Block id={t.id} title={t.title} lead={t.lead}>
+    {t.paragraphs?.map((p, i) => <p key={i} className={`rv cu:mt-4 cu:first-of-type:mt-(--hd-gap) cu:mb-0 cu:max-w-[76ch] ${TEXT}`}><Runs p={p} /></p>)}
+    {t.list && (
+      <ul className={`cu:grid cu:gap-x-10 cu:gap-y-3 cu:mt-(--hd-gap) cu:mb-0 cu:p-0 cu:list-none ${t.list.length > 5 ? 'cu:@min-[700px]:grid-cols-2' : 'cu:max-w-[76ch]'}`}>
+        {t.list.map((p, i) => (
+          <li key={i} className={`rv cu:relative cu:pl-5 ${TEXT}`} style={{ '--d': `${0.04 + (i % 6) * 0.04}s` }}>
+            <span className="cu:absolute cu:left-0.5 cu:top-[.62em] cu:size-[7px] cu:bg-(--brand) cu:rotate-45" aria-hidden="true"></span><Runs p={p} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {t.after?.map((p, i) => <p key={i} className={`rv cu:mt-4 cu:mb-0 cu:max-w-[76ch] ${TEXT}`}><Runs p={p} /></p>)}
+    {/* a section's fee, highlighted (user 2026-12-18, "need to highlight this", Postal Course): the figure in the brand serif, what it covers
+        and its note beside it, on the fee card's tint with a brand rule at the left */}
+    {t.fee && (
+      <p className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-5 cu:gap-y-1 cu:w-fit cu:max-w-full cu:mt-6 cu:mb-0 cu:py-3.5 cu:pl-5 cu:pr-6 cu:rounded-(--r-card,8px) cu:bg-[#FFF6EC] cu:border cu:border-solid cu:border-[#EADBC4] cu:border-l-[3px] cu:border-l-(--brand)">
+        <b className="cu:[font:500_30px/1_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--brand)">{t.fee.value}</b>
+        <span className="cu:flex cu:flex-col cu:gap-0.5">
+          <span className="cu:[font:600_16px/1.35_var(--f)] cu:text-(--ink)">{t.fee.label}</span>
+          {t.fee.note && <span className="cu:[font:400_14px/1.4_var(--f)] cu:text-(--body)">{t.fee.note}</span>}
+        </span>
+      </p>
+    )}
+  </Block>
+);
+
+// one live section, by its kind (lib/data/course-categories.js, `blocks`): the page's sections are the live page's, in its order
+const Section = ({ b, v }) => {
+  switch (b.type) {
+    case 'overview': return <CourseOverview v={{ ...v, overview: b }} />;
+    case 'included': return <CourseIncluded v={{ ...v, included: b }} />;
+    case 'subjects': return <Subjects s={b} />;
+    case 'cards': return <Fit f={b} id={b.id} />;
+    case 'panel': return <Why w={b} id={b.id} />;
+    case 'text': return <Text t={b} />;
+    case 'steps': return <div className="cu:pt-8 cu:max-[640px]:pt-7"><CourseJoin v={{ ...v, join: b }} /></div>;
+    default: throw new Error(`Course category: no section kind "${b.type}"`);
+  }
+};
+
 // where a section lands (`html` already keeps the header's height clear): just under the header, and under the rail's tab row below 1024px
-const LAND = 'cu:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-3! cu:[&_#choose]:scroll-mt-11! cu:max-[1023px]:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-10! cu:max-[1023px]:[&_#choose]:scroll-mt-16!';
+const LAND = 'cu:[&>[role=region]]:scroll-mt-3! cu:max-[1023px]:[&>[role=region]]:scroll-mt-10! cu:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-3! cu:[&_#choose]:scroll-mt-11! cu:max-[1023px]:[&_:is(#overview,#included,#subjects,#fit,#why-choose,#join,#faq)]:scroll-mt-10! cu:max-[1023px]:[&_#choose]:scroll-mt-16!';
 
 export default function CourseCategory({ v }) {
   return (
@@ -128,14 +177,11 @@ export default function CourseCategory({ v }) {
         </SideIndex>
         <div className={`cu:flex cu:min-w-0 cu:flex-col cu:gap-8 cu:max-[640px]:gap-7 ${LAND}`}>
           <Courses c={v.courses} />
-          <CourseOverview v={v} />
-          <CourseIncluded v={v} />
-          {v.subjects && <Subjects s={v.subjects} />}
-          {v.fit && <Fit f={v.fit} />}
-          {v.why && <Why w={v.why} />}
-          {/* the course page's own admission card and FAQs (user 2026-12-17, "use the same as in the course detail page") */}
-          <div className="cu:pt-8 cu:max-[640px]:pt-7"><CourseJoin v={v} /></div>
-          <CourseFaq v={v} />
+          {/* every category page is this template (user 2026-12-18, "make the gs foundation as a component … when we change some thing here
+              it would reflect in rest of all the pages"): the sections are the live page's, in its order (`v.blocks`); the admission card and
+              FAQs are the course page's own (user 2026-12-17, "use the same as in the course detail page") */}
+          {v.blocks.map((b) => <Section key={b.id} b={b} v={v} />)}
+          {v.faq?.length > 0 && <CourseFaq v={v} />}
         </div>
       </div>
     </SectionWrapper>
@@ -146,5 +192,5 @@ export default function CourseCategory({ v }) {
 export const categoryLd = (v) => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: v.faq.flatMap((g) => g.items).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+  mainEntity: (v.faq || []).flatMap((g) => g.items).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 }).replace(/</g, '\\u003c');

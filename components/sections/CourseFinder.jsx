@@ -11,7 +11,7 @@ import Button from '@/components/ui/button';
 import FilterBar from '@/components/ui/filter-bar';
 import SideIndex from '@/components/ui/side-index';
 import DATA from '@/lib/data/course-finder.json';
-import { GROUPS, MODES, MEDIUMS, FEATURED, FEATURED_START } from '@/lib/data/course-finder';
+import { GROUPS, MODES, MEDIUMS, FEATURED, FEATURED_START, COURSES_HELP as HELP } from '@/lib/data/course-finder';
 import CourseCard from '@/components/ui/course-card';
 import { isUpcoming } from '@/lib/course-format';
 
@@ -27,7 +27,7 @@ const CourseRail = memo(function CourseRail({ g, now }) {
     <header className="cf-group__head">
       <div className="cf-group__top">
         <h2 id={`cfg-${g.id}`} className="cf-group__t">{g.label}</h2>
-        {g.page ? <Button variant="link" href={`/courses/${g.page}`} iconEnd="arrow" aria-label={`View all ${g.label} courses`}>View all</Button> : viewAll}
+        {g.page || g.href ? <Button variant="link" href={g.href || `/courses/${g.page}`} iconEnd="arrow" aria-label={`View all ${g.label} courses`}>View all</Button> : viewAll}
       </div>
       <p className="cf-group__sub">{g.sub}</p>
     </header>
@@ -135,10 +135,10 @@ export default function CourseFinder() {
 
         <SideIndex title="Categories" items={groups.map(g => ({ id: g.id, label: g.label, count: g.items.length }))} tabs style={{ '--d': '.2s' }}>
           <div className="cf-help">
-            <p className="cf-help__k">Talk to us</p>
-            <p className="cf-help__t">Not sure which course fits?</p>
-            <p className="cf-help__p">Get a free session with our expert counsellor to guide you.</p>
-            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk="expert">Talk to a counsellor</Button>
+            <p className="cf-help__k">{HELP.k}</p>
+            <p className="cf-help__t">{HELP.t}</p>
+            <p className="cf-help__p">{HELP.p}</p>
+            <Button href="/#contact" iconEnd="arrow" fullWidth data-talk={HELP.talk}>{HELP.cta}</Button>
           </div>
         </SideIndex>
       </section>

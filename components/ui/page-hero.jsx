@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
 import BackLink from '@/components/ui/back-link';
+import Button from '@/components/ui/button';
 import '@/app/tailwind-sections.css';
 
 const ROOT = "cu:relative cu:isolate cu:overflow-hidden cu:box-border cu:flex cu:items-center cu:min-h-[calc(var(--sec-y)*1.3_+_14px_+_18px_+_30px_+_var(--hd-lbl)_+_clamp(40px,4.2vw,60px)*1.02_+_16px_+_28px)] cu:max-[768px]:min-h-[calc(var(--sec-y)*1.3_+_32px_+_clamp(40px,4.2vw,60px)*2.04_+_16px_+_84px)] cu:max-[640px]:min-h-0 cu:max-[640px]:pt-7! cu:max-[640px]:pb-8! cu:bg-[var(--hero-beige,#F3E8D6)] cu:before:content-[''] cu:before:absolute cu:before:inset-0 cu:before:-z-1 cu:before:pointer-events-none cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:[background-size:220px] cu:before:mix-blend-soft-light cu:before:opacity-40";
@@ -95,8 +96,11 @@ export function HeroArt({ className = '', show = SHOW_ART }) {
 // between the title and the byline under it is auto too (at least 16px), so the title sits midway (user 2026-12-09, "add auto in
 // between the title and the by vajiram")
 // (the props' types for TypeScript callers, the study materials page, which otherwise read every prop without a default as required)
-/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, art?: boolean, children?: any }} props */
-export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', art, children }) {
+/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, art?: boolean, help?: { t: string, p: string, short?: string, label?: string, cta: string, href?: string, talk?: string }, children?: any }} props */
+// `help` ({ t, p, cta, href, talk }): the course listings' "Not sure which course fits?" on phones and tablets, where the side index's help
+// card is hidden (client feedback, user 2026-12-18, "In mobile this should show in the hero banner itself … we dont need to keep it as a
+// banner it only need to convey the context and the cta should be there"): one row after Klarna's "Need more help? [Chat with us]" (Mobbin; user 2026-12-18, "Klarna one-row"): the question left, a sm primary "Talk to us" button right, on the help card's tint (earlier the same day: a banner card with an arrow disc, "the user might miss it … make it look like a banner still being compact"; was a line and a link button, before that a full-width primary button; none from 1024px
+export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', art, help, children }) {
   const left = align === 'left';
   const course = size === 'course';
   // phones (up to 760px) start every hero's text at the left edge, under the Back link, centred or not on desktop (user 2026-12-10, "when
@@ -108,6 +112,12 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, alig
         {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl) cu:max-[760px]:justify-start!">{eyebrow}</SectionLabel>}
         <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto cu:max-[760px]:mx-0' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
         {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : 'cu:max-[760px]:mx-0!'} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
+        {help && (
+          <div className={`rv cu:hidden cu:max-[1023px]:flex cu:items-center cu:gap-3 cu:w-full cu:max-w-[520px] cu:box-border cu:mt-5 cu:max-[640px]:mt-4 cu:py-2.5 cu:pl-4 cu:pr-2.5 cu:rounded-(--r-card,8px) cu:bg-[#FDF1E4] cu:shadow-[0_0_0_1px_rgba(194,65,12,.18)] cu:text-left ${left ? '' : 'cu:mx-auto cu:max-[760px]:mx-0'}`} style={{ '--d': '.26s' }}>
+            <p className="cu:m-0 cu:flex-1 cu:min-w-0 cu:[font:600_15px/1.35_var(--f)] cu:text-(--ink) cu:text-pretty">{help.t}</p>
+            <Button href={help.href || '/#contact'} size="sm" shadow={false} className="btn--fit cu:flex-none" aria-label={help.label} {...(help.talk && { 'data-talk': help.talk })}>{help.short || help.cta}</Button>
+          </div>
+        )}
       </div>
   );
   return (

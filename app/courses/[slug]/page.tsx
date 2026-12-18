@@ -17,10 +17,12 @@ import { categoryPages, CATEGORY_PAGE } from "@/lib/data/course-categories";
  */
 export const dynamicParams = false;
 
-const PAGES = coursePages();
-const BY_SLUG = new Map(PAGES.map((v) => [v.slug, v]));
 // the category pages (user 2026-12-17), e.g. /courses/upsc-general-studies: every course of one category, at the live site's own address
 const CATEGORIES = new Map(categoryPages().map((c) => [c.slug, c]));
+// a programme page whose name gives a category's live address (Prelims test series, Mains test series) gives way to the category page
+// (user 2026-12-18, the other category pages at the live addresses); nothing on the site links to those programme pages
+const PAGES = coursePages().filter((v) => !CATEGORIES.has(v.slug));
+const BY_SLUG = new Map(PAGES.map((v) => [v.slug, v]));
 if (BY_SLUG.size !== PAGES.length || PAGES.some((v) => CATEGORIES.has(v.slug))) throw new Error("Two course pages share a slug");
 
 export function generateStaticParams() {
@@ -44,13 +46,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <NavigationBar />
         <main id="top" className="course-page">
           <Stylesheet href="/css/course-finder.css" />
-          <PageHero id="courseHero" art crumbs={[["/", "Home"], ["/courses", "Courses"], [null, c.title]]} title={c.title} />
+          <PageHero id="courseHero" art crumbs={[["/", "Home"], ["/courses", "Courses"], [null, c.title]]} title={c.title} help={{ ...CATEGORY_PAGE.help, talk: "expert" }} />
           <CourseCategory v={c} />
           <CourseRelated v={c} />
           <TalkToUs p="c-" source="course-category" vertical preset={c.title} title={CATEGORY_PAGE.counsel.title} intro={CATEGORY_PAGE.counsel.intro} />
         </main>
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: categoryLd(c) }} />
+        {c.faq?.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: categoryLd(c) }} />}
       </>
     );
   }

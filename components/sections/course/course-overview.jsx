@@ -29,7 +29,8 @@ export default function CourseOverview({ v }) {
     <div id="overview" className="cu:pt-8 cu:first:pt-0 cu:[[data-page-chaps]+&]:pt-6 cu:max-[640px]:pt-7 cu:scroll-mt-[calc(var(--hdr-h)+var(--hdr-gap)+132px)]" style={{ '--d': '0.05s' }}>
       <h2 className="rv cu:m-0 cu:[font:500_clamp(26px,2.8vw,36px)/1.15_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.01em] cu:text-(--ink) cu:text-balance">{t1} {t2}</h2>
       <div className="cu:@container cu:max-w-[920px]">
-        <p className="rv cu:mt-(--hd-in) cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty">{v.overview.lead}</p>
+        {/* the lead may be several paragraphs (the category pages' intro joins their About, user 2026-12-18) */}
+        {[].concat(v.overview.lead).map((p, i) => <p key={i} className={`rv cu:mb-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body) cu:text-pretty ${i ? 'cu:mt-4' : 'cu:mt-(--hd-in)'}`}>{p}</p>)}
         <div className="cu:flex cu:flex-col cu:gap-6 cu:mt-(--hd-gap) cu:@min-[500px]:flex-row cu:@min-[500px]:gap-7">
         {image && <Figure image={image} />}
         <ul className="cu:grid cu:content-center cu:gap-5 cu:min-w-0 cu:m-0 cu:p-0 cu:list-none">
