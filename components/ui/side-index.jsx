@@ -5,18 +5,25 @@ import { TAB_LINK, TAB_IND } from '@/components/sections/course/course-tabs';
 const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 // `line`: how far down the screen a section's top must come to be the current one; lower it where a section is short, or the next one takes over
+// An item's `children` ([{ id, label }], each the id of a heading in the page, no prefix) are listed under it, indented (/upsc-syllabus, client
+// feedback, user 2026-12-18: "include both H1 and H2 headings … H2 headings nested under their respective H1 headings"); the current one has
+// the bar and its section's label darkens. The phone tab row lists the sections only.
+const nodeOf = (i, prefix) => document.getElementById(i.sub ? i.id : `${prefix}${i.id}`);
 export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, line = 0.4, className = '', style, children }) {
+  const flat = items.flatMap(i => [i, ...(i.children || []).map(c => ({ ...c, sub: true, parent: i.id }))]);
   const [active, setActive] = useState(items[0]?.id);
+  const section = flat.find(i => i.id === active)?.parent || active;
   const [more, setMore] = useState({ s: false, e: false });
   const list = useRef(null);
   const row = useRef(null);
   const side = useRef(null);
   const jump = useRef(0);
-  const ids = items.map(i => i.id).join(',');
+  const ids = flat.map(i => i.id).join(',');
 
   useEffect(() => {
-    const secs = items.map(i => document.getElementById(`${prefix}${i.id}`)).filter(Boolean);
+    const secs = flat.map(i => nodeOf(i, prefix)).filter(Boolean);
     if (!secs.length) return undefined;
+    const idOf = new Map(flat.map(i => [nodeOf(i, prefix), i.id]));
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -24,7 +31,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
       const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
       const past = shown.filter(s => s.getBoundingClientRect().top <= innerHeight * line);
       const cur = end && past.length ? shown[shown.length - 1] : past[past.length - 1] || shown[0];
-      if (cur) setActive(cur.id.slice(prefix.length));
+      if (cur) setActive(idOf.get(cur));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
     tick();
@@ -85,7 +92,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     if (ro) { ro.observe(row.current); row.current.querySelectorAll('a').forEach(l => ro.observe(l)); }
     document.fonts?.ready.then(place);
     return () => ro?.disconnect();
-  }, [tabs, active]);
+  }, [tabs, section]);
 
   // the course page's row once it sticks (course-tabs.jsx `data-stuck`): the hairline gives way to a soft shadow. Stuck while the
   // aside sits at its sticky top (on phones and tablets, where it is the tab row)
@@ -112,7 +119,8 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     try { history.replaceState(null, '', `#${hashKey}=${id}`); } catch {}
     jump.current = Date.now() + 2000;
     addEventListener('scrollend', () => { jump.current = 0; }, { once: true });
-    document.getElementById(`${prefix}${id}`)?.scrollIntoView({ behavior: smooth(), block: 'start' });
+    const it = flat.find(i => i.id === id);
+    if (it) nodeOf(it, prefix)?.scrollIntoView({ behavior: smooth(), block: 'start' });
   };
 
   return (
@@ -123,9 +131,20 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
           <li key={i.id} className={i.group && i.group !== items[n - 1]?.group ? 'cf-side__gi' : undefined}>
             {i.group && i.group !== items[n - 1]?.group && <span className="cf-side__g">{i.group}</span>}
             <a href={`#${hashKey}=${i.id}`} className="cf-topic" aria-current={active === i.id ? 'true' : undefined}
+              data-within={section === i.id && active !== i.id ? '' : undefined}
               onClick={e => { e.preventDefault(); pick(i.id); }}>
               <span>{i.label}</span>{i.count != null && <b>{i.count}</b>}
             </a>
+            {i.children?.length > 0 && (
+              <ul className="cf-side__sub">
+                {i.children.map(c => (
+                  <li key={c.id}>
+                    <a href={`#${hashKey}=${c.id}`} className="cf-topic cf-topic--sub" aria-current={active === c.id ? 'true' : undefined}
+                      onClick={e => { e.preventDefault(); pick(c.id); }}><span>{c.label}</span></a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -133,7 +152,7 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
         <div className="cf-side__tabwrap">
           <div className="cf-side__tabs" ref={row} data-more-s={more.s ? '' : undefined} data-more-e={more.e ? '' : undefined}>
             {items.map(i => (
-              <a key={i.id} href={`#${hashKey}=${i.id}`} className={TAB_LINK} aria-current={active === i.id ? 'true' : undefined}
+              <a key={i.id} href={`#${hashKey}=${i.id}`} className={TAB_LINK} aria-current={section === i.id ? 'true' : undefined}
                 onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
             ))}
             <span className={TAB_IND} aria-hidden="true" data-chap-ind />
