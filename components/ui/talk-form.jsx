@@ -277,6 +277,10 @@ export function bindTalkForm(p = '') {
       form.classList.add('done');
       $(`#${p}formOk`).focus();
     } catch (ex) {
+      if (notify && ex.message === 'not-configured') {
+        form.dispatchEvent(new CustomEvent('talk:notified', { bubbles: true, detail: { prog: fProg.value } }));
+        return;
+      }
       err.textContent = ex.message === 'not-configured'
         ? `${notify ? 'Course alerts aren\'t' : 'Online booking isn\'t'} connected yet, so nothing was sent. Please call ${PHONE}, Monday to Saturday, 9 am to 7 pm.`
         : `We couldn't send your request. Try again, or call ${PHONE}.`;

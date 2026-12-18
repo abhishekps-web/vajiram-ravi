@@ -127,7 +127,7 @@
 .cf-main { min-width: 0; }
 .cf-group { scroll-margin-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); margin-top: 56px; }
 .cf-main > div > .cf-group:first-child { margin-top: 0; }
-.cf-group__t { margin: 0; font: 600 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
+.cf-group__t { margin: 0; font: 500 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
 .cf-group__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }   /* the title and "View all" (user 2026-12-17) */
 .cf-group__top .btn { flex: none; }
 .cf-viewall .btn__icon { transition: rotate .3s var(--ease, ease); }
@@ -157,7 +157,7 @@
 .cf-card__ft .btn { position: relative; z-index: 2; margin-left: auto; }
 /* "Notify me" on an upcoming course: a white label in the picture's top right corner (the card's 12px padding + 8px). The GS photo's head starts at
    its very top, so on these cards the photo sits lower and its top edge fades into the cover, and the label clears the face */
-.cf-card__notify { position: absolute; z-index: 2; top: 20px; right: 20px; display: inline-flex; align-items: center; gap: 4px; height: 26px; margin: 0; padding: 3px 9px 0 8px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 4px 12px -4px rgba(43, 18, 6, .45); font: 600 12.5px/1 var(--f); color: var(--brand); white-space: nowrap; cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
+.cf-card__notify { position: absolute; z-index: 2; top: 20px; right: 20px; display: inline-flex; align-items: center; gap: 4px; height: 26px; margin: 0; padding: 3px 9px 0 8px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 4px 12px -4px rgba(43, 18, 6, .45); font: var(--btn-weight) 12.5px/1 var(--btn-font); letter-spacing: var(--btn-ls); color: var(--brand); white-space: nowrap; cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
 .cf-card:has(> .cf-card__notify) .cf-cover__art img[src*="/gs."] { position: relative; top: 30px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
 .cf-card__notify::after { content: ""; position: absolute; inset: -7px -4px; }   /* tap room */
 .cf-card__notify svg { flex: none; width: 14px; height: 14px; margin-top: -3px; }   /* Mukta sits high in its line box: 3px on top centres the capitals on the pill, the bell keeps its centre (user 2026-12-18, "alignment issues") */
@@ -167,6 +167,12 @@
 @container cf-soon (max-width: 210px) { .cf-cover__k { visibility: hidden; } }
 .cf-card__notify:hover { background: var(--brand); color: #fff; }
 .cf-card__notify:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cf-card__notify-on, .cf-card__notify-done { display: inline-flex; align-items: center; gap: 4px; }
+.cf-card__notify-done { display: none; }
+.cf-card__notify[data-notified] { background: #FDF1E4; color: var(--brand); box-shadow: 0 0 0 1px rgba(194, 65, 12, .22), 0 4px 12px -4px rgba(43, 18, 6, .35); cursor: default; }
+.cf-card__notify[data-notified] .cf-card__notify-on { display: none; }
+.cf-card__notify[data-notified] .cf-card__notify-done { display: inline-flex; }
+.cf-card__notify[data-notified] svg path:first-child { fill: currentColor; }
 
 /* featured courses: three handpicked cards, each saying who it suits, on a soft apricot panel ahead of the categories */
 .cf-feat { margin: 0 0 56px; padding: 30px 30px 22px; border-radius: 10px; }

@@ -32,11 +32,54 @@ export default function TalkModal() {
   );
 }
 
+const TOAST = 'cu:fixed cu:left-1/2 cu:top-[calc(var(--hdr-h,76px)+16px)] cu:z-[1000] cu:flex cu:items-center cu:gap-3 cu:w-max cu:max-w-[min(480px,calc(100vw-32px))] cu:py-3 cu:ps-3 cu:pe-5 cu:rounded-(--r-card,8px) cu:bg-[#2A1A0C] cu:text-white cu:[font:500_15px/1.4_var(--f)] cu:text-pretty cu:[box-shadow:0_18px_40px_-16px_rgba(42,26,12,.55)] cu:[transform:translateX(-50%)] cu:pointer-events-none';
+const TOAST_ICON = 'cu:flex-none cu:grid cu:place-items-center cu:size-7 cu:rounded-full cu:bg-(--brand) cu:[&_svg]:size-4';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+export function showToast(text) {
+  let el = document.getElementById('siteToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'siteToast';
+    el.className = TOAST;
+    el.setAttribute('role', 'status');
+    el.hidden = true;
+    el.innerHTML = `<span class="${TOAST_ICON}">${CHECK}</span><span></span>`;
+    document.body.append(el);
+  }
+  clearTimeout(el._t);
+  el.getAnimations().forEach(a => a.cancel());
+  el.lastElementChild.textContent = text;
+  el.hidden = false;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) el.animate({ opacity: [0, 1], translate: ['0 -16px', '0 0'] }, { duration: 360, easing: EASE });
+  el._t = setTimeout(() => {
+    if (still) { el.hidden = true; return; }
+    el.animate({ opacity: [1, 0], translate: ['0 0', '0 -8px'] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = a => { el.hidden = true; a.target.cancel(); };
+  }, 4500);
+}
+
+const NOTIFIED = 'vr-notified';
+const notified = () => { try { return JSON.parse(localStorage.getItem(NOTIFIED)) || []; } catch { return []; } };
+function markNotified(just) {
+  const list = notified();
+  document.querySelectorAll('.cf-card__notify[data-prog]:not([data-notified])').forEach(b => {
+    if (!list.includes(b.dataset.prog)) return;
+    b.dataset.notified = '';
+    b.setAttribute('aria-disabled', 'true');
+    b.setAttribute('aria-label', `On the list: ${b.dataset.prog}`);
+    b.removeAttribute('aria-haspopup');
+    if (b.dataset.prog === just && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      b.animate({ scale: [.86, 1.06, 1] }, { duration: 480, easing: EASE });
+    }
+  });
+}
+
 export function initTalkModal() {
   const dlg = document.getElementById('talkDlg');
   if (!dlg) return;
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let closing = false, opener = null, base;
+  let closing = false, opener = null, base, asked = '';
 
   const head = document.getElementById(`${P}formH`);
   const title = head?.textContent;
@@ -69,6 +112,7 @@ export function initTalkModal() {
     if (dlg.open) return;
     bindTalkForm(P);
     setNotify(kind === 'notify' ? batch : '');
+    asked = kind === 'notify' ? prog || '' : '';
     const sel = document.getElementById(`${P}fProg`);
     if (base === undefined) base = sel?.value;
     if (prog) pickProgramme(sel, prog);
@@ -85,31 +129,47 @@ export function initTalkModal() {
     document.getElementById('talkImg')?.animate({ transform: ['scale(1.08)', 'none'], opacity: [.4, 1] }, { duration: 900, easing: EASE });
   };
 
-  const done = () => {
+  const done = after => {
     closing = false;
     dlg.close();
     document.documentElement.style.overflow = '';
     window.__lenis?.start();
     opener?.focus?.({ preventScroll: true });
+    after?.();
   };
 
-  const close = () => {
+  const close = after => {
     if (!dlg.open || closing) return;
     closing = true;
-    if (reduce()) { done(); return; }
+    if (typeof after !== 'function') after = null;
+    if (reduce()) { done(after); return; }
     const a = dlg.animate({ opacity: [1, 0], transform: ['none', 'translateY(16px) scale(.98)'] }, { duration: 220, easing: 'ease-in', fill: 'forwards' });
     const b = dlg.animate({ opacity: [1, 0] }, { duration: 220, easing: 'ease-in', fill: 'forwards', pseudoElement: '::backdrop' });
-    a.onfinish = () => { done(); a.cancel(); b.cancel(); };
+    a.onfinish = () => { done(after); a.cancel(); b.cancel(); };
   };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-talk]');
     if (!t) return;
     e.preventDefault();
+    if (t.hasAttribute('data-notified')) return;
     const burger = document.getElementById('burger');
     if (burger?.getAttribute('aria-expanded') === 'true') burger.click();
     open(t.dataset.talk, t.dataset.prog, t.dataset.batch);
   });
   document.getElementById('talkX')?.addEventListener('click', close);
+  form?.addEventListener('talk:notified', e => {
+    const prog = asked || e.detail.prog;
+    try { localStorage.setItem(NOTIFIED, JSON.stringify([...new Set([...notified(), prog])])); } catch {}
+    close(() => {
+      markNotified(prog);
+      showToast(M.notify.toast.replace('{prog}', prog));
+    });
+  });
+  if (document.querySelector('.cf-card__notify')) {
+    markNotified();
+    let raf = 0;
+    new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => markNotified()); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+  }
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
 }

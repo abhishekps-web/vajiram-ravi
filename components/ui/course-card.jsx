@@ -27,7 +27,7 @@ export default function CourseCard({ it, now, start, notify = false }) {
     <article className="cf-card">
       <a className="cf-card__a" href={courseHref(it)} tabIndex={-1} aria-hidden="true" />
       <span className="cf-card__pic"><Cover it={it} /></span>
-      {soon && <button type="button" className="cf-card__notify" aria-haspopup="dialog" aria-label={`Notify me: ${it.t}`} data-talk="notify" data-prog={it.t} data-batch={`${modeText(it.k)}, ${begins.val}`}><Ico d={I_BELL} />Notify me</button>}
+      {soon && <button type="button" className="cf-card__notify" aria-haspopup="dialog" aria-label={`Notify me: ${it.t}`} data-talk="notify" data-prog={it.t} data-batch={`${modeText(it.k)}, ${begins.val}`}><span className="cf-card__notify-on"><Ico d={I_BELL} />Notify me</span><span className="cf-card__notify-done"><Ico d={I_BELL} />On the list</span></button>}
       <div className="cf-card__body">
         <h3 className="cf-card__t">{it.t}</h3>
         <ul className="cf-card__facts">
