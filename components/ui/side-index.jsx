@@ -7,6 +7,7 @@ const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? '
 // `line`: how far down the screen a section's top must come to be the current one; lower it where a section is short, or the next one takes over
 export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, line = 0.4, className = '', style, children }) {
   const [active, setActive] = useState(items[0]?.id);
+  const [more, setMore] = useState({ s: false, e: false });
   const list = useRef(null);
   const row = useRef(null);
   const side = useRef(null);
@@ -45,6 +46,22 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     if (el.scrollHeight <= el.clientHeight + 1) return;
     el.scrollTo({ top: Math.max(0, cur.offsetTop - (el.clientHeight - cur.offsetHeight) / 2), behavior: smooth() });
   }, [active]);
+
+  useEffect(() => {
+    if (!tabs || !row.current) return undefined;
+    const r = row.current;
+    const check = () => {
+      const s = r.scrollLeft > 4, e = r.scrollLeft + r.clientWidth < r.scrollWidth - 4;
+      setMore(m => (m.s === s && m.e === e ? m : { s, e }));
+    };
+    check();
+    r.addEventListener('scroll', check, { passive: true });
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(check) : null;
+    ro?.observe(r);
+    document.fonts?.ready.then(check);
+    return () => { r.removeEventListener('scroll', check); ro?.disconnect(); };
+  }, [tabs]);
+  const step = dir => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.7, behavior: smooth() });
 
   // the course page's slider under the current tab (CourseTabs' indicator, placed here as course-bar.jsx places it there)
   useLayoutEffect(() => {
@@ -113,12 +130,16 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
         ))}
       </ul>
       {tabs && (
-        <div className="cf-side__tabs" ref={row}>
-          {items.map(i => (
-            <a key={i.id} href={`#${hashKey}=${i.id}`} className={TAB_LINK} aria-current={active === i.id ? 'true' : undefined}
-              onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
-          ))}
-          <span className={TAB_IND} aria-hidden="true" data-chap-ind />
+        <div className="cf-side__tabwrap">
+          <div className="cf-side__tabs" ref={row} data-more-s={more.s ? '' : undefined} data-more-e={more.e ? '' : undefined}>
+            {items.map(i => (
+              <a key={i.id} href={`#${hashKey}=${i.id}`} className={TAB_LINK} aria-current={active === i.id ? 'true' : undefined}
+                onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
+            ))}
+            <span className={TAB_IND} aria-hidden="true" data-chap-ind />
+          </div>
+          <button type="button" className="cf-side__more cf-side__more--s" data-on={more.s ? '' : undefined} tabIndex={-1} aria-hidden="true" onClick={() => step(-1)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M10 4 6 8l4 4" /></svg></button>
+          <button type="button" className="cf-side__more cf-side__more--e" data-on={more.e ? '' : undefined} tabIndex={-1} aria-hidden="true" onClick={() => step(1)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="m6 4 4 4-4 4" /></svg></button>
         </div>
       )}
       {children}
