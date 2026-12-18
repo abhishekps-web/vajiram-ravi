@@ -39,7 +39,7 @@ function LangSwitch({ bar }) {
 }
 
 function Logo() {
-  const box = 'cu:flex cu:items-center cu:gap-[calc(var(--lh)*.167)] cu:[--lh:52px] cu:max-[1023.98px]:[--lh:49px] cu:max-[760px]:[--lh:41px] cu:transition-transform cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:group-hover/logo:scale-[1.03] cu:group-focus-visible/logo:scale-[1.03]';
+  const box = 'cu:flex cu:items-center cu:gap-[calc(var(--lh)*.167)] cu:[--lh:52px] cu:max-[1023.98px]:[--lh:49px] cu:max-[760px]:[--lh:46px] cu:transition-transform cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:group-hover/logo:scale-[1.03] cu:group-focus-visible/logo:scale-[1.03]';
   return (
     <a className="cu:group/logo cu:flex cu:flex-none cu:items-center cu:h-[52px] cu:max-[760px]:h-11 cu:mr-3.5 cu:rounded-lg cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[var(--brand)] cu:max-[1023.98px]:flex-[0_1_auto] cu:max-[1023.98px]:min-w-0 cu:max-[1023.98px]:mr-auto" href="#top" aria-label="Vajiram & Ravi home">
       <span className={box}>
