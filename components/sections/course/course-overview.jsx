@@ -25,6 +25,7 @@ const Figure = ({ image }) => (
     ) : (
       <img className="cu:absolute cu:inset-0 cu:size-full cu:object-cover cu:object-[50%_12%] cu:@min-[500px]:object-center cu:[transition:scale_.7s_var(--ease)] cu:fine:hover:[scale:1.03] cu:motion-reduce:transition-none" src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" loading="lazy" />
     )}
+    {image.caption && image.zoom && <figcaption className="cu:mt-3 cu:[font:400_14.5px/1.5_var(--f)] cu:text-[#6B5A4E] cu:text-pretty">{image.caption}</figcaption>}
   </figure>
 );
 

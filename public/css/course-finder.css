@@ -192,7 +192,7 @@
 .cf-arw--prev { left: -22px; } .cf-arw--next { right: -22px; }
 .cf-feat__dots { display: flex; justify-content: center; margin-top: 14px; }
 @media (max-width: 1000px) { .cf-feat__grid { grid-auto-columns: calc((100% - 12px) / 2); gap: 12px; } }
-@media (max-width: 560px) { .cf-feat { padding: 22px 14px 16px; border-radius: 10px; } .cf-feat__grid { grid-auto-columns: 86%; } .cf-arw--prev { left: -8px; } .cf-arw--next { right: -8px; } }
+@media (max-width: 560px) { .cf-feat { padding: 22px 14px 16px; border-radius: 10px; } .cf-feat__grid { grid-auto-columns: 86%; } .cf-feat__car .cf-arw { display: none; } }   /* no arrows on phones, as the category rows: swipe and the dots (user 2026-12-18, "Remove the right arrow from here on mobile") */
 
 /* the category list: sticky, a rule down its left, the group being read marked with a brand bar */
 .cf-side { order: -1; --cf-side-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); position: sticky; top: var(--cf-side-top); display: flex; flex-direction: column; max-height: calc(100vh - var(--cf-side-top) - 16px); }

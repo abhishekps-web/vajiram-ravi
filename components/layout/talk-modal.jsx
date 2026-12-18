@@ -32,6 +32,8 @@ export default function TalkModal() {
   );
 }
 
+const HEAD_BELL = 'cu:inline-grid cu:place-items-center cu:size-7 cu:me-2 cu:-my-1 cu:align-middle cu:rounded-full cu:bg-[#FDF1E4] cu:text-(--brand) cu:[&_svg]:size-4';
+const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 8.4C18 6.7 17.37 5.07 16.24 3.87C15.12 2.67 13.59 2 12 2C10.41 2 8.88 2.67 7.76 3.87C6.63 5.07 6 6.7 6 8.4C6 15.87 3 18 3 18H21C21 18 18 15.87 18 8.4Z"/><path d="M13.73 21C13.55 21.3 13.3 21.55 13 21.73C12.69 21.9 12.35 22 12 22C11.65 22 11.31 21.9 11 21.73C10.7 21.55 10.45 21.3 10.27 21"/></svg>';
 const TOAST = 'cu:fixed cu:left-1/2 cu:top-[calc(var(--hdr-h,76px)+16px)] cu:z-[1000] cu:flex cu:items-center cu:gap-3 cu:w-max cu:max-w-[min(480px,calc(100vw-32px))] cu:py-3 cu:ps-3 cu:pe-5 cu:rounded-(--r-card,8px) cu:bg-[#2A1A0C] cu:text-white cu:[font:500_15px/1.4_var(--f)] cu:text-pretty cu:[box-shadow:0_18px_40px_-16px_rgba(42,26,12,.55)] cu:[transform:translateX(-50%)] cu:pointer-events-none';
 const TOAST_ICON = 'cu:flex-none cu:grid cu:place-items-center cu:size-7 cu:rounded-full cu:bg-(--brand) cu:[&_svg]:size-4';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
@@ -117,7 +119,10 @@ export function initTalkModal() {
     if (base === undefined) base = sel?.value;
     if (prog) pickProgramme(sel, prog);
     else if (sel && sel.value !== base) { sel.value = base; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-    if (head) head.textContent = kind === 'notify' ? M.notify.title : M.titles[kind] || title;
+    if (head) {
+      head.textContent = kind === 'notify' ? M.notify.title : M.titles[kind] || title;
+      if (kind === 'notify') head.insertAdjacentHTML('afterbegin', `<span class="${HEAD_BELL}" aria-hidden="true">${BELL}</span>`);
+    }
     opener = document.activeElement;
     window.__lenis?.stop();
     document.documentElement.style.overflow = 'hidden';

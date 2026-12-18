@@ -21,7 +21,7 @@ const CRUMB_OL = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-1 cu:gap-y-1 cu:
 const CRUMB_HOME = 'cu:flex cu:items-center cu:text-[#2A1A0C] cu:rounded-sm cu:[transition:color_.25s_var(--ease)] cu:hover:text-(--brand) cu:focus-visible:text-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:-mt-px cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:hover:[&_svg]:[transform:translateY(-2px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const CRUMB_SEP = 'cu:[&_svg]:size-3.5 cu:text-[rgba(42,26,12,.4)]';
 const CRUMB_A = 'cu:block cu:truncate cu:text-[#2A1A0C] cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease,ease),text-decoration-color_.25s_var(--ease,ease)] cu:hover:text-(--brand) cu:hover:decoration-(--brand) cu:focus-visible:text-(--brand) cu:focus-visible:decoration-(--brand)';
-const TITLE = 'cu:m-0 cu:[font:400_clamp(40px,4.2vw,60px)/1.02_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.025em] cu:text-[#2A1A0C] cu:text-balance cu:max-[640px]:text-[36px]';
+const TITLE = 'cu:m-0 cu:[font:400_clamp(40px,4.2vw,60px)/1.02_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.025em] cu:text-[#2A1A0C] cu:text-balance cu:max-[640px]:text-[36px] cu:max-[640px]:tracking-[-.03em]';
 const LEDE = 'cu:mt-4 cu:mx-auto cu:mb-0 cu:max-w-[620px] cu:[font:500_18px/1.55_var(--f)] cu:text-[#3A2410] cu:text-pretty cu:max-[640px]:mt-3 cu:max-[640px]:text-[16px]';
 // `size="course"`: the course detail page's title and lede (hero.jsx: 500 32-48px/1.08 Newsreader, -.02em; the lede 400 19px/1.55,
 // 17px on phones, 12px under the title, at most 700px) (user 2026-12-09, "use the same heading and subheading size as the course detail
@@ -99,7 +99,7 @@ export function HeroArt({ className = '', show = SHOW_ART }) {
 /** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, art?: boolean, help?: { t: string, p: string, short?: string, label?: string, cta: string, href?: string, talk?: string }, children?: any }} props */
 // `help` ({ t, p, cta, href, talk }): the course listings' "Not sure which course fits?" on phones and tablets, where the side index's help
 // card is hidden (client feedback, user 2026-12-18, "In mobile this should show in the hero banner itself … we dont need to keep it as a
-// banner it only need to convey the context and the cta should be there"): one row after Klarna's "Need more help? [Chat with us]" (Mobbin; user 2026-12-18, "Klarna one-row"): the question left, a sm primary "Talk to us" button right; a pill since "Make it fully rounded and refine the styling so it feels less like an input field" (client, user 2026-12-18): no ring, a warm gradient fill and a soft shadow, a white headset disc at the left, the button nested 6px in (earlier the same day: a banner card with an arrow disc, "the user might miss it … make it look like a banner still being compact"; was a line and a link button, before that a full-width primary button; none from 1024px
+// banner it only need to convey the context and the cta should be there"): one row after Klarna's "Need more help? [Chat with us]" (Mobbin; user 2026-12-18, "Klarna one-row"): the question left, a sm primary "Talk to us" button right; since user 2026-12-18 ("just needed btn here") only the button, "Talk to a counsellor" (`help.cta`) in the course cards' View course style ("use this btn style": outline, sm, the arrow disc), fitted to its label ("btn fit content"), no question or pill; before that a pill ("Make it fully rounded …", client): a warm gradient fill, a white headset disc, the question, the button nested 6px in (earlier the same day: a banner card with an arrow disc, "the user might miss it … make it look like a banner still being compact"; was a line and a link button, before that a full-width primary button; none from 1024px
 export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', art, help, children }) {
   const left = align === 'left';
   const course = size === 'course';
@@ -113,12 +113,8 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, alig
         <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto cu:max-[760px]:mx-0' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
         {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : 'cu:max-[760px]:mx-0!'} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
         {help && (
-          <div className={`rv cu:hidden cu:max-[1023px]:flex cu:items-center cu:gap-3 cu:w-full cu:max-w-[520px] cu:box-border cu:mt-5 cu:max-[640px]:mt-4 cu:p-1.5 cu:rounded-full cu:bg-[linear-gradient(90deg,#FCE3D0,#FDF0E4)] cu:shadow-[0_8px_20px_-14px_rgba(120,45,10,.45)] cu:text-left ${left ? '' : 'cu:mx-auto cu:max-[760px]:mx-0'}`} style={{ '--d': '.26s' }}>
-            <span aria-hidden="true" className="cu:flex-none cu:grid cu:place-items-center cu:size-10 cu:rounded-full cu:bg-white cu:text-(--brand) cu:shadow-[0_2px_6px_-2px_rgba(120,45,10,.25)]">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13a8 8 0 0 1 16 0" /><path d="M4 13v3a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2" /><path d="M20 13v3a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2" /><path d="M17 18v.5a2.5 2.5 0 0 1-2.5 2.5H12" /></svg>
-            </span>
-            <p className="cu:m-0 cu:flex-1 cu:min-w-0 cu:[font:600_15px/1.3_var(--f)] cu:text-(--ink) cu:text-pretty">{help.t}</p>
-            <Button href={help.href || '/#contact'} size="sm" shadow={false} className="btn--fit cu:flex-none" aria-label={help.label} {...(help.talk && { 'data-talk': help.talk })}>{help.short || help.cta}</Button>
+          <div className={`rv cu:hidden cu:max-[1023px]:flex cu:mt-5 cu:max-[640px]:mt-4 ${left ? '' : 'cu:justify-center cu:max-[760px]:justify-start'}`} style={{ '--d': '.26s' }}>
+            <Button href={help.href || '/#contact'} variant="outline" size="sm" iconEnd="arrow" className="btn--fit" aria-label={help.label} {...(help.talk && { 'data-talk': help.talk })}>{help.cta}</Button>
           </div>
         )}
       </div>
