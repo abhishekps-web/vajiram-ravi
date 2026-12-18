@@ -23,8 +23,14 @@ const LINK = 'cu:text-(--brand) cu:underline cu:underline-offset-4 cu:decoration
 const VAL = 'cu:m-0 cu:mt-1.5 cu:[font:600_16px/1.45_var(--f)] cu:text-(--ink) cu:text-pretty cu:break-words';
 
 const d = (s) => ({ '--d': `${s}s` });
-const runs = (p) => (typeof p === 'string' ? p : p.map((r, i) => (typeof r === 'string' ? r : <strong key={i} className="cu:font-semibold cu:text-(--ink)">{r.b}</strong>)));
-const key = (p) => (typeof p === 'string' ? p : p.map((r) => (typeof r === 'string' ? r : r.b)).join('')).slice(0, 32);
+// a run is a string, { b } (bold) or { a, href } (a link: another site's opens in a new tab; the disclaimer's parts, user 2026-12-18)
+const run = (r, i) => (typeof r === 'string' ? r
+  : r.a ? (/^https?:/.test(r.href)
+    ? <a key={i} className={LINK} href={r.href} target="_blank" rel="noopener">{r.a}<span className="cu:sr-only"> (opens in a new tab)</span></a>
+    : <a key={i} className={LINK} href={r.href}>{r.a}</a>)
+  : <strong key={i} className="cu:font-semibold cu:text-(--ink)">{r.b}</strong>);
+const runs = (p) => (typeof p === 'string' ? p : p.map(run));
+const key = (p) => (typeof p === 'string' ? p : p.map((r) => (typeof r === 'string' ? r : r.b || r.a)).join('')).slice(0, 32);
 
 // a page's optional subheading, a line under its title inside the h1 (the PYQ page, user 2026-12-08), set as the shared hero's lede
 // (page-hero.jsx LEDE, the magazine pages' hero body: Mukta 500 18px/1.55 #3A2410, 16px under the title; user 2026-12-08, "check the
@@ -76,8 +82,54 @@ export function HeroRule({ centred = false }) {
 }
 
 // `share`: the share row after the text, before the Talk to us card (the disclaimer, user 2026-12-09, moved out of the hero)
+// The disclaimer's parts (user 2026-12-18; lib/data/legal-disclaimer.js, on the Grievance Redressal page, the same page): a page of several headed sections, each in the contents, after
+// the disclaimer and legal pages on Mobbin (Fiverr, Campsite, Customer.io, MasterClass): the opening text with no heading, then each part
+// under a plain heading, smaller than a section title (28px at 1440, 22px on phones; this is one document, not a page of sections),
+// 40px between parts (32px on phones), its paragraphs, a brand-diamond list where it has one, and the contact table (the grievance page's
+// Facts) under the last. The layout is the sections branch's: the side contents with the Talk to us card, the tab row below 1024px.
+const PART_T = 'cf-group__t cu:font-medium! cu:[font-size:clamp(22px,2vw,28px)]! cu:leading-[1.2]!';
+const PART_LI = `cu:grid cu:grid-cols-[12px_minmax(0,1fr)] cu:gap-3 cu:m-0 ${T_BODY} cu:max-w-none`;
+const PART_DOT = <span className="cu:block cu:size-[7px] cu:mt-[calc(.5lh-3.5px)] cu:ml-0.5 cu:bg-(--brand) cu:rotate-45" aria-hidden="true" />;
+function Parts({ id, page: P }) {
+  return (
+    <>
+      {P.intro && <div className="rv cu:[&>p:first-child]:mt-0" style={d(0.04)}>{P.intro.map((p) => <p key={key(p)} className={P_TXT}>{runs(p)}</p>)}</div>}
+      {P.parts.map((part) => (
+        <section key={part.id} id={`${id}-${part.id}`} className="cf-group cu:mt-10! cu:max-[640px]:mt-8!" aria-labelledby={`${id}h-${part.id}`}>
+          <header className="cf-group__head rv"><h2 id={`${id}h-${part.id}`} className={PART_T}>{part.title}</h2></header>
+          <div className="rv cu:mt-3 cu:[&>p:first-child]:mt-0" style={d(0.04)}>
+            {part.paragraphs.map((p) => <p key={key(p)} className={P_TXT}>{runs(p)}</p>)}
+            {part.list && <ul className="cu:mt-4 cu:mb-0 cu:p-0 cu:list-none cu:grid cu:gap-2.5">{part.list.map((li) => <li key={li} className={PART_LI}>{PART_DOT}<span>{li}</span></li>)}</ul>}
+            {part.after?.map((p) => <p key={key(p)} className={P_TXT}>{runs(p)}</p>)}
+          </div>
+          {part.contact && <Facts rows={part.contact} caption={part.title} />}
+        </section>
+      ))}
+    </>
+  );
+}
+
 export default function TextPage({ id, page: P, share = false, updates = false }) {
   const S = P.sections;
+  if (P.parts) {
+    return (
+      <SectionWrapper id={id} labelledBy={`${id}HeroH`} tight className="cu:overflow-clip! cu:max-[1023px]:pt-0! cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)]">
+        <div className="cu:grid cu:grid-cols-[280px_minmax(0,1fr)] cu:items-start cu:gap-16 cu:max-[1180px]:gap-10 cu:max-[1180px]:grid-cols-[240px_minmax(0,1fr)] cu:max-[1023px]:grid-cols-1 cu:max-[1023px]:gap-0">
+          <div className="cf-main">
+            <div className="cu:max-w-[820px]">
+              <Parts id={id} page={P} />
+              {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
+              {updates && <LatestUpdates id={`${id}-updates`} headingId={`${id}h-updates`} className="cu:mt-10!" />}
+              <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
+            </div>
+          </div>
+          <SideIndex tabs title={P.sideTitle} items={[...P.parts.map((p) => ({ id: p.id, label: p.short || p.title })), ...(updates ? [{ id: 'updates', label: LATEST_UPDATES_TITLE }] : [])]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
+            <Help />
+          </SideIndex>
+        </div>
+      </SectionWrapper>
+    );
+  }
   const text = (
     <div className="rv cu:[&>p:first-child]:mt-0" style={d(0.04)}>
       {P.label && <p className={`cu:mb-0 ${T_CAPS}`}>{P.label}</p>}
@@ -165,7 +217,8 @@ function Facts({ rows, first, caption }) {
               <td key={k} className={TBL_TD}>
                 <span className="cu:hidden cu:max-[640px]:block cu:mb-1.5 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-[#8A6F5A]">{k}</span>
                 <span className={`cu:block ${VAL} cu:mt-0!`}>{href ? <a className={LINK} href={href}>{v}</a> : v}</span>
-                {sub && <span className="cu:block cu:mt-0.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body)">{sub}</span>}
+                {/* a sub line never wraps (the disclaimer's hours split after a dash in the narrow Phone column, user 2026-12-18) */}
+                {sub && <span className="cu:block cu:mt-0.5 cu:[font:400_14.5px/1.5_var(--f)] cu:text-(--body) cu:whitespace-nowrap">{sub}</span>}
               </td>
             ))}
           </tr>

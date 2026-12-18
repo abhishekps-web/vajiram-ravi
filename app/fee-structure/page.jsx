@@ -11,7 +11,7 @@ import { ABOUT_HEAD } from '@/lib/data/about';
 const HERO_PHOTO = ABOUT_HEAD.photo;
 
 // The fee structure page (user 2026-12-07/08, from vajiramandravi.com/ias-fees-structure): the page head, then the official page's four
-// sections beside its table of contents (components/sections/fee-structure-page.jsx): the fee structure, the offline and online fee tables
+// sections beside its table of contents (components/sections/fee-structure-page.jsx): the fee structure, the fee table (offline and online in one since 2026-12-18)
 // and the FAQs. The root layout adds WhatsApp.
 // Plain ground: the sheet pattern (v25.css .sheet::before) is hidden on this page's sections (user 2026-12-07).
 export const metadata = { title: P.title, description: P.description };
