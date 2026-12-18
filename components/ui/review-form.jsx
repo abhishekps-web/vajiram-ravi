@@ -8,16 +8,16 @@ import '@/app/tailwind-sections.css';
 
 const R = COURSE_PAGE.review;
 
-const DIALOG = [
+export const DIALOG = [
   'cu:w-[min(560px,calc(100vw-32px))] cu:max-w-none cu:max-h-[calc(100dvh-32px)] cu:m-auto cu:p-0 cu:border-0 cu:rounded-[12px] cu:bg-white cu:text-(--ink) cu:overflow-y-auto cu:overscroll-contain cu:outline-none',
   'cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)] cu:backdrop:bg-[rgba(26,10,2,.42)] cu:backdrop:backdrop-blur-[6px]',
   'cu:[scrollbar-width:thin] cu:[scrollbar-color:rgba(194,65,12,.55)_transparent] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] cu:supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto]',
   'cu:[&::-webkit-scrollbar]:w-2.5 cu:[&::-webkit-scrollbar-track]:my-3 cu:[&::-webkit-scrollbar-track]:bg-transparent cu:[&::-webkit-scrollbar-thumb]:min-h-10 cu:[&::-webkit-scrollbar-thumb]:rounded-full cu:[&::-webkit-scrollbar-thumb]:border-[3px] cu:[&::-webkit-scrollbar-thumb]:border-solid cu:[&::-webkit-scrollbar-thumb]:border-transparent cu:[&::-webkit-scrollbar-thumb]:bg-clip-padding cu:[&::-webkit-scrollbar-thumb]:bg-[rgba(194,65,12,.55)] cu:[&::-webkit-scrollbar-thumb:hover]:bg-[rgba(194,65,12,.8)] cu:[&::-webkit-scrollbar-thumb:active]:bg-(--brand)',
 ].join(' ');
-const HEAD = 'cu:sticky cu:top-0 cu:z-10 cu:bg-white cu:px-7 cu:pt-6 cu:pb-5 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
-const TITLE = 'cu:m-0 cu:min-w-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';
-const INTRO = 'cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body) cu:text-pretty';
-const TROW = 'cu:flex cu:items-center cu:justify-between cu:gap-4';
+export const HEAD = 'cu:sticky cu:top-0 cu:z-10 cu:bg-white cu:px-7 cu:pt-6 cu:pb-5 cu:border-0 cu:border-b cu:border-solid cu:border-[#EFE3D2] cu:max-[560px]:px-5';
+export const TITLE = 'cu:m-0 cu:min-w-0 cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:tracking-[-.01em] cu:text-(--ink)';
+export const INTRO = 'cu:mt-2 cu:mb-0 cu:[font:400_14.5px/1.55_var(--f)] cu:text-(--body) cu:text-pretty';
+export const TROW = 'cu:flex cu:items-center cu:justify-between cu:gap-4';
 const X = 'cu:shrink-0';
 const BODY = 'cu:grid cu:gap-4 cu:px-7 cu:pt-5 cu:pb-2 cu:max-[560px]:px-5';
 const ROW = 'cu:grid cu:gap-4 cu:min-[520px]:grid-cols-2';
@@ -42,7 +42,7 @@ const REQ = 'cu:text-(--brand)';
 // - Autofill: the browser's autofill (and its hover preview) counts as filled, so the label rises instead of overlapping it.
 // - Caret in brand; reduced motion: no transitions. CSS only: each control is the `peer` and has a placeholder (a space, or its
 //   hint), so `:placeholder-shown:not(:focus):not(:autofill)` is the resting state. The label stays the field's <label>.
-const FIELD = 'cu:relative';
+export const FIELD = 'cu:relative';
 const FLOAT = [
   'cu:absolute cu:left-0 cu:top-0 cu:z-2 cu:origin-top-left cu:pointer-events-none cu:truncate cu:[font:500_15px/21px_var(--f)] cu:text-[#6B6158]',
   'cu:[translate:14px_-8.4px] cu:[scale:.8] cu:max-w-[calc((100%-28px)/.8)]',
@@ -51,9 +51,9 @@ const FLOAT = [
   'cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[scale:1] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:max-w-[calc(100%-28px)]',
 ].join(' ');
 // resting place: on the typed text's line (a 44px field: the 21px line starts 11.5px down; the textarea's at its 12px padding)
-const FLOAT_IN = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:14px_11.5px]`;
+export const FLOAT_IN = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:14px_11.5px]`;
 const FLOAT_AREA = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:14px_12px]`;
-const FLOAT_TEL = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:var(--cc-w,88px)_11.5px] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:max-w-[calc(100%-var(--cc-w,88px)-14px)]`;
+export const FLOAT_TEL = `${FLOAT} cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[translate:var(--cc-w,88px)_11.5px] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:max-w-[calc(100%-var(--cc-w,88px)-14px)]`;
 // the outline: 6px above the control so its 12px legend centres on the control's top edge
 const OUTLINE = [
   'cu:absolute cu:inset-x-0 cu:bottom-0 cu:top-[-6px] cu:z-1 cu:m-0 cu:px-[9px] cu:py-0 cu:min-w-0 cu:rounded-lg cu:border cu:border-solid cu:border-[#E3D3BD] cu:pointer-events-none cu:text-left',
@@ -61,12 +61,12 @@ const OUTLINE = [
   'cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[&>legend]:max-w-[.01px] cu:peer-[:placeholder-shown:not(:focus):not(:autofill)]:[&>legend]:[transition:max-width_50ms_cubic-bezier(0,0,.2,1)]',
 ].join(' ');
 const NOTCH = 'cu:block cu:float-none cu:w-auto cu:max-w-full cu:h-3 cu:p-0 cu:overflow-hidden cu:invisible cu:whitespace-nowrap cu:[font:500_12px/12px_var(--f)] cu:[transition:max-width_.1s_cubic-bezier(0,0,.2,1)_50ms] cu:motion-reduce:transition-none cu:[&>span]:inline-block cu:[&>span]:px-1';
-const Outline = ({ label }) => <fieldset aria-hidden="true" className={OUTLINE}><legend className={NOTCH}><span>{label} *</span></legend></fieldset>;
+export const Outline = ({ label }) => <fieldset aria-hidden="true" className={OUTLINE}><legend className={NOTCH}><span>{label} *</span></legend></fieldset>;
 const CONTROL = [
   'cu:peer cu:relative cu:block cu:w-full cu:box-border cu:px-3.5 cu:rounded-lg cu:border-0 cu:bg-transparent cu:[font:400_15px/21px_var(--f)] cu:text-(--ink) cu:caret-(--brand)',
   'cu:outline-none! cu:focus-visible:outline-none! cu:placeholder:text-[#A89886] cu:placeholder:opacity-0 cu:focus:placeholder:opacity-100 cu:placeholder:[transition:opacity_.2s_cubic-bezier(.4,0,.2,1)]',
 ].join(' ');
-const INPUT = `${CONTROL} cu:h-11`;
+export const INPUT = `${CONTROL} cu:h-11`;
 const AREA = `${CONTROL} cu:py-3 cu:min-h-[120px] cu:resize-y`;
 const TEL = 'cu:relative cu:block';
 const TEL_CC = [
@@ -88,16 +88,16 @@ const STAR = [
 ].join(' ');
 const WORD = 'cu:mt-1.5 cu:mb-0 cu:min-h-[1.3em] cu:[font:400_13.5px/1.3_var(--f)] cu:text-(--body) cu:[&_b]:text-(--brand)';
 const NOTE = 'cu:m-0 cu:px-4 cu:py-3 cu:rounded-lg cu:bg-[#FBF5EC] cu:[font:400_13px/1.55_var(--f)] cu:text-[#6B6158] cu:text-pretty';
-const FERR = 'cu:empty:hidden cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.4_var(--f)] cu:text-[#C0362C]';
-const ERR = 'cu:empty:hidden cu:m-0 cu:[font:600_13.5px/1.45_var(--f)] cu:text-[#C0362C]';
-const FOOT = 'cu:px-7 cu:pt-3 cu:pb-7 cu:max-[560px]:px-5';
-const DONE = 'cu:[&:not([hidden])]:grid cu:justify-items-center cu:gap-3 cu:px-7 cu:py-12 cu:text-center';
-const DONE_IC = 'cu:grid cu:place-items-center cu:size-14 cu:rounded-full cu:bg-[#FCE9DC] cu:text-(--brand) cu:[&_svg]:size-7';
-const DONE_T = 'cu:m-0 cu:text-balance cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink)';
-const DONE_P = 'cu:m-0 cu:max-w-[40ch] cu:[font:400_15px/1.6_var(--f)] cu:text-(--body) cu:text-pretty';
+export const FERR = 'cu:empty:hidden cu:mt-1.5 cu:mb-0 cu:[font:500_13px/1.4_var(--f)] cu:text-[#C0362C]';
+export const ERR = 'cu:empty:hidden cu:m-0 cu:[font:600_13.5px/1.45_var(--f)] cu:text-[#C0362C]';
+export const FOOT = 'cu:px-7 cu:pt-3 cu:pb-7 cu:max-[560px]:px-5';
+export const DONE = 'cu:[&:not([hidden])]:grid cu:justify-items-center cu:gap-3 cu:px-7 cu:py-12 cu:text-center';
+export const DONE_IC = 'cu:grid cu:place-items-center cu:size-14 cu:rounded-full cu:bg-[#FCE9DC] cu:text-(--brand) cu:[&_svg]:size-7';
+export const DONE_T = 'cu:m-0 cu:text-balance cu:[font:500_26px/1.2_var(--f-title,Newsreader,Georgia),serif] cu:text-(--ink)';
+export const DONE_P = 'cu:m-0 cu:max-w-[40ch] cu:[font:400_15px/1.6_var(--f)] cu:text-(--body) cu:text-pretty';
 
 const STAR_SVG = <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>;
-const CHECK_SVG = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>;
+export const CHECK_SVG = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>;
 
 const FErr = ({ id }) => <p className={FERR} id={id} data-field-err="" />;
 

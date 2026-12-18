@@ -211,7 +211,9 @@ const CHIP_ROW = 'cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap
 export default function ArticlePage({ a, wide = false, share = false }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
-  const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
+  // `nest`: each section's sub-headings (its h3s) under it in the side index (/upsc-syllabus, client feedback, user 2026-12-18)
+  const subs = (s) => (a.nest ? s.blocks.filter((b) => b.t === 'h3' && b.id).map((b) => ({ id: b.id, label: a.index?.[b.id] || b.x })) : []);
+  const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h, children: subs(s) })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
   return (
     <SectionWrapper id="article" labelledBy="articleHeroH" tight className={`cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] ${CHIP_ROW}`}>
       <div className={`${GRID} ${wide ? 'cu:w-full cu:max-w-none!' : ''}`}>

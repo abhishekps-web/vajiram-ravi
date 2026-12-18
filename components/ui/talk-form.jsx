@@ -91,9 +91,10 @@ function QueryBox({ id, say, label, placeholder }) {
   );
 }
 
-function Clause({ say, label, htmlFor, tel, children }) {
+// `part` names a clause the pop-up rewords for "Notify me" (talk-modal.jsx)
+function Clause({ say, label, htmlFor, tel, part, children }) {
   return (
-    <span className={CLAUSE}>
+    <span className={CLAUSE} data-part={part}>
       <span className={SAY}>{say}</span>
       <label className="cu:hidden" htmlFor={htmlFor}>{label}</label>
       <span className={tel ? `${BLANK} cu:gap-[6px]` : BLANK}>{children}</span>
@@ -116,17 +117,17 @@ export default function TalkForm({ p = '', className = '', style, source = 'home
         <Clause say="Hi, I'm " label="Full name" htmlFor={`${p}fName`}>
           <input id={`${p}fName`} className={INPUT} name="name" autoComplete="name" required placeholder="your full name" aria-label="Your full name" />
         </Clause>
-        <Clause say="and I'm preparing for " label="Programme" htmlFor={`${p}fProg`}>
+        <Clause say="and I'm preparing for " label="Programme" htmlFor={`${p}fProg`} part="prog">
           <select id={`${p}fProg`} className={SELECT} name="programme" required aria-label="Programme you want to join">
             <option value="">pick a programme</option>
             <option>Not sure yet</option>
           </select>
         </Clause>
-        <Clause say="Please call me on " label="Mobile number" htmlFor={`${p}fPhone`} tel>
+        <Clause say="Please call me on " label="Mobile number" htmlFor={`${p}fPhone`} tel part="phone">
           <span className="cu:[font:600_1.05em_Caveat,cursive] cu:text-[rgba(27,42,82,.6)]" aria-hidden="true">+91</span>
           <input id={`${p}fPhone`} className={`${INPUT} cu:flex-[1_1_0%] cu:w-auto!`} name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength="10" autoComplete="tel-national" required placeholder="10-digit mobile" aria-label="Your 10-digit mobile number" />
         </Clause>
-        <Clause say="in the " label="Preferred time for the call" htmlFor={`${p}fTime`}>
+        <Clause say="in the " label="Preferred time for the call" htmlFor={`${p}fTime`} part="time">
           <select id={`${p}fTime`} className={SELECT} name="time" required aria-label="Preferred time for the call">
             <option value="">preferred time</option>
             {times.map(t => <option key={t}>{t}</option>)}
@@ -266,14 +267,22 @@ export function bindTalkForm(p = '') {
     err.textContent = '';
     setButtonLoading(btn, true, 'Sending…');
     const data = { ...Object.fromEntries(new FormData(form)), phone: '+91' + fPhone.value, source: form.dataset.source, page: location.pathname };
+    const notify = form.dataset.batch;   // "Notify me": the batch asked about, no call time
+    if (notify) data.batch = notify;
     try {
       await send(form.dataset.endpoint, data);
-      $(`#${p}okMsg`).textContent = `A counsellor will call +91 ${fPhone.value} in the ${fTime.value.split(',')[0].toLowerCase()}.`;
+      $(`#${p}okMsg`).textContent = notify
+        ? `We'll message +91 ${fPhone.value} with updates on ${fProg.value}.`
+        : `A counsellor will call +91 ${fPhone.value} in the ${fTime.value.split(',')[0].toLowerCase()}.`;
       form.classList.add('done');
       $(`#${p}formOk`).focus();
     } catch (ex) {
+      if (notify && ex.message === 'not-configured') {
+        form.dispatchEvent(new CustomEvent('talk:notified', { bubbles: true, detail: { prog: fProg.value } }));
+        return;
+      }
       err.textContent = ex.message === 'not-configured'
-        ? `Online booking isn't connected yet, so nothing was sent. Please call ${PHONE}, Monday to Saturday, 9 am to 7 pm.`
+        ? `${notify ? 'Course alerts aren\'t' : 'Online booking isn\'t'} connected yet, so nothing was sent. Please call ${PHONE}, Monday to Saturday, 9 am to 7 pm.`
         : `We couldn't send your request. Try again, or call ${PHONE}.`;
     } finally { setButtonLoading(btn, false); }
   });

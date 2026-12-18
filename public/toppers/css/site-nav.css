@@ -127,6 +127,7 @@
 .cu\:border-\[rgba\(30\,26\,23\,\.06\)\] { border-color: rgba(30, 26, 23, 0.06); }
 .cu\:border-\[var\(--sand\)\] { border-color: var(--sand); }
 .cu\:bg-\[\#FCF7F0\] { background-color: rgb(252, 247, 240); }
+.cu\:bg-\[\#F9F0E4\] { background-color: #F9F0E4; }
 .cu\:bg-\[\#FFD48A\] { background-color: rgb(255, 212, 138); }
 .cu\:bg-\[rgba\(0\,0\,0\,\.4\)\] { background-color: rgba(0, 0, 0, 0.4); }
 .cu\:bg-\[var\(--brand\)\] { background-color: var(--brand); }

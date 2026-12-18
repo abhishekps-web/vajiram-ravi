@@ -186,7 +186,7 @@
    section can stretch it over a whole card (::before, see the Free resources cards) */
 .btn--link .btn__label { padding-top: 0; padding-bottom: 2px; overflow: visible;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .4s var(--btn-pop); }
-.btn--link .btn__icon { overflow: visible; }
+.btn--link .btn__icon { overflow: visible; translate: 0 -2px; }   /* on the letters' middle, not the label box: the label keeps 2px under it for the underline (user 2026-12-18, "Alignment issue here", View all) */
 .btn--link .btn__icon--swap > svg + svg { display: none; }
 .btn--link .btn__icon--swap > svg { width: 100%; height: 100%; }
 .btn--link.btn--on-dark { --btn-fg: #FFD48A; --btn-fg-hover: #fff; }

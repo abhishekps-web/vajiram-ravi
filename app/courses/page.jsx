@@ -2,7 +2,7 @@ import NavigationBar from '@/components/layout/navigation-bar';
 import Footer from '@/components/layout/footer';
 import Stylesheet from '@/components/ui/stylesheet';
 import PageHero from '@/components/ui/page-hero';
-import { COURSES_HERO as H } from '@/lib/data/course-finder';
+import { COURSES_HELP, COURSES_HERO as H } from '@/lib/data/course-finder';
 import CourseFinder from '@/components/sections/CourseFinder';
 
 // The course finder: every course, grouped. Layout from the Figma courses page; header, footer, ground, type and buttons are the site's.
@@ -17,7 +17,7 @@ export default function CoursesPage() {
       <NavigationBar />
       <Stylesheet href="/css/course-finder.css" />
       <main id="top" className="course-page">
-        <PageHero id="cfHero" crumbs={H.crumbs} title={H.heading}>
+        <PageHero id="cfHero" art crumbs={H.crumbs} title={H.heading} help={COURSES_HELP}>
           {H.lede} <span className="cu:[font-family:'Tiro_Devanagari_Hindi',var(--f)]" lang="hi">{H.ledeHi}</span>.
         </PageHero>
         <CourseFinder />

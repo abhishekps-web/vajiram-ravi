@@ -74,9 +74,16 @@ export default function CourseHero({ v }) {
           </a>
         </p>
       )}
-      <p className="rv cu:mt-5 cu:mb-0 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
-        <Button href="/#contact" variant="outline" onDark size="sm" iconEnd="arrow" className="btn--fit cu:[--btn-bg:transparent]! cu:[--btn-bg-hover:transparent]! cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="expert">{P.hero.enquire}</Button>
-      </p>
+      {v.brochure ? (
+        <div className="rv cu:grid cu:w-full cu:grid-cols-2 cu:gap-2.5 cu:max-w-[420px] cu:mt-5 cu:max-[359px]:grid-cols-1 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
+          <Button onDark size="sm" fullWidth shadow={false} className="cu:[--btn-px:8px]! cu:max-[400px]:[--btn-fs:15px]!" data-brochure-open="">{P.card.brochure}</Button>
+          <Button href="/#contact" variant="outline" onDark size="sm" fullWidth shadow={false} className="cu:[--btn-px:8px]! cu:[--btn-bg:transparent]! cu:max-[400px]:[--btn-fs:15px]!" data-talk="expert">{P.hero.enquire}</Button>
+        </div>
+      ) : (
+        <p className="rv cu:mt-5 cu:mb-0 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
+          <Button href="/#contact" variant="outline" onDark size="sm" iconEnd="arrow" className="btn--fit cu:[--btn-bg:transparent]! cu:[--btn-bg-hover:transparent]! cu:max-[359px]:inline-flex! cu:max-[359px]:w-auto! cu:max-[359px]:gap-[10px]! cu:max-[359px]:ps-[18px]! cu:max-[359px]:pe-1!" shadow={false} data-talk="expert">{P.hero.enquire}</Button>
+        </p>
+      )}
       </div>
       {v.strip?.length > 1 && (() => { const shown = v.strip.filter((f) => !f.phone).map((f) => f.k).sort((a, b) => ORDER_KEYS.indexOf(a) - ORDER_KEYS.indexOf(b)); const edge = [shown[0], shown.at(-1)]; return (
         <ul className="rv cu:relative cu:mt-10 cu:max-[1100px]:mt-6 cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:px-6 cu:py-5 cu:list-none cu:rounded-2xl cu:bg-white cu:shadow-[0_2px_12px_rgba(45,18,4,.08)] cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6 cu:max-[640px]:px-5" style={{ '--d': '0.3s' }}>

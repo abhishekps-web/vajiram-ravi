@@ -54,6 +54,7 @@
 @source "../app/fee-structure";
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
+@source "../components/sections/course-category.jsx";   /* the course category pages (user 2026-12-17) */
 @source "../components/sections/course";
 @source "../components/sections/magazine";
 @source "../app/upsc-study-materials";

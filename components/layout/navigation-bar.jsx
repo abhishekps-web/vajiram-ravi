@@ -16,7 +16,8 @@ const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px
 
 const CHEVRON = 'cu:flex-none cu:fill-none cu:stroke-current cu:[stroke-width:1.8] cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-[rotate] cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:motion-reduce:transition-none';
 
-const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[#FCF7F0] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
+// the track is the toggle sand #F9F0E4, its colour from 26 Nov (user 2026-12-18, "use this"; the 2026-12-17 sand tint rgba(180,138,62,.16) undone)
+const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[#F9F0E4] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
 const LANG_WRAP_BAR = 'cu:max-[600px]:p-0';
 const LANG_THUMB = 'cu:absolute cu:inset-y-1 cu:left-1 cu:w-[calc(50%-4px)] cu:rounded-full cu:bg-[var(--brand)] cu:transition-transform cu:duration-[.45s] cu:ease-[cubic-bezier(.34,1.4,.5,1)] cu:group-data-[cur=hi]/lang:translate-x-full cu:motion-reduce:transition-none';
 const LANG_THUMB_BAR = 'cu:max-[600px]:hidden';
@@ -38,7 +39,7 @@ function LangSwitch({ bar }) {
 }
 
 function Logo() {
-  const box = 'cu:flex cu:items-center cu:gap-[calc(var(--lh)*.167)] cu:[--lh:52px] cu:max-[1023.98px]:[--lh:49px] cu:max-[760px]:[--lh:41px] cu:transition-transform cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:group-hover/logo:scale-[1.03] cu:group-focus-visible/logo:scale-[1.03]';
+  const box = 'cu:flex cu:items-center cu:gap-[calc(var(--lh)*.167)] cu:[--lh:52px] cu:max-[1023.98px]:[--lh:49px] cu:max-[760px]:[--lh:46px] cu:transition-transform cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:group-hover/logo:scale-[1.03] cu:group-focus-visible/logo:scale-[1.03]';
   return (
     <a className="cu:group/logo cu:flex cu:flex-none cu:items-center cu:h-[52px] cu:max-[760px]:h-11 cu:mr-3.5 cu:rounded-lg cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-[var(--brand)] cu:max-[1023.98px]:flex-[0_1_auto] cu:max-[1023.98px]:min-w-0 cu:max-[1023.98px]:mr-auto" href="#top" aria-label="Vajiram & Ravi home">
       <span className={box}>

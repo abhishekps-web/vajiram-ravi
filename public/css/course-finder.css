@@ -127,7 +127,11 @@
 .cf-main { min-width: 0; }
 .cf-group { scroll-margin-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); margin-top: 56px; }
 .cf-main > div > .cf-group:first-child { margin-top: 0; }
-.cf-group__t { margin: 0; font: 600 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
+.cf-group__t { margin: 0; font: 500 clamp(26px, 2.8vw, 40px)/1.15 var(--f-title, 'Newsreader', serif); color: var(--ink); text-wrap: balance; }
+.cf-group__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }   /* the title and "View all" (user 2026-12-17) */
+.cf-group__top .btn { flex: none; }
+.cf-viewall .btn__icon { transition: rotate .3s var(--ease, ease); }
+.cf-viewall[aria-expanded="true"] .btn__icon { rotate: -90deg; }
 .cf-group__sub { margin: 8px 0 0; font: 400 16px/1.5 var(--f); color: var(--body); }
 .cf-none { margin: 40px 0 0; font: 500 16px/1.5 var(--f); color: var(--body); }
 
@@ -151,6 +155,24 @@
 .cf-card__start small { font: 600 10px/1 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--cf-mute); }
 .cf-card__start b { font: 600 16px/1.15 var(--f); color: var(--ink); white-space: nowrap; font-variant-numeric: lining-nums; }
 .cf-card__ft .btn { position: relative; z-index: 2; margin-left: auto; }
+/* "Notify me" on an upcoming course: a white label in the picture's top right corner (the card's 12px padding + 8px). The GS photo's head starts at
+   its very top, so on these cards the photo sits lower and its top edge fades into the cover, and the label clears the face */
+.cf-card__notify { position: absolute; z-index: 2; top: 20px; right: 20px; display: inline-flex; align-items: center; gap: 4px; height: 26px; margin: 0; padding: 3px 9px 0 8px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 4px 12px -4px rgba(43, 18, 6, .45); font: var(--btn-weight) 12.5px/1 var(--btn-font); letter-spacing: var(--btn-ls); color: var(--brand); white-space: nowrap; cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
+.cf-card:has(> .cf-card__notify) .cf-cover__art img[src*="/gs."] { position: relative; top: 30px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
+.cf-card__notify::after { content: ""; position: absolute; inset: -7px -4px; }   /* tap room */
+.cf-card__notify svg { flex: none; width: 14px; height: 14px; margin-top: -3px; }   /* Mukta sits high in its line box: 3px on top centres the capitals on the pill, the bell keeps its centre (user 2026-12-18, "alignment issues") */
+/* a narrow picture: the label without its bell, then without the category over the title, so the two never touch */
+.cf-card:has(> .cf-card__notify) { container: cf-soon / inline-size; }
+@container cf-soon (max-width: 245px) { .cf-card__notify { padding: 3px 9px 0; } .cf-card__notify svg { display: none; } }
+@container cf-soon (max-width: 210px) { .cf-cover__k { visibility: hidden; } }
+.cf-card__notify:hover { background: var(--brand); color: #fff; }
+.cf-card__notify:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cf-card__notify-on, .cf-card__notify-done { display: inline-flex; align-items: center; gap: 4px; }
+.cf-card__notify-done { display: none; }
+.cf-card__notify[data-notified] { background: #FDF1E4; color: var(--brand); box-shadow: 0 0 0 1px rgba(194, 65, 12, .22), 0 4px 12px -4px rgba(43, 18, 6, .35); cursor: default; }
+.cf-card__notify[data-notified] .cf-card__notify-on { display: none; }
+.cf-card__notify[data-notified] .cf-card__notify-done { display: inline-flex; }
+.cf-card__notify[data-notified] svg path:first-child { fill: currentColor; }
 
 /* featured courses: three handpicked cards, each saying who it suits, on a soft apricot panel ahead of the categories */
 .cf-feat { margin: 0 0 56px; padding: 30px 30px 22px; border-radius: 10px; }
@@ -170,12 +192,13 @@
 .cf-arw--prev { left: -22px; } .cf-arw--next { right: -22px; }
 .cf-feat__dots { display: flex; justify-content: center; margin-top: 14px; }
 @media (max-width: 1000px) { .cf-feat__grid { grid-auto-columns: calc((100% - 12px) / 2); gap: 12px; } }
-@media (max-width: 560px) { .cf-feat { padding: 22px 14px 16px; border-radius: 10px; } .cf-feat__grid { grid-auto-columns: 86%; } .cf-arw--prev { left: -8px; } .cf-arw--next { right: -8px; } }
+@media (max-width: 560px) { .cf-feat { padding: 22px 14px 16px; border-radius: 10px; } .cf-feat__grid { grid-auto-columns: 86%; } .cf-feat__car .cf-arw { display: none; } }   /* no arrows on phones, as the category rows: swipe and the dots (user 2026-12-18, "Remove the right arrow from here on mobile") */
 
 /* the category list: sticky, a rule down its left, the group being read marked with a brand bar */
 .cf-side { order: -1; --cf-side-top: calc(var(--cf-top) + var(--cf-bar-h) + 24px); position: sticky; top: var(--cf-side-top); display: flex; flex-direction: column; max-height: calc(100vh - var(--cf-side-top) - 16px); }
 .cf-side__k, .cf-help { flex: none; }
 .cf-side__tabs { display: none; }
+.cf-side__more { display: none; }
 .cf-side__list { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(122, 42, 10, .25) transparent; }   /* on a short screen the list scrolls inside, so the Talk to us card always stays in view */
 @media (max-height: 820px) and (min-width: 1025px) { .cf-topic { padding-block: 8px; } .cf-help { margin-top: 20px; padding: 18px 20px; } .cf-help__t { font-size: 20px; } .cf-help__p { margin-bottom: 10px; font-size: 14px; } }
 .cf-side__k { margin: 0 0 12px; font: 500 15px/1.3 var(--f); letter-spacing: 0; text-transform: none; color: var(--body); }   /* the same label style as the Mode / Medium dropdowns */
@@ -189,6 +212,11 @@
 .cf-topic:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 .cf-topic[aria-current="true"] { color: var(--ink); font-weight: 600; }
 .cf-topic[aria-current="true"]::before { transform: scaleY(1); }
+/* a section's sub-headings under it (SideIndex `children`, /upsc-syllabus, user 2026-12-18): 16px further in, smaller and tighter, on the same
+   rail line, so the bar marks them as it marks a section; the section holding the current one is in ink */
+.cf-side__sub { margin: -4px 0 6px; padding: 0; list-style: none; }
+.cf-topic--sub { padding: 6px 4px 6px 34px; font-size: 14.5px; line-height: 1.35; }
+.cf-topic[data-within] { color: var(--ink); }
 .cf-help { display: grid; gap: 6px; margin-top: 32px; padding: 24px; border-radius: var(--r-box, 16px); background: #FDF1E4; box-shadow: 0 0 0 1px rgba(194, 65, 12, .14); }
 .cf-help__k { margin: 0; font: 600 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
 .cf-help__t { margin: 0; font: 600 22px/1.25 var(--f-title, 'Newsreader', serif); color: var(--ink); }
@@ -256,6 +284,18 @@
   /* inside the content column, as the course page's row (course-tabs.jsx): it clips the first tab's left padding, so the first label and its underline start on the text edge */
   .cf-side--ctabs .cf-side__tabs { display: flex; position: relative; overflow-x: auto; overflow-y: hidden; margin: 0 var(--px); padding: 0; scrollbar-width: none; }
   .cf-side--ctabs .cf-side__tabs::-webkit-scrollbar { display: none; }
+  /* more tabs past an edge (user 2026-12-18, "users may not know this is draggable"): that edge fades out and a small white arrow disc sits on it; a tap scrolls the row by 70% */
+  .cf-side__tabwrap { position: relative; }
+  .cf-side--ctabs .cf-side__tabs { --tab-fs: 0px; --tab-fe: 0px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--tab-fs), #000 calc(100% - var(--tab-fe)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--tab-fs), #000 calc(100% - var(--tab-fe)), transparent 100%); }
+  .cf-side--ctabs .cf-side__tabs[data-more-s] { --tab-fs: 40px; }
+  .cf-side--ctabs .cf-side__tabs[data-more-e] { --tab-fe: 56px; }
+  .cf-side--ctabs .cf-side__more { display: grid; place-items: center; position: absolute; top: 10px; z-index: 1; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--brand); box-shadow: 0 0 0 1px rgba(194, 65, 12, .14), 0 4px 10px -4px rgba(60, 25, 5, .35); cursor: pointer; opacity: 0; visibility: hidden; scale: .8; transition: opacity .25s var(--ease, ease), scale .25s var(--ease, ease), background-color .2s var(--ease, ease), box-shadow .2s var(--ease, ease), visibility 0s .25s; }
+  .cf-side--ctabs .cf-side__more[data-on] { opacity: 1; visibility: visible; scale: 1; transition: opacity .25s var(--ease, ease), scale .25s var(--ease, ease), background-color .2s var(--ease, ease), box-shadow .2s var(--ease, ease), visibility 0s; }
+  .cf-side--ctabs .cf-side__more:active { scale: .92; }
+  @media (hover: hover) { .cf-side--ctabs .cf-side__more:hover { background: var(--sand, #F9F0E4); box-shadow: 0 0 0 1px rgba(194, 65, 12, .3), 0 6px 14px -6px rgba(60, 25, 5, .4); } }
+  .cf-side--ctabs .cf-side__more svg { width: 14px; height: 14px; }
+  .cf-side__more--s { left: calc(var(--px) - 8px); }
+  .cf-side__more--e { right: calc(var(--px) - 8px); }
   .cf-side--tabs { padding: 0; }
   .cf-side--tabs .cf-side__list { gap: 0; padding: 0 calc(var(--px) - 16px); }
   .cf-side--tabs .cf-topic { height: 48px; padding: 0 16px; border-radius: 0; background: none; box-shadow: none; font: 600 15px/1 var(--f); color: var(--ink); }
@@ -307,6 +347,8 @@
 .cf-cover__art img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.9) contrast(1.06); transition:transform .6s var(--ease,ease); }
 .cf-card:hover .cf-cover__art img { transform:scale(1.05); }
 [data-course-photo] figure:hover .cf-cover__art img { transform:scale(1.05); }
+/* the course fee card's cover is a short strip: the photo from its top and 10px down, faded in at its top edge as the upcoming cards' cover is, so the whole head is in it (user 2026-12-18, "make this persons image down so that his head is visiable") */
+[data-course-photo] .cf-cover__art img { position: relative; top: 10px; object-position: 50% 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
 @media (prefers-reduced-motion: reduce) { [data-course-photo] .cf-cover__art img { transition:none; } }
 .cf-cover__k { font:600 11.5px/1.35 var(--f); color:rgba(255,255,255,.78); text-transform:uppercase; letter-spacing:.06em; }
 .cf-cover__t { display:block; max-width:82%; font:700 clamp(18px,1.6vw,21px)/1.15 var(--f-d, var(--f)); letter-spacing:-.015em; text-wrap:balance; overflow-wrap:break-word; text-shadow:0 1px 10px rgba(0,0,0,.2); }
@@ -397,3 +439,5 @@
 /* a hairline between the magazine sheets' groups (user 2026-12-11, "a sepration line should needed for the each filter"): the footer's own
    line, 20px each side of it */
 .cf-sheet .cf-sheet__grp + .cf-sheet__grp { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(122, 42, 10, .1); }
+/* "View all" on phones: the swipe row becomes one column with every card */
+@media (max-width: 560px) { .cf-rail .cf-grid.cf-grid--all { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; margin: calc(var(--hd-gap, 24px)) 0 0; padding: 0; } }

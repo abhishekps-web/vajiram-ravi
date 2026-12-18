@@ -12,7 +12,8 @@ const DIALOG = [
   'cu:backdrop:bg-[rgba(26,10,2,.42)] cu:backdrop:backdrop-blur-[6px]',
 ].join(' ');
 
-const SHELL = 'cu:relative cu:grid cu:min-[861px]:min-h-[min(540px,calc(100dvh-32px))] cu:min-[861px]:grid-cols-[minmax(0,39fr)_minmax(0,70fr)] cu:rounded-[12px] cu:overflow-hidden cu:bg-white cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)]';
+// one column up to 860px, never wider than the pop-up: a long course name widened the form past its edge on phones
+const SHELL = 'cu:relative cu:grid cu:grid-cols-[minmax(0,1fr)] cu:min-[861px]:min-h-[min(540px,calc(100dvh-32px))] cu:min-[861px]:grid-cols-[minmax(0,39fr)_minmax(0,70fr)] cu:rounded-[12px] cu:overflow-hidden cu:bg-white cu:[box-shadow:0_30px_50px_-28px_rgba(60,15,0,.6)]';
 const PHOTO = 'cu:relative cu:hidden cu:m-0 cu:self-start cu:aspect-[3/4] cu:min-[861px]:self-stretch cu:min-[861px]:aspect-auto cu:overflow-hidden cu:bg-[#EADBC4] cu:min-[861px]:block cu:after:absolute cu:after:inset-0 cu:after:bg-[linear-gradient(90deg,transparent_70%,rgba(43,18,6,.12))] cu:after:pointer-events-none';
 const IMG = 'cu:absolute cu:inset-0 cu:size-full cu:object-cover cu:object-[30%_50%]';
 
@@ -31,23 +32,95 @@ export default function TalkModal() {
   );
 }
 
+const HEAD_BELL = 'cu:inline-grid cu:place-items-center cu:size-7 cu:me-2 cu:-my-1 cu:align-middle cu:rounded-full cu:bg-[#FDF1E4] cu:text-(--brand) cu:[&_svg]:size-4';
+const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 8.4C18 6.7 17.37 5.07 16.24 3.87C15.12 2.67 13.59 2 12 2C10.41 2 8.88 2.67 7.76 3.87C6.63 5.07 6 6.7 6 8.4C6 15.87 3 18 3 18H21C21 18 18 15.87 18 8.4Z"/><path d="M13.73 21C13.55 21.3 13.3 21.55 13 21.73C12.69 21.9 12.35 22 12 22C11.65 22 11.31 21.9 11 21.73C10.7 21.55 10.45 21.3 10.27 21"/></svg>';
+const TOAST = 'cu:fixed cu:right-[max(16px,var(--px,16px))] cu:max-[640px]:right-4 cu:top-[calc(var(--hdr-h,76px)+16px)] cu:z-[1000] cu:flex cu:items-center cu:gap-3 cu:w-max cu:max-w-[min(480px,calc(100vw-32px))] cu:py-3 cu:ps-3 cu:pe-5 cu:rounded-(--r-card,8px) cu:bg-[#2A1A0C] cu:text-white cu:[font:500_15px/1.4_var(--f)] cu:text-pretty cu:[box-shadow:0_18px_40px_-16px_rgba(42,26,12,.55)] cu:pointer-events-none';
+const TOAST_ICON = 'cu:flex-none cu:grid cu:place-items-center cu:size-7 cu:rounded-full cu:bg-(--brand) cu:[&_svg]:size-4';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+export function showToast(text) {
+  let el = document.getElementById('siteToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'siteToast';
+    el.className = TOAST;
+    el.setAttribute('role', 'status');
+    el.innerHTML = `<span class="${TOAST_ICON}">${CHECK}</span><span></span>`;
+    document.body.append(el);
+  }
+  clearTimeout(el._t);
+  el.getAnimations().forEach(a => a.cancel());
+  el.lastElementChild.textContent = text;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) el.animate({ opacity: [0, 1], translate: ['24px 0', '0 0'] }, { duration: 360, easing: EASE });
+  el._t = setTimeout(() => {
+    if (still) { el.remove(); return; }
+    el.animate({ opacity: [1, 0], translate: ['0 0', '16px 0'] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => el.remove();
+  }, 4500);
+}
+
+const NOTIFIED = 'vr-notified';
+const notified = () => { try { return JSON.parse(localStorage.getItem(NOTIFIED)) || []; } catch { return []; } };
+function markNotified(just) {
+  const list = notified();
+  document.querySelectorAll('.cf-card__notify[data-prog]:not([data-notified])').forEach(b => {
+    if (!list.includes(b.dataset.prog)) return;
+    b.dataset.notified = '';
+    b.setAttribute('aria-disabled', 'true');
+    b.setAttribute('aria-label', `On the list: ${b.dataset.prog}`);
+    b.removeAttribute('aria-haspopup');
+    if (b.dataset.prog === just && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      b.animate({ scale: [.86, 1.06, 1] }, { duration: 480, easing: EASE });
+    }
+  });
+}
+
 export function initTalkModal() {
   const dlg = document.getElementById('talkDlg');
   if (!dlg) return;
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let closing = false, opener = null, base;
+  let closing = false, opener = null, base, asked = '';
 
   const head = document.getElementById(`${P}formH`);
   const title = head?.textContent;
 
-  const open = (kind, prog) => {
+  // "Notify me" (an upcoming course's card; client feedback, user 2026-12-17): the same form, reworded, with the call time left out; every
+  // other opener puts it back
+  const form = document.getElementById(`${P}form`);
+  const part = k => form.querySelector(`[data-part="${k}"]`);
+  const say = k => part(k).firstElementChild;
+  const label = () => form.querySelectorAll('[type="submit"] .btn__t');
+  const usual = form && { prog: say('prog').textContent, phone: say('phone').textContent, submit: label()[0].textContent, source: form.dataset.source };
+  const setNotify = batch => {
+    const was = !!form.dataset.batch;
+    if (!batch && !was) return;
+    const x = batch ? M.notify : usual;
+    say('prog').textContent = x.prog;
+    say('phone').textContent = x.phone;
+    label().forEach(t => { t.textContent = x.submit; });
+    form.dataset.source = x.source;
+    part('time').hidden = !!batch;
+    part('time').style.display = batch ? 'none' : '';
+    part('time').querySelector('select').disabled = !!batch;
+    if (batch) form.dataset.batch = batch; else delete form.dataset.batch;
+    form.classList.remove('done');   // a second course can be asked about after the first
+    form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    document.getElementById(`${P}formErr`).textContent = '';
+  };
+
+  const open = (kind, prog, batch) => {
     if (dlg.open) return;
     bindTalkForm(P);
+    setNotify(kind === 'notify' ? batch : '');
+    asked = kind === 'notify' ? prog || '' : '';
     const sel = document.getElementById(`${P}fProg`);
     if (base === undefined) base = sel?.value;
     if (prog) pickProgramme(sel, prog);
     else if (sel && sel.value !== base) { sel.value = base; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-    if (head) head.textContent = M.titles[kind] || title;
+    if (head) {
+      head.textContent = kind === 'notify' ? M.notify.title : M.titles[kind] || title;
+      if (kind === 'notify') head.insertAdjacentHTML('afterbegin', `<span class="${HEAD_BELL}" aria-hidden="true">${BELL}</span>`);
+    }
     opener = document.activeElement;
     window.__lenis?.stop();
     document.documentElement.style.overflow = 'hidden';
@@ -59,31 +132,47 @@ export function initTalkModal() {
     document.getElementById('talkImg')?.animate({ transform: ['scale(1.08)', 'none'], opacity: [.4, 1] }, { duration: 900, easing: EASE });
   };
 
-  const done = () => {
+  const done = after => {
     closing = false;
     dlg.close();
     document.documentElement.style.overflow = '';
     window.__lenis?.start();
     opener?.focus?.({ preventScroll: true });
+    after?.();
   };
 
-  const close = () => {
+  const close = after => {
     if (!dlg.open || closing) return;
     closing = true;
-    if (reduce()) { done(); return; }
+    if (typeof after !== 'function') after = null;
+    if (reduce()) { done(after); return; }
     const a = dlg.animate({ opacity: [1, 0], transform: ['none', 'translateY(16px) scale(.98)'] }, { duration: 220, easing: 'ease-in', fill: 'forwards' });
     const b = dlg.animate({ opacity: [1, 0] }, { duration: 220, easing: 'ease-in', fill: 'forwards', pseudoElement: '::backdrop' });
-    a.onfinish = () => { done(); a.cancel(); b.cancel(); };
+    a.onfinish = () => { done(after); a.cancel(); b.cancel(); };
   };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-talk]');
     if (!t) return;
     e.preventDefault();
+    if (t.hasAttribute('data-notified')) return;
     const burger = document.getElementById('burger');
     if (burger?.getAttribute('aria-expanded') === 'true') burger.click();
-    open(t.dataset.talk, t.dataset.prog);
+    open(t.dataset.talk, t.dataset.prog, t.dataset.batch);
   });
   document.getElementById('talkX')?.addEventListener('click', close);
+  form?.addEventListener('talk:notified', e => {
+    const prog = asked || e.detail.prog;
+    try { localStorage.setItem(NOTIFIED, JSON.stringify([...new Set([...notified(), prog])])); } catch {}
+    close(() => {
+      markNotified(prog);
+      showToast(M.notify.toast.replace('{prog}', prog));
+    });
+  });
+  if (document.querySelector('.cf-card__notify')) {
+    markNotified();
+    let raf = 0;
+    new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => markNotified()); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+  }
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
 }

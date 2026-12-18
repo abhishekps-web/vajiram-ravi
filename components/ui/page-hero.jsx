@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import SectionLabel from '@/components/ui/section-label';
 import BackLink from '@/components/ui/back-link';
+import Button from '@/components/ui/button';
 import '@/app/tailwind-sections.css';
 
 const ROOT = "cu:relative cu:isolate cu:overflow-hidden cu:box-border cu:flex cu:items-center cu:min-h-[calc(var(--sec-y)*1.3_+_14px_+_18px_+_30px_+_var(--hd-lbl)_+_clamp(40px,4.2vw,60px)*1.02_+_16px_+_28px)] cu:max-[768px]:min-h-[calc(var(--sec-y)*1.3_+_32px_+_clamp(40px,4.2vw,60px)*2.04_+_16px_+_84px)] cu:max-[640px]:min-h-0 cu:max-[640px]:pt-7! cu:max-[640px]:pb-8! cu:bg-[var(--hero-beige,#F3E8D6)] cu:before:content-[''] cu:before:absolute cu:before:inset-0 cu:before:-z-1 cu:before:pointer-events-none cu:before:bg-[url(/assets/img/patterns/grain.png)] cu:before:[background-size:220px] cu:before:mix-blend-soft-light cu:before:opacity-40";
@@ -20,7 +21,7 @@ const CRUMB_OL = 'cu:flex cu:flex-wrap cu:items-center cu:gap-x-1 cu:gap-y-1 cu:
 const CRUMB_HOME = 'cu:flex cu:items-center cu:text-[#2A1A0C] cu:rounded-sm cu:[transition:color_.25s_var(--ease)] cu:hover:text-(--brand) cu:focus-visible:text-(--brand) cu:[&_svg]:size-4 cu:[&_svg]:-mt-px cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:hover:[&_svg]:[transform:translateY(-2px)] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)';
 const CRUMB_SEP = 'cu:[&_svg]:size-3.5 cu:text-[rgba(42,26,12,.4)]';
 const CRUMB_A = 'cu:block cu:truncate cu:text-[#2A1A0C] cu:underline cu:decoration-[rgba(42,26,12,.25)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease,ease),text-decoration-color_.25s_var(--ease,ease)] cu:hover:text-(--brand) cu:hover:decoration-(--brand) cu:focus-visible:text-(--brand) cu:focus-visible:decoration-(--brand)';
-const TITLE = 'cu:m-0 cu:[font:400_clamp(40px,4.2vw,60px)/1.02_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.025em] cu:text-[#2A1A0C] cu:text-balance cu:max-[640px]:text-[36px]';
+const TITLE = 'cu:m-0 cu:[font:400_clamp(40px,4.2vw,60px)/1.02_var(--f-title,Newsreader,Georgia,serif)] cu:tracking-[-.025em] cu:text-[#2A1A0C] cu:text-balance cu:max-[640px]:text-[36px] cu:max-[640px]:tracking-[-.03em]';
 const LEDE = 'cu:mt-4 cu:mx-auto cu:mb-0 cu:max-w-[620px] cu:[font:500_18px/1.55_var(--f)] cu:text-[#3A2410] cu:text-pretty cu:max-[640px]:mt-3 cu:max-[640px]:text-[16px]';
 // `size="course"`: the course detail page's title and lede (hero.jsx: 500 32-48px/1.08 Newsreader, -.02em; the lede 400 19px/1.55,
 // 17px on phones, 12px under the title, at most 700px) (user 2026-12-09, "use the same heading and subheading size as the course detail
@@ -68,10 +69,11 @@ export const HERO_GRAIN = "cu:before:content-[''] cu:before:fixed cu:before:inse
 
 // no monument drawing any more (user 2026-12-09, "remove the bg image from the hero, the same goes for all the pages that use this
 // same bg"): the beige ground and its grain stay; every PageHero and the course page hero render this, so they lose it together.
-// Set SHOW_ART to true to bring it back.
+// Set SHOW_ART to true to bring it back everywhere. Back on the course listings only, through PageHero's `art` (client feedback, user
+// 2026-12-17, "Restore the background image of the hero banner", Course Listing): /courses and the category pages.
 const SHOW_ART = false;
-export function HeroArt({ className = '' }) {
-  if (!SHOW_ART) return null;
+export function HeroArt({ className = '', show = SHOW_ART }) {
+  if (!show) return null;
   return (
     <>
       <span className={`${BG} ${BG_L} ${className}`} aria-hidden="true"></span>
@@ -94,8 +96,11 @@ export function HeroArt({ className = '' }) {
 // between the title and the byline under it is auto too (at least 16px), so the title sits midway (user 2026-12-09, "add auto in
 // between the title and the by vajiram")
 // (the props' types for TypeScript callers, the study materials page, which otherwise read every prop without a default as required)
-/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, children?: any }} props */
-export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', children }) {
+/** @param {{ id?: string, crumbs?: any, eyebrow?: any, title: any, align?: string, size?: string, media?: any, inner?: string, art?: boolean, help?: { t: string, p: string, short?: string, label?: string, cta: string, href?: string, talk?: string }, children?: any }} props */
+// `help` ({ t, p, cta, href, talk }): the course listings' "Not sure which course fits?" on phones and tablets, where the side index's help
+// card is hidden (client feedback, user 2026-12-18, "In mobile this should show in the hero banner itself … we dont need to keep it as a
+// banner it only need to convey the context and the cta should be there"): one row after Klarna's "Need more help? [Chat with us]" (Mobbin; user 2026-12-18, "Klarna one-row"): the question left, a sm primary "Talk to us" button right; since user 2026-12-18 ("just needed btn here") only the button, "Talk to a counsellor" (`help.cta`) in the course cards' View course style ("use this btn style": outline, sm, the arrow disc), fitted to its label ("btn fit content"), no question or pill; before that a pill ("Make it fully rounded …", client): a warm gradient fill, a white headset disc, the question, the button nested 6px in (earlier the same day: a banner card with an arrow disc, "the user might miss it … make it look like a banner still being compact"; was a line and a link button, before that a full-width primary button; none from 1024px
+export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, align = 'center', size, media, inner = '', art, help, children }) {
   const left = align === 'left';
   const course = size === 'course';
   // phones (up to 760px) start every hero's text at the left edge, under the Back link, centred or not on desktop (user 2026-12-10, "when
@@ -107,11 +112,16 @@ export default function PageHero({ id = 'pageHero', crumbs, eyebrow, title, alig
         {eyebrow && <SectionLabel align={left ? 'start' : 'center'} className="cu:mb-(--hd-lbl) cu:max-[760px]:justify-start!">{eyebrow}</SectionLabel>}
         <h1 id={`${id}H`} className={`rv ${course ? TITLE_COURSE : TITLE} ${course && !left ? 'cu:mx-auto cu:max-[760px]:mx-0' : ''}`} style={{ '--d': '.1s' }}>{title}</h1>
         {children && <p className={`rv ${course ? LEDE_COURSE : LEDE} ${left ? 'cu:mx-0!' : 'cu:max-[760px]:mx-0!'} ${media ? 'cu:min-[1024px]:mt-auto! cu:min-[1024px]:pt-4' : ''}`} style={{ '--d': '.18s' }}>{children}</p>}
+        {help && (
+          <div className={`rv cu:hidden cu:max-[1023px]:flex cu:mt-5 cu:max-[640px]:mt-4 ${left ? '' : 'cu:justify-center cu:max-[760px]:justify-start'}`} style={{ '--d': '.26s' }}>
+            <Button href={help.href || '/#contact'} variant="outline" size="sm" iconEnd="arrow" className="btn--fit" aria-label={help.label} {...(help.talk && { 'data-talk': help.talk })}>{help.cta}</Button>
+          </div>
+        )}
       </div>
   );
   return (
     <SectionWrapper id={id} labelledBy={`${id}H`} compact className={ROOT}>
-      <HeroArt />
+      <HeroArt show={art} />
       {media
         ? (
           <div className="cu:w-full cu:grid cu:items-center cu:gap-16 cu:min-[1024px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] cu:max-[1180px]:gap-10 cu:max-[1023px]:gap-6">
