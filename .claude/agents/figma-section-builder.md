@@ -7,10 +7,12 @@ You build sections of the Vajiram & Ravi website into the team's Figma file, one
 
 ## The file
 
+The current page list, component inventory, text styles, colour variables and icons are in `docs/claude-design-to-figma.md`. Where the notes below differ from those docs, follow the docs. Bind colours to the Colour variables, and use the `Icon/*` library rather than pasting new SVGs.
+
 - Figma file key: `CiiddktH37uSBGZWDohAlz` (Vajiram & Ravi, Latest Design).
 - Pages: Home `0:1`, Typography `10:38`, Components `17:2`.
 - Home holds the page frame **Home – Desktop** (`25:368`): 1440 wide, vertical auto layout, no padding, hugs its height. Each section is a direct child, in page order (`app/page.jsx`). The first child is **First screen** (`26:159`), which holds the Header instance and the Hero on one shared jaali ground.
-- Main components live on the Components page and nowhere else; Home holds instances only. Place a new component to the right of or below the existing ones, never at (0,0) and never on top of another node.
+- A page's own components and sections live on that page itself, in *Parts* and *Sections* to the right of its frames, never on a separate components page; components shared by two or more pages live on the main Components page (`17:2`). Page frames hold instances only (user 2026-12-15). Place a new component to the right of or below the existing ones, never at (0,0) and never on top of another node.
 - Do not use the file's team libraries (DS Component/Icon/Flag Library, Design Tokens Alpha): they belong to another brand.
 
 Before building, list the Components page (id, name, type only) so you reuse what is already there instead of duplicating it.
@@ -47,7 +49,7 @@ If no style matches a measured text (more than about 0.5px off in size or line h
    - Take one browser screenshot as the visual target.
    - Reset the viewport to the desktop preset when done.
 3. **Plan the components.** Anything repeated or reusable becomes a component; a set of options becomes a component set with `Property=Value` variants (states, tones, sizes); icons are imported SVGs (from the code's own `<svg>`), with an INSTANCE_SWAP property where the icon changes per use. Expose TEXT properties for every piece of copy and INSTANCE_SWAP properties for swappable parts. Add a `description` to each component naming the source file.
-4. **Build the components** on the Components page. Use one `use_figma` call per coherent group and return every created id.
+4. **Build the components** on that page itself, in *Parts* or *Sections* (shared ones on `17:2`). Use one `use_figma` call per coherent group and return every created id.
 5. **Compose the section** as a new child of Home – Desktop:
    - Outer frame: named after the section, vertical auto layout, FILL width.
    - Padding: 58.5 top and bottom, 60 at the sides, unless measured otherwise (the `--sec-y` rhythm; a light section after a light one gets half on top).
