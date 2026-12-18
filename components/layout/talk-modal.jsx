@@ -34,7 +34,7 @@ export default function TalkModal() {
 
 const HEAD_BELL = 'cu:inline-grid cu:place-items-center cu:size-7 cu:me-2 cu:-my-1 cu:align-middle cu:rounded-full cu:bg-[#FDF1E4] cu:text-(--brand) cu:[&_svg]:size-4';
 const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 8.4C18 6.7 17.37 5.07 16.24 3.87C15.12 2.67 13.59 2 12 2C10.41 2 8.88 2.67 7.76 3.87C6.63 5.07 6 6.7 6 8.4C6 15.87 3 18 3 18H21C21 18 18 15.87 18 8.4Z"/><path d="M13.73 21C13.55 21.3 13.3 21.55 13 21.73C12.69 21.9 12.35 22 12 22C11.65 22 11.31 21.9 11 21.73C10.7 21.55 10.45 21.3 10.27 21"/></svg>';
-const TOAST = 'cu:fixed cu:left-1/2 cu:top-[calc(var(--hdr-h,76px)+16px)] cu:z-[1000] cu:flex cu:items-center cu:gap-3 cu:w-max cu:max-w-[min(480px,calc(100vw-32px))] cu:py-3 cu:ps-3 cu:pe-5 cu:rounded-(--r-card,8px) cu:bg-[#2A1A0C] cu:text-white cu:[font:500_15px/1.4_var(--f)] cu:text-pretty cu:[box-shadow:0_18px_40px_-16px_rgba(42,26,12,.55)] cu:[transform:translateX(-50%)] cu:pointer-events-none';
+const TOAST = 'cu:fixed cu:right-[max(16px,var(--px,16px))] cu:max-[640px]:right-4 cu:top-[calc(var(--hdr-h,76px)+16px)] cu:z-[1000] cu:flex cu:items-center cu:gap-3 cu:w-max cu:max-w-[min(480px,calc(100vw-32px))] cu:py-3 cu:ps-3 cu:pe-5 cu:rounded-(--r-card,8px) cu:bg-[#2A1A0C] cu:text-white cu:[font:500_15px/1.4_var(--f)] cu:text-pretty cu:[box-shadow:0_18px_40px_-16px_rgba(42,26,12,.55)] cu:pointer-events-none';
 const TOAST_ICON = 'cu:flex-none cu:grid cu:place-items-center cu:size-7 cu:rounded-full cu:bg-(--brand) cu:[&_svg]:size-4';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
@@ -45,19 +45,17 @@ export function showToast(text) {
     el.id = 'siteToast';
     el.className = TOAST;
     el.setAttribute('role', 'status');
-    el.hidden = true;
     el.innerHTML = `<span class="${TOAST_ICON}">${CHECK}</span><span></span>`;
     document.body.append(el);
   }
   clearTimeout(el._t);
   el.getAnimations().forEach(a => a.cancel());
   el.lastElementChild.textContent = text;
-  el.hidden = false;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) el.animate({ opacity: [0, 1], translate: ['0 -16px', '0 0'] }, { duration: 360, easing: EASE });
+  if (!still) el.animate({ opacity: [0, 1], translate: ['24px 0', '0 0'] }, { duration: 360, easing: EASE });
   el._t = setTimeout(() => {
-    if (still) { el.hidden = true; return; }
-    el.animate({ opacity: [1, 0], translate: ['0 0', '0 -8px'] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = a => { el.hidden = true; a.target.cancel(); };
+    if (still) { el.remove(); return; }
+    el.animate({ opacity: [1, 0], translate: ['0 0', '16px 0'] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => el.remove();
   }, 4500);
 }
 
