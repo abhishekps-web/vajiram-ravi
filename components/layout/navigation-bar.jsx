@@ -16,8 +16,8 @@ const MEGA = 'cu:absolute cu:-left-2.5 cu:w-[calc(100vw-2*var(--chrome-cap)-48px
 
 const CHEVRON = 'cu:flex-none cu:fill-none cu:stroke-current cu:[stroke-width:1.8] cu:[stroke-linecap:round] cu:[stroke-linejoin:round] cu:transition-[rotate] cu:duration-300 cu:ease-[cubic-bezier(.22,1,.36,1)] cu:motion-reduce:transition-none';
 
-// the track is a sand tint, not a solid: #F3E8D6 (the tab rows' sand) on the cream header, a step deeper on the homepage's sand band (user 2026-12-17)
-const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[rgba(180,138,62,.16)] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
+// the track is the toggle sand #F9F0E4, its colour from 26 Nov (user 2026-12-18, "use this"; the 2026-12-17 sand tint rgba(180,138,62,.16) undone)
+const LANG_WRAP = 'cu:group/lang cu:relative cu:flex cu:items-center cu:h-11 cu:p-1 cu:rounded-full cu:bg-[#F9F0E4] cu:transition-[background-color,box-shadow] cu:duration-300 cu:motion-safe:animate-[nav-lang-in_.7s_var(--ease)_.15s_both]';
 const LANG_WRAP_BAR = 'cu:max-[600px]:p-0';
 const LANG_THUMB = 'cu:absolute cu:inset-y-1 cu:left-1 cu:w-[calc(50%-4px)] cu:rounded-full cu:bg-[var(--brand)] cu:transition-transform cu:duration-[.45s] cu:ease-[cubic-bezier(.34,1.4,.5,1)] cu:group-data-[cur=hi]/lang:translate-x-full cu:motion-reduce:transition-none';
 const LANG_THUMB_BAR = 'cu:max-[600px]:hidden';
