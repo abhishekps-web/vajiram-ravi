@@ -9,7 +9,17 @@ const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? '
 // feedback, user 2026-12-18: "include both H1 and H2 headings … H2 headings nested under their respective H1 headings"); the current one has
 // the bar and its section's label darkens. The phone tab row lists the sections only.
 const nodeOf = (i, prefix) => document.getElementById(i.sub ? i.id : `${prefix}${i.id}`);
-export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, line = 0.4, className = '', style, children }) {
+// `menu` (in place of `tabs`; /fee-structure, /grievance-redressal, /upsc-syllabus, user 2026-12-21, "we will change the tab to a drop down
+// and will add a line indicator on top to indicate the total scrolling length", after monday.com's blog): below 1024px the same sticky bar
+// (49px, as the tab row: the fee table's head sticks under it) is one button, the current section's name and a chevron, opening the
+// sections as a list under the bar; a 3px brand line along the bar's top fills with how far down the page the reader is. Desktop keeps the
+// side list.
+const CHEV = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" /></svg>;
+export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'cat', tabs = false, menu = false, line = 0.4, className = '', style, children }) {
+  const bar = tabs || menu;
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const prog = useRef(null);
   const flat = items.flatMap(i => [i, ...(i.children || []).map(c => ({ ...c, sub: true, parent: i.id }))]);
   const [active, setActive] = useState(items[0]?.id);
   const section = flat.find(i => i.id === active)?.parent || active;
@@ -94,10 +104,35 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     return () => ro?.disconnect();
   }, [tabs, section]);
 
+  // the menu's progress line: how far down the page, 0 to 1, as the line's scale (set on the element, no re-render)
+  useEffect(() => {
+    if (!menu) return undefined;
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (prog.current) prog.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
+  }, [menu]);
+  // the menu closes on a tap outside it and on Esc (focus back on its button)
+  useEffect(() => {
+    if (!open) return undefined;
+    const off = e => { if (!box.current?.contains(e.target)) setOpen(false); };
+    const esc = e => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('button')?.focus(); } };
+    document.addEventListener('pointerdown', off);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', esc); };
+  }, [open]);
+
   // the course page's row once it sticks (course-tabs.jsx `data-stuck`): the hairline gives way to a soft shadow. Stuck while the
   // aside sits at its sticky top (on phones and tablets, where it is the tab row)
   useEffect(() => {
-    if (!tabs) return undefined;
+    if (!bar) return undefined;
     const el = side.current;
     if (!el) return undefined;
     let raf = 0, last = null;
@@ -112,19 +147,33 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     addEventListener('scroll', on, { passive: true });
     addEventListener('resize', on);
     return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
-  }, [tabs]);
+  }, [bar]);
 
   const pick = id => {
     setActive(id);
+    setOpen(false);
     try { history.replaceState(null, '', `#${hashKey}=${id}`); } catch {}
     jump.current = Date.now() + 2000;
     addEventListener('scrollend', () => { jump.current = 0; }, { once: true });
     const it = flat.find(i => i.id === id);
-    if (it) nodeOf(it, prefix)?.scrollIntoView({ behavior: smooth(), block: 'start' });
+    const el = it && nodeOf(it, prefix);
+    if (!el) return;
+    // the menu on phones and tablets: the section's top 24px under the stuck bar (user 2026-12-21, "when switching the tabs the space should
+    // be fixed"): the page's scroll padding (96px) plus each section's own scroll margin left it about 117px lower, with the fee table's
+    // sticky bars still hanging over it
+    if (menu && side.current && matchMedia('(max-width: 1023px)').matches) {
+      const s = side.current, stuck = (parseFloat(getComputedStyle(s).top) || 0) + s.offsetHeight;
+      const y = Math.max(0, el.getBoundingClientRect().top + scrollY - stuck - 24);
+      const lenis = window.__lenis;
+      if (lenis) lenis.scrollTo(y, { immediate: smooth() === 'auto', force: true });
+      else scrollTo({ top: y, behavior: smooth() });
+      return;
+    }
+    el.scrollIntoView({ behavior: smooth(), block: 'start' });
   };
 
   return (
-    <aside className={`cf-side rv${tabs ? ' cf-side--ctabs' : ''} ${className}`} aria-label={title} style={style} ref={side}>
+    <aside className={`cf-side rv${bar ? ' cf-side--ctabs' : ''}${menu ? ' cf-side--menu' : ''} ${className}`} aria-label={title} style={style} ref={side}>
       <p className="cf-side__k">{title}</p>
       <ul className="cf-side__list" data-lenis-prevent ref={list}>
         {items.map((i, n) => (
@@ -159,6 +208,22 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
           </div>
           <button type="button" className="cf-side__more cf-side__more--s" data-on={more.s ? '' : undefined} tabIndex={-1} aria-hidden="true" onClick={() => step(-1)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M10 4 6 8l4 4" /></svg></button>
           <button type="button" className="cf-side__more cf-side__more--e" data-on={more.e ? '' : undefined} tabIndex={-1} aria-hidden="true" onClick={() => step(1)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="m6 4 4 4-4 4" /></svg></button>
+        </div>
+      )}
+      {menu && (
+        <div className="cf-side__menu" ref={box} data-open={open ? '' : undefined}>
+          <span className="cf-side__prog" aria-hidden="true"><span ref={prog} /></span>
+          <button type="button" className="cf-side__mbtn" aria-expanded={open} aria-controls="cfSideMenu" onClick={() => setOpen(o => !o)}>
+            {/* its name: the index's title, then the current section (a label may be markup, so no aria-label string) */}
+            <span className="vh">{title}: </span><span className="cf-side__mlabel">{items.find(i => i.id === section)?.label ?? title}</span>{CHEV}
+          </button>
+          <ul id="cfSideMenu" className="cf-side__mlist" data-lenis-prevent hidden={!open}>
+            {items.map(i => (
+              <li key={i.id}>
+                <a href={`#${hashKey}=${i.id}`} aria-current={section === i.id ? 'true' : undefined} onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
       {children}

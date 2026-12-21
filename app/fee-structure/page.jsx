@@ -4,7 +4,7 @@ import '@/app/tailwind-sections.css';
 import Stylesheet from '@/components/ui/stylesheet';
 import PageHero from '@/components/ui/page-hero';
 import FeeStructurePage from '@/components/sections/fee-structure-page';
-import { Byline, HeroRule } from '@/components/sections/text-page';
+import { Byline, HeroRule, HeroCounsellor, PHOTO_HERO_INNER } from '@/components/sections/text-page';
 import { FEE_PAGE as P, FEE_FAQ_LIVE as FAQ, feeTables } from '@/lib/data/fee-structure';
 import { ABOUT_HEAD } from '@/lib/data/about';
 
@@ -31,8 +31,10 @@ export default function Page() {
         {/* no lede (user 2026-12-09, "remove the body on hero"; P.intro stays in the data), only the /disclaimer byline under the
             title, as on the disclaimer and accommodation heroes; all left aligned (user 2026-12-09, "align everything to the left") */}
         {/* the About page's photograph of the institute on the right (user 2026-12-09), from 1024px */}
-        <PageHero id="feeHero" align="left" size="course" inner="cu:min-[1024px]:py-[calc(var(--sec-y)*.5)]" crumbs={P.crumbs} title={P.heading}
-          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}><HeroRule /><Byline page={P} className="cu:justify-start!" /></PageHero>
+        <PageHero id="feeHero" align="left" size="course" inner={PHOTO_HERO_INNER} crumbs={P.crumbs} title={P.heading}
+          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}><HeroRule /><Byline page={P} className="cu:justify-start!" />
+          <HeroCounsellor />
+        </PageHero>
         <FeeStructurePage page={P} tables={feeTables()} faq={FAQ} />
         {/* no Related posts carousel here (user 2026-12-09, "hide this section in fee structure"): RelatedPosts
             (components/sections/related-posts.jsx) and its data stay, ready to bring back */}

@@ -1,5 +1,6 @@
 import { HeroArt } from '@/components/ui/page-hero';
 import Button from '@/components/ui/button';
+import { DL_DISC, DL_ROLL } from '@/components/sections/magazine/magazine-actions';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 // The hero band is the site's own light page hero (client fixes PDF point 1, "Hero is dark maroon ... Use the light hero as in our
@@ -68,10 +69,21 @@ export default function CourseHero({ v }) {
             <b className="cu:[font:700_17px/1_var(--f)] cu:text-white" aria-hidden="true">{v.rating.value}</b>
             <span className="cu:relative cu:inline-flex cu:text-[rgba(255,255,255,.45)] cu:[&_svg]:size-[17px]" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}
-              <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-white cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
+              {/* the filled stars a bright gold yellow (user 2026-12-21, "what if the stars were yellow", "make the yellow bright and pop";
+                  they were white), lifted off the orange by a soft dark shadow; the unfilled part stays white at 45% */}
+              <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#FFD60A] cu:[filter:drop-shadow(0_1px_1.5px_rgba(90,25,0,.45))] cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
             </span>
             <span className="cu:underline cu:decoration-[rgba(255,255,255,.55)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:group-hover:text-white cu:group-hover:decoration-white cu:group-focus-visible:text-white" aria-hidden="true">{v.rating.label}</span>
           </a>
+        </p>
+      )}
+      {/* from 1101px, under the rating (user 2026-12-21, "add a download brochure cta here with download icon", then "use the white button
+          with red icon"): the white button on the orange ground, its brand disc carrying the download glyph, rolling down on hover (the GS Mains Probable download buttons'
+          DL_DISC / DL_ROLL); it opens the brochure form, as the fee card's Download brochure row does. Below 1101px the pair under it
+          has its own Download brochure */}
+      {v.brochure && (
+        <p className="rv cu:mt-5 cu:mb-0 cu:max-[1100px]:hidden" style={{ '--d': '0.32s' }}>
+          <Button variant="white" onDark size="sm" discIcons={DL_DISC} className={`btn--fit ${DL_ROLL}`} data-brochure-open="">{P.card.brochure}</Button>
         </p>
       )}
       {v.brochure ? (

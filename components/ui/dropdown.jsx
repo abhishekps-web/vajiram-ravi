@@ -14,7 +14,8 @@ const CHEVRON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 
 // `bare` (the month picker's year, user 2026-12-10, "style the drop down" of the browser's own list, after Revolut's "April 2025 ⌄"):
 // the trigger is the value and its chevron alone, the list this same list, centred under it
-export default function Dropdown({ label, value, onChange, items, multi = false, check = false, bare = false }) {
+// `icon`: an icon in the button (`.cf-dd__i`), hidden unless the page shows it, e.g. as an icon-only filter button on phones (/fee-structure)
+export default function Dropdown({ label, value, onChange, items, multi = false, check = false, bare = false, icon = null }) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const root = useRef(null);
@@ -61,6 +62,7 @@ export default function Dropdown({ label, value, onChange, items, multi = false,
     <div className={bare ? 'cf-dd cf-dd--bare' : 'cf-dd'} ref={root} data-open={open ? 'true' : undefined}>
       <button type="button" className="cf-dd__btn" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-label={bare ? `${label}, ${cur.label}` : label}
         onClick={() => (open ? setOpen(false) : show())} onKeyDown={key}>
+        {icon && <span className="cf-dd__i" aria-hidden="true">{icon}</span>}
         <span className="cf-dd__t">{bare ? cur.label : multi && picked(f).length > 1 ? <Summary f={f} /> : <><span className="cf-dd__k">{label}:</span> {multi ? <Summary f={f} empty={items[0].label} /> : cur.label}</>}</span>
         {CHEVRON}
       </button>

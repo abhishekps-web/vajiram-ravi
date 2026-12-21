@@ -3,6 +3,13 @@
   {
    "t": "p",
    "x": "**UPSC Syllabus** is released by the **Union Public Service Commission (UPSC)** along with the official notification for the **Civil Services Examination (CSE)**. It lays out every subject and topic candidates must prepare across the **three stages: Prelims, Mains, and the Personality Test (Interview)**, for recruitment to the **IAS, IPS, IFS, and other Group A and Group B services**."
+  },
+  {
+   "t": "img",
+   "src": "/assets/img/articles/upsc-syllabus-2027.webp",
+   "w": 1280,
+   "h": 768,
+   "alt": "UPSC Syllabus 2027, by Vajiram & Ravi: the Parliament, the national emblem and a desk of books on History, Geography, Polity, Economy, Environment, Science & Technology, International Relations, Social Issues and Ethics"
   }
  ],
  "sections": [
@@ -49,6 +56,11 @@
       "**Mains:** Includes **Essay, General Studies Papers 1 to 4, and two papers of the chosen optional subject**, along with qualifying language papers.",
       "**Personality Test:** Assesses **awareness, analytical ability, communication, judgement, leadership qualities, and overall personality**."
      ]
+    },
+    {
+     "t": "video",
+     "id": "eWgq3aytrwQ",
+     "title": "UPSC Syllabus Explained From Zero: Prelims, Mains & Interview (2027)"
     }
    ]
   },
@@ -291,6 +303,14 @@
     {
      "t": "p",
      "x": "The detailed syllabus of the papers included in the scheme of Civil Services (Main) Examination is as follows:"
+    },
+    {
+     "t": "img",
+     "src": "/assets/img/courses/overview/mains-evaluation.webp",
+     "w": 1601,
+     "h": 901,
+     "alt": "Become Mains ready from day 1: the major evaluation parameters of a Mains answer. Contextual understanding and interpretation, identifying the core demand of the question; introduction and conclusion, objective, brief and impactful; value addition and innovation, with data, reports and schematics; language, articulation and legibility of handwriting; content, conceptual clarity and depth; structure and presentation, introduction, body and conclusion, with diagrams, maps and flowcharts; and the number of questions attempted within the time limit.",
+     "caption": "The major evaluation parameters of a UPSC Mains answer."
     },
     {
      "t": "h3",
@@ -761,6 +781,11 @@
       "**Corruption** – challenges of corruption.",
       "**Case Studies** on above issues."
      ]
+    },
+    {
+     "t": "video",
+     "id": "jMQnizlUCkw",
+     "title": "Answer writing Strategy Session by UPSC AIR 01 Shruti Sharma at Vajiram and Ravi, New Delhi"
     }
    ]
   },
@@ -1107,6 +1132,11 @@
       "Avoid memorising model answers; focus on developing **genuine opinions and analytical thinking**.",
       "If you do not know an answer, respond honestly rather than giving incorrect information."
      ]
+    },
+    {
+     "t": "video",
+     "id": "SE3JLx4X1po",
+     "title": "UPSC CSE 2025 AIR 6 Zinnia Aurora | Mock Interview | Vajiram and Ravi"
     }
    ]
   },
@@ -1130,6 +1160,11 @@
       "**Revise in Multiple Cycles:** Do not depend on a single revision. Follow a structured cycle of **first reading, consolidation, revision, and final revision** before the examination.",
       "**Focus on Coverage and Understanding:** Track how much of the syllabus you have understood and revised rather than measuring preparation only by the **number of hours studied**."
      ]
+    },
+    {
+     "t": "video",
+     "id": "APINf6rTodI",
+     "title": "How to Start UPSC 2026 Preparation as a Beginner: Full Strategy Revealed! | Vajiram And Ravi"
     }
    ]
   }

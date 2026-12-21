@@ -109,13 +109,14 @@
 .cf-dd { position: relative; display: flex; align-items: center; }
 .cf-dd__k { color: var(--body); font-weight: 500; }
 .cf-dd__t { white-space: nowrap; }
+.cf-dd__i { display: none; }   /* Dropdown's opt-in icon: shown only where a page asks for it (fee-structure-page.jsx, phones) */
 .cf-dd__btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 190px; height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16);
   font: 500 15px/1 var(--f); color: var(--ink); cursor: pointer; transition: box-shadow .25s var(--ease, ease), color .25s var(--ease, ease); }
 .cf-dd__btn svg { color: var(--brand); transition: rotate .25s var(--ease, ease); }
 .cf-dd__btn:hover { box-shadow: 0 0 0 1px rgba(194, 65, 12, .5); }
 .cf-dd__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .cf-dd[data-open] .cf-dd__btn { box-shadow: 0 0 0 1.5px var(--brand); }
-.cf-dd[data-open] .cf-dd__btn svg { rotate: 180deg; }
+.cf-dd[data-open] .cf-dd__btn > svg { rotate: 180deg; }   /* the chevron only, not an icon (.cf-dd__i) */
 .cf-dd__list { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; left: auto; min-width: 100%; max-height: min(320px, 60svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(194, 65, 12, .45) transparent; margin: 0; padding: 6px; list-style: none; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .12), 0 18px 36px -16px rgba(60, 25, 5, .35); animation: cf-pop .18s var(--ease, ease) both; }
 .cf-dd__list li { padding: 10px 12px; border-radius: 9px; font: 500 15px/1.2 var(--f); color: var(--body); white-space: nowrap; cursor: pointer; }
 .cf-dd__list li[data-hi] { background: #FDF1E4; color: var(--ink); }
@@ -255,6 +256,8 @@
 @media (max-width: 1180px) { .cf-cols { gap: 40px; grid-template-columns: 280px minmax(0, 1fr); } }
 .cf-rail__dots { display: flex; justify-content: center; margin-top: 6px; }
 .cf-rail .cf-card { animation: none; }
+.cf-side__menu { display: none; }   /* SideIndex `menu`: phones and tablets only (below) */
+@keyframes cfMenuIn { from { opacity: 0; translate: 0 -6px; } }
 @media (max-width: 1023px) {
   .cf-cols { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
   /* the category pills: a second sticky row under the filter bar; the row runs off the screen edge so it reads as scrollable */
@@ -286,6 +289,28 @@
   .cf-side--ctabs .cf-side__tabs::-webkit-scrollbar { display: none; }
   /* more tabs past an edge (user 2026-12-18, "users may not know this is draggable"): that edge fades out and a small white arrow disc sits on it; a tap scrolls the row by 70% */
   .cf-side__tabwrap { position: relative; }
+  /* .cf-side--menu (SideIndex `menu`; fee structure, grievance redressal, syllabus, user 2026-12-21, after monday.com's blog): the bar
+     is one 48px button, the current section and a brand chevron, a 3px progress line along its top (brand on a faint brand track), and the
+     sections drop down under it on the page ground: 46px rows on hairlines, the current one brand 600 with a 3px brand bar at its left */
+  .cf-side--menu .cf-side__tabwrap { display: none; }
+  .cf-side__menu { display: block; position: relative; padding: 0 var(--px); }
+  .cf-side__prog { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(194, 65, 12, .12); pointer-events: none; }
+  .cf-side__prog > span { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: 0 50%; }
+  .cf-side__mbtn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 48px; margin: 0; padding: 3px 0 0; border: 0; background: none; font: 600 15px/1.2 var(--f); color: var(--ink); text-align: left; cursor: pointer; }
+  .cf-side__mlabel { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cf-side__mbtn svg { flex: none; width: 18px; height: 18px; color: var(--brand); transition: rotate .25s var(--ease, ease); }
+  .cf-side__menu[data-open] .cf-side__mbtn svg { rotate: 180deg; }
+  .cf-side__mbtn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 6px; }
+  .cf-side__mlist { position: absolute; z-index: 25; left: 0; right: 0; top: 100%; max-height: min(60svh, 420px); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 4px var(--px) 10px; list-style: none; background: #FFFAF3; border-top: 1px solid rgba(45, 18, 4, .08); box-shadow: 0 18px 28px -18px rgba(60, 25, 5, .45); animation: cfMenuIn .22s var(--ease, ease); }
+  .cf-side__mlist[hidden] { display: none; }
+  .cf-side__mlist a { position: relative; display: flex; align-items: center; min-height: 46px; padding: 0 0 0 14px; border-bottom: 1px solid rgba(45, 18, 4, .07); font: 500 15px/1.3 var(--f); color: var(--body); text-decoration: none; }
+  .cf-side__mlist li:last-child a { border-bottom: 0; }
+  .cf-side__mlist a::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: transparent; }
+  .cf-side__mlist a[aria-current="true"] { color: var(--brand); font-weight: 600; }
+  .cf-side__mlist a[aria-current="true"]::before { background: var(--brand); }
+  .cf-side__mlist a:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 6px; }
+  @media (hover: hover) { .cf-side__mlist a:hover { color: var(--ink); } }
+  @media (prefers-reduced-motion: reduce) { .cf-side__mlist { animation: none; } .cf-side__mbtn svg { transition: none; } }
   .cf-side--ctabs .cf-side__tabs { --tab-fs: 0px; --tab-fe: 0px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--tab-fs), #000 calc(100% - var(--tab-fe)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--tab-fs), #000 calc(100% - var(--tab-fe)), transparent 100%); }
   .cf-side--ctabs .cf-side__tabs[data-more-s] { --tab-fs: 40px; }
   .cf-side--ctabs .cf-side__tabs[data-more-e] { --tab-fe: 56px; }

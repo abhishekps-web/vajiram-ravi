@@ -5,6 +5,9 @@ import SideIndex from '@/components/ui/side-index';
 import PageHero from '@/components/ui/page-hero';
 import ShareArticle from '@/components/ui/share-article';
 import { FaqList } from '@/components/ui/faq';
+import { HeroRule } from '@/components/sections/text-page';
+import { VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { UPDATES_BOX, TITLE as UPD_TITLE, LINK as UPD_LINK, DIAMOND, LI as UPD_LI } from '@/components/ui/latest-updates';
 import '@/app/tailwind-sections.css';
 import { ARTICLE_PAGE as P } from '@/lib/data/articles';
 import { formatDate } from '@/lib/data/authors';
@@ -28,8 +31,8 @@ const UL = 'cu:grid cu:gap-2.5 cu:mt-4 cu:mb-0 cu:p-0 cu:list-none';
 const LI = `cu:relative cu:pl-6 ${BODY} cu:before:content-[''] cu:before:absolute cu:before:left-1 cu:before:top-[.68em] cu:before:size-[7px] cu:before:rotate-45 cu:before:bg-(--brand)`;
 const OL = `cu:grid cu:gap-2 cu:mt-4 cu:mb-0 cu:pl-8 cu:list-[lower-roman] cu:marker:text-(--brand) cu:marker:font-semibold ${BODY}`;
 const NOTE = 'cu:grid cu:gap-2 cu:mt-5 cu:mb-0 cu:px-5 cu:py-4 cu:rounded-(--r-card,8px) cu:bg-[#FBF6EE] cu:border cu:border-solid cu:border-[#EADBC4] cu:border-l-[3px] cu:border-l-(--brand) cu:[&_p]:m-0 cu:[&_p]:[font:400_15px/1.6_var(--f)] cu:[&_p]:text-(--body) cu:[&_strong]:font-semibold cu:[&_strong]:text-(--ink)';
-const KICKER = 'cu:mt-6 cu:mb-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.12em] cu:uppercase cu:text-[#8A6F5A]';
 
+const FIGCAP = 'cu:mt-2.5 cu:[font:400_14px/1.5_var(--f)] cu:text-[#6B5A4E]';
 const TABLE_BOX = 'cu:mt-5 cu:overflow-x-auto cu:overflow-y-hidden cu:rounded-[12px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:[scrollbar-width:thin]';
 const TABLE = 'cu:w-full cu:min-w-[640px] cu:border-collapse cu:text-left cu:[font:400_15px/1.45_var(--f)] cu:text-(--body)';
 const TH = 'cu:px-4 cu:py-3 cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
@@ -53,8 +56,6 @@ const LINK_ROW = [
   'cu:[&_svg]:shrink-0 cu:[&_svg]:size-4 cu:[&_svg]:text-(--brand) cu:[&_svg]:[transition:transform_.3s_var(--ease)] cu:fine:hover:[&_svg]:[transform:translateX(3px)]',
 ].join(' ');
 
-const BOX = 'cu:mt-12 cu:px-7 cu:py-6 cu:rounded-(--r-box,16px) cu:bg-white cu:border cu:border-solid cu:border-[#EADBC4] cu:max-[640px]:px-5';
-const BOX_H = `cu:m-0 cu:[font:500_22px/1.2_var(--f-title,Newsreader,Georgia,serif)] cu:text-(--ink)`;
 
 
 const COVER_WRAP = 'cu:relative cu:z-1 cu:-mt-14 cu:px-(--px) cu:max-[760px]:-mt-10';
@@ -109,16 +110,20 @@ function Table({ b }) {
     while (b.rows[i + n] && b.rows[i + n][0] === r[0]) n++;
     return n;
   });
+  // a table whose first column groups rows (the exam pattern's Stage: Prelims, Mains, Interview) has a line after that column, down
+  // the head row and the body (user 2026-12-21, "add a line here", /upsc-syllabus): the frame's #EADBC4 in the body, white at 30% on the
+  // brand head row
+  const grouped = spans.some((n) => n > 1);
   return (
     <div className={`rv ${TABLE_BOX}`} style={{ '--d': '.05s' }} tabIndex={0} role="region" aria-label={b.title || undefined}>
       <table className={TABLE}>
         {b.title && <caption className="cu:sr-only">{b.title}</caption>}
-        <thead><tr>{b.head.map((h) => <th key={h} scope="col" className={TH}>{h}</th>)}</tr></thead>
+        <thead><tr>{b.head.map((h, j) => <th key={h} scope="col" className={`${TH} ${grouped && j === 0 ? 'cu:border-r cu:border-solid cu:border-r-[rgba(255,255,255,.3)]' : ''}`}>{h}</th>)}</tr></thead>
         <tbody>
           {b.rows.map((r, i) => (
             <tr key={i} className={TR}>
               {r.map((c, j) => (j === 0 && spans[i] === 0 ? null : (
-                <td key={j} rowSpan={j === 0 && spans[i] > 1 ? spans[i] : undefined} className={`${TD} ${j === 0 ? 'cu:font-semibold cu:text-(--ink) cu:bg-[#FFFDF9]' : ''} ${j === 1 ? 'cu:text-(--ink)' : ''}`}><Rich text={c} /></td>
+                <td key={j} rowSpan={j === 0 && spans[i] > 1 ? spans[i] : undefined} className={`${TD} ${j === 0 ? 'cu:font-semibold cu:text-(--ink) cu:bg-[#FFFDF9]' : ''} ${grouped && j === 0 ? 'cu:border-r cu:border-r-[#EADBC4]' : ''} ${j === 1 ? 'cu:text-(--ink)' : ''}`}><Rich text={c} /></td>
               )))}
             </tr>
           ))}
@@ -138,6 +143,21 @@ function Block({ b }) {
     case 'ol': return <ol className={`rv ${OL}`} style={rv.style}>{b.items.map((x) => <li key={x} className="cu:pl-1.5"><Rich text={x} /></li>)}</ol>;
     case 'note': return <div className={`rv ${NOTE}`} style={rv.style}>{b.items.map((x) => <p key={x}><Rich text={x} /></p>)}</div>;
     case 'table': return <Table b={b} />;
+    // pictures and videos in the text (user 2026-12-21, after monday.com's blog, "take images and videos from existing vajiram account"):
+    // the column's full width, 12px corners, 24px above; a picture's caption and a video's (its YouTube title, then the channel) under it
+    // in 14px warm grey. A video is the magazine pages' VideoFacade: its thumbnail and the YouTube mark until a click loads the player
+    case 'img': return (
+      <figure className="rv cu:mt-6 cu:mb-0 cu:mx-0" style={rv.style}>
+        <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" className="cu:block cu:w-full cu:h-auto cu:rounded-[12px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white" />
+        {b.caption && <figcaption className={FIGCAP}>{b.caption}</figcaption>}
+      </figure>
+    );
+    case 'video': return (
+      <figure className="rv cu:mt-6 cu:mb-0 cu:mx-0" style={rv.style}>
+        <VideoFacade id={b.id} title={b.title} play={P.play} />
+        <figcaption className={FIGCAP}><span className="cu:font-semibold cu:text-(--ink)">{b.title}</span><span className="cu:block">{P.videoFrom}</span></figcaption>
+      </figure>
+    );
     case 'cta': return <div className="rv cu:mt-4" style={rv.style}>{external(b.href) ? <Button variant="link" iconEnd="arrow" href={b.href} target="_blank" ariaLabel={`${b.x} ${P.newTab}`}>{b.x}</Button> : <Button variant="link" iconEnd="arrow" href={b.href}>{b.x}</Button>}</div>;
     case 'files': return (
       <ul className={FILES}>
@@ -156,7 +176,9 @@ function Block({ b }) {
     );
     case 'links': return (
       <div className="rv" style={rv.style}>
-        {b.title && <p className={KICKER}>{b.title}</p>}
+        {/* a list's title is a sub-heading in the article's h3 style (user 2026-12-21, "use normal heading style", on the syllabus page's
+            "UPSC Mains Syllabus for Literature Optional"; it was a 12px caps label) */}
+        {b.title && <h3 className={H3}>{b.title}</h3>}
         <LinkGrid items={b.items} />
       </div>
     );
@@ -176,11 +198,14 @@ function Section({ id, title, children }) {
 // `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
 // About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, /accomodation-pg-near-vajiram; user 2026-12-09)
-export function ArticleHero({ a, author, align, media, size }) {
+// `inner`, `rule` (the hairline under the title, HeroRule) and `children` (after the byline) for the fee structure page's photo hero
+// (text-page.jsx PHOTO_HERO_INNER / HeroCounsellor; /upsc-syllabus, user 2026-12-21)
+export function ArticleHero({ a, author, align, media, size, inner, rule = false, children }) {
   const left = align === 'left';
   return (
     <>
-      <PageHero id="articleHero" align={align} size={size} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined}>
+      <PageHero id="articleHero" align={align} size={size} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={inner ?? (a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined)}>
+        {rule && <HeroRule centred={!left} />}
         <span className={`${META} ${left ? 'cu:justify-start!' : ''}`}>
           {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
               hangs at a line's end (user 2026-12-08, as the disclaimer) */}
@@ -190,6 +215,7 @@ export function ArticleHero({ a, author, align, media, size }) {
           {DOT}
           <span>{P.read(a.minutes)}</span>
         </span>
+        {children}
       </PageHero>
       {a.cover && (
         <div className={COVER_WRAP}>
@@ -202,18 +228,48 @@ export function ArticleHero({ a, author, align, media, size }) {
   );
 }
 
+// "Other Related Posts of UPSC 2027" (/upsc-syllabus) in the Latest UPSC Exam Updates box's look (user 2026-12-21, "use this for Other
+// Related Posts of UPSC 2027"; it was a white box with a 22px title and arrow rows, LinkGrid): the beige card, the section-size title,
+// each post a brand link led by the brand diamond, two columns from 641px (24 short links; one column on phones). Another site's link
+// opens in a new tab, as in the updates box. The card's pieces come from components/ui/latest-updates.jsx.
+function Related({ r }) {
+  return (
+    <section className={`rv cu:mt-12 ${UPDATES_BOX}`} style={{ '--d': '.05s' }} aria-labelledby="relatedH">
+      <h2 id="relatedH" className={`${UPD_TITLE} cu:m-0`}>{r.title}</h2>
+      <ul className="cu:mt-5 cu:mb-0 cu:p-0 cu:list-none cu:grid cu:gap-x-8 cu:gap-y-3.5 cu:min-[641px]:grid-cols-2">
+        {r.items.map(([t, h]) => (
+          <li key={h} className={UPD_LI}>{DIAMOND}<span>{/^https?:/.test(h)
+            ? <a href={h} className={UPD_LINK} target="_blank" rel="noopener">{t}<span className="vh"> (opens in a new tab)</span></a>
+            : <a href={h} className={UPD_LINK}>{t}</a>}</span></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 // `wide`: the grid runs the content column's full width, so the side index starts at the hero's left edge (with ArticleHero's
 // `align="left"`; /accomodation-pg-near-vajiram, user 2026-12-09, "line it up"); otherwise at most 1200px, centred. With `wide` the
 // phone row pins at the foot of the header's cream band (every article since user 2026-12-11, "check the tabs": without `wide` it pinned 8px under the band), 11px + the list's 2px above and below the chips, as on fee structure
 // and /faqs (user 2026-12-09, "update the mobile for disclaimer and accommodation as well", "bring back the chip row")
 const CHIP_ROW = 'cu:max-[1023px]:[--cf-top:calc(var(--hdr-h,76px)+var(--hdr-gap,14px))]!';
 // `share`: the share row after the text, before any FAQs (/accomodation-pg-near-vajiram, user 2026-12-09, moved out of the hero)
-export default function ArticlePage({ a, wide = false, share = false }) {
+// `menu`: the index as SideIndex's phone dropdown with a progress line in place of its tab row (/upsc-syllabus, 2026-12-21)
+// `faqFirst`: the FAQs straight after the text, then the share row and the related posts (/upsc-syllabus, user 2026-12-21, "move faq on
+// top of the link"); otherwise the share row, the related posts, then the FAQs (/accomodation-pg-near-vajiram)
+export default function ArticlePage({ a, wide = false, share = false, menu = false, faqFirst = false }) {
   const { intro = [], sections, related, faq = [] } = a.body;
   const faqTitle = P.faqTitle(a.topic);
   // `nest`: each section's sub-headings (its h3s) under it in the side index (/upsc-syllabus, client feedback, user 2026-12-18)
   const subs = (s) => (a.nest ? s.blocks.filter((b) => b.t === 'h3' && b.id).map((b) => ({ id: b.id, label: a.index?.[b.id] || b.x })) : []);
   const index = [...sections.map((s) => ({ id: s.id, label: a.index?.[s.id] || s.h, children: subs(s) })), ...(faq.length ? [{ id: 'faqs', label: a.index?.faqs || faqTitle }] : [])];
+  const faqs = faq.length > 0 && (
+    <section id="s-faqs" className={SEC} aria-labelledby="faqs">
+      <div id="faq" className="cu:[background:none]! cu:text-left">
+        <h2 id="faqs" className={`rv ${H2}`} style={{ '--d': '.05s' }}>{faqTitle}</h2>
+        <FaqList items={faq} reveal className="cu:[#faq_&]:mt-(--hd-gap)! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
+      </div>
+    </section>
+  );
   return (
     <SectionWrapper id="article" labelledBy="articleHeroH" tight className={`cu:overflow-clip! cu:max-[1023px]:pt-0! cu:[--cf-bar-h:0px] cu:[--cf-top:calc(var(--hdr-h,76px)+6px)] ${CHIP_ROW}`}>
       <div className={`${GRID} ${wide ? 'cu:w-full cu:max-w-none!' : ''}`}>
@@ -227,21 +283,12 @@ export default function ArticlePage({ a, wide = false, share = false }) {
                 {s.blocks.map((b, i) => <Block key={i} b={b} />)}
               </Section>
             ))}
-            {related && (
-              <div className={`rv ${BOX}`} style={{ '--d': '.05s' }}>
-                <h2 className={BOX_H}>{related.title}</h2>
-                <LinkGrid items={related.items} />
-              </div>
-            )}
+            {faqFirst && faqs}
+            {/* the share row before the related posts (user 2026-12-21, "add this link on top of Other Related Posts of UPSC 2027",
+                /upsc-syllabus); a page without related posts (/accomodation-pg-near-vajiram) has it in the same place, after the text */}
             {share && <ShareArticle className="cu:mt-8 cu:max-[640px]:mt-7" />}
-            {faq.length > 0 && (
-              <section id="s-faqs" className={SEC} aria-labelledby="faqs">
-                <div id="faq" className="cu:[background:none]! cu:text-left">
-                  <h2 id="faqs" className={`rv ${H2}`} style={{ '--d': '.05s' }}>{faqTitle}</h2>
-                  <FaqList items={faq} reveal className="cu:[#faq_&]:mt-(--hd-gap)! cu:[#faq_&]:mx-0! cu:[#faq_&]:w-full! cu:[#faq_&]:max-w-none!" />
-                </div>
-              </section>
-            )}
+            {related && <Related r={related} />}
+            {!faqFirst && faqs}
           </article>
           {/* with `wide` (accommodation), as the disclaimer and fee structure: on phones and tablets the side card is hidden, so the
               Talk to us card closes the article (user 2026-12-09, "optimize the 3 pages for mobile") */}
@@ -256,7 +303,7 @@ export default function ArticlePage({ a, wide = false, share = false }) {
         </div>
         {/* on phones and tablets the contents are the course finder's sticky chip row under the hero (user 2026-12-08, "update the
             tab in this"; underline tabs, .cf-side--tabs, before) */}
-        <SideIndex title={P.indexTitle} items={index} prefix="s-" hashKey="s" tabs style={{ '--d': '.2s' }}>
+        <SideIndex title={P.indexTitle} items={index} prefix="s-" hashKey="s" tabs={!menu} menu={menu} style={{ '--d': '.2s' }}>
           <div className="cf-help">
             <p className="cf-help__k">{P.help.k}</p>
             <p className="cf-help__t">{P.help.t}</p>

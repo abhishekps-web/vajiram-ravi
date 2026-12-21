@@ -5,11 +5,37 @@ import { whatsappAbout } from '@/lib/data/contact';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
 
+// the brochure as a small banner at the very top of the card, above the cover, 12px in as the cover is (user 2026-12-21, "place the banner
+// here"; for a turn it was under the cover, at the top of the body; "this should be not as a button but a small banner", after "rearrange this to the top of the card and it should have a pill shape and it should be placed inside the card";
+// it was a white pill on the cover for a turn, and a sand strip at the card's foot before that): a slim rounded sand strip, the small
+// brochure booklet (its back page tilting out on hover), "Download brochure", and a white disc with the
+// brand download glyph that rolls down on hover; the whole strip opens the brochure form. Above the cover, it stays when the cover collapses.
+function Brochure({ course }) {
+  if (!course.brochure) return null;
+  return (
+    <button type="button" className="cu:group/bro cu:flex cu:items-center cu:gap-3 cu:w-full cu:m-0 cu:ps-3 cu:pe-1.5 cu:py-1.5 cu:rounded-full cu:border cu:border-solid cu:border-[#F0E0CB] cu:bg-[#FDF4E8] cu:text-left cu:cursor-pointer cu:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:fine:hover:bg-[#FBEAD6] cu:fine:hover:border-[#E9CDAE] cu:active:bg-[#FBEAD6] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" data-brochure-open="">
+      <svg className="cu:shrink-0 cu:w-[22px] cu:h-[26px] cu:overflow-visible" viewBox="0 0 34 40" fill="none" aria-hidden="true" focusable="false">
+        <rect x="6" y="3" width="25" height="34" rx="2.5" fill="#fff" stroke="#E9CDAE" className="cu:origin-bottom-left cu:[transform-box:fill-box] cu:[transition:rotate_.45s_var(--ease)] cu:fine:group-hover/bro:rotate-[9deg] cu:motion-reduce:transition-none" />
+        <rect x="3" y="3" width="25" height="34" rx="2.5" fill="#C2410C" />
+        <path d="M6.5 3v34" stroke="#8A300B" strokeOpacity=".55" />
+        <path d="M11 12.5h12M11 16.5h8" stroke="#FFE1C7" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M17 24.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="#FEAA1C" />
+      </svg>
+      {/* the label alone (user 2026-12-21, "it can be just download brochure"; "Course details in one PDF" beside it before) */}
+      <span className="cu:min-w-0 cu:flex-1 cu:[font:700_14.5px/1.3_var(--f)] cu:text-(--ink)">{P.card.brochure}</span>
+      <span className="cu:relative cu:shrink-0 cu:grid cu:place-items-center cu:size-8 cu:rounded-full cu:overflow-hidden cu:bg-white cu:text-(--brand) cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.22)] cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:fine:group-hover/bro:bg-(--brand) cu:fine:group-hover/bro:text-white cu:motion-reduce:transition-none cu:[&>svg]:[grid-area:1/1] cu:[&>svg]:size-full cu:[&>svg]:[transition:translate_.45s_cubic-bezier(.7,0,.2,1)] cu:motion-reduce:[&>svg]:transition-none cu:[&>svg+svg]:[translate:0_-100%] cu:fine:group-hover/bro:[&>svg]:[translate:0_100%] cu:fine:group-hover/bro:[&>svg+svg]:[translate:0_0]" aria-hidden="true">
+        {[0, 1].map((k) => <svg key={k} viewBox="-12 -12 48 48" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>)}
+      </span>
+    </button>
+  );
+}
+
 export default function CourseFeeCard({ course, className = '', style }) {
   const [day, mon] = course.start?.label === 'Batch starts' ? course.start.val.split(' ') : [];
   const startsOn = mon && P.card.starts(`${mon} ${day}`);
   return (
     <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border-0 cu:shadow-[0_20px_42px_-24px_rgba(60,25,5,.28),0_6px_14px_-8px_rgba(60,25,5,.14)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
+      {course.brochure && <div className="cu:px-3 cu:pt-3"><Brochure course={course} /></div>}
       {course.photo?.src && (
         <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
           <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
@@ -51,7 +77,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
           </div>
         </div>
       )}
-      <div className={`cu:px-5 cu:pt-4 ${course.brochure ? "cu:pb-3.5" : "cu:pb-5"}`}>
+      <div className="cu:px-5 cu:pt-4 cu:pb-5">
         {!course.photo?.src && (
           <div className="cu:flex cu:items-center cu:justify-end cu:gap-3 cu:-mt-2 cu:-mr-2">
             <div className="cu:flex cu:items-center cu:gap-2">
@@ -115,27 +141,6 @@ export default function CourseFeeCard({ course, className = '', style }) {
           </div>
         </div>
       </div>
-      {/* Download brochure is the card's foot, not a third pill (user 2026-12-16, "the download cta and the talk to a counsellor are
-          fighting for each other"): a sand strip with a small booklet, its own shape and place, so the pair above reads alone */}
-      {course.brochure && (
-        <button type="button" className="cu:group/bro cu:relative cu:flex cu:items-center cu:gap-3.5 cu:w-full cu:m-0 cu:px-5 cu:py-3 cu:border-0 cu:border-t cu:border-solid cu:border-[#F0E0CB] cu:bg-[#FDF4E8] cu:text-left cu:cursor-pointer cu:[transition:background-color_.3s_var(--ease)] cu:fine:hover:bg-[#FBEAD6] cu:active:bg-[#FBEAD6] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-4 cu:focus-visible:outline-(--brand)" data-brochure-open="">
-          <svg className="cu:shrink-0 cu:w-[34px] cu:h-10 cu:overflow-visible" viewBox="0 0 34 40" fill="none" aria-hidden="true" focusable="false">
-            <rect x="6" y="3" width="25" height="34" rx="2.5" fill="#fff" stroke="#E9CDAE" className="cu:origin-bottom-left cu:[transform-box:fill-box] cu:[transition:rotate_.45s_var(--ease)] cu:fine:group-hover/bro:rotate-[9deg] cu:motion-reduce:transition-none" />
-            <rect x="3" y="3" width="25" height="34" rx="2.5" fill="#C2410C" />
-            <path d="M6.5 3v34" stroke="#8A300B" strokeOpacity=".55" />
-            <path d="M11 12.5h12M11 16.5h8" stroke="#FFE1C7" strokeWidth="1.8" strokeLinecap="round" />
-            <path d="M17 24.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="#FEAA1C" />
-          </svg>
-          <span className="cu:min-w-0 cu:flex-1">
-            <span className="cu:block cu:[font:700_16px/1.3_var(--f)] cu:text-(--ink)">{P.card.brochure}</span>
-            <span className="cu:block cu:mt-px cu:[font:400_13.5px/1.35_var(--f)] cu:text-[#6B5A4E]">{P.card.brochureNote}</span>
-          </span>
-          <span className="cu:relative cu:shrink-0 cu:grid cu:place-items-center cu:size-9 cu:rounded-full cu:overflow-hidden cu:bg-white cu:text-(--brand) cu:shadow-[inset_0_0_0_1px_rgba(194,65,12,.22)] cu:[transition:background-color_.3s_var(--ease),color_.3s_var(--ease)] cu:fine:group-hover/bro:bg-(--brand) cu:fine:group-hover/bro:text-white cu:motion-reduce:transition-none cu:[&>svg]:[grid-area:1/1] cu:[&>svg]:size-full cu:[&>svg]:[transition:translate_.45s_cubic-bezier(.7,0,.2,1)] cu:motion-reduce:[&>svg]:transition-none cu:[&>svg+svg]:[translate:0_-100%] cu:fine:group-hover/bro:[&>svg]:[translate:0_100%] cu:fine:group-hover/bro:[&>svg+svg]:[translate:0_0]" aria-hidden="true">
-            {/* each glyph fills the disc (its 24-unit drawing centred in a 48-unit box, so 18px as before): it shares the disc's origin and cannot snap off its centre at fractional display scales (user 2026-12-18, "align the download icon") */}
-            {[0, 1].map((i) => <svg key={i} viewBox="-12 -12 48 48" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>)}
-          </span>
-        </button>
-      )}
     </aside>
   );
 }

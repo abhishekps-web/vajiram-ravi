@@ -62,13 +62,30 @@ export function Byline({ page: P, className = '' }) {
 // `align` and `media` pass through to PageHero: the disclaimer has the fee structure page's hero, left aligned with the About page's
 // building photograph at the right (user 2026-12-09, "update the hero of disclaimer as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, the disclaimer; user 2026-12-09)
-export function TextPageHero({ id, page: P, align, media, size }) {
+// `inner` passes through to PageHero; `children` follow the byline (the photo hero's HeroCounsellor)
+export function TextPageHero({ id, page: P, align, media, size, inner, children }) {
   const left = align === 'left';
   return (
-    <PageHero id={`${id}Hero`} align={align} size={size} media={media} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
+    <PageHero id={`${id}Hero`} align={align} size={size} media={media} inner={inner} crumbs={P.crumbs} title={P.subheading ? <>{P.heading}<span className="cu:sr-only">, </span><span className={SUB}>{P.subheading}</span></> : P.heading}>
       {P.by && <HeroRule centred={!left} />}
       <Byline page={P} className={left ? 'cu:justify-start!' : 'cu:max-[760px]:justify-start!'} />
+      {children}
     </PageHero>
+  );
+}
+
+// The fee structure page's photo hero (user 2026-12-21, "use the same hero as the fee structure … an image on the right and talk to
+// counsellor button in the mobile", on /grievance-redressal and /upsc-syllabus): PageHero left aligned, `size="course"`, a photograph at
+// the right from 1024px (`media`, 16:10), `PHOTO_HERO_INNER` its content's room; the page's <main> drops the hero's own padding on the
+// photo's side (each page writes those classes for its hero's id: Tailwind needs them whole). Then `HeroCounsellor` under the byline.
+export const PHOTO_HERO_INNER = 'cu:min-[1024px]:py-[calc(var(--sec-y)*.5)]';
+// up to 1023px, where the side Talk to us card is hidden, an outline sm "Talk to a counsellor" under the byline (user 2026-12-21, on the
+// fee structure page first), as on the course category pages' phone head. A span: PageHero puts its children inside a <p>.
+export function HeroCounsellor() {
+  return (
+    <span className="rv cu:hidden cu:max-[1023px]:flex cu:mt-5" style={{ '--d': '.1s' }}>
+      <Button href="/#contact" variant="outline" size="sm" iconEnd="arrow" className="btn--fit cu:mt-0!" aria-label={FAQ_SECTION.ctaLabel} data-talk="expert">{FAQ_SECTION.cta}</Button>
+    </span>
   );
 }
 
@@ -109,7 +126,8 @@ function Parts({ id, page: P }) {
   );
 }
 
-export default function TextPage({ id, page: P, share = false, updates = false }) {
+// `menu`: the index as SideIndex's phone dropdown with a progress line in place of its tab row (/grievance-redressal, 2026-12-21)
+export default function TextPage({ id, page: P, share = false, updates = false, menu = false }) {
   const S = P.sections;
   if (P.parts) {
     return (
@@ -123,7 +141,7 @@ export default function TextPage({ id, page: P, share = false, updates = false }
               <Help className="cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!" />
             </div>
           </div>
-          <SideIndex tabs title={P.sideTitle} items={[...P.parts.map((p) => ({ id: p.id, label: p.short || p.title })), ...(updates ? [{ id: 'updates', label: LATEST_UPDATES_TITLE }] : [])]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
+          <SideIndex tabs={!menu} menu={menu} title={P.sideTitle} items={[...P.parts.map((p) => ({ id: p.id, label: p.short || p.title })), ...(updates ? [{ id: 'updates', label: LATEST_UPDATES_TITLE }] : [])]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>
         </div>
@@ -169,7 +187,7 @@ export default function TextPage({ id, page: P, share = false, updates = false }
           </div>
           {/* the chip row on phones and tablets, as on fee structure (user 2026-12-09, "bring back the chip row"; hidden for a turn
               the same day as a single chip) */}
-          <SideIndex tabs title={P.sideTitle} items={updates ? [{ id: 'text', label: S.text }, { id: 'updates', label: LATEST_UPDATES_TITLE }] : [{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
+          <SideIndex tabs={!menu} menu={menu} title={P.sideTitle} items={updates ? [{ id: 'text', label: S.text }, { id: 'updates', label: LATEST_UPDATES_TITLE }] : [{ id: 'text', label: S.text }]} prefix={`${id}-`} hashKey="part" style={d(0.2)}>
             <Help />
           </SideIndex>        </div>
       </SectionWrapper>
