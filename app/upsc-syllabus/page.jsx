@@ -52,7 +52,9 @@ export default function Page() {
       <main id="top" className={`${ARTICLE_MAIN} cu:min-[1024px]:[&_#articleHero]:py-0! cu:min-[1024px]:[&_#articleHero]:pr-0! cu:[&_#articleHero_div:has(>img)]:rounded-none!`}>
         <ArticleHero a={A} author={AUTHOR} align="left" size="course" rule inner={PHOTO_HERO_INNER}
           media={<img src={A.hero.src} srcSet={A.hero.srcSet} sizes="(min-width: 1024px) 40vw, 100vw" alt={A.hero.alt} width={A.hero.width} height={A.hero.height} loading="eager" decoding="async" className="cu:aspect-[16/10]" />} cta={<HeroCounsellor />} />
-        <ArticlePage a={A} menu share faqFirst />
+        {/* `wide`: the body runs the content column's full width, so the side index starts at the hero's left edge, as on fee structure and
+            grievance redressal (user 2026-12-22, "fix this alignment issue"; centred at 1200px it sat 77px in at 1473, 120px at 1920) */}
+        <ArticlePage a={A} wide menu share faqFirst />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD).replace(/</g, '\\u003c') }} />
