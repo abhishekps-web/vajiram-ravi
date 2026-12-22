@@ -32,8 +32,7 @@ export default function Page() {
             title, as on the disclaimer and accommodation heroes; all left aligned (user 2026-12-09, "align everything to the left") */}
         {/* the About page's photograph of the institute on the right (user 2026-12-09), from 1024px */}
         <PageHero id="feeHero" align="left" size="course" inner={PHOTO_HERO_INNER} crumbs={P.crumbs} title={P.heading}
-          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}><HeroRule /><Byline page={P} className="cu:justify-start!" />
-          <HeroCounsellor />
+          media={<img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" decoding="async" className="cu:aspect-[16/10] cu:[object-position:60%_50%]" />}><HeroCounsellor /><HeroRule /><Byline page={P} className="cu:justify-start!" />
         </PageHero>
         <FeeStructurePage page={P} tables={feeTables()} faq={FAQ} />
         {/* no Related posts carousel here (user 2026-12-09, "hide this section in fee structure"): RelatedPosts

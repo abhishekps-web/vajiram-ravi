@@ -104,24 +104,53 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     return () => ro?.disconnect();
   }, [tabs, section]);
 
-  // the menu's progress line: how far down the page, 0 to 1, as the line's scale (set on the element, no re-render)
+  // the menu's progress line, 0 to 1 as the line's scale (set on the element, no re-render): how far through the content the index lists,
+  // not the page (user 2026-12-22, "at initial state it shows a progress which is not logical": measured over the whole page it already
+  // read about 10% when the bar first stuck, the hero being behind it). 0 where the first section sits under the stuck bar (where a pick
+  // lands it), 1 where the last section's end reaches the screen's foot (or the page ends first). It counts from where the bar sticks
+  // (user 2026-12-22, "when I scroll the progress indicator is not showing any progress": on the syllabus page an intro, a paragraph and
+  // its image, runs before the first section, and the line sat at 0 through it); the bar's place in the page is read whenever it is not
+  // stuck, and before that (a page opened part way down) the first section's landing stands in. Each section of the index has an equal
+  // share of the line, filled as it is read (user 2026-12-22, "it starts only at What is the UPSC Syllabus 2027?": by length, the
+  // syllabus page's short first sections moved the 3px line a few pixels, the Mains syllabus most of it); a section runs from where it
+  // lands under the bar to where the next one does, the first from where the bar sticks, the last to the end
   useEffect(() => {
     if (!menu) return undefined;
-    let raf = 0;
+    let raf = 0, home = null;
     const tick = () => {
       raf = 0;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (prog.current) prog.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+      const s = side.current, el = prog.current;
+      if (!s || !el) return;
+      const nodes = items.map((i) => nodeOf(i, prefix)).filter(Boolean);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (!first || !last) return;
+      const top = (n) => n.getBoundingClientRect().top + scrollY;
+      const stick = parseFloat(getComputedStyle(s).top) || 0;
+      if (s.getBoundingClientRect().top > stick + 0.5) home = top(s);
+      const start = home != null ? home - stick : top(first) - (stick + s.offsetHeight + 24);
+      const end = Math.min(top(last) + last.offsetHeight - innerHeight, document.documentElement.scrollHeight - innerHeight);
+      const lands = nodes.map((n, k) => (k ? top(n) - (stick + s.offsetHeight + 24) : start));
+      const stops = [...lands, Math.max(end, lands[lands.length - 1] + 1)];
+      let k = 0;
+      while (k < nodes.length - 1 && scrollY >= stops[k + 1]) k += 1;
+      const span = stops[k + 1] - stops[k];
+      const p = scrollY <= start ? 0 : (k + (span > 0 ? Math.min(1, Math.max(0, (scrollY - stops[k]) / span)) : 1)) / nodes.length;
+      el.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
     tick();
     addEventListener('scroll', on, { passive: true });
     addEventListener('resize', on);
     return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
-  }, [menu]);
+  }, [menu, ids, prefix]);
   // the menu closes on a tap outside it and on Esc (focus back on its button)
   useEffect(() => {
     if (!open) return undefined;
+    // the open list shows the current entry: scrolled inside itself (never the page) to put it in the middle when the list is longer than
+    // its box (the syllabus page's 26 entries with the sub-sections)
+    const ml = box.current?.querySelector('.cf-side__mlist');
+    const cur = ml?.querySelector('[aria-current="true"]');
+    if (ml && cur && ml.scrollHeight > ml.clientHeight + 1) ml.scrollTop = Math.max(0, cur.offsetTop - (ml.clientHeight - cur.offsetHeight) / 2);
     const off = e => { if (!box.current?.contains(e.target)) setOpen(false); };
     const esc = e => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('button')?.focus(); } };
     document.addEventListener('pointerdown', off);
@@ -215,12 +244,32 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
           <span className="cf-side__prog" aria-hidden="true"><span ref={prog} /></span>
           <button type="button" className="cf-side__mbtn" aria-expanded={open} aria-controls="cfSideMenu" onClick={() => setOpen(o => !o)}>
             {/* its name: the index's title, then the current section (a label may be markup, so no aria-label string) */}
-            <span className="vh">{title}: </span><span className="cf-side__mlabel">{items.find(i => i.id === section)?.label ?? title}</span>{CHEV}
+            {/* the section, and while one of its sub-sections is read that one after it, "Mains syllabus › Essay" (user 2026-12-21, "the h2
+                should also be visible there when scrolling"): the section gives way (ellipsis) before the sub-section does */}
+            <span className="vh">{title}: </span>
+            <span className="cf-side__mlabel">
+              <span className="cf-side__msec">{items.find(i => i.id === section)?.label ?? title}</span>
+              {active !== section && flat.find(i => i.id === active)?.sub && (
+                <><span className="cf-side__msep" aria-hidden="true">›</span><span className="vh">, </span><span className="cf-side__mcur">{flat.find(i => i.id === active).label}</span></>
+              )}
+            </span>{CHEV}
           </button>
           <ul id="cfSideMenu" className="cf-side__mlist" data-lenis-prevent hidden={!open}>
+            {/* the sections and, under each, its sub-sections as the desktop list has them (user 2026-12-21, "we need to show the h1 h2
+                hierarchy here"): the section being read is brand with the bar, or ink 600 when one of its sub-sections is (data-within) */}
             {items.map(i => (
               <li key={i.id}>
-                <a href={`#${hashKey}=${i.id}`} aria-current={section === i.id ? 'true' : undefined} onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
+                <a href={`#${hashKey}=${i.id}`} aria-current={active === i.id ? 'true' : undefined} data-within={section === i.id && active !== i.id ? '' : undefined}
+                  onClick={e => { e.preventDefault(); pick(i.id); }}>{i.label}</a>
+                {i.children?.length > 0 && (
+                  <ul className="cf-side__msub">
+                    {i.children.map(c => (
+                      <li key={c.id}>
+                        <a href={`#${hashKey}=${c.id}`} aria-current={active === c.id ? 'true' : undefined} onClick={e => { e.preventDefault(); pick(c.id); }}>{c.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

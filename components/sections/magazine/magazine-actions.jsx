@@ -12,7 +12,9 @@
 
 const SVG = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' };
 export const READ_I = <svg {...SVG}><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>;
-export const DOWNLOAD_I = <svg {...SVG}><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>;
+// the download glyph, drawn 1.5 units (about 1px in a disc) above the box's middle (user 2026-12-22, "fix the icon alignment": centred by
+// its box, the arrowhead and base line weigh it down, so it read low in its disc)
+export const DOWNLOAD_I = <svg {...SVG}><path d="M12 2.5v11" /><path d="m7 8.5 5 5 5-5" /><path d="M5 18.5h14" /></svg>;
 // a disc button carrying the download glyph (discIcons={DL_DISC}) rolls it down on hover, not sideways as the arrow does (buttons.css
 // rolls on X): the GS Mains Probable hero's Download Part buttons and edition cards (user 2026-12-08)
 export const DL_DISC = [DOWNLOAD_I, DOWNLOAD_I];

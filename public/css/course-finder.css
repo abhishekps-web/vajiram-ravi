@@ -21,7 +21,8 @@
 .cf-search input::-webkit-search-cancel-button { display: none; }
 .cf-search input:hover { box-shadow: 0 0 0 1px rgba(194, 65, 12, .5); }
 .cf-search input:focus-visible { outline: 0; box-shadow: 0 0 0 1.5px var(--brand); }
-.cf-search__x { position: absolute; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 20px; line-height: 1; cursor: pointer; }
+/* the clear button a little bigger (user 2026-12-22, "this icon can be a bit big"; 28px and a 20px × before), every search box */
+.cf-search__x { position: absolute; right: 4px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0 0 2px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 26px; line-height: 1; cursor: pointer; }
 .cf-search__x:hover { background: #FDF1E4; color: var(--brand); }
 .cf-fbtn { display: none; position: relative; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16); color: var(--brand); cursor: pointer; }
 .cf-fbtn--wide { width: auto; gap: 10px; padding: 0 18px; border-radius: 999px; font: 600 15px/1 var(--f); color: var(--ink); }   /* a bar without search (the magazine archive, user 2026-12-05): on phones the filters are one labelled pill, not a lone circle */
@@ -258,6 +259,13 @@
 .cf-rail .cf-card { animation: none; }
 .cf-side__menu { display: none; }   /* SideIndex `menu`: phones and tablets only (below) */
 @keyframes cfMenuIn { from { opacity: 0; translate: 0 -6px; } }
+/* the category pages' no-results magnifying glass (ChoiceNone, course/choice-tabs.jsx; user 2026-12-22, "add a 3d magnifying glass … that
+   look real"): it hovers, rising 5px and tilting a little, its shadow on the ground shrinking and fading as it rises; still under reduced motion */
+@keyframes cfMagFloat { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -5px; rotate: 3deg; } }
+@keyframes cfMagShadow { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .82; opacity: .6; } }
+.cf-mag__glass { transform-box: fill-box; transform-origin: 40% 40%; animation: cfMagFloat 4.2s ease-in-out infinite; }
+.cf-mag__shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: cfMagShadow 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cf-mag__glass, .cf-mag__shadow { animation: none; } }
 @media (max-width: 1023px) {
   .cf-cols { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
   /* the category pills: a second sticky row under the filter bar; the row runs off the screen edge so it reads as scrollable */
@@ -294,10 +302,20 @@
      sections drop down under it on the page ground: 46px rows on hairlines, the current one brand 600 with a 3px brand bar at its left */
   .cf-side--menu .cf-side__tabwrap { display: none; }
   .cf-side__menu { display: block; position: relative; padding: 0 var(--px); }
-  .cf-side__prog { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(194, 65, 12, .12); pointer-events: none; }
+  .cf-side__prog { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(194, 65, 12, .12); pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); }
+  /* the line only once the bar is stuck under the header (data-stuck, SideIndex; user 2026-12-21, "the progress line should only be seen
+     when the header and the dropdown touches"): at rest in the page it was a stray rule above the bar */
+  .cf-side--menu[data-stuck] .cf-side__prog { opacity: 1; }
   .cf-side__prog > span { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: 0 50%; }
   .cf-side__mbtn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 48px; margin: 0; padding: 3px 0 0; border: 0; background: none; font: 600 15px/1.2 var(--f); color: var(--ink); text-align: left; cursor: pointer; }
-  .cf-side__mlabel { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cf-side__mlabel { display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap; }
+  .cf-side__msec { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* the sub-section being read after its section (SideIndex; user 2026-12-21, "the h2 should also be visible there when scrolling"):
+     the section turns body grey 500, a quiet chevron, the sub-section ink 600; the section shortens first, then the sub-section */
+  .cf-side__mlabel:has(.cf-side__mcur) .cf-side__msec { flex: 0 100 auto; font-weight: 500; color: var(--body); min-width: 3.5em; }
+  .cf-side__msep { flex: none; color: #B59C87; font-weight: 500; }
+  .cf-side__mcur { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; animation: cfMenuIn .22s var(--ease, ease); }
+  @media (prefers-reduced-motion: reduce) { .cf-side__mcur { animation: none; } }
   .cf-side__mbtn svg { flex: none; width: 18px; height: 18px; color: var(--brand); transition: rotate .25s var(--ease, ease); }
   .cf-side__menu[data-open] .cf-side__mbtn svg { rotate: 180deg; }
   .cf-side__mbtn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 6px; }
@@ -307,6 +325,14 @@
   .cf-side__mlist li:last-child a { border-bottom: 0; }
   .cf-side__mlist a::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: transparent; }
   .cf-side__mlist a[aria-current="true"] { color: var(--brand); font-weight: 600; }
+  /* sub-sections under their section (SideIndex items' children; the syllabus page, user 2026-12-21, "we need to show the h1 h2
+     hierarchy here"): indented 30px, 40px rows in 14.5px, no hairline between them, the group's last row closing it with the list's line */
+  .cf-side__msub { margin: -4px 0 0; padding: 0 0 6px; list-style: none; border-bottom: 1px solid rgba(45, 18, 4, .07); }
+  .cf-side__mlist li:has(> .cf-side__msub) > a { border-bottom: 0; }
+  .cf-side__mlist li:last-child > .cf-side__msub { border-bottom: 0; }
+  .cf-side__msub a { min-height: 40px; padding-left: 30px; border-bottom: 0; font-size: 14.5px; }
+  .cf-side__msub a::before { left: 16px; top: 10px; bottom: 10px; }
+  .cf-side__mlist a[data-within] { color: var(--ink); font-weight: 600; }
   .cf-side__mlist a[aria-current="true"]::before { background: var(--brand); }
   .cf-side__mlist a:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 6px; }
   @media (hover: hover) { .cf-side__mlist a:hover { color: var(--ink); } }

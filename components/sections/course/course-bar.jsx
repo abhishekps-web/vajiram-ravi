@@ -1,5 +1,6 @@
 import Button from '@/components/ui/button';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
+import { notifyBatch } from '@/components/sections/course/fee-card';
 import CourseTabs, { TABS_BG } from './course-tabs';
 
 export default function CourseBar({ v, chapters }) {
@@ -27,7 +28,9 @@ export default function CourseBar({ v, chapters }) {
         </div>
         <div className="cu:flex cu:items-center cu:gap-4 cu:shrink-0 cu:min-[1101px]:hidden cu:max-[640px]:hidden" data-bar-end>
           {v.price && <b className="cu:[font:700_18px/1_var(--f)] cu:max-[480px]:hidden">{v.price.fig}</b>}
-          <Button href="/#contact" size="sm" iconEnd="arrow" data-talk="">{P.card.primary}</Button>
+          {v.notify
+            ? <Button href="/#contact" size="sm" iconEnd="arrow" data-talk="notify" data-prog={v.title} data-batch={notifyBatch(v)}>{P.card.notify}</Button>
+            : <Button href="/#contact" size="sm" iconEnd="arrow" data-talk="">{P.card.primary}</Button>}
         </div>
       </div>
       {chapters.length > 1 && (

@@ -51,9 +51,7 @@ export default function Page() {
           (its padding dropped on that side, as on /fee-structure), the line under the title, Talk to a counsellor on phones */}
       <main id="top" className={`${ARTICLE_MAIN} cu:min-[1024px]:[&_#articleHero]:py-0! cu:min-[1024px]:[&_#articleHero]:pr-0! cu:[&_#articleHero_div:has(>img)]:rounded-none!`}>
         <ArticleHero a={A} author={AUTHOR} align="left" size="course" rule inner={PHOTO_HERO_INNER}
-          media={<img src={A.hero.src} srcSet={A.hero.srcSet} sizes="(min-width: 1024px) 40vw, 100vw" alt={A.hero.alt} width={A.hero.width} height={A.hero.height} loading="eager" decoding="async" className="cu:aspect-[16/10]" />}>
-          <HeroCounsellor />
-        </ArticleHero>
+          media={<img src={A.hero.src} srcSet={A.hero.srcSet} sizes="(min-width: 1024px) 40vw, 100vw" alt={A.hero.alt} width={A.hero.width} height={A.hero.height} loading="eager" decoding="async" className="cu:aspect-[16/10]" />} cta={<HeroCounsellor />} />
         <ArticlePage a={A} menu share faqFirst />
       </main>
       <Footer />

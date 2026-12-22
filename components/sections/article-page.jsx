@@ -7,6 +7,7 @@ import ShareArticle from '@/components/ui/share-article';
 import { FaqList } from '@/components/ui/faq';
 import { HeroRule } from '@/components/sections/text-page';
 import { VideoFacade } from '@/components/sections/magazine/magazine-ui';
+import { DL_DISC, DL_ROLL } from '@/components/sections/magazine/magazine-actions';
 import { UPDATES_BOX, TITLE as UPD_TITLE, LINK as UPD_LINK, DIAMOND, LI as UPD_LI } from '@/components/ui/latest-updates';
 import '@/app/tailwind-sections.css';
 import { ARTICLE_PAGE as P } from '@/lib/data/articles';
@@ -33,7 +34,9 @@ const OL = `cu:grid cu:gap-2 cu:mt-4 cu:mb-0 cu:pl-8 cu:list-[lower-roman] cu:ma
 const NOTE = 'cu:grid cu:gap-2 cu:mt-5 cu:mb-0 cu:px-5 cu:py-4 cu:rounded-(--r-card,8px) cu:bg-[#FBF6EE] cu:border cu:border-solid cu:border-[#EADBC4] cu:border-l-[3px] cu:border-l-(--brand) cu:[&_p]:m-0 cu:[&_p]:[font:400_15px/1.6_var(--f)] cu:[&_p]:text-(--body) cu:[&_strong]:font-semibold cu:[&_strong]:text-(--ink)';
 
 const FIGCAP = 'cu:mt-2.5 cu:[font:400_14px/1.5_var(--f)] cu:text-[#6B5A4E]';
-const TABLE_BOX = 'cu:mt-5 cu:overflow-x-auto cu:overflow-y-hidden cu:rounded-[12px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:[scrollbar-width:thin]';
+// no bounce at either end of the sideways scroll (user 2026-12-21, "when scrolling to left and right there is a bounce to it remove the
+// bounce"): overscroll-behavior-x none stops the stretch / rubber band and the swipe passing on to the page
+const TABLE_BOX = 'cu:mt-5 cu:overflow-x-auto cu:overflow-y-hidden cu:overscroll-x-none cu:rounded-[12px] cu:border cu:border-solid cu:border-[#EADBC4] cu:bg-white cu:[scrollbar-width:thin]';
 const TABLE = 'cu:w-full cu:min-w-[640px] cu:border-collapse cu:text-left cu:[font:400_15px/1.45_var(--f)] cu:text-(--body)';
 const TH = 'cu:px-4 cu:py-3 cu:bg-(--brand) cu:border-0 cu:[font:600_12px/1.2_var(--f)] cu:tracking-[.1em] cu:uppercase cu:text-white cu:whitespace-nowrap';
 const TD = 'cu:px-4 cu:py-3 cu:align-top cu:border-0 cu:border-b cu:border-solid cu:border-[#F1E6D6] cu:[transition:background-color_.25s_var(--ease)]';
@@ -168,7 +171,10 @@ function Block({ b }) {
               <a className={`${STRETCH} cu:[font:600_16.5px/1.35_var(--f)] cu:text-(--ink) cu:fine:group-hover:text-(--brand) cu:[transition:color_.3s_var(--ease)]`} href={h} target="_blank" rel="noopener">{t}<span className="cu:sr-only">, {P.download} {P.newTab}</span></a>
             </span>
             <span className="cu:relative cu:z-[1] cu:ml-auto cu:shrink-0">
-              <Button size="xs" iconEnd="arrow" href={h} target="_blank" tabIndex={-1} aria-hidden="true">{P.downloadBtn}</Button>
+              {/* the header's "Let's talk" button (primary, sm, no drop shadow; user 2026-12-21, "use the button like this for download") with
+                  the download glyph rolling down in its white disc, its own width on phones (`btn--fit`): the phone rule's centred grid left
+                  "Download" pressed against its disc (user 2026-12-21, "work on the buttons"; an outline xs for a turn) */}
+              <Button size="sm" shadow={false} discIcons={DL_DISC} className={`btn--fit ${DL_ROLL}`} href={h} target="_blank" tabIndex={-1} aria-hidden="true">{P.downloadBtn}</Button>
             </span>
           </li>
         ))}
@@ -198,13 +204,15 @@ function Section({ id, title, children }) {
 // `align` and `media` pass through to PageHero: /accomodation-pg-near-vajiram has the fee structure page's hero, left aligned with the
 // About page's building photograph at the right (user 2026-12-09, "update the same hero to accommodation and fee structure as well")
 // `size` passes through too ("course": the course detail page's title and lede sizes, /accomodation-pg-near-vajiram; user 2026-12-09)
-// `inner`, `rule` (the hairline under the title, HeroRule) and `children` (after the byline) for the fee structure page's photo hero
-// (text-page.jsx PHOTO_HERO_INNER / HeroCounsellor; /upsc-syllabus, user 2026-12-21)
-export function ArticleHero({ a, author, align, media, size, inner, rule = false, children }) {
+// `inner`, `rule` (the hairline under the title, HeroRule), `cta` (between the title and the line: the photo hero's HeroCounsellor, user
+// 2026-12-21, "the button should be on top of the line and under the h1 text") and `children` (after the byline) for the fee structure
+// page's photo hero (text-page.jsx PHOTO_HERO_INNER / HeroCounsellor; /upsc-syllabus, user 2026-12-21)
+export function ArticleHero({ a, author, align, media, size, inner, rule = false, cta, children }) {
   const left = align === 'left';
   return (
     <>
       <PageHero id="articleHero" align={align} size={size} media={media} crumbs={[['/', 'Home'], [a.href, a.crumb]]} title={a.title} inner={inner ?? (a.cover ? 'cu:pb-14 cu:max-[760px]:pb-10' : undefined)}>
+        {cta}
         {rule && <HeroRule centred={!left} />}
         <span className={`${META} ${left ? 'cu:justify-start!' : ''}`}>
           {/* on phones (one line needs about 390px) the author is its own line, the date and read time the second, so no diamond
@@ -291,8 +299,9 @@ export default function ArticlePage({ a, wide = false, share = false, menu = fal
             {!faqFirst && faqs}
           </article>
           {/* with `wide` (accommodation), as the disclaimer and fee structure: on phones and tablets the side card is hidden, so the
-              Talk to us card closes the article (user 2026-12-09, "optimize the 3 pages for mobile") */}
-          {wide && (
+              Talk to us card closes the article (user 2026-12-09, "optimize the 3 pages for mobile"); with `menu` too (/upsc-syllabus, user
+              2026-12-21, "this banner is missing in the upsc syllabus", as on Grievance Redressal) */}
+          {(wide || menu) && (
             <div className="cf-help cu:mt-10 cu:max-[1023px]:grid! cu:min-[1024px]:hidden!">
               <p className="cf-help__k">{P.help.k}</p>
               <p className="cf-help__t">{P.help.t}</p>

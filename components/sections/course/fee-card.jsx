@@ -5,15 +5,25 @@ import { whatsappAbout } from '@/lib/data/contact';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 import '@/app/tailwind-sections.css';
 
-// the brochure as a small banner at the very top of the card, above the cover, 12px in as the cover is (user 2026-12-21, "place the banner
-// here"; for a turn it was under the cover, at the top of the body; "this should be not as a button but a small banner", after "rearrange this to the top of the card and it should have a pill shape and it should be placed inside the card";
-// it was a white pill on the cover for a turn, and a sand strip at the card's foot before that): a slim rounded sand strip, the small
-// brochure booklet (its back page tilting out on hover), "Download brochure", and a white disc with the
-// brand download glyph that rolls down on hover; the whole strip opens the brochure form. Above the cover, it stays when the cover collapses.
+// the brochure as a tab tucked behind the card's top, on the Who it's for panel's paper (`--paper`: #FBF7EC with its grain, the hairline
+// and inner white line of `paper-card`; user 2026-12-22, "can we use this colour for the banner?"; sand #F6E6D2 before) (user 2026-12-22, "we need to change the layout of the banner to like this": a sketch of
+// a darker rounded card behind a lighter one, its top showing above): a sand strip, the card's width and top corners, whose foot runs one
+// card radius under the white card, so 48px of it shows above the card and its colour fills round the card's rounded top corners. The
+// small brochure booklet (its back page tilting out on hover), "Download brochure", and a white disc with the brand download glyph that
+// rolls down on hover; a soft shadow up from the card's top edge lays the card over it (user 2026-12-22, "can we add a small amount of
+// shadow here": the third value in the card's shadow, 0 -5px 12px -6px at .16); the whole strip opens the brochure form, and on a mouse it rises 3px out from behind the card. It stays hidden
+// behind the card (its 48px kept, so the card never moves) until the hero's own Get brochure button has scrolled away under the header,
+// then slides up out from behind the card, and back down when that button returns (user 2026-12-22, "at initial state the banner will not
+// be visible, since we already show the get brochure in the hero … when we scroll past the hero the banner can pop up"; `initCourseCard`
+// sets data-on and lifts inert). Its content runs edge to edge (centred for a turn, user 2026-12-22, then "revert the alignment change"). Before: a rounded
+// banner inside the card, above the cover (user 2026-12-21, "place the banner here"), a white pill on the cover, a strip at the foot.
+// the batch line the notify pop-up keeps for a notify page: its mode, as the listings' badge sends "Classroom, …"
+export const notifyBatch = (v) => [v.strip?.find((f) => f.k === 'mode')?.val, P.card.notifySoon].filter(Boolean).join(', ');
+
 function Brochure({ course }) {
   if (!course.brochure) return null;
   return (
-    <button type="button" className="cu:group/bro cu:flex cu:items-center cu:gap-3 cu:w-full cu:m-0 cu:ps-3 cu:pe-1.5 cu:py-1.5 cu:rounded-full cu:border cu:border-solid cu:border-[#F0E0CB] cu:bg-[#FDF4E8] cu:text-left cu:cursor-pointer cu:[transition:background-color_.3s_var(--ease),border-color_.3s_var(--ease)] cu:fine:hover:bg-[#FBEAD6] cu:fine:hover:border-[#E9CDAE] cu:active:bg-[#FBEAD6] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand)" data-brochure-open="">
+    <button type="button" className="cu:group/bro cu:relative cu:z-0 cu:flex cu:items-center cu:gap-3 cu:w-full cu:m-0 cu:mb-[calc(var(--r-box,16px)*-1)] cu:ps-4 cu:pe-2 cu:pt-2 cu:pb-[calc(var(--r-box,16px)+8px)] cu:rounded-t-[var(--r-box,16px)] cu:border-0 cu:[background:var(--paper)] cu:shadow-[0_0_0_1px_rgba(120,95,55,.16),inset_0_0_0_1px_rgba(255,255,255,.7),0_10px_26px_-18px_rgba(60,25,5,.35)] cu:text-left cu:cursor-pointer cu:[translate:0_48px] cu:opacity-0 cu:pointer-events-none cu:[transition:background-color_.3s_var(--ease),translate_.45s_cubic-bezier(.2,.8,.2,1),opacity_.25s_var(--ease)] cu:data-[on]:[translate:0_0] cu:data-[on]:opacity-100 cu:data-[on]:pointer-events-auto cu:fine:data-[on]:hover:[background:linear-gradient(rgba(120,95,55,.07),rgba(120,95,55,.07)),var(--paper)] cu:fine:data-[on]:hover:[translate:0_-3px] cu:active:[background:linear-gradient(rgba(120,95,55,.07),rgba(120,95,55,.07)),var(--paper)] cu:motion-reduce:transition-none cu:focus-visible:outline-2 cu:focus-visible:-outline-offset-2 cu:focus-visible:outline-(--brand)" inert data-brochure-open="" data-brochure-tab="">
       <svg className="cu:shrink-0 cu:w-[22px] cu:h-[26px] cu:overflow-visible" viewBox="0 0 34 40" fill="none" aria-hidden="true" focusable="false">
         <rect x="6" y="3" width="25" height="34" rx="2.5" fill="#fff" stroke="#E9CDAE" className="cu:origin-bottom-left cu:[transform-box:fill-box] cu:[transition:rotate_.45s_var(--ease)] cu:fine:group-hover/bro:rotate-[9deg] cu:motion-reduce:transition-none" />
         <rect x="3" y="3" width="25" height="34" rx="2.5" fill="#C2410C" />
@@ -34,8 +44,11 @@ export default function CourseFeeCard({ course, className = '', style }) {
   const [day, mon] = course.start?.label === 'Batch starts' ? course.start.val.split(' ') : [];
   const startsOn = mon && P.card.starts(`${mon} ${day}`);
   return (
-    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border-0 cu:shadow-[0_20px_42px_-24px_rgba(60,25,5,.28),0_6px_14px_-8px_rgba(60,25,5,.14)] ${className}`} style={style} aria-label={P.card.fee} data-course-card>
-      {course.brochure && <div className="cu:px-3 cu:pt-3"><Brochure course={course} /></div>}
+    // below 1101px the card is pulled 16px up under the hero's facts strip (CARD_PLACE, course-detail.jsx); with the tab on it, 28px down
+    // so the whole tab shows, 12px under the strip
+    <div className={`cu:relative ${course.brochure ? 'cu:max-[1100px]:mt-7' : ''} ${className}`}>
+    <Brochure course={course} />
+    <aside className={`rv cu:@container cu:relative cu:z-1 cu:overflow-hidden cu:rounded-(--r-box,16px) cu:bg-white cu:border-0 cu:shadow-[0_20px_42px_-24px_rgba(60,25,5,.28),0_6px_14px_-8px_rgba(60,25,5,.14),0_-5px_12px_-6px_rgba(60,25,5,.16)]`} style={style} aria-label={P.card.fee} data-course-card>
       {course.photo?.src && (
         <div className="cu:grid cu:grid-rows-[1fr] cu:min-[1101px]:[transition:grid-template-rows_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:grid-rows-[0fr]" data-course-photo>
           <figure className="cu:group cu:relative cu:block cu:min-h-0 cu:overflow-hidden cu:m-0 cu:px-3 cu:pt-3 cu:min-[1101px]:[transition:padding-top_.6s_cubic-bezier(.4,0,.2,1)] cu:motion-reduce:transition-none cu:min-[1101px]:in-data-[scrolled]:pt-0">
@@ -117,7 +130,7 @@ export default function CourseFeeCard({ course, className = '', style }) {
           {course.price && !course.addon && (
             <p className="cu:flex cu:items-baseline cu:flex-wrap cu:gap-x-2 cu:m-0"><b className="cu:[font:700_34px/1.1_var(--f)] cu:tracking-[-.01em] cu:text-(--ink)">{course.price.fig}</b><span className="cu:[font:500_14px/1.3_var(--f)] cu:text-(--body)">{course.price.note}</span></p>
           )}
-          {!course.price && <p className="cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body)">{P.card.feeNote}</p>}
+          {!course.price && <p className="cu:m-0 cu:[font:400_var(--body-fs)/var(--body-lh)_var(--f)] cu:text-(--body)">{course.notify ? P.card.notifyNote : P.card.feeNote}</p>}
           {course.start && !course.modes && <p className="cu:inline-flex cu:items-center cu:gap-2 cu:mt-3 cu:mb-0 cu:px-3 cu:py-1.5 cu:rounded-full cu:bg-[#FDEBDD] cu:text-[#7A2A0A] cu:[font:600_13.5px/1.2_var(--f)] cu:[&_svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span>{course.start.label}: {course.start.val}</span></p>}
           {course.facts.length > 0 && (
             <dl className="cu:grid cu:grid-cols-[auto_minmax(0,1fr)] cu:gap-x-4 cu:gap-y-2.5 cu:mt-5 cu:mb-0 cu:[font:400_14.5px/1.45_var(--f)]">
@@ -134,14 +147,19 @@ export default function CourseFeeCard({ course, className = '', style }) {
                 a counsellor, next to Enrol now", as on the approved page); the next start moved from Enrol now's label to the line under
                 them, which two buttons side by side leave no room for */}
             <div className="cu:grid cu:grid-cols-2 cu:gap-2.5">
-              <Button href="/#contact" fullWidth shadow={false} data-talk="">{P.card.primary}</Button>
+              {/* the notify page (`course.notify`): Notify me, the Talk to us pop-up in its notify mode for this course, as the listings' badge */}
+              {course.notify
+                ? <Button href="/#contact" fullWidth shadow={false} data-talk="notify" data-prog={course.title} data-batch={notifyBatch(course)}>{P.card.notify}</Button>
+                : <Button href="/#contact" fullWidth shadow={false} data-talk="">{P.card.primary}</Button>}
               <Button href="/#contact" variant="outline" fullWidth shadow={false} data-talk="expert">{P.card.secondary}</Button>
             </div>
-            <p className="cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)">{startsOn && <>{startsOn}{' · '}</>}<b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>
+            {/* not on the notify page (user 2026-12-22, "remove this": "980,876 already enrolled" under Notify me) */}
+            {!course.notify && <p className="cu:mt-2.5 cu:mb-0 cu:text-center cu:[font:400_14px/1.4_var(--f)] cu:text-(--body) cu:[&_b]:font-semibold cu:[&_b]:text-(--ink)">{startsOn && <>{startsOn}{' · '}</>}<b>{P.card.enrolled.fig}</b> {P.card.enrolled.label}</p>}
           </div>
         </div>
       </div>
     </aside>
+    </div>
   );
 }
 
@@ -173,6 +191,14 @@ export function initCourseCard() {
     const on = tabs ? tabs.getBoundingClientRect().top - parseFloat(getComputedStyle(tabs).top) <= 1 : scrollY > 8;
     if (tabs && on !== tabs.hasAttribute('data-stuck')) tabs.toggleAttribute('data-stuck', on);
     const folded = false;
+    // the brochure tab shows once the hero's visible brochure button (the desktop one or the pair's, below 1101px) is above the header's foot
+    const tab = document.querySelector('[data-brochure-tab]');
+    if (tab) {
+      const hero = [...document.querySelectorAll('#course [data-brochure-open]:not([data-brochure-tab])')].find((b) => b.offsetParent && !b.closest('[data-course-card]'));
+      const foot = (document.querySelector('#nav')?.getBoundingClientRect().bottom) || 80;
+      const show = !hero || hero.getBoundingClientRect().bottom < foot;
+      if (show !== tab.hasAttribute('data-on')) { tab.toggleAttribute('data-on', show); tab.inert = !show; }
+    }
     const sum = card.querySelector('[data-course-sum]');
     const photo = card.querySelector('[data-course-photo]');
     if (sum && sum.inert === folded) sum.inert = !folded;
@@ -199,7 +225,8 @@ export function CourseDock({ v }) {
   const plan = v.addon?.[0];
   const fee = plan?.fig ?? v.price?.fig;
   const pick = Boolean(v.modes || v.addon);
-  const sel = [mode?.label, plan?.label].filter(Boolean).join(' · ') || v.start?.val;
+  // the notify page: "Batch opening soon" over the course's mode, in the price's place
+  const sel = v.notify ? (v.strip?.find((f) => f.k === 'mode')?.val ?? '') : [mode?.label, plan?.label].filter(Boolean).join(' · ') || v.start?.val;
   const feeLine = fee ? `${fee} ${P.card.gst}` : P.card.noFee;
   return (
     <>
@@ -266,9 +293,11 @@ export function CourseDock({ v }) {
               </span>
             </button>
           ) : (
-            <p className="cu:min-w-0 cu:grid cu:gap-px cu:m-0 cu:pl-1 cu:pr-2"><span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className="cu:[font:700_21px/1.1_var(--f)] cu:tracking-[-.015em] cu:tabular-nums cu:text-(--ink)">{fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body) cu:max-[349px]:hidden">{P.card.gst}</span>}</span><span className="cu:block cu:truncate cu:[font:500_13px/1.35_var(--f)] cu:text-(--body)">{sel}</span></p>
+            <p className="cu:min-w-0 cu:grid cu:gap-px cu:m-0 cu:pl-1 cu:pr-2"><span className="cu:flex cu:items-baseline cu:gap-1.5 cu:whitespace-nowrap"><span className={v.notify ? 'cu:[font:700_16px/1.2_var(--f)] cu:text-(--ink)' : 'cu:[font:700_21px/1.1_var(--f)] cu:tracking-[-.015em] cu:tabular-nums cu:text-(--ink)'}>{v.notify ? P.card.notifySoon : fee ?? P.card.noFee}</span>{fee && <span className="cu:[font:400_12.5px/1.3_var(--f)] cu:text-(--body) cu:max-[349px]:hidden">{P.card.gst}</span>}</span><span className="cu:block cu:truncate cu:[font:500_13px/1.35_var(--f)] cu:text-(--body)">{sel}</span></p>
           )}
-          <Button href="/#contact" shadow={false} fullWidth tabIndex={-1} className="cu:[--btn-px:12px]!" data-talk="">{P.card.primary}</Button>
+          {v.notify
+            ? <Button href="/#contact" shadow={false} fullWidth tabIndex={-1} className="cu:[--btn-px:12px]!" data-talk="notify" data-prog={v.title} data-batch={notifyBatch(v)}>{P.card.notify}</Button>
+            : <Button href="/#contact" shadow={false} fullWidth tabIndex={-1} className="cu:[--btn-px:12px]!" data-talk="">{P.card.primary}</Button>}
           {/* WhatsApp lives in the bar, not floating over the page (client feedback, user 2026-12-16): WhatsApp's own green with the white glyph, user "use the same green and white" */}
           <Button variant="outline" shadow={false} iconOnly iconStart={WA_ICON} label={D.whatsapp} href={whatsappAbout(v.title)} target="_blank" rel="noopener" tabIndex={-1} className="cu:[--btn-bg:#25D366]! cu:[--btn-fg:#fff]! cu:[--btn-edge:inset_0_0_0_0_transparent]! cu:[--btn-bg-hover:#1EBE5A]! cu:[--btn-edge-hover:inset_0_0_0_0_transparent]! cu:[--btn-ring:0_0_0_2px_#fff,0_0_0_4.5px_#128C4A]! cu:[--btn-ic:26px]!" data-dock-wa="" />
         </div>

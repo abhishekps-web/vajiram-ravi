@@ -46,17 +46,25 @@ const NAME = 'cu:[font:600_16px/1.4_var(--f)] cu:max-[640px]:text-[15px] cu:text
 const P_TXT = `cu:mt-4 cu:mb-0 ${T_BODY} cu:max-w-none!`;
 // a small grey label: what a fee covers ("GS + CSAT"), the duration line
 const TAG = 'cu:[font:400_13px/1.4_var(--f)] cu:text-[#6B5A4E]';
-const HOURGLASS = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-3.5 cu:shrink-0 cu:text-(--brand)"><path d="M12 12C15.866 12 19 8.86599 19 5H5C5 8.86599 8.13401 12 12 12ZM12 12C15.866 12 19 15.134 19 19H5C5 15.134 8.13401 12 12 12Z" /><path d="M5 2L12 2L19 2" /><path d="M5 22H12L19 22" /></svg>;
+// the duration icon of the course page's stats (course/hero.jsx FACT_ICON.dur: its stroke, size and brand colour; user 2026-12-21, "use
+// the same icon as the icon in the stats of the course detail page"; a filled hourglass before)
+const HOURGLASS = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="cu:size-4 cu:shrink-0 cu:text-(--brand) cu:translate-y-[-1px]"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 4.5 5.5 4.5 9s-4.5 4.5-4.5 9M16.5 3c0 4.5-4.5 5.5-4.5 9s4.5 4.5 4.5 9" /></svg>;
 
 // one mode's fees: each amount on its own line, what it covers beside it (under it where the column is narrow)
 function Fees({ fees, T }) {
   if (!fees) return <span className="cu:text-[#8A776A] cu:[font:400_14px/1.45_var(--f)]">{T.notOffered}</span>;
   // no figure: a dash, as the live page shows it (it was "Fee on request", which the live page does not say)
   if (!fees[0][0]) return <><span aria-hidden="true" className="cu:text-[#8A776A]">{T.none}</span><span className={SR}>{T.noneSr}</span></>;
+  // a note under its amount ("with evaluation") makes each pair two lines, so the pairs sit 10px apart, not 4px
+  const below = l => l && !/^GS\b/.test(l);
+  const gap = fees.some(([, l]) => below(l)) ? 'cu:[&+&]:mt-2.5' : 'cu:[&+&]:mt-1';
   return fees.map(([m, l]) => (
-    <span key={m} className="cu:block cu:[&+&]:mt-1">
+    <span key={m} className={`cu:block ${gap}`}>
       <b className="cu:[font:600_17px/1.4_var(--f)] cu:max-[640px]:text-[15.5px] cu:text-(--ink) cu:whitespace-nowrap">₹{m}</b>
-      {l && <>{' '}<span className={`${TAG} cu:max-[640px]:block`}>{l}</span></>}
+      {/* the papers a fee covers ("GS", "GS + CSAT") beside the amount; every other note ("15% discount", "with evaluation", "Premium",
+          "Self-evaluation") is its own line under it at every width (user 2026-12-21, "this can be added as a second line", then "these
+          as well") */}
+      {l && <>{' '}<span className={`${TAG} ${below(l) ? 'cu:block' : 'cu:max-[640px]:block'}`}>{l}</span></>}
     </span>
   ));
 }
@@ -121,12 +129,26 @@ function FeeTable({ rows, T, caption, mode = 'all' }) {
 // Sticky with the table's head row (user 2026-12-21, "make this sticky too"): the bar sticks where the head row did, on the page ground
 // with 12px above and below, and the head row under it; its height (one row, or two where it wraps) is measured into `--fee-tools-h` on
 // the section, which the head row's sticky top adds. Both let go where the table's section ends.
-const TOOLS_PHONE = String.raw`cu:max-[640px]:gap-2 cu:max-[640px]:py-2 cu:max-[640px]:flex-nowrap cu:max-[640px]:[&_.cf-search]:flex-[1_1_auto] cu:max-[640px]:[&_.cf-search]:min-w-0 cu:max-[640px]:[&_.cf-dd\_\_t]:hidden cu:max-[640px]:[&_.cf-dd\_\_btn>svg]:hidden cu:max-[640px]:[&_.cf-dd\_\_i]:grid cu:max-[640px]:[&_.cf-dd\_\_i]:place-items-center cu:max-[640px]:[&_.cf-dd\_\_i_svg]:size-5 cu:max-[640px]:[&_.cf-dd\_\_btn]:min-w-0 cu:max-[640px]:[&_.cf-dd\_\_btn]:size-10 cu:max-[640px]:[&_.cf-dd\_\_btn]:p-0 cu:max-[640px]:[&_.cf-dd\_\_btn]:justify-center cu:max-[640px]:[&_.cf-dd\_\_btn]:text-(--brand)`;
+// the search box's insides on phones: the magnifier 12px in, the text 34px in, and no room kept for the clear button until there is text
+// to clear, so "Search" fits the 94px box at 320px (user 2026-12-22, "fix this")
+const TOOLS_PHONE = String.raw`cu:max-[640px]:[&_.cf-search>svg]:left-3 cu:max-[640px]:[&_.cf-search_input]:ps-[34px] cu:max-[640px]:[&_.cf-search_input:placeholder-shown]:pe-2.5 cu:max-[640px]:gap-2 cu:max-[640px]:py-2 cu:max-[640px]:flex-nowrap cu:max-[640px]:[&_.cf-search]:flex-[1_1_auto] cu:max-[640px]:[&_.cf-search]:min-w-0 cu:max-[640px]:[&_.cf-dd\_\_t]:hidden cu:max-[640px]:[&_.cf-dd\_\_btn>svg]:hidden cu:max-[640px]:[&_.cf-dd\_\_i]:grid cu:max-[640px]:[&_.cf-dd\_\_i]:place-items-center cu:max-[640px]:[&_.cf-dd\_\_i_svg]:size-5 cu:max-[640px]:[&_.cf-dd\_\_btn]:min-w-0 cu:max-[640px]:[&_.cf-dd\_\_btn]:size-10 cu:max-[640px]:[&_.cf-dd\_\_btn]:p-0 cu:max-[640px]:[&_.cf-dd\_\_btn]:justify-center cu:max-[640px]:[&_.cf-dd\_\_btn]:text-(--brand)`;
 // the course listing's filter icon (filter-bar.jsx, its phone Filters button: two sliders), and its count badge (`.cf-fbtn__n`)
 const SLIDERS = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>;
+// a sort icon for Sort's phone button: lines shortening downwards beside a down arrow
+const SORT_I = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M4 6h9M4 12h6M4 18h3M17 5v14M14 16l3 3 3-3" /></svg>;
 const EDGE = "cu:after:content-[''] cu:after:absolute cu:after:inset-x-0 cu:after:top-full cu:after:h-[11px] cu:after:pointer-events-none cu:after:[background:linear-gradient(90deg,#FFFAF3_1px,transparent_1px,transparent_calc(100%-1px),#FFFAF3_calc(100%-1px))]";
-function FeeTools({ T, query, setQuery, mode, setMode, modes }) {
+function FeeTools({ T, query, setQuery, mode, setMode, modes, sort, setSort, sorts }) {
   const bar = useRef(null);
+  // on phones the search box is 94-143px wide beside the two icon buttons and Enquire, so its prompt is "Search" (user 2026-12-22, "fix
+  // this": "Search courses" was cut to "Search cou"); its name stays "Search courses"
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 640px)');
+    const set = () => setNarrow(mq.matches);
+    set();
+    mq.addEventListener('change', set);
+    return () => mq.removeEventListener('change', set);
+  }, []);
   useEffect(() => {
     const el = bar.current, sec = el?.parentElement;
     if (!el || !sec) return;
@@ -138,10 +160,16 @@ function FeeTools({ T, query, setQuery, mode, setMode, modes }) {
   }, []);
   return (
     <div ref={bar} className={`rv cu:sticky cu:z-[3] cu:top-[var(--fee-head-top)] cu:mt-3 cu:py-3 cu:bg-[#FFFAF3] cu:flex cu:flex-wrap cu:items-center cu:gap-3 cu:[&_.cf-search]:max-w-[420px] cu:max-[640px]:[&_.cf-search]:max-w-none ${TOOLS_PHONE} ${EDGE}`} style={{ '--d': '.06s' }}>
-      <SearchBox value={query} onChange={setQuery} label={T.search} />
+      <SearchBox value={query} onChange={setQuery} label={T.search} placeholder={narrow ? T.searchShort : T.search} />
       <span className="cu:relative cu:flex cu:shrink-0">
         <Dropdown label={T.mode} value={mode} onChange={setMode} items={modes} icon={SLIDERS} />
         {mode !== 'all' && <span className="cf-fbtn__n cu:pointer-events-none cu:min-[640px]:hidden" aria-hidden="true">1</span>}
+      </span>
+      {/* Sort, the course name A to Z or Z to A (user 2026-12-21, "we need to add a sort to filter from A - Z and vice versa"): the course
+          listing's dropdown as Mode is, "Sort: Default order" first (the page's own order, by programme); on phones a 40px round icon
+          button like Mode's, its list opening under it */}
+      <span className="cu:relative cu:flex cu:shrink-0">
+        <Dropdown label={T.sort} value={sort} onChange={setSort} items={sorts} icon={SORT_I} />
       </span>
       <Button variant="outline" size="sm" href="/#contact" data-talk="enquire" ariaLabel={T.enquireLabel} iconEnd="arrow" className="btn--fit cu:mt-0! cu:ml-auto! cu:whitespace-nowrap cu:max-[640px]:hidden!">{T.enquire}</Button>
       <Button variant="outline" size="xs" href="/#contact" data-talk="enquire" ariaLabel={T.enquireLabel} className="btn--fit cu:mt-0! cu:shrink-0 cu:whitespace-nowrap cu:min-[640px]:hidden!">{T.enquire}</Button>
@@ -208,9 +236,15 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
   const T = P.table;
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('all');
-  const shownRows = tables.filter(c => match(c, query, mode));
+  const [sort, setSort] = useState('all');
+  // A to Z by the course name (letters only, case and accents ignored, numbers in order: "2027" before "2028"); the default keeps the
+  // page's order
+  const byName = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  const found = tables.filter(c => match(c, query, mode));
+  const shownRows = sort === 'all' ? found : [...found].sort((a, b) => byName.compare(a.name, b.name) * (sort === 'za' ? -1 : 1));
   const clear = () => { setQuery(''); setMode('all'); };
   const modes = [{ id: 'all', label: T.modeAll }, { id: 'off', label: T.offShort }, { id: 'on', label: T.onShort }];
+  const sorts = [{ id: 'all', label: T.sortDefault }, { id: 'az', label: T.sortAz }, { id: 'za', label: T.sortZa }];
   const [structure, fees, faqs] = P.toc;
   // The fee table (one for both modes, user 2026-12-18; an offline and an online section before, user 2026-12-09), then the
   // introduction and the FAQs, each its own section and entry in On this page. No counts in the index.
@@ -239,7 +273,7 @@ export default function FeeStructurePage({ page: P, tables, faq }) {
                   and the head row under it leave together with the last row; the bar held on to the section's end before, and the head
                   row, pushed up by the table's end, showed as an orange sliver under it; a flex column, so the two margins do not collapse into each other */}
               <div className={shownRows.length ? 'cu:flex cu:flex-col cu:pb-[38px]' : ''}>
-                <FeeTools T={T} query={query} setQuery={setQuery} mode={mode} setMode={setMode} modes={modes} />
+                <FeeTools T={T} query={query} setQuery={setQuery} mode={mode} setMode={setMode} modes={modes} sort={sort} setSort={setSort} sorts={sorts} />
                 <p role="status" className={SR}>{T.count.replace('{n}', shownRows.length).replace('{t}', rows.length)}</p>
                 {shownRows.length
                   ? <FeeTable rows={shownRows} T={T} caption={s.label} mode={mode} />
