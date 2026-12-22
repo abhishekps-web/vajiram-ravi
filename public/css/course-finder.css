@@ -21,8 +21,11 @@
 .cf-search input::-webkit-search-cancel-button { display: none; }
 .cf-search input:hover { box-shadow: 0 0 0 1px rgba(194, 65, 12, .5); }
 .cf-search input:focus-visible { outline: 0; box-shadow: 0 0 0 1.5px var(--brand); }
-/* the clear button a little bigger (user 2026-12-22, "this icon can be a bit big"; 28px and a 20px × before), every search box */
-.cf-search__x { position: absolute; right: 4px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0 0 2px; border: 0; border-radius: 50%; background: transparent; color: var(--body); font-size: 26px; line-height: 1; cursor: pointer; }
+/* the clear button a little bigger (user 2026-12-22, "this icon can be a bit big"; 28px and a 20px × before), every search box; its ×
+   drawn (a 14px SVG cross), so it sits in the exact middle (user 2026-12-22, "fix the icon alignment": the font's × sat off centre), and
+   [hidden] kept hidden: display: grid had overridden it, so the category pages showed × in an empty box */
+.cf-search__x { position: absolute; right: 4px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--body); cursor: pointer; }
+.cf-search__x[hidden] { display: none; }
 .cf-search__x:hover { background: #FDF1E4; color: var(--brand); }
 .cf-fbtn { display: none; position: relative; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .16); color: var(--brand); cursor: pointer; }
 .cf-fbtn--wide { width: auto; gap: 10px; padding: 0 18px; border-radius: 999px; font: 600 15px/1 var(--f); color: var(--ink); }   /* a bar without search (the magazine archive, user 2026-12-05): on phones the filters are one labelled pill, not a lone circle */
@@ -246,7 +249,9 @@
   .cf-card:hover .cf-card__pic img { scale: 1.04; }
   .cf-path:hover::before { scale: 1.08; }
 }
-.cf-card:focus-within { border-color: var(--brand); }
+/* the brand border for keyboard focus only (user 2026-12-22, "there is a red outline in the card without hovering over it or without
+   pressing any button": :focus-within kept it on after a mouse click on Notify me or View course, and when the pop-up gave focus back) */
+.cf-card:has(:focus-visible) { border-color: var(--brand); }
 
 /* cards rise as they scroll in; where scroll-driven animation is missing they are simply there */
 @keyframes cf-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
@@ -257,8 +262,17 @@
 @media (max-width: 1180px) { .cf-cols { gap: 40px; grid-template-columns: 280px minmax(0, 1fr); } }
 .cf-rail__dots { display: flex; justify-content: center; margin-top: 6px; }
 .cf-rail .cf-card { animation: none; }
-.cf-side__menu { display: none; }   /* SideIndex `menu`: phones and tablets only (below) */
+.cf-side__menu, .cf-side__prog { display: none; }   /* SideIndex `menu`: phones and tablets only (below) */
 @keyframes cfMenuIn { from { opacity: 0; translate: 0 -6px; } }
+/* the notify page's bell after "Coming soon. Get notified when the batch opens." (course/hero.jsx; user 2026-12-22, "add a animated bell
+   icon here"): it rings like a pendulum, every swing the same length (280ms) and each smaller than the last, eased in and out at its
+   ends so it slows into every turn and never snaps (user 2026-12-22, "make the animation smooth": swings of 16deg in 160ms, unequal,
+   read as a jerk), then rests; every 4s. The clapper swings with it a beat behind. Still under reduced motion */
+@keyframes cfBellRing { 0%, 46%, 100% { rotate: 0deg; } 6% { rotate: 12deg; } 13% { rotate: -10deg; } 20% { rotate: 7deg; } 27% { rotate: -4.5deg; } 34% { rotate: 2.5deg; } 41% { rotate: -1deg; } }
+@keyframes cfBellClap { 0%, 46%, 100% { translate: 0 0; } 6% { translate: -1.2px 0; } 13% { translate: 1px 0; } 20% { translate: -.7px 0; } 27% { translate: .45px 0; } 34% { translate: -.25px 0; } 41% { translate: .1px 0; } }
+.cf-bell { display: inline-block; transform-origin: 50% 12%; animation: cfBellRing 4s cubic-bezier(.37, 0, .63, 1) .9s infinite; will-change: rotate; }
+.cf-bell__clap { animation: cfBellClap 4s cubic-bezier(.37, 0, .63, 1) .97s infinite; }
+@media (prefers-reduced-motion: reduce) { .cf-bell, .cf-bell__clap { animation: none; } }
 /* the category pages' no-results magnifying glass (ChoiceNone, course/choice-tabs.jsx; user 2026-12-22, "add a 3d magnifying glass … that
    look real"): it hovers, rising 5px and tilting a little, its shadow on the ground shrinking and fading as it rises; still under reduced motion */
 @keyframes cfMagFloat { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -5px; rotate: 3deg; } }
@@ -302,10 +316,12 @@
      sections drop down under it on the page ground: 46px rows on hairlines, the current one brand 600 with a 3px brand bar at its left */
   .cf-side--menu .cf-side__tabwrap { display: none; }
   .cf-side__menu { display: block; position: relative; padding: 0 var(--px); }
-  .cf-side__prog { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(194, 65, 12, .12); pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); }
-  /* the line only once the bar is stuck under the header (data-stuck, SideIndex; user 2026-12-21, "the progress line should only be seen
-     when the header and the dropdown touches"): at rest in the page it was a stray rule above the bar */
-  .cf-side--menu[data-stuck] .cf-side__prog { opacity: 1; }
+  /* the reading-progress line (SideIndex `menu`; user 2026-12-22, "it should usually come under the header … end perfectly before it
+     reaches the footer"): fixed at the header band's foot (--cf-top, where the dropdown bar sticks), the screen's full width, from the top
+     of the page; it was on the bar's own top, shown once the bar stuck */
+  .cf-side__prog { display: block; position: fixed; z-index: 45; left: 0; right: 0; top: var(--cf-top, 68px); height: 3px; background: rgba(194, 65, 12, .12); pointer-events: none; opacity: 0; transition: opacity .25s var(--ease); }
+  /* only once the page is scrolled (data-on from SideIndex; user 2026-12-22, "this should only show when I start to scroll") */
+  .cf-side__prog[data-on] { opacity: 1; }
   .cf-side__prog > span { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: 0 50%; }
   .cf-side__mbtn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 48px; margin: 0; padding: 3px 0 0; border: 0; background: none; font: 600 15px/1.2 var(--f); color: var(--ink); text-align: left; cursor: pointer; }
   .cf-side__mlabel { display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap; }

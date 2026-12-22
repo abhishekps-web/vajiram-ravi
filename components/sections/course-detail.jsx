@@ -63,6 +63,18 @@ export default function CourseDetail({ view: v }) {
         <CourseStrip v={v} />
         <div className={BODY}>
           <CourseTabs chapters={chapters} />
+          {v.notify ? (
+            // the notify page's order (user 2026-12-22, "we need to rearrange the IA as well: overview, who is this for, rankholders,
+            // gallery, why choose this, faq"); How will the programme help you is not in it, so it is left out here
+            <>
+              <CourseOverview v={v} />
+              <CourseFit v={v} />
+              <CourseToppers />
+              <CourseProof />
+              <CourseWhy v={v} />
+              <CourseFaq v={v} />
+            </>
+          ) : (<>
           {/* the order (client fixes 2026-12-07, point 3): the 11-month structure right after the Curriculum, Who it's for just
               before the fee, Why choose after How we compare, the sample pages just before the FAQs */}
           <CourseOverview v={v} />
@@ -85,6 +97,7 @@ export default function CourseDetail({ view: v }) {
           <CourseReader v={v} />
           <CourseMore v={v} />
           <CourseFaq v={v} />
+          </>)}
         </div>
 
         <div className={CARD_PLACE}>

@@ -51,7 +51,7 @@ export default function CourseHero({ v }) {
       <div className="cu:flex cu:flex-col">
       <div className="cu:flex cu:flex-col cu:items-start">
       <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:max-[760px]:mt-[20px] cu:mb-0 cu:max-w-[12.5em] cu:[font:600_clamp(30px,3.2vw,46px)/1.12_var(--f)] cu:tracking-[-.015em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
-      {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-white cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
+      {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-white cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}{v.notify && <>{' '}{BELL}</>}</p>}
       {v.badge && (
         <div className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:mt-5" style={{ '--d': '0.24s' }}>
           <span className="cu:inline-flex cu:items-center cu:h-7 cu:px-3 cu:rounded-md cu:bg-(--brand) cu:text-white cu:[font:700_12px/1_var(--f)] cu:tracking-[.08em] cu:uppercase">{v.badge}</span>
@@ -62,7 +62,8 @@ export default function CourseHero({ v }) {
           <li key={m.icon} className="cu:inline-flex cu:items-center cu:gap-2 cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-[rgba(255,255,255,.82)]">{ICON[m.icon]}<span>{m.sr && <span className="cu:sr-only">{m.sr}: </span>}{m.text}</span></li>
         ))}
       </ul>}
-      {v.rating && (
+      {/* no rating line on the notify page (user 2026-12-22, "remove": the 4.7, stars and reviews under its lede) */}
+      {v.rating && !v.notify && (
         <p className="rv cu:mt-4 cu:mb-0" style={{ '--d': '0.26s' }}>
           <a className="cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:no-underline cu:[font:500_15px/1.3_var(--f)] cu:text-white cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-white" href="#reviews" data-local="">
             <span className="cu:sr-only">{v.rating.sr}</span>
@@ -101,7 +102,8 @@ export default function CourseHero({ v }) {
       </div>
       {v.strip?.length > 1 && (() => { const shown = v.strip.filter((f) => !f.phone).map((f) => f.k).sort((a, b) => ORDER_KEYS.indexOf(a) - ORDER_KEYS.indexOf(b)); const edge = [shown[0], shown.at(-1)];
       // two facts (the notify page's Mode and Medium, user 2026-12-22): the strip fits them, side by side, not spread to the column's ends
-      const few = shown.length < 3; return (
+      // and on the notify page, Mode, Batch starts (Get notified) and Medium, in one compact card (user 2026-12-22)
+      const few = shown.length < 3 || v.notify; return (
         <ul className={`rv cu:relative cu:mt-10 cu:max-[1100px]:mt-6 ${few ? 'cu:min-[761px]:w-fit ' : ''}cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:px-6 cu:py-5 cu:list-none cu:rounded-2xl cu:bg-white cu:shadow-[0_2px_12px_rgba(45,18,4,.08)] cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6 cu:max-[640px]:px-5`} style={{ '--d': '0.3s' }}>
           {v.strip.map((f, i) => (
             <li key={f.k} className={`rv ${FACT_ORDER[f.k] || ''} ${f.phone || few ? '' : SPREAD} ${few ? '' : f.k === edge[0] ? SPREAD_FIRST : f.k === edge[1] ? SPREAD_LAST : ''} cu:group/fact cu:relative cu:min-w-0 cu:pr-8 cu:mr-8 cu:min-[1101px]:pr-[clamp(12px,2.2vw_-_8px,32px)] cu:min-[1101px]:mr-[clamp(12px,2.2vw_-_8px,32px)] cu:border-0 cu:border-solid cu:border-[rgba(42,26,12,.14)] cu:last:pr-0 cu:last:mr-0 cu:min-[761px]:border-r cu:min-[761px]:last:border-r-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:border-r-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
@@ -135,6 +137,16 @@ const FACT_ORDER = {
 // full-width disc button gives way first, so each label keeps 10px from its disc (the Free resources cards' rule, buttons.css #resGrid);
 // one under the other below 360px, as before (with the counsellor's arrow too, user 2026-12-21, they stacked below 460px)
 const PAIR = String.raw`cu:[&_.btn--disc]:[grid-template-columns:minmax(0,var(--btn-disc))_minmax(max-content,1fr)_var(--btn-disc)]! cu:[&_.btn\_\_label]:px-2.5`;
+// the notify page's ringing bell after its "Coming soon" line (user 2026-12-22, "add a animated bell icon here"): the listings' Notify me
+// bell (course-card.jsx), white as the line (user 2026-12-22, "white"; the stars' yellow for a turn), 20px; it rings every few seconds (`.cf-bell`, course-finder.css)
+const BELL = (
+  <span className="cf-bell cu:ml-1 cu:align-[-5px] cu:text-white" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false" className="cu:block cu:overflow-visible">
+      <path d="M18 8.4C18 6.7 17.37 5.07 16.24 3.87C15.12 2.67 13.59 2 12 2C10.41 2 8.88 2.67 7.76 3.87C6.63 5.07 6 6.7 6 8.4C6 15.87 3 18 3 18H21C21 18 18 15.87 18 8.4Z" fill="currentColor" fillOpacity=".25" />
+      <path className="cf-bell__clap" d="M13.73 21C13.55 21.3 13.3 21.55 13 21.73C12.69 21.9 12.35 22 12 22C11.65 22 11.31 21.9 11 21.73C10.7 21.55 10.45 21.3 10.27 21" />
+    </svg>
+  </span>
+);
 const FACT_ICON = {
   mode: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9.5 10.5h5',
   online: 'M3 4.5h18v11H3zM8.5 20h7M12 15.5V20',

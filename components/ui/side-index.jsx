@@ -104,45 +104,30 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
     return () => ro?.disconnect();
   }, [tabs, section]);
 
-  // the menu's progress line, 0 to 1 as the line's scale (set on the element, no re-render): how far through the content the index lists,
-  // not the page (user 2026-12-22, "at initial state it shows a progress which is not logical": measured over the whole page it already
-  // read about 10% when the bar first stuck, the hero being behind it). 0 where the first section sits under the stuck bar (where a pick
-  // lands it), 1 where the last section's end reaches the screen's foot (or the page ends first). It counts from where the bar sticks
-  // (user 2026-12-22, "when I scroll the progress indicator is not showing any progress": on the syllabus page an intro, a paragraph and
-  // its image, runs before the first section, and the line sat at 0 through it); the bar's place in the page is read whenever it is not
-  // stuck, and before that (a page opened part way down) the first section's landing stands in. Each section of the index has an equal
-  // share of the line, filled as it is read (user 2026-12-22, "it starts only at What is the UPSC Syllabus 2027?": by length, the
-  // syllabus page's short first sections moved the 3px line a few pixels, the Mains syllabus most of it); a section runs from where it
-  // lands under the bar to where the next one does, the first from where the bar sticks, the last to the end
+  // the menu's progress line, 0 to 1 as the line's scale (set on the element, no re-render). A reading-progress line under the header
+  // (user 2026-12-22, "it should usually come under the header and it should show progress when scrolled and it should end perfectly
+  // before it reaches the footer"): shown from the top of the page, 0 there and growing with every bit of scroll, full exactly where the
+  // page's <main> ends at the screen's foot, the point the footer starts to show (the footer is a curtain under <main>). Before: on the
+  // dropdown bar's top, shown once the bar stuck, counting the listed sections an equal share each (user 2026-12-22, earlier the same day)
   useEffect(() => {
     if (!menu) return undefined;
-    let raf = 0, home = null;
+    let raf = 0;
     const tick = () => {
       raf = 0;
-      const s = side.current, el = prog.current;
-      if (!s || !el) return;
-      const nodes = items.map((i) => nodeOf(i, prefix)).filter(Boolean);
-      const first = nodes[0], last = nodes[nodes.length - 1];
-      if (!first || !last) return;
-      const top = (n) => n.getBoundingClientRect().top + scrollY;
-      const stick = parseFloat(getComputedStyle(s).top) || 0;
-      if (s.getBoundingClientRect().top > stick + 0.5) home = top(s);
-      const start = home != null ? home - stick : top(first) - (stick + s.offsetHeight + 24);
-      const end = Math.min(top(last) + last.offsetHeight - innerHeight, document.documentElement.scrollHeight - innerHeight);
-      const lands = nodes.map((n, k) => (k ? top(n) - (stick + s.offsetHeight + 24) : start));
-      const stops = [...lands, Math.max(end, lands[lands.length - 1] + 1)];
-      let k = 0;
-      while (k < nodes.length - 1 && scrollY >= stops[k + 1]) k += 1;
-      const span = stops[k + 1] - stops[k];
-      const p = scrollY <= start ? 0 : (k + (span > 0 ? Math.min(1, Math.max(0, (scrollY - stops[k]) / span)) : 1)) / nodes.length;
+      const el = prog.current, main = document.querySelector('main');
+      if (!el || !main) return;
+      const end = main.getBoundingClientRect().bottom + scrollY - innerHeight;
+      const p = end > 0 ? scrollY / end : 1;
       el.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+      // shown only once the page is scrolled (user 2026-12-22, "this should only show when I start to scroll"): its track hidden at the top
+      el.parentElement.toggleAttribute('data-on', scrollY > 2);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
     tick();
     addEventListener('scroll', on, { passive: true });
     addEventListener('resize', on);
     return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
-  }, [menu, ids, prefix]);
+  }, [menu]);
   // the menu closes on a tap outside it and on Esc (focus back on its button)
   useEffect(() => {
     if (!open) return undefined;
@@ -202,6 +187,10 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
   };
 
   return (
+    <>
+    {/* the reading-progress line, fixed under the header below 1024px (course-finder.css), outside the aside, whose reveal transform would
+        hold a fixed child */}
+    {menu && <span className="cf-side__prog" aria-hidden="true"><span ref={prog} /></span>}
     <aside className={`cf-side rv${bar ? ' cf-side--ctabs' : ''}${menu ? ' cf-side--menu' : ''} ${className}`} aria-label={title} style={style} ref={side}>
       <p className="cf-side__k">{title}</p>
       <ul className="cf-side__list" data-lenis-prevent ref={list}>
@@ -241,7 +230,6 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
       )}
       {menu && (
         <div className="cf-side__menu" ref={box} data-open={open ? '' : undefined}>
-          <span className="cf-side__prog" aria-hidden="true"><span ref={prog} /></span>
           <button type="button" className="cf-side__mbtn" aria-expanded={open} aria-controls="cfSideMenu" onClick={() => setOpen(o => !o)}>
             {/* its name: the index's title, then the current section (a label may be markup, so no aria-label string) */}
             {/* the section, and while one of its sub-sections is read that one after it, "Mains syllabus › Essay" (user 2026-12-21, "the h2
@@ -277,5 +265,6 @@ export default function SideIndex({ title, items, prefix = 'cat-', hashKey = 'ca
       )}
       {children}
     </aside>
+    </>
   );
 }

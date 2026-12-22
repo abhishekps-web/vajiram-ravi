@@ -22,7 +22,7 @@ export default function ChoiceTabs({ tabs, counts, copy, controls, none }) {
       <form className="cf-search cu:max-w-[320px]! cu:max-[640px]:max-w-none! cu:max-[640px]:basis-full" role="search" data-choice-search="">
         {SEARCH_ICON}
         <input type="search" placeholder={copy.search} aria-label={copy.search} aria-controls={controls} autoComplete="off" />
-        <button type="button" className="cf-search__x" aria-label={copy.clear} hidden>×</button>
+        <button type="button" className="cf-search__x" aria-label={copy.clear} hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg></button>
       </form>
       {shown.length > 1 && (
         <div className="cf-tabs cu:mt-0!" role="group" aria-label={copy.label}>
