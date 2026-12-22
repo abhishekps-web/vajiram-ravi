@@ -18,7 +18,6 @@ const CC = 'cu:absolute cu:left-px cu:top-px cu:bottom-px cu:z-1 cu:flex cu:item
 const FINE = 'cu:mt-3 cu:mb-0 cu:[font:400_12.5px/1.55_var(--f)] cu:text-[#6B6158] cu:text-pretty';
 const LINK = 'cu:text-(--brand) cu:underline cu:decoration-1 cu:underline-offset-2 cu:[transition:color_.25s_var(--ease)] cu:hover:text-[#9A3412] cu:focus-visible:outline-2 cu:focus-visible:outline-offset-2 cu:focus-visible:outline-(--brand) cu:motion-reduce:transition-none';
 const TEXT_BTN = `${LINK} cu:m-0 cu:p-0 cu:border-0 cu:bg-transparent cu:cursor-pointer cu:[font:600_14.5px/1.5_var(--f)] cu:disabled:text-[#6B6158] cu:disabled:no-underline cu:disabled:cursor-default`;
-const PREVIEW = 'cu:m-0 cu:px-4 cu:py-3 cu:rounded-lg cu:bg-[#FBF5EC] cu:[font:400_13px/1.55_var(--f)] cu:text-[#6B6158] cu:text-pretty';
 const CODE_IN = 'cu:peer cu:absolute cu:inset-0 cu:z-2 cu:block cu:size-full cu:m-0 cu:p-0 cu:border-0 cu:opacity-0 cu:cursor-text cu:[font:400_16px/1_var(--f)]';
 const CELLS = 'cu:grid cu:grid-cols-6 cu:gap-2 cu:peer-focus:[&>[data-now]]:border-(--brand) cu:peer-focus:[&>[data-now]]:shadow-[inset_0_0_0_1px_var(--brand)] cu:peer-aria-invalid:[&>span]:border-[#C0362C]';
 const CELL = 'cu:grid cu:place-items-center cu:h-13 cu:rounded-lg cu:border cu:border-solid cu:border-[#E3D3BD] cu:bg-white cu:[font:600_22px/1_var(--f)] cu:tabular-nums cu:text-(--ink) cu:data-[full]:border-[#A89886] cu:[transition:border-color_.15s_var(--ease),box-shadow_.15s_var(--ease)] cu:motion-reduce:transition-none';
@@ -70,7 +69,8 @@ export default function BrochureForm({ course }) {
           <button type="button" className={TEXT_BTN} data-bro-edit="">{B.edit}</button>
         </Head>
         <div className={BODY}>
-          <p className={PREVIEW} data-bro-preview="" hidden>{B.preview}</p>
+          {/* no "Preview: SMS is not connected yet …" note over the code boxes (user 2026-12-22, "remove"): the preview flow still takes
+              any 6 digits off the live site, unannounced */}
           <div>
             <div className="cu:relative">
               <input className={CODE_IN} id="broCode" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={LEN} required aria-label={B.codeLabel(LEN)} aria-describedby="broCodeErr" />
@@ -182,7 +182,6 @@ export function initBrochureForm() {
     try {
       await sendCode();
       $('[data-bro-phone]').textContent = `+91 ${phone.value.slice(0, 5)} ${phone.value.slice(5)}`;
-      $('[data-bro-preview]').hidden = !preview;
       clearCode();
       go('code');
       code.focus({ preventScroll: true });

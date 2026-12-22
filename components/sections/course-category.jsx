@@ -13,7 +13,7 @@ import CourseIncluded from '@/components/sections/course/course-included';
 import CourseJoin from '@/components/sections/course/course-join';
 import CourseFaq from '@/components/sections/course/course-faq';
 import { Breadcrumb } from '@/components/ui/page-hero';
-import ChoiceTabs from '@/components/sections/course/choice-tabs';
+import ChoiceTabs, { ChoiceNone } from '@/components/sections/course/choice-tabs';
 import { isUpcoming } from '@/lib/course-format';
 import { CATEGORY_PAGE } from '@/lib/data/course-categories';
 import '@/app/tailwind-sections.css';
@@ -75,10 +75,11 @@ const Courses = ({ c }) => {
       {headParas(c).map((p) => <p key={p} className="cf-group__sub cu:max-w-[76ch] cu:max-[1023px]:hidden">{p}</p>)}
     </header>
   }>
-    <ChoiceTabs tabs={CATEGORY_PAGE.status.tabs} counts={counts} label={CATEGORY_PAGE.status.label} controls="choiceCards" />
-    <ul id="choiceCards" className="cu:grid cu:grid-cols-2 cu:gap-4 cu:mt-5 cu:[.cf-tabs+&]:mt-3 cu:@min-[800px]:grid-cols-3 cu:mb-0 cu:p-0 cu:list-none cu:min-[641px]:mx-0 cu:max-[640px]:w-screen cu:max-[359px]:[&_.cf-card\_\_pic]:aspect-[7/5] cu:@min-[800px]:@max-[940px]:[&_.cf-card\_\_pic]:aspect-[8/5] cu:@min-[800px]:@max-[940px]:[&_.cf-cover\_\_t]:text-[18px]! cu:@min-[620px]:@max-[800px]:[&_.cf-card\_\_pic]:aspect-[5/2] cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-px:11px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-gap:8px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-disc:30px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-fs:14.5px]! cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:-mx-(--px) cu:max-[640px]:px-(--px) cu:max-[640px]:pb-2 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:scroll-px-(--px) cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden">
+    <ChoiceTabs tabs={CATEGORY_PAGE.status.tabs} counts={counts} copy={CATEGORY_PAGE.status} controls="choiceCards" none="choiceNone" />
+    <ul id="choiceCards" className="cu:grid cu:grid-cols-2 cu:gap-4 cu:mt-3 cu:@min-[800px]:grid-cols-3 cu:mb-0 cu:p-0 cu:list-none cu:min-[641px]:mx-0 cu:max-[640px]:w-screen cu:max-[359px]:[&_.cf-card\_\_pic]:aspect-[7/5] cu:@min-[800px]:@max-[940px]:[&_.cf-card\_\_pic]:aspect-[8/5] cu:@min-[800px]:@max-[940px]:[&_.cf-cover\_\_t]:text-[18px]! cu:@min-[620px]:@max-[800px]:[&_.cf-card\_\_pic]:aspect-[5/2] cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-px:11px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-gap:8px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-disc:30px]! cu:@min-[800px]:@max-[940px]:[&_.btn]:[--btn-fs:14.5px]! cu:max-[640px]:flex cu:max-[640px]:gap-3 cu:max-[640px]:-mx-(--px) cu:max-[640px]:px-(--px) cu:max-[640px]:pb-2 cu:max-[640px]:overflow-x-auto cu:max-[640px]:overflow-y-hidden cu:max-[640px]:snap-x cu:max-[640px]:snap-mandatory cu:max-[640px]:scroll-px-(--px) cu:max-[640px]:[scrollbar-width:none] cu:max-[640px]:[&::-webkit-scrollbar]:hidden">
       {c.list.map((it, i) => <li key={it.id} data-status={st[i]} className="rv cu:flex cu:min-w-0 cu:[&>*]:w-full cu:max-[640px]:shrink-0 cu:max-[640px]:basis-[84%] cu:max-[640px]:snap-start cu:max-[640px]:[&>*]:[animation:none]" style={{ '--d': `${0.08 + i * 0.07}s` }}><CourseCard it={it} now={BUILT} notify /></li>)}
     </ul>
+    <ChoiceNone id="choiceNone" copy={CATEGORY_PAGE.status} />
     <div className="cu:flex cu:justify-center cu:mt-3 cu:min-[641px]:hidden"><CarouselDots className="why__dots" tone="light" label="Choose a course" labels={c.list.map((it) => `Show ${it.t}`)} controls="choiceCards" /></div>
   </Block>
   );

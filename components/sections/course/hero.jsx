@@ -1,5 +1,6 @@
 import { HeroArt } from '@/components/ui/page-hero';
 import Button from '@/components/ui/button';
+import { DL_DISC, DL_ROLL } from '@/components/sections/magazine/magazine-actions';
 import { COURSE_PAGE as P } from '@/lib/data/course-details';
 
 // The hero band is the site's own light page hero (client fixes PDF point 1, "Hero is dark maroon ... Use the light hero as in our
@@ -50,7 +51,7 @@ export default function CourseHero({ v }) {
       <div className="cu:flex cu:flex-col">
       <div className="cu:flex cu:flex-col cu:items-start">
       <h1 id="courseH" lang={v.lang} className="rv cu:mt-8 cu:max-[760px]:mt-[20px] cu:mb-0 cu:max-w-[12.5em] cu:[font:600_clamp(30px,3.2vw,46px)/1.12_var(--f)] cu:tracking-[-.015em] cu:text-balance" style={{ '--d': '0.1s' }}>{v.title}</h1>
-      {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-white cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}</p>}
+      {v.line && <p className="rv cu:mt-3 cu:mb-0 cu:max-w-[700px] cu:[font:400_19px/1.55_var(--f)] cu:text-white cu:text-pretty cu:max-[640px]:text-[17px]" style={{ '--d': '0.18s' }}>{v.line}{v.notify && <>{' '}{BELL}</>}</p>}
       {v.badge && (
         <div className="rv cu:flex cu:flex-wrap cu:items-center cu:gap-x-4 cu:gap-y-3 cu:mt-5" style={{ '--d': '0.24s' }}>
           <span className="cu:inline-flex cu:items-center cu:h-7 cu:px-3 cu:rounded-md cu:bg-(--brand) cu:text-white cu:[font:700_12px/1_var(--f)] cu:tracking-[.08em] cu:uppercase">{v.badge}</span>
@@ -61,22 +62,36 @@ export default function CourseHero({ v }) {
           <li key={m.icon} className="cu:inline-flex cu:items-center cu:gap-2 cu:[&_svg]:size-4 cu:[&_svg]:shrink-0 cu:[&_svg]:text-[rgba(255,255,255,.82)]">{ICON[m.icon]}<span>{m.sr && <span className="cu:sr-only">{m.sr}: </span>}{m.text}</span></li>
         ))}
       </ul>}
-      {v.rating && (
+      {/* no rating line on the notify page (user 2026-12-22, "remove": the 4.7, stars and reviews under its lede) */}
+      {v.rating && !v.notify && (
         <p className="rv cu:mt-4 cu:mb-0" style={{ '--d': '0.26s' }}>
           <a className="cu:group cu:inline-flex cu:flex-wrap cu:items-center cu:gap-x-2.5 cu:gap-y-1 cu:no-underline cu:[font:500_15px/1.3_var(--f)] cu:text-white cu:rounded-md cu:focus-visible:outline-2 cu:focus-visible:outline-offset-4 cu:focus-visible:outline-white" href="#reviews" data-local="">
             <span className="cu:sr-only">{v.rating.sr}</span>
             <b className="cu:[font:700_17px/1_var(--f)] cu:text-white" aria-hidden="true">{v.rating.value}</b>
             <span className="cu:relative cu:inline-flex cu:text-[rgba(255,255,255,.45)] cu:[&_svg]:size-[17px]" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}
-              <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-white cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
+              {/* the filled stars a bright gold yellow (user 2026-12-21, "what if the stars were yellow", "make the yellow bright and pop";
+                  they were white), lifted off the orange by a soft dark shadow; the unfilled part stays white at 45% */}
+              <span className="cu:absolute cu:inset-y-0 cu:left-0 cu:inline-flex cu:overflow-hidden cu:text-[#FFD60A] cu:[filter:drop-shadow(0_1px_1.5px_rgba(90,25,0,.45))] cu:[&_svg]:size-[17px] cu:[&_svg]:shrink-0 cu:[animation:courseStars_1.1s_.5s_var(--ease,ease)_both] cu:motion-reduce:animation-none" style={{ width: `${(parseFloat(v.rating.value) / 5) * 100}%` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="cu:contents"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></span>)}</span>
             </span>
             <span className="cu:underline cu:decoration-[rgba(255,255,255,.55)] cu:underline-offset-4 cu:[transition:color_.25s_var(--ease),text-decoration-color_.25s_var(--ease)] cu:group-hover:text-white cu:group-hover:decoration-white cu:group-focus-visible:text-white" aria-hidden="true">{v.rating.label}</span>
           </a>
         </p>
       )}
+      {/* from 1101px, under the rating (user 2026-12-21, "add a download brochure cta here with download icon", then "use the white button
+          with red icon"): the white button on the orange ground, its brand disc carrying the download glyph, rolling down on hover (the GS Mains Probable download buttons'
+          DL_DISC / DL_ROLL); it opens the brochure form, as the fee card's Download brochure row does. Below 1101px the pair under it
+          has its own Download brochure */}
+      {v.brochure && (
+        <p className="rv cu:mt-5 cu:mb-0 cu:max-[1100px]:hidden" style={{ '--d': '0.32s' }}>
+          <Button variant="white" onDark size="sm" discIcons={DL_DISC} className={`btn--fit ${DL_ROLL}`} data-brochure-open="">{P.hero.brochure}</Button>
+        </p>
+      )}
       {v.brochure ? (
-        <div className="rv cu:grid cu:w-full cu:grid-cols-2 cu:gap-2.5 cu:max-w-[420px] cu:mt-5 cu:max-[359px]:grid-cols-1 cu:min-[1101px]:hidden" style={{ '--d': '0.32s' }}>
-          <Button onDark size="sm" fullWidth shadow={false} className="cu:[--btn-px:8px]! cu:max-[400px]:[--btn-fs:15px]!" data-brochure-open="">{P.card.brochure}</Button>
+        <div className={`rv cu:grid cu:w-full cu:grid-cols-2 cu:gap-2.5 cu:max-w-[420px] cu:mt-5 cu:max-[359px]:grid-cols-1 cu:min-[1101px]:hidden ${PAIR}`} style={{ '--d': '0.32s' }}>
+          {/* "Get brochure" with its disc, the download glyph rolling down as on the desktop button above (user 2026-12-21, "change this
+              to get brochure and add the icons too"), and "Talk to counsellor" without one (user 2026-12-22, "remove the icon from this") */}
+          <Button onDark size="sm" fullWidth shadow={false} discIcons={DL_DISC} className={`cu:[--btn-px:8px]! cu:max-[400px]:[--btn-fs:15px]! ${DL_ROLL}`} data-brochure-open="">{P.hero.brochure}</Button>
           <Button href="/#contact" variant="outline" onDark size="sm" fullWidth shadow={false} className="cu:[--btn-px:8px]! cu:[--btn-bg:transparent]! cu:max-[400px]:[--btn-fs:15px]!" data-talk="expert">{P.hero.enquire}</Button>
         </div>
       ) : (
@@ -85,10 +100,13 @@ export default function CourseHero({ v }) {
         </p>
       )}
       </div>
-      {v.strip?.length > 1 && (() => { const shown = v.strip.filter((f) => !f.phone).map((f) => f.k).sort((a, b) => ORDER_KEYS.indexOf(a) - ORDER_KEYS.indexOf(b)); const edge = [shown[0], shown.at(-1)]; return (
-        <ul className="rv cu:relative cu:mt-10 cu:max-[1100px]:mt-6 cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:px-6 cu:py-5 cu:list-none cu:rounded-2xl cu:bg-white cu:shadow-[0_2px_12px_rgba(45,18,4,.08)] cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6 cu:max-[640px]:px-5" style={{ '--d': '0.3s' }}>
+      {v.strip?.length > 1 && (() => { const shown = v.strip.filter((f) => !f.phone).map((f) => f.k).sort((a, b) => ORDER_KEYS.indexOf(a) - ORDER_KEYS.indexOf(b)); const edge = [shown[0], shown.at(-1)];
+      // two facts (the notify page's Mode and Medium, user 2026-12-22): the strip fits them, side by side, not spread to the column's ends
+      // and on the notify page, Mode, Batch starts (Get notified) and Medium, in one compact card (user 2026-12-22)
+      const few = shown.length < 3 || v.notify; return (
+        <ul className={`rv cu:relative cu:mt-10 cu:max-[1100px]:mt-6 ${few ? 'cu:min-[761px]:w-fit ' : ''}cu:flex cu:flex-wrap cu:gap-y-5 cu:m-0 cu:px-6 cu:py-5 cu:list-none cu:rounded-2xl cu:bg-white cu:shadow-[0_2px_12px_rgba(45,18,4,.08)] cu:max-[760px]:grid cu:max-[760px]:grid-cols-2 cu:max-[760px]:gap-y-6 cu:max-[640px]:px-5`} style={{ '--d': '0.3s' }}>
           {v.strip.map((f, i) => (
-            <li key={f.k} className={`rv ${FACT_ORDER[f.k] || ''} ${f.phone ? '' : SPREAD} ${f.k === edge[0] ? SPREAD_FIRST : f.k === edge[1] ? SPREAD_LAST : ''} cu:group/fact cu:relative cu:min-w-0 cu:pr-8 cu:mr-8 cu:min-[1101px]:pr-[clamp(12px,2.2vw_-_8px,32px)] cu:min-[1101px]:mr-[clamp(12px,2.2vw_-_8px,32px)] cu:border-0 cu:border-solid cu:border-[rgba(42,26,12,.14)] cu:last:pr-0 cu:last:mr-0 cu:min-[761px]:border-r cu:min-[761px]:last:border-r-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:border-r-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
+            <li key={f.k} className={`rv ${FACT_ORDER[f.k] || ''} ${f.phone || few ? '' : SPREAD} ${few ? '' : f.k === edge[0] ? SPREAD_FIRST : f.k === edge[1] ? SPREAD_LAST : ''} cu:group/fact cu:relative cu:min-w-0 cu:pr-8 cu:mr-8 cu:min-[1101px]:pr-[clamp(12px,2.2vw_-_8px,32px)] cu:min-[1101px]:mr-[clamp(12px,2.2vw_-_8px,32px)] cu:border-0 cu:border-solid cu:border-[rgba(42,26,12,.14)] cu:last:pr-0 cu:last:mr-0 cu:min-[761px]:border-r cu:min-[761px]:last:border-r-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:pr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:mr-0 cu:min-[761px]:[&:nth-last-child(2):has(+[data-hero-fee])]:border-r-0 cu:max-[760px]:mr-0 cu:max-[760px]:pr-4 cu:max-[760px]:even:pr-0 cu:max-[760px]:even:pl-5 cu:max-[760px]:odd:border-r cu:max-[760px]:even:border-r-0 cu:max-[760px]:last:border-r-0${f.phone ? ' cu:min-[761px]:hidden' : ''}`} style={{ '--d': `${0.42 + i * 0.07}s` }} data-hero-fee={f.phone ? '' : undefined}>
               <span className="cu:flex cu:items-center cu:gap-1.5 cu:[font:500_13.5px/1.3_var(--f)] cu:text-[#6B5A4E]"><svg className="cu:size-4 cu:shrink-0 cu:text-(--brand) cu:translate-y-[-1.5px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={FACT_ICON[f.k === 'mode' && /online/i.test(f.val) ? 'online' : f.k] || FACT_ICON.dot} /></svg><span data-hero-fee-k={f.phone ? '' : undefined}>{f.label}</span></span>
               <b className="cu:relative cu:block cu:w-fit cu:mt-1.5 cu:whitespace-nowrap cu:[font:500_clamp(20px,1.6vw,24px)/1.15_var(--f-title,Georgia),serif] cu:tracking-[-.01em] cu:text-[#2A1A0C] cu:[transition:translate_.35s_cubic-bezier(.22,1,.36,1)] cu:fine:group-hover/fact:[translate:0_-3px] cu:after:content-[''] cu:after:absolute cu:after:inset-x-0 cu:after:-bottom-[6px] cu:after:h-[2px] cu:after:bg-(--brand) cu:after:origin-left cu:after:[transform:scaleX(0)] cu:after:[transition:transform_.45s_cubic-bezier(.7,0,.2,1)] cu:fine:group-hover/fact:after:[transform:scaleX(1)] cu:motion-reduce:transition-none cu:motion-reduce:after:transition-none" data-hero-fee-v={f.phone ? '' : undefined}>{f.val}</b>
               {f.sub && <span className="cu:block cu:mt-1 cu:[font:400_13.5px/1.4_var(--f)] cu:text-[#6B5A4E]">{f.sub}</span>}
@@ -115,6 +133,20 @@ const FACT_ORDER = {
   fee: 'cu:min-[761px]:order-6',
 };
 
+// the brochure / counsellor pair under 1101px with their discs (user 2026-12-21, "add the icons too"): the empty column that balances a
+// full-width disc button gives way first, so each label keeps 10px from its disc (the Free resources cards' rule, buttons.css #resGrid);
+// one under the other below 360px, as before (with the counsellor's arrow too, user 2026-12-21, they stacked below 460px)
+const PAIR = String.raw`cu:[&_.btn--disc]:[grid-template-columns:minmax(0,var(--btn-disc))_minmax(max-content,1fr)_var(--btn-disc)]! cu:[&_.btn\_\_label]:px-2.5`;
+// the notify page's ringing bell after its "Coming soon" line (user 2026-12-22, "add a animated bell icon here"): the listings' Notify me
+// bell (course-card.jsx), white as the line (user 2026-12-22, "white"; the stars' yellow for a turn), 20px; it rings every few seconds (`.cf-bell`, course-finder.css)
+const BELL = (
+  <span className="cf-bell cu:ml-1 cu:align-[-5px] cu:text-white" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false" className="cu:block cu:overflow-visible">
+      <path d="M18 8.4C18 6.7 17.37 5.07 16.24 3.87C15.12 2.67 13.59 2 12 2C10.41 2 8.88 2.67 7.76 3.87C6.63 5.07 6 6.7 6 8.4C6 15.87 3 18 3 18H21C21 18 18 15.87 18 8.4Z" fill="currentColor" fillOpacity=".25" />
+      <path className="cf-bell__clap" d="M13.73 21C13.55 21.3 13.3 21.55 13 21.73C12.69 21.9 12.35 22 12 22C11.65 22 11.31 21.9 11 21.73C10.7 21.55 10.45 21.3 10.27 21" />
+    </svg>
+  </span>
+);
 const FACT_ICON = {
   mode: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9.5 10.5h5',
   online: 'M3 4.5h18v11H3zM8.5 20h7M12 15.5V20',

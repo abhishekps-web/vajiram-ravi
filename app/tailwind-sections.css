@@ -52,6 +52,8 @@
 @source "../app/upsc-previous-year-papers";
 @source "../components/sections/fee-structure-page.jsx";   /* the fee structure page's tables (app/fee-structure) */
 @source "../app/fee-structure";
+@source "../app/grievance-redressal";   /* its photo hero (the fee structure page's, 2026-12-21) */
+@source "../app/upsc-syllabus";   /* its photo hero (the fee structure page's, 2026-12-21) */
 @source "../app/courses";
 @source "../components/sections/course-detail.jsx";
 @source "../components/sections/course-category.jsx";   /* the course category pages (user 2026-12-17) */
