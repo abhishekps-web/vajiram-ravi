@@ -8,7 +8,8 @@
 const $ = (s) => document.querySelector(s);
 const PAGE = document.body.dataset.page, KEY = `vr-review-${PAGE}`, WIDE = { c: 1440, m: 390 };
 const EDIT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !new URLSearchParams(location.search).has('view');
-const stage = $('#stage'), frame = $('#page'), list = $('#list'), panel = $('#panel');
+let frame = $('#page');
+const stage = $('#stage'), list = $('#list'), panel = $('#panel');
 const small = matchMedia('(max-width: 899px)');
 let dev = small.matches ? 'm' : 'c', adding = EDIT, active = null, draft = null, scale = 1, layer = null, doc = null, ready = false;
 
@@ -165,8 +166,9 @@ const pick = (id, from) => {
 };
 const sheet = (on) => panel.classList.toggle('is-open', on);
 const setMode = (on) => { adding = on && EDIT; const m = $('#mode'); m.classList.toggle('is-on', adding); m.setAttribute('aria-pressed', adding); doc?.documentElement.classList.toggle('rvw-add', adding); if (!adding && draft) closeDraft(); paint(); };
-// their rv.js writes phone sizes into the page and never takes them out, so another screen size starts from a fresh page
-const fresh = () => { ready = false; layer = null; stage.classList.remove('is-ready'); frame.contentWindow.location.reload(); };
+// their rv.js writes phone sizes into the page and never takes them out, so another screen size starts from a fresh page. A new frame, not a
+// reload: Mobile pressed while the page was still loading reloaded an empty frame, which then never loaded
+const fresh = () => { ready = false; layer = null; doc = null; stage.classList.remove('is-ready'); $('#wait').textContent = 'Loading the page'; const f = frame.cloneNode(); frame.replaceWith(f); frame = f; };
 const setDev = (d) => { const swap = d !== dev && frame.getAttribute('src'); dev = d; document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === d)); if (draft) closeDraft(); shut(); active = null; fit(); paint(); if (swap) fresh(); else pins(); };
 
 // ---- marking a place: a click is a spot, a drag an area. Held to the smallest element that contains it
@@ -240,7 +242,7 @@ const hook = () => {
 addEventListener('message', (e) => {
   if (e.source !== frame.contentWindow || !e.data || e.data.vr !== PAGE) return;
   if (e.data.failed) { $('#wait').textContent = 'The page did not load. Please refresh.'; return; }
-  if (e.data.ready && !ready) { frame.contentWindow.postMessage({ vrs2: { blocks: final.blocks, st: final.choices, hid: [], boxes: false, z: 1, act: -1 } }, '*'); setTimeout(hook, 400); }
+  if (e.data.ready && !ready) { frame.contentWindow.postMessage({ vrs2: { blocks: final.blocks, st: final.choices, hid: [], boxes: false, z: 1, act: -1 } }, '*'); const f = frame; setTimeout(() => { if (f === frame) hook(); }, 400); }
 });
 $('#mode').hidden = !EDIT; $('#foot').hidden = !EDIT;
 $('#mode').onclick = () => setMode(!adding);
