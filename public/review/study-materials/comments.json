@@ -1,0 +1,8 @@
+{
+  "comments": [
+    {"id":"pfmdke4","dev":"c","sel":"7/1/4/1","fx":0.0514,"fy":0.1579,"fw":0.8972,"fh":0.8242,"sec":"Role of UPSC Study Material","text":"Changed from an orange card with a numbered list to three steps with photos. The text is the same."},
+    {"id":"9rtnwgh","dev":"c","sel":"7/1/4/1","fx":0.0361,"fy":0.1064,"fw":0.3097,"fh":0.2581,"sec":"Role of UPSC Study Material","text":"This section is on white, while the rest of the page is cream. Its heading is also 56px, against 40px for the other sections."},
+    {"id":"xq8x02w","dev":"m","sel":"7/1/4/1","fx":0.0103,"fy":0.0448,"fw":0.9795,"fh":0.0992,"sec":"Role of UPSC Study Material","text":"The heading touches the left edge of the screen. It is also much larger than the other section headings."},
+    {"id":"igyml2a","dev":"m","sel":"7/1/4/1","fx":0.0641,"fy":0.1419,"fw":0.8718,"fh":0.7979,"sec":"Role of UPSC Study Material","text":"The three steps are stacked with large pictures, so this section is about 2.6 times taller than ours."}
+  ]
+}

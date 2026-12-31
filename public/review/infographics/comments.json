@@ -1,0 +1,10 @@
+{
+  "comments": [
+    {"id":"19wnnm7","dev":"c","sel":"7/1","fx":0.0417,"fy":0.0334,"fw":0.9167,"fh":0.8662,"sec":"Infographics","text":"Hero changed from our light banner to a dark card with five covers and a Browse infographics button. It is taller, so the infographics start about 300px lower than ours."},
+    {"id":"gm2235h","dev":"c","sel":"7/3","fx":0.0417,"fy":0.0972,"fw":0.9167,"fh":0.8057,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer. Our page ends after the infographics."},
+    {"id":"ln9dia8","dev":"m","sel":"7/1","fx":0.0103,"fy":0.0334,"fw":0.9795,"fh":0.8328,"sec":"Infographics","text":"Hero changed to a dark card. The five covers from the computer view do not show on mobile. The infographics also start about 400px lower than ours."},
+    {"id":"ldbwmlk","dev":"m","sel":"7/1","fx":0.0308,"fy":0.1397,"fw":0.6689,"fh":0.2031,"sec":"Breadcrumb","text":"Breadcrumb breaks onto several lines. Ours shows a single Back link here."},
+    {"id":"q50bxt7","dev":"m","sel":"7/1","fx":0.0308,"fy":0.6496,"fw":0.6212,"fh":0.1003,"sec":"Browse infographics","text":"The button text runs into the arrow."},
+    {"id":"rb2uivm","dev":"m","sel":"7/3","fx":0.041,"fy":0.0623,"fw":0.9179,"fh":0.8754,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer, same as on the computer view."}
+  ]
+}
