@@ -1,0 +1,14 @@
+{
+  "comments": [
+    {"id":"2ffe9ya","dev":"c","sel":"7/3","fx":0.0375,"fy":0.0971,"fw":0.925,"fh":0.8058,"sec":"UPSC Mains Exam Current Affairs Compilation","text":"Changed from text beside a photo to two cards, one for what the booklet contains and one for GS1, GS2 and GS 3. The photo is cropped narrower. The section is about 1.8 times taller than ours."},
+    {"id":"dbsc1op","dev":"c","sel":"7/4","fx":0.0389,"fy":0.0972,"fw":0.9222,"fh":0.7895,"sec":"GS Mains Probable","text":"Changed from plain text to an open book with two pages. The heading is 48px, against 40px in ours."},
+    {"id":"xb9vml5","dev":"c","sel":"7/4","fx":0.0417,"fy":0.9055,"fw":0.9167,"fh":0.0783,"sec":"Volume 1 and Volume 2","text":"Volume 1 and Volume 2 are missing, along with the lines before and after them. Ours shows them here, below the text. Is this intended?"},
+    {"id":"thmabut","dev":"c","sel":"7/6","fx":0.0417,"fy":0.0972,"fw":0.9167,"fh":0.8057,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer. Our page ends after the editions."},
+    {"id":"t2ppbgq","dev":"m","sel":"7/2","fx":0.0615,"fy":0.5861,"fw":0.8769,"fh":0.4081,"sec":"Latest edition","text":"Extra gaps between the three figures make this card about 115px taller than ours."},
+    {"id":"gibzooi","dev":"m","sel":"7/3","fx":0.0256,"fy":0.0548,"fw":0.9487,"fh":0.0332,"sec":"Missing photo","text":"The photo does not show. Only its empty frame is left above the heading."},
+    {"id":"6okh0tc","dev":"m","sel":"7/3","fx":0.0359,"fy":0.3513,"fw":0.9282,"fh":0.5909,"sec":"UPSC Mains Exam Current Affairs Compilation","text":"The two cards are stacked, so this section is about twice as tall as ours."},
+    {"id":"fmjwby8","dev":"m","sel":"7/4","fx":0.0359,"fy":0.0452,"fw":0.9282,"fh":0.3464,"sec":"GS Mains Probable","text":"The two pages of the book are stacked into one, so the fold runs down the middle behind the text."},
+    {"id":"45v3ann","dev":"m","sel":"7/4","fx":0.041,"fy":0.9548,"fw":0.9179,"fh":0.0377,"sec":"Volume 1 and Volume 2","text":"Volume 1 and Volume 2, and the lines before and after them, are missing from this section."},
+    {"id":"rv9wqqx","dev":"m","sel":"7/6","fx":0.041,"fy":0.0623,"fw":0.9179,"fh":0.8754,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer."}
+  ]
+}

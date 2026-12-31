@@ -1,0 +1,14 @@
+{
+  "comments": [
+    {"id":"8wvx0yf","dev":"c","sel":"7/2","fx":0.0375,"fy":-0.0027,"fw":0.925,"fh":1.0108,"sec":"Daily Newspaper Analysis Video","text":"Changed from a plain white card to one with the video on an orange panel and three small pictures for the handout points. The text is the same."},
+    {"id":"zjfx3cb","dev":"c","sel":"7/4","fx":0.0375,"fy":0.058,"fw":0.925,"fh":0.8708,"sec":"Benefits of Daily Newspaper Analysis for UPSC Preparation","text":"Changed from four light cards to one large sheet with a dark heading and pictures. The text is the same. It is about 1.8 times taller than ours."},
+    {"id":"vqkwk2t","dev":"c","sel":"7/5","fx":0.0417,"fy":0.0972,"fw":0.9167,"fh":0.8057,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer. Our page ends after the benefits."},
+    {"id":"ff61ccl","dev":"m","sel":"7/1","fx":0.0359,"fy":0.3035,"fw":0.9282,"fh":0.4297,"sec":"The Analyst - Newspaper Analysis","text":"The video covers the bottom of the page title."},
+    {"id":"3zdn0oc","dev":"m","sel":"7/2","fx":0.055,"fy":0.3741,"fw":0.8901,"fh":0.3796,"sec":"Handout points","text":"The three points are stacked, and each picture sits right against the text above it. The card is about 1.6 times taller than ours."},
+    {"id":"00wxwe3","dev":"m","sel":"7/4","fx":0.0359,"fy":0.0252,"fw":0.9282,"fh":0.2159,"sec":"Benefits of Daily Newspaper Analysis for UPSC Preparation","text":"The heading is much larger and the four points are stacked, where ours swipe sideways. The section is about 4 times taller than ours."},
+    {"id":"p7ucdcs","dev":"m","sel":"7/4","fx":0.0769,"fy":0.2544,"fw":0.9128,"fh":0.0895,"sec":"Newspaper pictures","text":"The picture runs past the card and is cut off at the edge of the screen. The one for “Visually appealing” below does the same."},
+    {"id":"i94vd1x","dev":"m","sel":"7/4","fx":0.1538,"fy":0.4312,"fw":0.7846,"fh":0.1741,"sec":"A broad spectrum of subjects","text":"This point and the next one are indented more than the others. The books also sit right against the text above."},
+    {"id":"2jnk5k5","dev":"m","sel":"7/4","fx":0.0359,"fy":0.7872,"fw":0.9282,"fh":0.0747,"sec":"Continually updated","text":"The text and pictures touch the edges of the card, and the box below sits right against the text."},
+    {"id":"oa2dgnj","dev":"m","sel":"7/5","fx":0.041,"fy":0.0623,"fw":0.9179,"fh":0.8754,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer."}
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "id": "s1ii3rr",
+      "dev": "c",
+      "sel": "7/2",
+      "fx": 0.0347,
+      "fy": 0.0518,
+      "fw": 0.9306,
+      "fh": 0.6017,
+      "sec": "Economic Survey 2023-24",
+      "text": "Changed from our white card to an open layout with a large cover and a very large year. All the text is still here, in a slightly different order. The PDFs start about 560px lower than ours."
+    },
+    {
+      "id": "0bvoss3",
+      "dev": "c",
+      "sel": "7/5",
+      "fx": 0.0347,
+      "fy": -0.0399,
+      "fw": 0.9306,
+      "fh": 0.1495,
+      "sec": "Key Highlights",
+      "text": "The “Economic Survey 2023-24 Key Highlights” section is missing. Ours has it here, between the PDFs and this section, with ten highlights. Is this intended?"
+    },
+    {
+      "id": "qqnhzcz",
+      "dev": "c",
+      "sel": "7/8",
+      "fx": 0.0417,
+      "fy": 0.0972,
+      "fw": 0.9167,
+      "fh": 0.8057,
+      "sec": "Ready to start your UPSC preparation?",
+      "text": "New banner added above the footer. Our page ends after the FAQs."
+    },
+    {
+      "id": "s4ynpyh",
+      "dev": "m",
+      "sel": "7/2",
+      "fx": 0.1031,
+      "fy": 0.0285,
+      "fw": 0.7938,
+      "fh": 0.158,
+      "sec": "Economic Survey 2023-24",
+      "text": "The cover and text are much larger, so the PDFs start about 980px lower than ours."
+    },
+    {
+      "id": "b8xom9n",
+      "dev": "m",
+      "sel": "7/2",
+      "fx": 0.0154,
+      "fy": 0.216,
+      "fw": 0.9744,
+      "fh": 0.0731,
+      "sec": "Year",
+      "text": "The year is cut off on the right: “2023-24” shows as “2023”. The words “Economic Survey” above it are too small to read."
+    },
+    {
+      "id": "t2mhrej",
+      "dev": "m",
+      "sel": "7/2",
+      "fx": 0.0359,
+      "fy": 0.4565,
+      "fw": 0.4538,
+      "fh": 0.0219,
+      "sec": "Download PDF",
+      "text": "The download icon covers part of the button text."
+    },
+    {
+      "id": "22015ws",
+      "dev": "m",
+      "sel": "7/2",
+      "fx": 0.041,
+      "fy": 0.5726,
+      "fw": 0.9179,
+      "fh": 0.0534,
+      "sec": "Three figures",
+      "text": "The three figures do not line up, and the dots between them are out of place."
+    },
+    {
+      "id": "58akdaq",
+      "dev": "m",
+      "sel": "7/2",
+      "fx": 0.0256,
+      "fy": 0.7365,
+      "fw": 0.9487,
+      "fh": 0.0283,
+      "sec": "Economic Survey 2024",
+      "text": "This heading sits right against the text above it, with no gap."
+    },
+    {
+      "id": "ds7kic3",
+      "dev": "m",
+      "sel": "7/5",
+      "fx": 0.0256,
+      "fy": -0.0151,
+      "fw": 0.9487,
+      "fh": 0.095,
+      "sec": "Key Highlights",
+      "text": "The “Economic Survey 2023-24 Key Highlights” section, with its ten highlights, is missing from here."
+    },
+    {
+      "id": "toz1jp9",
+      "dev": "m",
+      "sel": "7/7",
+      "fx": 0.0396,
+      "fy": 0.122,
+      "fw": 0.9208,
+      "fh": 0.2102,
+      "sec": "Economic Survey 2024 FAQs",
+      "text": "This heading is much larger than the other section headings."
+    },
+    {
+      "id": "e4z2g4b",
+      "dev": "m",
+      "sel": "7/8",
+      "fx": 0.041,
+      "fy": 0.0623,
+      "fw": 0.9179,
+      "fh": 0.8754,
+      "sec": "Ready to start your UPSC preparation?",
+      "text": "New banner added above the footer."
+    }
+  ]
+}
