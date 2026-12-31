@@ -1,0 +1,16 @@
+{
+  "comments": [
+    {"id":"bc3meyr","dev":"c","sel":"7/1","fx":0.0375,"fy":0.0214,"fw":0.925,"fh":0.911,"sec":"Find your UPSC course","text":"Hero changed from our light banner to a photo card, with a two-colour title and two new buttons. It is taller, so the courses start about 200px lower than ours."},
+    {"id":"mll05xm","dev":"c","sel":"7/1","fx":0.0417,"fy":0.9075,"fw":0.9167,"fh":0.0819,"sec":"Search and filters","text":"Search bar and the Mode and Medium filters are removed. Our page has them here. With about 100 courses, we suggest keeping them."},
+    {"id":"x0o1mim","dev":"c","sel":"7/4/1/2/1","fx":-0.0064,"fy":-0.0099,"fw":1.0128,"fh":0.237,"sec":"GS Foundation","text":"Category titles now sit on a cream band with a gold frame, in all 13 categories. Ours are plain titles on the page."},
+    {"id":"endfayg","dev":"c","sel":"7/4/1/2/2/1","fx":0.8296,"fy":0.1787,"fw":0.1426,"fh":0.4151,"sec":"CSAT Course","text":"View all changed from a text link to a filled orange button, in every category."},
+    {"id":"z3p9tl5","dev":"c","sel":"7/5","fx":0.0375,"fy":0.0879,"fw":0.925,"fh":0.8241,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer. Our page ends after Postal Course."},
+    {"id":"hotrdx6","dev":"m","sel":"7/1","fx":0.0103,"fy":0.0247,"fw":0.9795,"fh":0.915,"sec":"Find your UPSC course","text":"Hero changed to a photo card with two full-width buttons. It nearly fills the screen, so the courses start about 400px lower than ours. The teacher is also hidden behind the dark shade."},
+    {"id":"ffnej41","dev":"m","sel":"7/1/1/1/2","fx":0.0308,"fy":0.0659,"fw":0.3168,"fh":0.1235,"sec":"Breadcrumb","text":"Breadcrumb breaks onto three lines. Ours shows a single Back link here."},
+    {"id":"emst6wz","dev":"m","sel":"7/1/1/1/2","fx":0.0308,"fy":0.2074,"fw":0.9385,"fh":0.3525,"sec":"Page title","text":"Title is too large on mobile, 76px against 36px in ours, and is hard to read over the whiteboard."},
+    {"id":"4gi3bpb","dev":"m","sel":"7/1","fx":0.0513,"fy":0.937,"fw":0.8974,"fh":0.0548,"sec":"Search and filters","text":"Search bar and the filter button are removed. Our page has them here, above the category tabs."},
+    {"id":"p8eo1q6","dev":"m","sel":"7/4/2","fx":0.0103,"fy":0,"fw":0.9795,"fh":1,"sec":"Category tabs","text":"When scrolling, the tabs stop below the header and leave a gap where the search bar used to be. The page shows through it."},
+    {"id":"4rlcefm","dev":"m","sel":"7/4/1/2/3","fx":-0.0173,"fy":-0.0091,"fw":1.0346,"fh":0.2523,"sec":"Interview Guidance","text":"Category titles now sit on a cream band with a filled View all button. With the wider button, 7 of the 13 titles break onto two lines, like this one. In ours only 2 do."},
+    {"id":"g5d1aeo","dev":"m","sel":"7/5","fx":0.0396,"fy":0.0616,"fw":0.9208,"fh":0.8768,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer, same as on the computer view."}
+  ]
+}

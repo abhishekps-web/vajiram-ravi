@@ -1,0 +1,19 @@
+{
+  "comments": [
+    {"id":"za0n0av","dev":"c","sel":"7/1/1/3/3","fx":0.2806,"fy":0.0041,"fw":0.5861,"fh":0.0352,"sec":"After the course cards","text":"The About the UPSC GS Foundation Course section is removed, along with the Become Mains Ready image. Ours has both here, after the course cards."},
+    {"id":"6z8qknv","dev":"c","sel":"7/1/1/3/3","fx":0.1278,"fy":0.1101,"fw":0.7444,"fh":0.8527,"sec":"What you get in each course","text":"Changed from three tabs to one table with all the courses side by side, larger numbers and a photo for each row."},
+    {"id":"5ftebl5","dev":"c","sel":"7/1/1/3/3","fx":0.0417,"fy":0.16,"fw":0.0486,"fh":0.42,"sec":"Side menu","text":"The side menu is hidden behind the new full-width sections for most of the page. In ours it stays visible down to the FAQs. It also still lists About, which is removed."},
+    {"id":"l0ucem1","dev":"c","sel":"7/1/1/3/4/1/1","fx":0,"fy":0,"fw":1,"fh":1,"sec":"What is the UPSC Foundation Course?","text":"Changed from a light panel to a dark bookshelf, with the same seven books on a shelf."},
+    {"id":"w2pzve1","dev":"c","sel":"7/1/1/3/4/1/2","fx":0.0227,"fy":0.1042,"fw":0.9545,"fh":0.9151,"sec":"Why a strong GS foundation","text":"Now a section of its own. The three points changed from a row of icons to steps with photos."},
+    {"id":"sv6aev2","dev":"c","sel":"7/1/1/3/5","fx":0.0417,"fy":0.0059,"fw":0.9167,"fh":0.8797,"sec":"Who should join","text":"Changed from three small cards to large bookmarks on a full-width band, with a new intro and longer text. It is about 680px tall, against 260px in ours."},
+    {"id":"gkuexu1","dev":"c","sel":"7/1/1/3/7/1/1","fx":0,"fy":0,"fw":1,"fh":1,"sec":"Admission process","text":"Changed from an orange card with a list to a full-width fold-out leaflet. The steps are reworded, and an intro line and a Join Now button are added."},
+    {"id":"kxxoyz0","dev":"c","sel":"7/1/1/3/8","fx":-0.0082,"fy":0.0494,"fw":1.0164,"fh":0.1264,"sec":"Section headings","text":"Heading sizes now differ from section to section: 42, 60, 53, 36, 58 and 42px. Ours are all about 36px."},
+    {"id":"p0h1y54","dev":"m","sel":"7/1/1/2/3/1/2","fx":0,"fy":0,"fw":1,"fh":1,"sec":"Section tabs","text":"The tabs still list About, but that section is removed."},
+    {"id":"i4j053r","dev":"m","sel":"7/1/1/3/3","fx":0.0513,"fy":0.0023,"fw":0.8974,"fh":0.0196,"sec":"After the course cards","text":"The About section and the Become Mains Ready image are removed, same as on the computer view."},
+    {"id":"arfj30l","dev":"m","sel":"7/1/1/3/3","fx":0.0103,"fy":0.0863,"fw":0.9795,"fh":0.3226,"sec":"What you get in each course","text":"The table is wider than the screen. Only the first course fits and the 2-Year Course needs a sideways swipe. The 300+ is also cut off by the next column. The heading also touches the edge of the screen. Ours shows one course at a time, with tabs."},
+    {"id":"ob86yfn","dev":"m","sel":"7/1/1/3/4/1/1","fx":0,"fy":0,"fw":1,"fh":1,"sec":"What is the UPSC Foundation Course?","text":"The books are very small on mobile, 37px wide against 128px in ours, and their names no longer sit under them. The heading is 60px, against 26px in ours."},
+    {"id":"blojf3l","dev":"m","sel":"7/1/1/3/4/1/2","fx":0.0718,"fy":0.2407,"fw":0.8564,"fh":0.7626,"sec":"Why a strong GS foundation","text":"The three steps are stacked and take up more than a full screen. In ours they fit in one row."},
+    {"id":"yuyn8r8","dev":"m","sel":"7/1/1/3/5","fx":0.0103,"fy":0.3102,"fw":0.8974,"fh":0.6497,"sec":"Who should join","text":"The bookmarks are stacked with the full text, so this section is about four times taller than ours. Ours is a row of cards to swipe."},
+    {"id":"apz75lt","dev":"m","sel":"7/1/1/3/7/1","fx":0.9507,"fy":0.0024,"fw":0.1613,"fh":0.336,"sec":"Admission process","text":"This section does not reach the right edge of the screen. It stops about 40px short and leaves an empty strip."}
+  ]
+}
