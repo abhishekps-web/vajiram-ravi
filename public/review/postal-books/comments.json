@@ -1,0 +1,10 @@
+{
+  "comments": [
+    {"id":"x7hknwq","dev":"c","sel":"7/1","fx":0.3889,"fy":0.0904,"fw":0.5778,"fh":0.8373,"sec":"General Studies postal books","text":"Hero changed. The title moved from the centre to the left, and all the books now stand on a shelf on the right."},
+    {"id":"4akwvdv","dev":"c","sel":"7/4/1/1/1/1","fx":-0.0043,"fy":-0.0074,"fw":1.0085,"fh":1.0147,"sec":"History & Culture","text":"Changed from white cards in two rows to one shelf with all five books in a row. The buttons are also new."},
+    {"id":"zp1nmow","dev":"m","sel":"7/1","fx":0.0359,"fy":0.1006,"fw":0.9282,"fh":0.2759,"sec":"General Studies postal books","text":"The title is much larger, and the shelf is added below it. The books list starts about 430px lower than ours."},
+    {"id":"qym0yu2","dev":"m","sel":"7/1","fx":0.0359,"fy":0.5719,"fw":0.9538,"fh":0.3793,"sec":"Book shelf","text":"The books overlap each other and run past the end of the shelf on the right."},
+    {"id":"1otnjoh","dev":"m","sel":"7/4/1/2","fx":0.641,"fy":0.0408,"fw":0.3487,"fh":0.9184,"sec":"Missing subjects","text":"Same as on the computer view: five subjects are listed here, but their 13 books are missing from the page."},
+    {"id":"cgjnw9g","dev":"m","sel":"7/4/1/1/1/1","fx":-0.0086,"fy":0.1166,"fw":1.0173,"fh":0.8788,"sec":"History & Culture","text":"Books are stacked two in a row, where ours swipe sideways. This makes the section about 2.5 times taller. Only the first row stands on a shelf, and the button text is very small."}
+  ]
+}

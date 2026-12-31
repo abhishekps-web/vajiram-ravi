@@ -1,0 +1,10 @@
+{
+  "comments": [
+    {"id":"cuwzmpe","dev":"c","sel":"7/4","fx":0.0306,"fy":0.0562,"fw":0.9389,"fh":0.6626,"sec":"Why should you read Yojana Magazine?","text":"Changed from four light cards to a dark section with the magazine in the middle. The text is the same. It is about 1.7 times taller than ours, and the heading is 48px, against 40px for the other sections."},
+    {"id":"a0sig7k","dev":"c","sel":"7/4","fx":0.0347,"fy":0.7601,"fw":0.9306,"fh":0.1762,"sec":"The summary","text":"Changed from a line of text to a framed panel with pictures."},
+    {"id":"dhcxsow","dev":"m","sel":"7/2","fx":0.0615,"fy":0.5174,"fw":0.8769,"fh":0.4626,"sec":"Latest summary","text":"Extra gaps between the three figures make this card about 95px taller than ours."},
+    {"id":"mzw6ppx","dev":"m","sel":"7/4","fx":0.0256,"fy":0.0217,"fw":0.9487,"fh":0.246,"sec":"Why should you read Yojana Magazine?","text":"The four points are stacked, where ours swipe sideways. With the large pictures, this section is about 4 times taller than ours."},
+    {"id":"v9k9ie8","dev":"m","sel":"7/4","fx":0.0103,"fy":0.3762,"fw":0.9795,"fh":0.0217,"sec":"Lines between the points","text":"The lines sit right against the last line of text in each point."},
+    {"id":"0qo987k","dev":"m","sel":"7/4","fx":0.0615,"fy":0.6346,"fw":0.8769,"fh":0.34,"sec":"The summary","text":"The two covers fill the full width of the panel, so the two short lines of text get lost between them."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "comments": [
+    {"id":"0tqv47v","dev":"c","sel":"7/4","fx":0.0347,"fy":0.0691,"fw":0.9306,"fh":0.4839,"sec":"How to use each issue","text":"Changed from a light card with a list to a dark section. The three passes now run from left to right."},
+    {"id":"9dz713i","dev":"c","sel":"7/4","fx":0.0347,"fy":0.5646,"fw":0.9306,"fh":0.3594,"sec":"Time budget","text":"Changed from a text box to a bar that shows how the hours are split. The figures are the same."},
+    {"id":"k6arr4x","dev":"c","sel":"7/5","fx":0.0347,"fy":0.0245,"fw":0.9306,"fh":0.8896,"sec":"What’s inside an issue","text":"Changed from a light card to a dark section with a large cover and five coloured numbers. The heading is 56px, against 40px in ours. It is about 1.6 times taller."},
+    {"id":"azjz93j","dev":"c","sel":"7/6","fx":0.0347,"fy":0.087,"fw":0.9306,"fh":0.8261,"sec":"A month’s compilation beats a month of scrolling","text":"Changed from plain text to two cards, one for scrolling and one for the monthly issue. The photo is cropped narrower."},
+    {"id":"91i2j98","dev":"c","sel":"7/9","fx":0.0417,"fy":0.0972,"fw":0.9167,"fh":0.8057,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer. Our page ends after the questions."},
+    {"id":"5dxpja4","dev":"m","sel":"7/4","fx":0.0256,"fy":0.2627,"fw":0.9487,"fh":0.208,"sec":"How to use each issue","text":"“Pass 2” and “Pass 3” sit right against the text above them, with no gap."},
+    {"id":"lg2iqva","dev":"m","sel":"7/4","fx":0.0769,"fy":0.6774,"fw":0.8462,"fh":0.2678,"sec":"Time budget","text":"The bar does not fit. “90 minutes” and “45 minutes” break into two lines and touch the edges, and “an hour” drops to its own row. The three figures below do not line up."},
+    {"id":"v9xsn5k","dev":"m","sel":"7/5","fx":0.0103,"fy":0.0139,"fw":0.9795,"fh":0.5231,"sec":"What’s inside an issue","text":"The heading, text and cover touch the edges of the screen."},
+    {"id":"85fy6by","dev":"m","sel":"7/5","fx":0.0103,"fy":0.5367,"fw":0.9795,"fh":0.4062,"sec":"The five sections","text":"The descriptions are cut off. Each coloured bar covers the text above it, so only the first line can be read."},
+    {"id":"8naqdnk","dev":"m","sel":"7/6","fx":0.0205,"fy":0.0405,"fw":0.959,"fh":0.0343,"sec":"Missing photo","text":"The photo does not show. Only its empty frame is left above the heading. This section is about twice as tall as ours."},
+    {"id":"cmxr2hx","dev":"m","sel":"7/9","fx":0.041,"fy":0.0623,"fw":0.9179,"fh":0.8754,"sec":"Ready to start your UPSC preparation?","text":"New banner added above the footer, same as on the computer view."}
+  ]
+}
